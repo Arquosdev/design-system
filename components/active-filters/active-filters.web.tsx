@@ -27,6 +27,10 @@ export interface ActiveFiltersProps {
  *
  * Elles disent le filtre **tel qu'on le lit**, jamais tel qu'il s'écrit dans
  * l'URL : un identifiant de technicien devient son nom.
+ *
+ * À la taille des boutons (28 px, texte de 12 px en graisse 500) : à 32 px et
+ * 14 px en gras, elles paraissaient plus grosses que la barre d'outils au-dessus
+ * (Louis, 17/11/2026).
  */
 export function ActiveFilters({ filters, onRemove, onRemoveAll, className }: ActiveFiltersProps) {
   if (filters.length === 0) return null;
@@ -38,7 +42,7 @@ export function ActiveFilters({ filters, onRemove, onRemoveAll, className }: Act
           type="button"
           onClick={() => onRemove(f.id)}
           aria-label={`Retirer le filtre ${f.label}`}
-          className="flex h-(--arq-control-md) items-center gap-sm rounded-control border border-primary bg-info-bg px-md text-small font-semibold text-on-info-bg hover:border-primary-dark"
+          className="flex h-(--arq-control-sm) items-center gap-[calc(var(--spacing-xs)+var(--spacing-xxs))] rounded-control border border-primary bg-info-bg px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption font-medium text-on-info-bg hover:border-primary-dark"
         >
           {f.label}
           <Icon role="close" className="size-3.5" aria-hidden />
@@ -47,7 +51,7 @@ export function ActiveFilters({ filters, onRemove, onRemoveAll, className }: Act
       <button
         type="button"
         onClick={onRemoveAll}
-        className="h-(--arq-control-md) rounded-control px-md text-small font-semibold text-primary hover:bg-bg-muted"
+        className="h-(--arq-control-sm) rounded-control px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption font-medium text-primary hover:bg-bg-muted"
       >
         Tout retirer
       </button>

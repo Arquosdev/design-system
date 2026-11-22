@@ -40,8 +40,9 @@ demanderait deux clics pour défaire un seul geste.
 
 - Rangée à part, sous la barre d'outils : `spacing.xl` horizontal, `spacing.md`
   en bas
-- Pastille : 32 px, bord `colors.primary`, fond `colors.infoBg`, texte
-  `colors.onInfoBg` en `semibold`, croix à droite
+- Pastille : à la taille d'un bouton (28 px, texte `caption` de 12 px en
+  graisse 500), bord `colors.primary`, fond `colors.infoBg`, texte
+  `colors.onInfoBg`, croix à droite
 - « Tout retirer » : bouton texte en `colors.primary`, sans bord
 
 ## Exemple
