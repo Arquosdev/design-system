@@ -23,6 +23,7 @@ import {
   type FieldStatus,
 } from './field-row.logic';
 import { Button } from '../button/button.web';
+import { Tag } from '../tag/tag.web';
 import { Combobox, SEARCH_THRESHOLD } from '../combobox/combobox.web';
 import { Input } from '../input/input.web';
 import {
@@ -359,7 +360,13 @@ export function FieldRow({
                 tone && !isEmpty && cn('rounded-control border-0 px-sm py-xxs text-caption font-semibold', TONE_CLASS[tone]),
               )}
             >
-              {display && !isEmpty ? display : afficher(value, kind)}
+              {display && !isEmpty ? display
+                // Plusieurs valeurs : une pastille chacune, qui passent à la ligne (Louis, 26/11/2026 :
+                // « des éléments séparés par une virgule dans un seul texte, c'est illisible »). Un
+                // libellé qui porte lui-même une virgule ne se confond plus avec son voisin.
+                : Array.isArray(value) && value.length > 0 && kind !== 'date'
+                  ? <span className="inline-flex flex-wrap gap-xs py-xxs align-middle">{value.map((v) => <Tag key={v}>{v}</Tag>)}</span>
+                  : afficher(value, kind)}
             </span>
             {onViewPhotos && photos && photos.length > 0 ? (
               // Discret par construction : rien à l'écran tant qu'on ne le
