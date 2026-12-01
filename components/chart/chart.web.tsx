@@ -302,7 +302,9 @@ export function ChartBars({
       <div className="flex gap-[min(8px,2%)] px-xs pt-xs" aria-hidden>
         {categories.map((c) => (
           <span key={c.key} className="min-w-0 flex-1 truncate text-center text-caption text-text-muted" title={c.label}>
-            {shorten(c.label, categories.length > 8 ? 6 : 14)}
+            {/* Un mois court (« sept. 26 ») se lit en entier : c'est la largeur, par `truncate`, qui coupe
+                quand il le faut, pas un plafond fixe (Louis, 01/12/2026 : « déc… » sur un écran large). */}
+            {shorten(c.label, categories.length > 8 ? 9 : 14)}
           </span>
         ))}
       </div>
