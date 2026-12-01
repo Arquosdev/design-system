@@ -104,6 +104,14 @@
   --arq-color-text-on-nav-muted: #5D6D79;
   --arq-color-brand-accent: #FFA522;
   --arq-color-black: #000000;
+  --arq-color-chart1: #00295B;
+  --arq-color-chart2: #0D5AB7;
+  --arq-color-chart3: #5A9CEC;
+  --arq-color-chart4: #B4D2F5;
+  --arq-color-chart5: #FFA522;
+  --arq-color-chart6: #8094A3;
+  --arq-color-chart-comparison: #A4B5C1;
+  --arq-color-chart-grid: #EAEEF1;
 
   /* Site vitrine arquos.eu — pas l'application (voir src/site.ts) */
   --arq-site-color-night: #04122A;

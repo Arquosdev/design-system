@@ -1,5 +1,15 @@
 # Monter une app vers la version courante
 
+## Non publié · Les graphiques (`Chart`) et les teintes de série
+
+Tableau de bord à composer, 01/12/2026 (ticket 1246t8z6ytj, décision 0160 de la web). **Nouveau** :
+`ChartBars` (colonnes ou barres couchées, empilées ou non), `ChartLine`, `ChartShare`,
+`ChartPivot`, `ChartRanking`, `KeyFigure` et `ChartLegend`, dont chaque marque porte son `href`
+et se rend en lien (`linkAs` pour le `Link` de Next), avec une bulle au survol et au focus. Huit
+jetons de couleur : `chart1` à `chart6`, `chartComparison`, `chartGrid`. Rien ne change pour
+l'existant ; **à reprendre chez l'appelant** : les barres dessinées en `div` des tableaux de bord
+prennent ces composants.
+
 ## Non publié · `SegmentedTabs fit="content"` : quatre segments sur un téléphone
 
 « Ma journée » de myArquos, 16/11/2026 (Louis : Aujourd'hui · En retard · Autour · Lots). En

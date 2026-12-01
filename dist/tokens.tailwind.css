@@ -44,6 +44,14 @@
   --color-text-on-nav-muted: #5D6D79;
   --color-brand-accent: #FFA522;
   --color-black: #000000;
+  --color-chart1: #00295B;
+  --color-chart2: #0D5AB7;
+  --color-chart3: #5A9CEC;
+  --color-chart4: #B4D2F5;
+  --color-chart5: #FFA522;
+  --color-chart6: #8094A3;
+  --color-chart-comparison: #A4B5C1;
+  --color-chart-grid: #EAEEF1;
 
   /* Palette — pour les cas que le sémantique ne couvre pas */
   --color-blue-50: #E1ECFA;
