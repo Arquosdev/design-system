@@ -306,6 +306,16 @@ export interface SubTabsProps {
   onChange: (id: string) => void;
   tabs: readonly SubTab[];
   className?: string;
+  /**
+   * Le menu d'un onglet (un `IconButton` « ⋯ » et son menu), posé contre son libellé.
+   * Toujours visible sur l'onglet choisi, au survol et au clavier sur les autres :
+   * il dit que l'onglet se règle sans encombrer la rangée.
+   */
+  menu?: (tab: SubTab, actif: boolean) => React.ReactNode;
+  /** L'ordre se change en faisant glisser un onglet : rend les identifiants dans leur nouvel ordre. */
+  onReorder?: (ids: string[]) => void;
+  /** Ce qui suit le dernier onglet, dans la rangée : le « + » qui en ajoute un. */
+  after?: React.ReactNode;
 }
 
 /**
@@ -316,7 +326,8 @@ export interface SubTabsProps {
  * hauteur, chevrons quand elle déborde. Posée sous la barre principale, d'un bord
  * à l'autre. Les pastilles à sélection MULTIPLE restent des `FilterChips`.
  */
-export function SubTabs({ ariaLabel, value, onChange, tabs, className }: SubTabsProps) {
+export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onReorder, after }: SubTabsProps) {
+  const [glisse, setGlisse] = React.useState<{ de: number; vers: number } | null>(null);
   const rangee = React.useRef<HTMLDivElement>(null);
   // L'onglet choisi est ramené dans la RANGÉE, à l'horizontale seulement (Ombeline, 17/11/2026) :
   // `scrollIntoView` fait aussi défiler la page, et un formulaire qui porte des onglets plus bas
@@ -344,7 +355,7 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className }: SubTabs
       <div ref={rangee} role="tablist" aria-label={ariaLabel} className={RANGEE}>
         {tabs.map((t, i) => {
           const actif = t.id === value;
-          return (
+          const onglet = (
             <button
               key={t.id}
               type="button"
@@ -353,12 +364,52 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className }: SubTabs
               tabIndex={actif ? 0 : -1}
               onClick={() => onChange(t.id)}
               onKeyDown={(e) => auClavier(e, i)}
-              className={classeDOnglet(actif)}
+              className={cn(classeDOnglet(actif), menu && 'pr-xxs')}
             >
               <TexteDOnglet label={t.label} />
             </button>
           );
+          if (!menu && !onReorder) return onglet;
+          /* L'onglet et son menu côte à côte : deux contrôles, jamais un bouton dans un bouton. */
+          const marque = glisse && glisse.vers === i && glisse.de !== i ? (glisse.de < i ? 'droite' : 'gauche') : null;
+          return (
+            <div
+              key={t.id}
+              role="presentation"
+              data-onglet={t.id}
+              draggable={onReorder ? true : undefined}
+              onDragStart={onReorder ? (e) => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', t.id); setGlisse({ de: i, vers: i }); } : undefined}
+              onDragOver={onReorder ? (e) => { if (!glisse) return; e.preventDefault(); if (glisse.vers !== i) setGlisse({ ...glisse, vers: i }); } : undefined}
+              onDrop={onReorder ? (e) => {
+                e.preventDefault();
+                if (glisse && glisse.de !== glisse.vers) {
+                  const ids = tabs.map((x) => x.id);
+                  const [id] = ids.splice(glisse.de, 1);
+                  ids.splice(glisse.vers, 0, id);
+                  onReorder(ids);
+                }
+                setGlisse(null);
+              } : undefined}
+              onDragEnd={onReorder ? () => setGlisse(null) : undefined}
+              className={cn(
+                'group/onglet relative flex shrink-0 items-stretch',
+                glisse?.de === i && 'opacity-50',
+                /* Où l'onglet tombera : un trait de 2 px du côté où il s'insère. */
+                marque && 'before:absolute before:inset-y-xs before:w-xxs before:rounded-full before:bg-primary',
+                marque === 'gauche' && 'before:left-0',
+                marque === 'droite' && 'before:right-0',
+              )}
+            >
+              {onglet}
+              {menu ? (
+                <span className={cn('flex items-center', actif ? 'opacity-100' : 'opacity-0 group-hover/onglet:opacity-100 focus-within:opacity-100 has-[[data-state=open]]:opacity-100')}>
+                  {menu(t, actif)}
+                </span>
+              ) : null}
+            </div>
+          );
         })}
+        {after ? <div className="flex shrink-0 items-center pl-xxs">{after}</div> : null}
       </div>
       <Chevrons rangee={rangee} />
     </div>
