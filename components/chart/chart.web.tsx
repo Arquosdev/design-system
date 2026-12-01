@@ -44,6 +44,8 @@ export interface ChartSeries {
   key: string;
   label: string;
   href?: string | null;
+  /** La teinte, quand le rang ne doit pas la choisir : `chart6`, le gris, pour « Non renseigné ». */
+  tone?: SeriesTone;
   /** Un point par catégorie, dans l'ordre des catégories. */
   points: ChartPoint[];
 }
@@ -106,6 +108,7 @@ function Marque({
     <Element
       {...(href ? { href } : { role: 'img' })}
       aria-label={label}
+      data-hint={lines.length ? lines.join(' · ') : undefined}
       className={cn(href && 'cursor-pointer focus-ring hover:brightness-110', className)}
       style={style}
       onMouseEnter={(e: React.MouseEvent<HTMLElement>) => montrer(e, title, lines)}
@@ -120,12 +123,15 @@ function Marque({
 
 const lignesDe = (p: ChartPoint) => (p.hint ? [p.hint] : []);
 
+/** La teinte d'une série : la sienne, sinon son rang ; une série seule prend le bleu. */
+const teinte = (s: { tone?: SeriesTone }, rang: number, plusieurs = true) => s.tone ?? toneOf(plusieurs ? rang : 1);
+
 // ---------------------------------------------------------------------------
 // La légende
 // ---------------------------------------------------------------------------
 
 export interface ChartLegendProps extends LinkProps {
-  series: readonly Pick<ChartSeries, 'key' | 'label' | 'href'>[];
+  series: readonly Pick<ChartSeries, 'key' | 'label' | 'href' | 'tone'>[];
   comparison?: string;
   /** Les séries que la limite a laissées de côté. */
   hidden?: number;
@@ -139,7 +145,7 @@ export function ChartLegend({ series, comparison, hidden, linkAs, className }: C
       {series.map((s, i) => {
         const contenu = (
           <>
-            <span aria-hidden className={cn('size-2.5 shrink-0 rounded-sm', FILL[toneOf(i)])} />
+            <span aria-hidden className={cn('size-2.5 shrink-0 rounded-sm', FILL[teinte(s, i)])} />
             {s.label}
           </>
         );
@@ -196,6 +202,7 @@ export function ChartBars({
   const titreDe = (c: ChartCategory, s: ChartSeries) => (plusieurs ? `${c.label} · ${s.label}` : c.label);
 
   if (orientation === 'horizontal') {
+    const Lien = linkAs ?? 'a';
     return (
       <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative flex flex-col gap-xs', className)}>
         {categories.map((c, i) => {
@@ -203,7 +210,7 @@ export function ChartBars({
           return (
             <div key={c.key} className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)_auto] items-center gap-sm text-description">
               {c.href ? (
-                <a href={c.href} className="truncate text-text-muted hover:text-text focus-ring rounded-sm" title={c.label}>{c.label}</a>
+                <Lien href={c.href} className="truncate text-text-muted hover:text-text focus-ring rounded-sm" title={c.label}>{c.label}</Lien>
               ) : <span className="truncate text-text-muted" title={c.label}>{c.label}</span>}
               <span className="relative flex h-3 overflow-hidden rounded-sm bg-bg-muted">
                 {series.map((s, j) => {
@@ -212,7 +219,7 @@ export function ChartBars({
                   if (!p || v <= 0) return null;
                   return (
                     <Marque key={s.key} href={p.href} linkAs={linkAs} label={`${titreDe(c, s)} : ${p.display}`} title={`${titreDe(c, s)} : ${p.display}`} lines={lignesDe(p)}
-                      montrer={montrer} cacher={cacher} className={cn('h-full', FILL[toneOf(plusieurs ? j : 1)])}
+                      montrer={montrer} cacher={cacher} className={cn('h-full', FILL[teinte(s, j, plusieurs)])}
                       style={{ width: `${ratio(v, echelle) * 100}%` }} />
                   );
                 })}
@@ -258,7 +265,7 @@ export function ChartBars({
                     if (!p || v <= 0) return null;
                     return (
                       <Marque key={s.key} href={p.href} linkAs={linkAs} label={`${titreDe(c, s)} : ${p.display}`} title={`${titreDe(c, s)} : ${p.display}`} lines={lignesDe(p)}
-                        montrer={montrer} cacher={cacher} className={cn('block w-full first:rounded-b-none last:rounded-t-sm', FILL[toneOf(plusieurs ? j : 1)])}
+                        montrer={montrer} cacher={cacher} className={cn('block w-full first:rounded-b-none last:rounded-t-sm', FILL[teinte(s, j, plusieurs)])}
                         style={{ height: `${(ratio(v, echelle) - zero) * 100}%` }} />
                     );
                   })}
@@ -272,7 +279,7 @@ export function ChartBars({
                   <span key={s.key} className="relative h-full w-full max-w-12">
                     <Marque href={p.href} linkAs={linkAs} label={`${titreDe(c, s)} : ${p.display}`} title={`${titreDe(c, s)} : ${p.display}`} lines={lignesDe(p)}
                       montrer={montrer} cacher={cacher}
-                      className={cn('absolute inset-x-0 block', haut ? 'rounded-t-sm' : 'rounded-b-sm', FILL[toneOf(plusieurs ? j : 1)])}
+                      className={cn('absolute inset-x-0 block', haut ? 'rounded-t-sm' : 'rounded-b-sm', FILL[teinte(s, j, plusieurs)])}
                       style={haut
                         ? { bottom: `${zero * 100}%`, height: `max(${v > 0 ? 2 : 0}px, ${(ratio(v, echelle) - zero) * 100}%)` }
                         : { top: `${(1 - zero) * 100}%`, height: `${(zero - ratio(v, echelle)) * 100}%` }} />
@@ -338,7 +345,7 @@ export function ChartLine({ categories, series, comparison, formatTick = (v) => 
             <path d={chemin(comparison.values)} fill="none" className="stroke-chart-comparison" strokeWidth={2} strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
           ) : null}
           {series.map((s, j) => (
-            <path key={s.key} d={chemin(s.points.map((p) => p.value))} fill="none" className={STROKE[toneOf(plusieurs ? j : 1)]} strokeWidth={2} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+            <path key={s.key} d={chemin(s.points.map((p) => p.value))} fill="none" className={STROKE[teinte(s, j, plusieurs)]} strokeWidth={2} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
           ))}
         </svg>
         {series.map((s, j) => s.points.map((p, i) => (p.value === null ? null : (
@@ -347,7 +354,7 @@ export function ChartLine({ categories, series, comparison, formatTick = (v) => 
             title={`${plusieurs ? `${categories[i]?.label} · ${s.label}` : categories[i]?.label} : ${p.display}`}
             lines={[...(comparison && comparison.values[i] !== null ? [`${comparison.label} : ${comparison.displays[i]}`] : []), ...lignesDe(p)]}
             montrer={montrer} cacher={cacher}
-            className={cn('absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg', FILL[toneOf(plusieurs ? j : 1)])}
+            className={cn('absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg', FILL[teinte(s, j, plusieurs)])}
             style={{ left: `${x(i)}%`, top: `${y(p.value)}%` }} />
         ))))}
       </div>
@@ -368,7 +375,7 @@ export function ChartLine({ categories, series, comparison, formatTick = (v) => 
 // La répartition
 // ---------------------------------------------------------------------------
 
-export interface ChartShareItem extends ChartPoint { key: string; label: string }
+export interface ChartShareItem extends ChartPoint { key: string; label: string; tone?: SeriesTone }
 
 export interface ChartShareProps extends LinkProps {
   items: readonly ChartShareItem[];
@@ -386,7 +393,7 @@ export function ChartShare({ items, ariaLabel, linkAs, className }: ChartSharePr
         {items.map((x, i) => (parts[i] > 0 ? (
           <Marque key={x.key} href={x.href} linkAs={linkAs} label={`${x.label} : ${x.display} (${Math.round(parts[i])} %)`}
             title={`${x.label} : ${x.display}`} lines={[`${Math.round(parts[i])} %`, ...lignesDe(x)]}
-            montrer={montrer} cacher={cacher} className={cn('h-full border-r border-bg last:border-r-0', FILL[toneOf(i)])}
+            montrer={montrer} cacher={cacher} className={cn('h-full border-r border-bg last:border-r-0', FILL[teinte(x, i)])}
             style={{ width: `${parts[i]}%` }} />
         ) : null))}
       </div>
@@ -394,7 +401,7 @@ export function ChartShare({ items, ariaLabel, linkAs, className }: ChartSharePr
         {items.map((x, i) => {
           const contenu = (
             <>
-              <span aria-hidden className={cn('size-2.5 shrink-0 rounded-sm', FILL[toneOf(i)])} />
+              <span aria-hidden className={cn('size-2.5 shrink-0 rounded-sm', FILL[teinte(x, i)])} />
               <span className="min-w-0 flex-1 truncate">{x.label}</span>
               <span className="tabular-nums font-medium text-text">{x.display}</span>
               <span className="w-12 text-right tabular-nums text-text-muted">{Math.round(parts[i])} %</span>
@@ -403,7 +410,7 @@ export function ChartShare({ items, ariaLabel, linkAs, className }: ChartSharePr
           return (
             <li key={x.key} className="border-t border-border-soft first:border-t-0">
               {x.href
-                ? <Lien href={x.href} className="flex h-8 items-center gap-sm rounded-sm px-xs text-description text-text-muted hover:bg-bg-hover focus-ring">{contenu}</Lien>
+                ? <Lien href={x.href} title={x.hint} data-hint={x.hint} className="flex h-8 items-center gap-sm rounded-sm px-xs text-description text-text-muted hover:bg-bg-hover focus-ring">{contenu}</Lien>
                 : <span className="flex h-8 items-center gap-sm px-xs text-description text-text-muted">{contenu}</span>}
             </li>
           );
@@ -437,7 +444,7 @@ export function ChartPivot({ rows, columns, cells, rowTotals, rowHeader, ariaLab
   const max = Math.max(0, ...cells.flatMap((r) => r.map((c) => c.value ?? 0)));
   const Lien = linkAs ?? 'a';
   const contenu = (p: ChartPoint, titre: string) => p.href
-    ? <Lien href={p.href} aria-label={`${titre} : ${p.display}`} title={p.hint} className="flex h-full items-center justify-end rounded-sm px-sm hover:underline focus-ring">{p.display}</Lien>
+    ? <Lien href={p.href} aria-label={`${titre} : ${p.display}`} title={p.hint} data-hint={p.hint} className="flex h-full items-center justify-end rounded-sm px-sm hover:underline focus-ring">{p.display}</Lien>
     : <span className="flex h-full items-center justify-end px-sm">{p.display}</span>;
   return (
     <div role="figure" aria-label={ariaLabel} className={cn('overflow-x-auto', className)}>
@@ -501,7 +508,7 @@ export function ChartRanking({ items, ariaLabel, linkAs, className }: ChartRanki
         return (
           <li key={x.key} className="border-t border-border-soft first:border-t-0">
             {x.href
-              ? <Lien href={x.href} aria-label={`${i + 1}. ${x.label} : ${x.display}`} title={x.hint} className="flex h-9 items-center gap-sm rounded-sm px-xs text-description hover:bg-bg-hover focus-ring">{contenu}</Lien>
+              ? <Lien href={x.href} aria-label={`${i + 1}. ${x.label} : ${x.display}`} title={x.hint} data-hint={x.hint} className="flex h-9 items-center gap-sm rounded-sm px-xs text-description hover:bg-bg-hover focus-ring">{contenu}</Lien>
               : <span className="flex h-9 items-center gap-sm px-xs text-description">{contenu}</span>}
           </li>
         );
@@ -543,7 +550,7 @@ export function KeyFigure({ value, delta, caption, href, hint, tone = 'default',
     <div className={cn('flex flex-col gap-xs', className)}>
       <div className="flex flex-wrap items-baseline gap-sm">
         {href
-          ? <Lien href={href} title={hint} aria-label={hint ? `${value} · ${hint}` : value} className="rounded-sm hover:underline focus-ring">{chiffre}</Lien>
+          ? <Lien href={href} title={hint} data-hint={hint} aria-label={hint ? `${value} · ${hint}` : value} className="rounded-sm hover:underline focus-ring">{chiffre}</Lien>
           : chiffre}
         {delta ? <span className={cn('rounded-control px-xs text-caption-bold tabular-nums', ECART[delta.tone])}>{delta.text}</span> : null}
       </div>
