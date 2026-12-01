@@ -355,6 +355,7 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
       <div ref={rangee} role="tablist" aria-label={ariaLabel} className={RANGEE}>
         {tabs.map((t, i) => {
           const actif = t.id === value;
+          const leMenu = menu?.(t, actif) ?? null;
           const onglet = (
             <button
               key={t.id}
@@ -364,7 +365,8 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
               tabIndex={actif ? 0 : -1}
               onClick={() => onChange(t.id)}
               onKeyDown={(e) => auClavier(e, i)}
-              className={cn(classeDOnglet(actif), menu && 'pr-xxs')}
+              /* Avec son menu, l'onglet laisse au groupe le trait du courant : il passe sous le « ⋯ » (Louis, 01/12/2026). */
+              className={cn(classeDOnglet(actif), leMenu && 'pr-xxs after:hidden')}
             >
               <TexteDOnglet label={t.label} />
             </button>
@@ -393,6 +395,8 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
               onDragEnd={onReorder ? () => setGlisse(null) : undefined}
               className={cn(
                 'group/onglet relative flex shrink-0 items-stretch',
+                leMenu && actif && 'after:pointer-events-none after:absolute after:inset-x-sm after:bottom-0 after:h-xxs after:bg-primary',
+                leMenu && 'pr-sm',
                 glisse?.de === i && 'opacity-50',
                 /* Où l'onglet tombera : un trait de 2 px du côté où il s'insère. */
                 marque && 'before:absolute before:inset-y-xs before:w-xxs before:rounded-full before:bg-primary',
@@ -401,9 +405,10 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
               )}
             >
               {onglet}
-              {menu ? (
-                <span className={cn('flex items-center', actif ? 'opacity-100' : 'opacity-0 group-hover/onglet:opacity-100 focus-within:opacity-100 has-[[data-state=open]]:opacity-100')}>
-                  {menu(t, actif)}
+              {leMenu ? (
+                /* Le « ⋯ » collé au libellé, en petit : il appartient à l'onglet, pas à la rangée. */
+                <span className={cn('flex items-center [&_button]:size-5 [&_button]:rounded-sm [&_svg]:size-3', actif ? 'opacity-100' : 'opacity-0 group-hover/onglet:opacity-100 focus-within:opacity-100 has-[[data-state=open]]:opacity-100')}>
+                  {leMenu}
                 </span>
               ) : null}
             </div>
