@@ -177,6 +177,11 @@ export interface ChartBarsProps extends LinkProps {
   series: readonly ChartSeries[];
   /** `vertical` : des colonnes ; `horizontal` : des barres couchées, le libellé à gauche. */
   orientation?: 'vertical' | 'horizontal';
+  /**
+   * Barres couchées seulement : elles occupent la hauteur de leur conteneur, plus épaisses, au lieu
+   * de rester tassées en haut d'une carte étirée à la hauteur de sa voisine (Louis, 01/12/2026).
+   */
+  fill?: boolean;
   /** Les séries empilées (sinon côte à côte). */
   stacked?: boolean;
   comparison?: ChartComparison | null;
@@ -190,7 +195,7 @@ export interface ChartBarsProps extends LinkProps {
 }
 
 export function ChartBars({
-  categories, series, orientation = 'vertical', stacked = series.length > 1, comparison, formatTick = (v) => v.toLocaleString('fr-FR'),
+  categories, series, orientation = 'vertical', fill = false, stacked = series.length > 1, comparison, formatTick = (v) => v.toLocaleString('fr-FR'),
   height = 200, ariaLabel, linkAs, className,
 }: ChartBarsProps) {
   const { ref, montrer, cacher, vue } = useBulle();
@@ -204,7 +209,7 @@ export function ChartBars({
   if (orientation === 'horizontal') {
     const Lien = linkAs ?? 'a';
     return (
-      <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative flex flex-col gap-xs', className)}>
+      <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative flex flex-col gap-xs', fill && 'max-h-80 flex-1 justify-evenly gap-sm', className)}>
         {categories.map((c, i) => {
           const total = sommes[i];
           return (
@@ -212,7 +217,7 @@ export function ChartBars({
               {c.href ? (
                 <Lien href={c.href} className="truncate text-text-muted hover:text-text focus-ring rounded-sm" title={c.label}>{c.label}</Lien>
               ) : <span className="truncate text-text-muted" title={c.label}>{c.label}</span>}
-              <span className="relative flex h-3 overflow-hidden rounded-sm bg-bg-muted">
+              <span className={cn('relative flex overflow-hidden rounded-sm bg-bg-muted', fill ? 'h-5' : 'h-3')}>
                 {series.map((s, j) => {
                   const p = s.points[i];
                   const v = Math.max(0, p?.value ?? 0);
@@ -240,9 +245,12 @@ export function ChartBars({
 
   const zero = ratio(0, echelle);
   return (
-    <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-sm', className)}>
+    <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-sm pt-sm', className)}>
       {/* L'axe des valeurs, et ses graduations en filets doux. */}
       <div className="relative text-right text-caption tabular-nums text-text-muted" style={{ height }} aria-hidden>
+        {/* Les graduations sont posées en absolu : sans ce gabarit invisible, la colonne de l'axe
+            n'aurait aucune largeur et « 150 000 € » déborderait de la carte (Louis, 01/12/2026). */}
+        <span className="invisible flex h-0 flex-col overflow-hidden whitespace-nowrap">{echelle.ticks.map((t) => <span key={t}>{formatTick(t)}</span>)}</span>
         {echelle.ticks.map((t) => (
           <span key={t} className="absolute right-0 -translate-y-1/2 whitespace-nowrap" style={{ bottom: `${ratio(t, echelle) * 100}%`, transform: 'translateY(50%)' }}>{formatTick(t)}</span>
         ))}
@@ -330,8 +338,11 @@ export function ChartLine({ categories, series, comparison, formatTick = (v) => 
     .join(' ');
   const plusieurs = series.length > 1;
   return (
-    <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-sm', className)}>
+    <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-sm pt-sm', className)}>
       <div className="relative text-right text-caption tabular-nums text-text-muted" style={{ height }} aria-hidden>
+        {/* Les graduations sont posées en absolu : sans ce gabarit invisible, la colonne de l'axe
+            n'aurait aucune largeur et « 150 000 € » déborderait de la carte (Louis, 01/12/2026). */}
+        <span className="invisible flex h-0 flex-col overflow-hidden whitespace-nowrap">{echelle.ticks.map((t) => <span key={t}>{formatTick(t)}</span>)}</span>
         {echelle.ticks.map((t) => (
           <span key={t} className="absolute right-0 whitespace-nowrap" style={{ bottom: `${ratio(t, echelle) * 100}%`, transform: 'translateY(50%)' }}>{formatTick(t)}</span>
         ))}
