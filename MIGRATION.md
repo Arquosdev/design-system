@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## Non publié · `SheetFooter` range ses boutons à droite
+
+Louis, 02/12/2026 (1246t8z7g5t). **Change** : le pied d'un panneau passe de `justify-between` à
+`justify-end` ; « Annuler » et l'action se groupent à droite, le bleu en dernier. **À reprendre
+chez l'appelant** : un geste à part (Supprimer, Retirer…) ou un texte d'état posé avant les
+boutons prend `mr-auto` pour rester à gauche ; un pied qui forçait `justify-between` le retire.
+
 ## Non publié · Une seule ombre de carte, sans bordure, et la tête de carte à marges égales
 
 Louis, 02/12/2026 : le blanc sur blanc ne ressortait pas, sans vouloir de fond gris. **Change** :
