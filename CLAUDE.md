@@ -130,6 +130,14 @@ qui EMPILE des blocs (groupes de champs, un résumé suivi d'un tableau) les sé
 cartes (`Surface`, `FieldSurface`) : une carte sépare des blocs, elle n'encadre jamais un
 élément seul. Son contour est son ombre (`shadow-surface`), sans bordure.
 
+**Les cartes, 02/12/2026** (Louis, après Attio, Shopify, Mangomint et Polar). Fond blanc, cartes
+blanches : TOUTE carte (`Card`, `AccordionItem`, `StatTile`, `DataTable`, `Surface`) se détache
+par `shadow-surface` seule, sans bordure et sans fond gris ; traits et séparateurs gardent
+`border-border-soft`, ce qui se clique `border-border`. Un groupe de CHAMPS garde son titre
+au-dessus de sa carte (`Group`) ; une carte AUTONOME (widget, encart, panneau) le porte dedans,
+bouton à droite (`CardHeader`, `CardActions`), avec la même marge À L'ŒIL en haut, en bas et à
+gauche du titre : `px-base py-md`, l'interligne ajoutant ce qui manque en haut et en bas.
+
 | Règle | Comment |
 | --- | --- |
 | **Une liste d'objets est toujours un tableau** | Plusieurs lignes qui partagent les mêmes colonnes : `RecordTable`, `SectionTable`, ou `DataTable` pour des mesures. Jamais une liste de cartes. Une carte ne sert qu'à un bloc de champs d'un même objet, ou à un petit résumé de liens vers d'autres objets (l'identité d'une fiche) |
