@@ -187,12 +187,23 @@ export interface ChartBarsProps extends LinkProps {
   comparison?: ChartComparison | null;
   /** La mise en forme d'une graduation. */
   formatTick?: (value: number) => string;
-  /** La hauteur de la zone de tracé, en pixels (colonnes seulement). */
-  height?: number;
+  /**
+   * La hauteur de la zone de tracé, en pixels (colonnes seulement), ou `fill` : le graphique occupe
+   * la hauteur de son conteneur, comme un panneau de Grafana ou de Metabase qu'on agrandit.
+   */
+  height?: number | 'fill';
   /** Ce que montre le graphique, pour le lecteur d'écran. */
   ariaLabel: string;
   className?: string;
 }
+
+/**
+ * `height="fill"` : la rangée du tracé prend ce qui reste, celle des libellés sa hauteur. Jamais
+ * moins de 6 rem de tracé : en deçà, deux graduations se chevauchent, et c'est le conteneur qui
+ * défile plutôt.
+ */
+const REMPLIR = 'min-h-0 flex-1 grid-rows-[minmax(6rem,1fr)_auto]';
+const rempli = (h: number | 'fill') => h === 'fill';
 
 export function ChartBars({
   categories, series, orientation = 'vertical', fill = false, stacked = series.length > 1, comparison, formatTick = (v) => v.toLocaleString('fr-FR'),
@@ -244,10 +255,11 @@ export function ChartBars({
   }
 
   const zero = ratio(0, echelle);
+  const remplit = rempli(height);
   return (
-    <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-sm pt-sm', className)}>
+    <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-sm pt-sm', remplit && REMPLIR, className)}>
       {/* L'axe des valeurs, et ses graduations en filets doux. */}
-      <div className="relative text-right text-caption tabular-nums text-text-muted" style={{ height }} aria-hidden>
+      <div className="relative text-right text-caption tabular-nums text-text-muted" style={remplit ? undefined : { height }} aria-hidden>
         {/* Les graduations sont posées en absolu : sans ce gabarit invisible, la colonne de l'axe
             n'aurait aucune largeur et « 150 000 € » déborderait de la carte (Louis, 01/12/2026). */}
         <span className="invisible flex h-0 flex-col overflow-hidden whitespace-nowrap">{echelle.ticks.map((t) => <span key={t}>{formatTick(t)}</span>)}</span>
@@ -255,7 +267,7 @@ export function ChartBars({
           <span key={t} className="absolute right-0 -translate-y-1/2 whitespace-nowrap" style={{ bottom: `${ratio(t, echelle) * 100}%`, transform: 'translateY(50%)' }}>{formatTick(t)}</span>
         ))}
       </div>
-      <div className="relative" style={{ height }}>
+      <div className="relative" style={remplit ? undefined : { height }}>
         {echelle.ticks.map((t) => (
           <span key={t} aria-hidden className="absolute inset-x-0 border-t border-chart-grid" style={{ bottom: `${ratio(t, echelle) * 100}%` }} />
         ))}
@@ -322,7 +334,8 @@ export interface ChartLineProps extends LinkProps {
   series: readonly ChartSeries[];
   comparison?: ChartComparison | null;
   formatTick?: (value: number) => string;
-  height?: number;
+  /** La hauteur de la zone de tracé, en pixels, ou `fill` : celle de son conteneur. */
+  height?: number | 'fill';
   ariaLabel: string;
   className?: string;
 }
@@ -338,10 +351,11 @@ export function ChartLine({ categories, series, comparison, formatTick = (v) => 
     .map((v, i) => (v === null ? null : `${x(i)},${y(v)}`))
     .reduce<string[]>((acc, p, i, tous) => { if (p) acc.push(`${i === 0 || !tous[i - 1] ? 'M' : 'L'}${p}`); return acc; }, [])
     .join(' ');
+  const remplit = rempli(height);
   const plusieurs = series.length > 1;
   return (
-    <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-sm pt-sm', className)}>
-      <div className="relative text-right text-caption tabular-nums text-text-muted" style={{ height }} aria-hidden>
+    <div ref={ref} role="figure" aria-label={ariaLabel} className={cn('relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-sm pt-sm', remplit && REMPLIR, className)}>
+      <div className="relative text-right text-caption tabular-nums text-text-muted" style={remplit ? undefined : { height }} aria-hidden>
         {/* Les graduations sont posées en absolu : sans ce gabarit invisible, la colonne de l'axe
             n'aurait aucune largeur et « 150 000 € » déborderait de la carte (Louis, 01/12/2026). */}
         <span className="invisible flex h-0 flex-col overflow-hidden whitespace-nowrap">{echelle.ticks.map((t) => <span key={t}>{formatTick(t)}</span>)}</span>
@@ -349,7 +363,7 @@ export function ChartLine({ categories, series, comparison, formatTick = (v) => 
           <span key={t} className="absolute right-0 whitespace-nowrap" style={{ bottom: `${ratio(t, echelle) * 100}%`, transform: 'translateY(50%)' }}>{formatTick(t)}</span>
         ))}
       </div>
-      <div className="relative mx-sm" style={{ height }}>
+      <div className="relative mx-sm" style={remplit ? undefined : { height }}>
         {echelle.ticks.map((t) => (
           <span key={t} aria-hidden className="absolute inset-x-0 border-t border-chart-grid" style={{ bottom: `${ratio(t, echelle) * 100}%` }} />
         ))}
