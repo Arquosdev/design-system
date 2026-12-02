@@ -58,7 +58,7 @@ export const Defaut: Story = {
               )}
             </SheetBody>
             <SheetFooter>
-              <span className="text-small text-text-muted">0 renseigné</span>
+              <span className="mr-auto text-small text-text-muted">0 renseigné</span>
               <div className="flex gap-sm">
                 <Button variant="outline" onClick={() => setOuvert(false)}>
                   Annuler

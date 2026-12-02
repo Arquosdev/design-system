@@ -51,7 +51,7 @@ export function AlertDialogHeader({ className, ...props }: React.ComponentProps<
   return <div className={cn('flex flex-col gap-xs', className)} {...props} />;
 }
 
-/** Le pied : « Annuler » à gauche, l'action à droite, comme le pied d'un panneau. */
+/** Le pied : groupé à droite, « Annuler » puis l'action, comme le pied d'un panneau (1246t8z7g5t). */
 export function AlertDialogFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return <div className={cn('flex items-center justify-end gap-sm', className)} {...props} />;
 }

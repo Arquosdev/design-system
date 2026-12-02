@@ -188,12 +188,15 @@ export function SheetFooter({ className, ...props }: React.ComponentProps<'div'>
   return (
     <div
       className={cn(
-        /* Sur un téléphone, des boutons qui ne tiennent pas sur une ligne passent à la
-           suivante au lieu de sortir du panneau (« Créer l'affaire sœur sur ce relevé »,
-           audit ergonomie du 29/10/2026). Pas de marge automatique imposée : un pied à
-           trois boutons garde la disposition que son appelant lui donne. */
+        /* Les boutons se rangent À DROITE, groupés, le bleu en dernier (Louis, 02/12/2026,
+           1246t8z7g5t : « parfois même […] des boutons situés au milieu »). Un geste à part
+           (Supprimer, Retirer, Remettre par défaut) va seul à gauche : l'appelant lui pose
+           `mr-auto`, c'est la seule disposition qu'il ait à écrire. L'ancien écartement aux
+           deux bords mettait Annuler loin de l'action, et le troisième bouton au milieu.
+           Sur un téléphone, des boutons qui ne tiennent pas sur une ligne passent à la
+           suivante au lieu de sortir du panneau (audit ergonomie du 29/10/2026). */
         // 8 px entre deux boutons voisins (Louis, 12/11/2026, « Composer une page »).
-        'flex shrink-0 flex-wrap items-center justify-between gap-sm border-t border-border-soft px-lg py-md',
+        'flex shrink-0 flex-wrap items-center justify-end gap-sm border-t border-border-soft px-lg py-md',
         className,
       )}
       {...props}

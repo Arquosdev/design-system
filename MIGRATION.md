@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## Non publié · `SheetFooter` range ses boutons à droite
+
+Louis, 02/12/2026 (1246t8z7g5t). **Change** : le pied d'un panneau passe de `justify-between` à
+`justify-end` ; « Annuler » et l'action se groupent à droite, le bleu en dernier. **À reprendre
+chez l'appelant** : un geste à part (Supprimer, Retirer…) ou un texte d'état posé avant les
+boutons prend `mr-auto` pour rester à gauche ; un pied qui forçait `justify-between` le retire.
+
 ## Non publié · `SegmentedTabs fit="content"` : quatre segments sur un téléphone
 
 « Ma journée » de myArquos, 16/11/2026 (Louis : Aujourd'hui · En retard · Autour · Lots). En
