@@ -192,7 +192,7 @@
   --arq-shadow-block: 0 1px 3px rgba(0, 41, 91, 0.04);
   --arq-shadow-ring: 0 0 0 1px rgba(0, 41, 91, 0.08), 0 2px 8px rgba(0, 41, 91, 0.07);
   --arq-shadow-pop: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 2px 4px -1px rgba(16, 24, 40, 0.04), 0 8px 16px -4px rgba(16, 24, 40, 0.08), 0 20px 40px -8px rgba(16, 24, 40, 0.12);
-  --arq-shadow-surface: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 1px 1px 0 rgba(16, 24, 40, 0.02), 0 2px 4px 0 rgba(16, 24, 40, 0.02), 0 6px 16px -4px rgba(16, 24, 40, 0.04);
+  --arq-shadow-surface: 0 0 0 1px rgba(16, 32, 56, 0.07), 0 1px 2px rgba(16, 32, 56, 0.05), 0 3px 6px -2px rgba(16, 32, 56, 0.04), 0 10px 24px -8px rgba(16, 32, 56, 0.07);
   --arq-shadow-control: 0 0 0 1px rgba(16, 24, 40, 0.12), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
   --arq-shadow-control-hover: 0 0 0 1px rgba(16, 24, 40, 0.18), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
   --arq-shadow-control-solid: 0 1px 2px 0 rgba(16, 24, 40, 0.1);

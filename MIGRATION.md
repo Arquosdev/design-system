@@ -1,5 +1,17 @@
 # Monter une app vers la version courante
 
+## Non publié · Une seule ombre de carte, sans bordure, et la tête de carte à marges égales
+
+Louis, 02/12/2026 : le blanc sur blanc ne ressortait pas, sans vouloir de fond gris. **Change** :
+`shadow-surface` passe à quatre couches teintées du marine, un peu plus présentes ; `Card`,
+`AccordionItem`, `StatTile` et `DataTable` perdent leur bordure et prennent cette ombre.
+`CardHeader` centre ses enfants (`items-center`, il les alignait sur la ligne de base) ; ses
+marges ne bougent pas, `px-base py-md`, qui se lisent égales à l'œil. **Nouveau** :
+`CardActions`, les gestes d'une tête de carte, rentrés dans la ligne du titre. **À reprendre
+chez l'appelant** : toute carte dessinée à la main (`rounded-block border border-border-soft …
+shadow-block`) devient `rounded-block bg-bg shadow-surface`, sans bordure ; `shadow-block`
+n'est plus porté par aucun composant.
+
 ## Non publié · Les graphiques (`Chart`) et les teintes de série
 
 Tableau de bord à composer, 01/12/2026 (ticket 1246t8z6ytj, décision 0160 de la web). **Nouveau** :

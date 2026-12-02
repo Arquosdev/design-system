@@ -902,7 +902,7 @@ export function RecordTable<T>({
     <span
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-y-0 right-0 z-30 w-10 max-sm:hidden bg-gradient-to-l from-text/[0.14] to-transparent transition-opacity duration-(--arq-duration-normal)',
+        'pointer-events-none absolute inset-y-0 right-0 z-30 w-8 max-sm:hidden bg-gradient-to-l from-text/[0.06] to-transparent transition-opacity duration-(--arq-duration-normal)',
         bords.droite ? 'opacity-100' : 'opacity-0',
       )}
     />

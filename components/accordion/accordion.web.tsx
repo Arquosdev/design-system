@@ -18,7 +18,7 @@ export const AccordionItem = React.forwardRef<
     <AccordionPrimitive.Item
       ref={ref}
       className={cn(
-        'mb-md overflow-hidden rounded-block border border-border-soft bg-bg shadow-block last:mb-0',
+        'mb-md overflow-hidden rounded-block bg-bg shadow-surface last:mb-0',
         aPlat && `${SURFACE_A_PLAT} mb-0`,
         className,
       )}

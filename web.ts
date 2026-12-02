@@ -21,6 +21,7 @@ export { tagPalette, tagTone, TAG_TONES, type TagTone } from './src/colors';
 export {
   Card,
   CardHeader,
+  CardActions,
   CardTitle,
   CardDescription,
   CardContent,

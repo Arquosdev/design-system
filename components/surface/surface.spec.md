@@ -26,7 +26,10 @@ replaces:
 
 ## Règles
 
-- Contour par l'ombre (`shadow-surface`), aucune bordure, rayon 8.
+- Contour par l'ombre (`shadow-surface`), aucune bordure, rayon 8. Depuis le 02/12/2026, la même
+  ombre contoure TOUTE carte du système (`Card`, `AccordionItem`, `StatTile`, `DataTable`).
+- Le titre d'un groupe de CHAMPS reste au-dessus de sa carte ; une carte autonome (widget,
+  encart) le porte dedans, voir `Card`.
 - Lignes de champs : 32 px à une ligne seule et 16 px de côté (`FIELD_PAIR.row`, celle de la colonne d'informations, 14/11/2026), filet en haut de chaque ligne, deux colonnes de
   champs au-delà de 900 px de carte, jamais trois.
 - Les vides se replient derrière « Afficher N champs vides » (`SurfaceFooter`).
