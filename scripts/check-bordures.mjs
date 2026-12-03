@@ -10,7 +10,9 @@
 //    de séparation, pas le bord d'un contrôle).
 // Un contrôle qui prend la forme d'un bloc (zone de dépôt, champ de saisie de
 // l'assistant) le déclare par un commentaire « bordure: contrôle » sur sa ligne
-// ou celle d'avant.
+// ou celle d'avant. Le trait d'une frise (`Timeline`) RELIE deux étapes, il ne sépare
+// rien : il garde la bordure marquée de la maquette validée par Louis (03/12/2026), et se
+// déclare par « bordure: frise ».
 //
 // Usage : node scripts/check-bordures.mjs <dossier>... (défaut : components)
 
@@ -35,7 +37,7 @@ const fautes = [];
 for (const f of fichiers) {
   const lignes = readFileSync(f, 'utf8').split('\n');
   lignes.forEach((l, i) => {
-    if (/bordure: contrôle/.test(l) || /bordure: contrôle/.test(lignes[i - 1] ?? '')) return;
+    if (/bordure: (contrôle|frise)/.test(l) || /bordure: (contrôle|frise)/.test(lignes[i - 1] ?? '')) return;
     for (const m of l.matchAll(/(['"`])([^'"`]*)\1/g)) {
       const c = m[2];
       const raison =

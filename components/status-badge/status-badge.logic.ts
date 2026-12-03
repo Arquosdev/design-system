@@ -64,6 +64,8 @@ export const STATUSES = {
   },
   /** Une facture. « En retard » et « Payée en partie » ne sont pas en base : ils se déduisent de l'échéance et des paiements. */
   invoice: {
+    /** Pas encore faite : ce qui reste à facturer (la page « À facturer ») ; le parcours d'une fiche la montre (1246t8z7nv7). */
+    toBill: { label: 'À faire', tone: 'warning' },
     draft: { label: 'Brouillon', tone: 'warning' },
     /** Émise mais pas encore partie chez le client : « Émise » seule se confondait avec « Envoyée » (Ergonomie, ticket 42). */
     issued: { label: 'Émise (non envoyée)', tone: 'info', clientLabel: 'À payer', clientTone: 'warning' },
@@ -148,7 +150,7 @@ const ALIASES: { [O in StatusObject]?: Record<string, StatusKey<O>> } = {
     brouillon: 'draft', envoye: 'sent', attente_ag: 'awaitingMeeting', accepte: 'accepted',
     refuse: 'refused', planifie: 'scheduled', realise: 'done',
   },
-  invoice: { brouillon: 'draft', emise: 'issued', envoyee: 'sent', payee: 'paid', en_retard: 'late' },
+  invoice: { a_faire: 'toBill', brouillon: 'draft', emise: 'issued', envoyee: 'sent', payee: 'paid', en_retard: 'late' },
   contract: { propose: 'proposed', retenu: 'retained', ecarte: 'discarded', en_vigueur: 'active', a_venir: 'upcoming', resilie: 'terminated' },
   serviceCall: { ouverte: 'unassigned', en_route: 'onTheWay', sur_place: 'onSite', a_l_arret: 'stopped', resolue: 'resolved' },
   visit: { planifiee: 'scheduled', en_cours: 'inProgress', faite: 'done' },

@@ -1711,6 +1711,35 @@
       }
     },
     {
+      "name": "Timeline",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Montrer une suite d'étapes dans l'ordre, ce qui est fait, où l'on en est et ce qui reste.",
+      "keywords": [
+        "frise",
+        "parcours",
+        "étapes",
+        "chronologie",
+        "suivi",
+        "avancement",
+        "chaîne",
+        "timeline",
+        "stepper"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/timeline",
+      "specFile": "components/timeline/timeline.spec.md",
+      "fichiers": {
+        "web": "components/timeline/timeline.web.tsx"
+      }
+    },
+    {
       "name": "Toast",
       "status": "beta",
       "layer": "generique",

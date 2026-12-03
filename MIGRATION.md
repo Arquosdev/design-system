@@ -1,5 +1,15 @@
 # Monter une app vers la version courante
 
+## Non publié · `Timeline`, la frise du parcours, et le statut « À faire » d'une facture
+
+Ticket 1246t8z7nv7, 03/12/2026. **Nouveau** : `Timeline`, une liste ordonnée d'étapes (faite, en
+cours, à venir, abandonnée, fin), chacune avec sa nature, son nom en lien (`link` pour le `Link`
+de Next), la mention « cette fiche » sur la fiche ouverte, un statut et une ligne de détail
+(`alert` la passe en teinte d'avertissement). Sans nom, la nature porte le lien. Le trait entre
+deux étapes prend la bordure marquée, déclarée `bordure: frise` à `check-bordures`. **Nouveau
+statut** : `invoice.toBill` (« À faire », ton avertissement), alias `a_faire`. Rien ne change
+pour l'existant.
+
 ## Non publié · `SheetFooter` range ses boutons à droite
 
 Louis, 02/12/2026 (1246t8z7g5t). **Change** : le pied d'un panneau passe de `justify-between` à
