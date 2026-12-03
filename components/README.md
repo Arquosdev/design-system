@@ -23,6 +23,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [Banner](banner/banner.spec.md) | Informer d'une condition qui dure, en haut d'une zone, sans interrompre. | 🖥️ 📱 | stable |
 | [Button](button/button.spec.md) | Déclencher une action. Le poids visuel dit l'importance de l'action, pas sa nature. | 🖥️ 📱 | stable |
 | [Card](card/card.spec.md) | Poser un groupe d'éléments dans une surface délimitée, avec un en-tête facultatif. | 🖥️ 📱 | stable |
+| [Chart](chart/chart.spec.md) | Dessiner un chiffre de tableau de bord en graphique — barres, courbe, répartition, tableau croisé, classement, chiffre clé — dont chaque marque ouvre ce qu'elle compte. | 🖥️ | beta |
 | [Checkbox](checkbox/checkbox.spec.md) | Cocher une option indépendante, ou plusieurs, dans un formulaire qui se valide. | 🖥️ | stable |
 | [ColorField](color-field/color-field.spec.md) | Choisir une couleur de marque dans une zone de couleur, par son code, ou parmi des couleurs proposées. | 🖥️ | beta |
 | [Combobox](combobox/combobox.spec.md) | Choisir dans une liste trop longue pour être parcourue, en la filtrant. | 🖥️ | beta |

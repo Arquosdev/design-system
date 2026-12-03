@@ -62,6 +62,19 @@ Deux valeurs et pas un nombre libre : une largeur décidée au cas par cas
 redevient une valeur de design en dur dans l'app. C'est ce qui était arrivé à la
 fiche équipement, avec un `w-[860px]` posé à la main sur `SheetContent`.
 
+## Le pied : où va chaque bouton
+
+Louis, 02/12/2026 (1246t8z7g5t). Une seule règle, que `SheetFooter` porte pour l'essentiel :
+
+1. **Les boutons se rangent à droite, groupés** : « Annuler », puis le bouton bleu, toujours le dernier, tout à droite.
+2. **Un geste à part va seul, tout à gauche** : Supprimer, Retirer, Remettre par défaut, Éprouver la connexion. L'appelant lui pose `mr-auto` ; c'est la seule disposition qu'il écrit. Un texte d'état (« 2 sur 4 remplis ») prend la même place.
+3. **Rien au milieu.** Au plus un geste à gauche, deux boutons à droite.
+4. **Un bouton seul** (Fermer, Terminé) va à droite, en `outline`. Il n'est bleu que s'il fait avancer le travail.
+5. **Les couleurs** : un seul bouton `default` ; une suppression qu'on confirme est `destructive` à sa place ; tout le reste en `outline`, jamais `ghost` ni `secondary`.
+6. **Le mot** : « Annuler » quand on peut perdre une saisie, « Fermer » quand il n'y a rien à perdre.
+
+Jusqu'au 02/12/2026 le pied écartait ses boutons aux deux bords : « Annuler » partait loin de l'action, et le troisième bouton se mettait au centre.
+
 `SheetBody` est le seul à défiler : l'en-tête et le pied restent en place, pour
 que le bouton « Enregistrer » ne parte pas hors de l'écran sur une longue liste.
 
@@ -84,7 +97,8 @@ import {
     </SheetHeader>
     <SheetBody>{/* les champs */}</SheetBody>
     <SheetFooter>
-      <span className="text-small text-text-muted">2 sur 4 remplis</span>
+      <span className="mr-auto text-small text-text-muted">2 sur 4 remplis</span>
+      <Button variant="outline">Annuler</Button>
       <Button onClick={enregistrer}>Enregistrer</Button>
     </SheetFooter>
   </SheetContent>

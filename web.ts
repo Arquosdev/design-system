@@ -21,6 +21,7 @@ export { tagPalette, tagTone, TAG_TONES, type TagTone } from './src/colors';
 export {
   Card,
   CardHeader,
+  CardActions,
   CardTitle,
   CardDescription,
   CardContent,
@@ -60,6 +61,13 @@ export {
 } from './components/record-table/record-table.logic';
 export { StatTile, type StatTileProps } from './components/stat-tile/stat-tile.web';
 export { Metric, MetricRow, METRIC_ROW, type MetricProps } from './components/metric/metric.web';
+export {
+  ChartBars, ChartLine, ChartShare, ChartPivot, ChartRanking, ChartLegend, KeyFigure,
+  type ChartBarsProps, type ChartLineProps, type ChartShareProps, type ChartShareItem, type ChartPivotProps,
+  type ChartRankingProps, type ChartLegendProps, type KeyFigureProps, type ChartCategory, type ChartPoint,
+  type ChartSeries, type ChartComparison,
+} from './components/chart/chart.web';
+export { niceScale, toneOf, SERIES_TONES, type SeriesTone } from './components/chart/chart.logic';
 export { PhotoTile, type PhotoTileProps } from './components/photo-tile/photo-tile.web';
 export {
   PhotoViewer,

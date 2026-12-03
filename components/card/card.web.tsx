@@ -23,7 +23,7 @@ export const Card = React.forwardRef<HTMLDivElement, React.ComponentPropsWithout
       <div
         ref={ref}
         className={cn(
-          'overflow-hidden rounded-block border border-border-soft bg-card text-card-foreground shadow-block',
+          'overflow-hidden rounded-block bg-card text-card-foreground shadow-surface',
           aPlat && SURFACE_A_PLAT,
           className,
         )}
@@ -41,14 +41,13 @@ export const CardHeader = React.forwardRef<HTMLDivElement, React.ComponentPropsW
     <div
       ref={ref}
       className={cn(
-        /* `bg-bg-subtle` et non `bg-muted` : l'ACCORDÉON pose déjà sa barre
-           dans cette teinte-là, et les deux composants encadrent les mêmes
-           blocs dans un même écran. Deux gris différents à quelques pixels
-           l'un de l'autre se lisent comme un défaut — c'est ce que Thomas a
-           relevé le 22/09/2026 : « ça semble varié d'un bloc à un autre ».
-           C'est le blanc cassé qui l'emporte parce que c'est lui que la fiche
-           emploie partout ailleurs, en-têtes de tableau compris. */
-        'flex items-baseline gap-md border-b border-border-soft px-base py-md',
+        /* Le titre à gauche, les gestes à droite, et la MÊME marge en haut, en bas et à gauche
+           du titre (Louis, 02/12/2026 : « il faut avoir la sensation que les marges haut, bas, et
+           gauche du titre de la carte sont les mêmes »). Ce que l'œil mesure est l'écart aux
+           LETTRES : l'interligne ajoute 4 à 5 px au-dessus et au-dessous des capitales, donc 12 px
+           en haut et en bas se lisent comme les 16 px de gauche. Un bouton est plus haut que le
+           titre : il se pose dans `CardActions`, qui le rentre dans la ligne au lieu de l'élargir. */
+        'flex items-center gap-md border-b border-border-soft px-base py-md',
         // À plat : la tête n'est plus séparée du corps, le filet est en haut du bloc.
         aPlat && 'border-b-0 bg-transparent pt-base pb-xs',
         className,
@@ -59,6 +58,17 @@ export const CardHeader = React.forwardRef<HTMLDivElement, React.ComponentPropsW
   },
 );
 CardHeader.displayName = 'CardHeader';
+
+/**
+ * Les gestes d'une tête de carte, à droite. Une marge négative rentre un bouton
+ * de 28 px dans la ligne d'un titre de 20 : la tête garde ses marges.
+ */
+export const CardActions = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn('-my-xs ml-auto flex shrink-0 items-center gap-xs', className)} {...props} />
+  ),
+);
+CardActions.displayName = 'CardActions';
 
 export const CardTitle = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'>>(
   ({ className, ...props }, ref) => {

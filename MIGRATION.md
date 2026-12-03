@@ -1,5 +1,34 @@
 # Monter une app vers la version courante
 
+## Non publié · `SheetFooter` range ses boutons à droite
+
+Louis, 02/12/2026 (1246t8z7g5t). **Change** : le pied d'un panneau passe de `justify-between` à
+`justify-end` ; « Annuler » et l'action se groupent à droite, le bleu en dernier. **À reprendre
+chez l'appelant** : un geste à part (Supprimer, Retirer…) ou un texte d'état posé avant les
+boutons prend `mr-auto` pour rester à gauche ; un pied qui forçait `justify-between` le retire.
+
+## Non publié · Une seule ombre de carte, sans bordure, et la tête de carte à marges égales
+
+Louis, 02/12/2026 : le blanc sur blanc ne ressortait pas, sans vouloir de fond gris. **Change** :
+`shadow-surface` passe à quatre couches teintées du marine, un peu plus présentes ; `Card`,
+`AccordionItem`, `StatTile` et `DataTable` perdent leur bordure et prennent cette ombre.
+`CardHeader` centre ses enfants (`items-center`, il les alignait sur la ligne de base) ; ses
+marges ne bougent pas, `px-base py-md`, qui se lisent égales à l'œil. **Nouveau** :
+`CardActions`, les gestes d'une tête de carte, rentrés dans la ligne du titre. **À reprendre
+chez l'appelant** : toute carte dessinée à la main (`rounded-block border border-border-soft …
+shadow-block`) devient `rounded-block bg-bg shadow-surface`, sans bordure ; `shadow-block`
+n'est plus porté par aucun composant.
+
+## Non publié · Les graphiques (`Chart`) et les teintes de série
+
+Tableau de bord à composer, 01/12/2026 (ticket 1246t8z6ytj, décision 0160 de la web). **Nouveau** :
+`ChartBars` (colonnes ou barres couchées, empilées ou non), `ChartLine`, `ChartShare`,
+`ChartPivot`, `ChartRanking`, `KeyFigure` et `ChartLegend`, dont chaque marque porte son `href`
+et se rend en lien (`linkAs` pour le `Link` de Next), avec une bulle au survol et au focus. Huit
+jetons de couleur : `chart1` à `chart6`, `chartComparison`, `chartGrid`. Rien ne change pour
+l'existant ; **à reprendre chez l'appelant** : les barres dessinées en `div` des tableaux de bord
+prennent ces composants.
+
 ## Non publié · `SegmentedTabs fit="content"` : quatre segments sur un téléphone
 
 « Ma journée » de myArquos, 16/11/2026 (Louis : Aujourd'hui · En retard · Autour · Lots). En

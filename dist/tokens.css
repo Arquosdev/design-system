@@ -104,6 +104,14 @@
   --arq-color-text-on-nav-muted: #5D6D79;
   --arq-color-brand-accent: #FFA522;
   --arq-color-black: #000000;
+  --arq-color-chart1: #00295B;
+  --arq-color-chart2: #0D5AB7;
+  --arq-color-chart3: #5A9CEC;
+  --arq-color-chart4: #B4D2F5;
+  --arq-color-chart5: #FFA522;
+  --arq-color-chart6: #8094A3;
+  --arq-color-chart-comparison: #A4B5C1;
+  --arq-color-chart-grid: #EAEEF1;
 
   /* Site vitrine arquos.eu — pas l'application (voir src/site.ts) */
   --arq-site-color-night: #04122A;
@@ -184,7 +192,7 @@
   --arq-shadow-block: 0 1px 3px rgba(0, 41, 91, 0.04);
   --arq-shadow-ring: 0 0 0 1px rgba(0, 41, 91, 0.08), 0 2px 8px rgba(0, 41, 91, 0.07);
   --arq-shadow-pop: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 2px 4px -1px rgba(16, 24, 40, 0.04), 0 8px 16px -4px rgba(16, 24, 40, 0.08), 0 20px 40px -8px rgba(16, 24, 40, 0.12);
-  --arq-shadow-surface: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 1px 1px 0 rgba(16, 24, 40, 0.02), 0 2px 4px 0 rgba(16, 24, 40, 0.02), 0 6px 16px -4px rgba(16, 24, 40, 0.04);
+  --arq-shadow-surface: 0 0 0 1px rgba(16, 32, 56, 0.07), 0 1px 2px rgba(16, 32, 56, 0.05), 0 3px 6px -2px rgba(16, 32, 56, 0.04), 0 10px 24px -8px rgba(16, 32, 56, 0.07);
   --arq-shadow-control: 0 0 0 1px rgba(16, 24, 40, 0.12), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
   --arq-shadow-control-hover: 0 0 0 1px rgba(16, 24, 40, 0.18), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
   --arq-shadow-control-solid: 0 1px 2px 0 rgba(16, 24, 40, 0.1);

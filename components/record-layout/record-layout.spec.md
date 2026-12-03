@@ -132,6 +132,17 @@ flèches passent de l'un à l'autre.
 Ne pas s'en servir pour des pastilles à sélection MULTIPLE (plusieurs actives à
 la fois) : `FilterChips`. Ni sur une liste qui a déjà le panneau « Filtres ».
 
+**Des onglets qui appartiennent à l'utilisateur** (ceux du tableau de bord, Louis,
+01/12/2026) se règlent sur la rangée même, comme les vues de ClickUp ou d'Airtable :
+`menu` pose un « ⋯ » contre chaque libellé (toujours visible sur l'onglet choisi,
+au survol et au clavier sur les autres), `onReorder` laisse glisser un onglet à sa
+place (un trait de 2 px dit où il tombera), et `after` pose le « + » qui en ajoute
+un juste après le dernier, dans la rangée. Pas de bouton « Nouvel onglet » à
+l'autre bout : le geste se lit là où l'onglet naîtra.
+
+`SubTabs` porte son filet du bas : ne pas en poser un second sur son conteneur,
+il se lirait comme un trait deux fois plus épais.
+
 ## La colonne d'informations (`RecordZone aside`)
 
 D'après les « Record details » d'Attio (Louis, 12/11/2026). Une colonne de 340 px à droite, sous

@@ -15,10 +15,10 @@ export function StatTile({ label, value, unit, detail, className, ...props }: St
   return (
     <div
       className={cn(
-        'rounded-block border border-border-soft bg-bg p-base shadow-block',
+        'rounded-block bg-bg p-base shadow-surface',
         // L'arête marine signale un chiffre ; une tuile vide n'en porte pas,
         // sans quoi six cases « — » pesaient autant que six mesures.
-        empty ? 'border-border-soft' : 'border-t-2 border-t-brand',
+        !empty && 'border-t-2 border-t-brand',
         className,
       )}
       {...props}

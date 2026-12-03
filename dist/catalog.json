@@ -272,6 +272,44 @@
       }
     },
     {
+      "name": "Chart",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Dessiner un chiffre de tableau de bord en graphique — barres, courbe, répartition, tableau croisé, classement, chiffre clé — dont chaque marque ouvre ce qu'elle compte.",
+      "keywords": [
+        "graphique",
+        "chart",
+        "barres",
+        "histogramme",
+        "courbe",
+        "ligne",
+        "répartition",
+        "camembert",
+        "tableau croisé",
+        "classement",
+        "top",
+        "kpi",
+        "chiffre clé",
+        "indicateur",
+        "tendance",
+        "tableau de bord",
+        "widget"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/chart",
+      "specFile": "components/chart/chart.spec.md",
+      "fichiers": {
+        "web": "components/chart/chart.web.tsx",
+        "logique": "components/chart/chart.logic.ts"
+      }
+    },
+    {
       "name": "Checkbox",
       "status": "stable",
       "layer": "generique",
