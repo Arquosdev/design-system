@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 
 import { cn } from '../_lib/cn';
 import { heatLevel, niceScale, ratio, shares, shorten, stackTotal, toneOf, type SeriesTone } from './chart.logic';
@@ -70,27 +71,42 @@ const STROKE: Record<SeriesTone, string> = {
 // La bulle, partagée
 // ---------------------------------------------------------------------------
 
-type Bulle = { x: number; y: number; title: string; lines: string[] } | null;
+type Bulle = { x: number; y: number; dessous: boolean; title: string; lines: string[] } | null;
 
+/*
+  La bulle se pose AU-DESSUS DE LA PAGE (un portail, en position fixe), comme la bulle d'info :
+  dessinée dans le graphique, elle était coupée par la carte ou la zone qui défile autour (Louis,
+  03/12/2026, la barre du haut d'un classement). Et elle prend son dessin : gris sombre, texte clair.
+  Trop près du haut de l'écran, elle passe sous la marque.
+*/
 function useBulle() {
   const ref = React.useRef<HTMLDivElement>(null);
   const [bulle, setBulle] = React.useState<Bulle>(null);
   const montrer = React.useCallback((e: React.SyntheticEvent<HTMLElement>, title: string, lines: string[]) => {
-    const boite = ref.current?.getBoundingClientRect();
     const cible = e.currentTarget.getBoundingClientRect();
-    if (!boite) return;
-    setBulle({ x: cible.left + cible.width / 2 - boite.left, y: cible.top - boite.top, title, lines });
+    const dessous = cible.top < 64;
+    setBulle({ x: cible.left + cible.width / 2, y: dessous ? cible.bottom + 6 : cible.top - 6, dessous, title, lines });
   }, []);
   const cacher = React.useCallback(() => setBulle(null), []);
-  const vue = bulle ? (
+  // Une bulle fixe ne suit pas la page : elle part dès que quelque chose défile.
+  React.useEffect(() => {
+    if (!bulle) return;
+    window.addEventListener('scroll', cacher, true);
+    return () => window.removeEventListener('scroll', cacher, true);
+  }, [bulle, cacher]);
+  const vue = bulle && typeof document !== 'undefined' ? createPortal(
     <div
       role="presentation"
-      className="pointer-events-none absolute z-(--arq-layer-flottant) -translate-x-1/2 -translate-y-full rounded-block bg-bg px-sm py-xs shadow-pop"
-      style={{ left: bulle.x, top: bulle.y - 6 }}
+      className={cn(
+        'pointer-events-none fixed z-(--arq-layer-flottant) -translate-x-1/2 rounded-control bg-text px-sm py-[6px] text-bg shadow-pop',
+        !bulle.dessous && '-translate-y-full',
+      )}
+      style={{ left: bulle.x, top: bulle.y }}
     >
-      <div className="whitespace-nowrap text-caption-bold text-text">{bulle.title}</div>
-      {bulle.lines.map((l) => <div key={l} className="whitespace-nowrap text-caption text-text-muted">{l}</div>)}
-    </div>
+      <div className="whitespace-nowrap text-caption-bold">{bulle.title}</div>
+      {bulle.lines.map((l) => <div key={l} className="whitespace-nowrap text-caption opacity-80">{l}</div>)}
+    </div>,
+    document.body,
   ) : null;
   return { ref, montrer, cacher, vue };
 }
