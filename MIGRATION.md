@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## Non publié · `SheetContent size="double"`, deux formulaires côte à côte
+
+Quentin, 08/12/2026 (back-office, pop-ups des composants d'un relevé). **Nouveau** : la largeur
+`panelDouble` (1400, `w-panel-double`) et `SheetContent size="double"`, pour un panneau qui pose
+deux formulaires côte à côte, chacun avec ses photos. Bornée par l'écran comme les deux autres.
+Rien ne change pour l'existant.
+
 ## Non publié · `Timeline`, la frise du parcours, et le statut « À faire » d'une facture
 
 Ticket 1246t8z7nv7, 03/12/2026. **Nouveau** : `Timeline`, une liste ordonnée d'étapes (faite, en

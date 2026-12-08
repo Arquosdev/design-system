@@ -120,6 +120,8 @@ const DESCRIPTIONS = {
     panel: 'Le panneau latéral courant — une tâche annexe, quelques champs.',
     panelWide:
       "Le panneau qui porte un formulaire ET ce qui l'explique — une planche cotée, un tableau. En dessous, les repères d'un dessin ne se lisent plus.",
+    panelDouble:
+      'Le panneau qui pose deux formulaires côte à côte, chacun avec ses photos — porte cabine et porte palière, armoire et machine.',
   },
   duration: {
     rapide: 'Un retour immédiat — survol, focus, opacité.',
