@@ -142,7 +142,7 @@ export function Timeline({
                   ) : null}
                 </>
               ) : e.state === 'upcoming' ? (
-                <span className="truncate text-description text-text-subtle">{e.label}</span>
+                <span className="truncate text-description text-text-muted">{e.label}</span>
               ) : (
                 <span className="truncate text-description text-text-muted">
                   {libelle}{nom ? <> · {nom}</> : null}{e.note ? <> · {e.note}</> : null}

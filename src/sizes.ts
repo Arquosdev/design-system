@@ -11,7 +11,7 @@
 // design en dur, il fallait donc que le système la porte.
 //
 // Usage :
-//   web      `max-w-input-short`, `w-panel-wide` (namespace `--container-*`)
+//   web      `max-w-input-short`, `w-panel-wide`, `w-panel-double` (namespace `--container-*`)
 //   CSS nu   `var(--arq-width-input-short)`
 
 export const width = {
@@ -29,6 +29,11 @@ export const width = {
    *  cotée, un tableau. En dessous, les repères A/B d'un dessin ne se lisent
    *  plus : c'est la mesure qui a fixé cette largeur. */
   panelWide: 860,
+  /** Le panneau qui pose DEUX formulaires côte à côte, chacun avec ce qu'il
+   *  regarde — porte cabine et porte palière, armoire et machine, chacune ses
+   *  champs et ses photos. C'est la largeur de la pop-up du post-traitement
+   *  qu'il remplace (back-office, 08/12/2026) ; l'écran étroit la borne. */
+  panelDouble: 1400,
   /** La largeur d'un paragraphe qu'on LIT — le texte qui explique une rubrique,
    *  pas une donnée qu'on balaye. Au-delà, l'œil perd la ligne suivante en
    *  revenant à la marge ; c'est la mesure de lecture, pas une contrainte de
