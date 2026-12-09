@@ -60,7 +60,7 @@ export function Combobox({
   options,
   value,
   onValue,
-  placeholder = 'Rechercher…',
+  placeholder = 'Rechercher',
   ariaLabel,
   disabled = false,
   autoFocus = false,

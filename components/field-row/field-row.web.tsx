@@ -834,7 +834,7 @@ function MultiEditor({
             autoFocus
             aria-label={`${label}, autre`}
             value={otherText}
-            placeholder="Saisir une valeur…"
+            placeholder="Saisir une valeur"
             onChange={(e) => setOtherText(e.target.value)}
             className="h-(--arq-control-sm)"
           />
