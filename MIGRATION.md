@@ -6,8 +6,9 @@
 - **`HeaderActions` prend `record`** : l'en-tête d'une fiche le pose, et la mesure y refuse tout bleu
   à côté d'« Actions » et un « Actions » en contour. L'étape suivante devient la première entrée du
   menu. `PageHeader` (les listes) ne le pose pas : la création y reste le bleu.
-- **`menuIconsDefect(entries)`** : un menu qui mêle des entrées avec et sans icône. Exporté pour
-  le menu d'actions de l'application, qui le dit en console hors production.
+- **`menuIconsDefect(entries)`** : un menu « Actions » dont une entrée porte une icône (le menu est
+  en texte seul). Exporté pour le menu d'actions de l'application, qui le dit en console hors
+  production. `MenuItem` garde sa prop `icon` pour les autres menus.
 
 ## `HeaderActions` : la rangée d'actions d'un en-tête, mesurée (09/12/2026, ticket 1246t8z8mg4)
 

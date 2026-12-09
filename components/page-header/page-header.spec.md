@@ -105,9 +105,10 @@ droite, et un menu « Actions » s'y pose en contour à sa gauche.
 Partout : **un geste qui détruit (supprimer, archiver, résilier) n'est jamais un bouton**,
 même seul, et un bouton d'icône seule (la loupe) est un outil qui ne compte pas.
 
-**Dans le menu, toutes les entrées ont leur icône, ou aucune** (Louis : « c'est bizarre
-d'avoir des boutons avec un icône, genre supprimer le contrat, et des boutons sans icône »).
-`menuIconsDefect` le dit ; une entrée sans rôle d'icône en reçoit un, ajouté ici s'il manque.
+**Le menu « Actions » n'a aucune icône** (Louis, 09/12/2026 : les icônes sur chaque action « ne
+servent pas à grand-chose […] ça fait un peu jouet alors qu'on est sur un outil pro », sur le
+modèle du menu de l'app Claude). Du texte seul ; la suppression en rouge, en dernier, sous un
+trait. `menuIconsDefect` dit une entrée qui porte une icône.
 
 `HeaderActions` est le conteneur de cette rangée, dans `PageHeader` comme dans l'en-tête
 d'une fiche de l'application. Il porte la règle des icônes (`HEADER_ACTIONS`) et, hors

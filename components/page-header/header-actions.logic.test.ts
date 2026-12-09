@@ -52,13 +52,14 @@ describe('headerActionsDefects sur une fiche', () => {
 });
 
 describe('menuIconsDefect', () => {
-  it('accepte toutes les icônes, ou aucune', () => {
-    strictEqual(menuIconsDefect([{ label: 'Générer le contrat', icon: true }, { label: 'Supprimer le contrat', icon: true }]), null);
-    strictEqual(menuIconsDefect([{ label: 'A', icon: false }, { label: 'B', icon: false }]), null);
+  it('accepte un menu en texte seul', () => {
+    strictEqual(menuIconsDefect([{ label: 'Générer le contrat', icon: false }, { label: 'Supprimer le contrat', icon: false }]), null);
   });
-  it('refuse un menu mélangé, en nommant les entrées nues', () => {
+  it('refuse toute icône, en nommant les entrées qui en portent', () => {
     strictEqual(menuIconsDefect([{ label: 'Générer le contrat', icon: false }, { label: 'Supprimer le contrat', icon: true }]),
-      'le menu mêle des entrées avec et sans icône (sans : « Générer le contrat ») : toutes ont la leur, ou aucune');
+      'le menu « Actions » porte des icônes (« Supprimer le contrat ») : ses entrées sont en texte seul');
+    strictEqual(menuIconsDefect([{ label: 'A', icon: true }, { label: 'B', icon: true }]),
+      'le menu « Actions » porte des icônes (« A », « B ») : ses entrées sont en texte seul');
   });
 });
 

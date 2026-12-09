@@ -16,9 +16,9 @@
   bouton bleu, sans menu. Sur une LISTE rien ne change : le bouton de création est le bleu, et un
   menu « Actions » s'y pose en contour à sa gauche (`{ record: false }`, le défaut).
 
-  ET DANS LE MENU, TOUTES LES ENTRÉES ONT LEUR ICÔNE, OU AUCUNE (Louis, le même jour : « c'est
-  bizarre d'avoir des boutons avec un icône, genre supprimer le contrat, et des boutons sans
-  icône ») : `menuIconsDefect`.
+  ET LE MENU « ACTIONS » N'A AUCUNE ICÔNE (Louis, le même jour : les icônes sur chaque action « ne
+  servent pas à grand-chose […] ça fait un peu jouet alors qu'on est sur un outil pro ») : du texte
+  seul, et la suppression en rouge, en dernier, sous un trait. `menuIconsDefect` le dit.
 
   La règle vit ici, en données pures, pour être lue par deux juges qui ne doivent pas diverger :
   `HeaderActions`, qui la mesure au rendu et la dit en console, et les tests de l'application.
@@ -78,9 +78,9 @@ export function headerActionsDefects(controls: readonly HeaderControl[], { recor
 /** Une entrée de menu, lue au rendu : son libellé, et si elle porte une icône. */
 export type MenuEntry = { label: string; icon: boolean };
 
-/** Un menu qui mêle des entrées avec et sans icône, dit en clair ; nul quand il est homogène. */
+/** Un menu « Actions » dont une entrée porte une icône, dit en clair ; nul quand il est en texte seul. */
 export function menuIconsDefect(entries: readonly MenuEntry[]): string | null {
-  const sans = entries.filter((e) => !e.icon);
-  if (sans.length === 0 || sans.length === entries.length) return null;
-  return `le menu mêle des entrées avec et sans icône (sans : ${sans.map((e) => `« ${e.label} »`).join(', ')}) : toutes ont la leur, ou aucune`;
+  const avec = entries.filter((e) => e.icon);
+  if (avec.length === 0) return null;
+  return `le menu « Actions » porte des icônes (${avec.map((e) => `« ${e.label} »`).join(', ')}) : ses entrées sont en texte seul`;
 }
