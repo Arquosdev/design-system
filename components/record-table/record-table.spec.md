@@ -119,6 +119,27 @@ const [chosen, setChosen] = React.useState<Set<string>>(new Set());
 />
 ```
 
+## Une cellule à deux lignes : `TwoLineCell`
+
+Un objet qui se nomme par DEUX champs, le principal et celui qui le précise :
+l'immeuble par son nom, puis son adresse (Louis, 09/12/2026, ticket 1246t8z8nad).
+
+```tsx
+{ id: 'immeuble', header: 'Immeuble', render: (r) => <TwoLineCell primary={r.nom} secondary={r.adresse} /> }
+```
+
+- La première ligne à l'encre de la ligne, la seconde en `text-caption` grise.
+  Chacune tient sur une ligne, tronquée, entière au survol.
+- **Un premier absent cède sa place au second** (`twoLines`, dans la logique) :
+  un immeuble sans nom montre son adresse en première ligne, et rien dessous.
+  Jamais de ligne vide, jamais « Sans nom » au-dessus de ce qui nomme déjà.
+- Les deux absents : la cellule ne rend rien, la colonne garde son vide.
+- Même cellule dans `SectionTable`.
+
+**Quand NE PAS la prendre** : pour une seconde ligne qui n'est pas un champ de
+l'objet (une remise sous un total, un critère sous un nom) ; elle ne dit que le
+couple principal + secondaire.
+
 ## Logique partagée
 
 `record-table.logic.ts` porte les mots et les règles :

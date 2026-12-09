@@ -7,6 +7,7 @@ import {
   paginationLabel,
   selectionLabel,
   nextSort,
+  twoLines,
 } from './record-table.logic.ts';
 
 describe('triSuivant', () => {
@@ -106,5 +107,21 @@ describe('decalageEntete', () => {
 
   it('ne sort jamais du tableau : il s’arrête sur la dernière ligne', () => {
     strictEqual(decalageEntete(100, -5000, 4000, 36), 3964);
+  });
+});
+
+describe('twoLines', () => {
+  it('garde le nom en premier et l’adresse dessous', () => {
+    deepStrictEqual(twoLines('Résidence Les Tilleuls', '12 rue des Lilas, Nantes'), ['Résidence Les Tilleuls', '12 rue des Lilas, Nantes']);
+  });
+
+  it('monte l’adresse en premier quand le nom manque, sans rien dessous', () => {
+    deepStrictEqual(twoLines(null, '12 rue des Lilas, Nantes'), ['12 rue des Lilas, Nantes', null]);
+    deepStrictEqual(twoLines('   ', '12 rue des Lilas, Nantes'), ['12 rue des Lilas, Nantes', null]);
+  });
+
+  it('ne garde pas de seconde ligne vide', () => {
+    deepStrictEqual(twoLines('Résidence Les Tilleuls', ''), ['Résidence Les Tilleuls', null]);
+    deepStrictEqual(twoLines(null, null), [null, null]);
   });
 });

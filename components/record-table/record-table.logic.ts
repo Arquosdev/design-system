@@ -95,3 +95,19 @@ export function decalageEntete(haut: number, tableHaut: number, tableHauteur: nu
   if (manque <= 0) return 0;
   return Math.round(Math.min(manque, Math.max(0, tableHauteur - enteteHauteur)));
 }
+
+/**
+ * Les deux lignes d'une cellule (`TwoLineCell`) : ce qui se lit en premier, et
+ * ce qui le précise dessous.
+ *
+ * **Un premier absent cède sa place au second** (Louis, 09/12/2026, ticket
+ * 1246t8z8nad) : un immeuble sans nom se désigne par son adresse, en ligne
+ * principale, et rien ne reste dessous. Ni ligne vide, ni « Sans nom » au-dessus
+ * de ce qui nomme déjà l'objet. Un texte fait de blancs est une absence.
+ */
+export function twoLines<T>(primary: T | null | undefined, secondary: T | null | undefined): [T | null, T | null] {
+  const absent = (v: T | null | undefined): v is null | undefined =>
+    v === null || v === undefined || (v as unknown) === false || (typeof v === 'string' && v.trim() === '');
+  if (absent(primary)) return [absent(secondary) ? null : secondary, null];
+  return [primary, absent(secondary) ? null : secondary];
+}

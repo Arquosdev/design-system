@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '../../components/badge/badge.web';
 import { EmptyState } from '../../components/empty-state/empty-state.web';
 import { Meter } from '../../components/meter/meter.web';
-import { RecordTable } from '../../components/record-table/record-table.web';
+import { RecordTable, TwoLineCell } from '../../components/record-table/record-table.web';
 import type { SortState } from '../../components/record-table/record-table.logic';
 import specification from '../../components/record-table/record-table.spec.md?raw';
 import { docsDe } from '../fiche';
@@ -139,6 +139,31 @@ export const Vide: Story = {
           hint="Trois filtres sont actifs. En retirer un élargira la recherche."
         />
       }
+    />
+  ),
+};
+
+const IMMEUBLES: { id: string; numero: string; nom: string | null; adresse: string }[] = [
+  { id: '1', numero: '53 A 0147 01', nom: 'Résidence Les Tilleuls', adresse: '3 Rue des Archives, Laval' },
+  { id: '2', numero: '53 A 0155 01', nom: null, adresse: '17 Rue du Lycée, Laval' },
+  { id: '3', numero: '53 A 0163 01', nom: 'Le Belvédère', adresse: '28 Bd de Tours, Laval' },
+];
+
+export const ImmeubleSurDeuxLignes: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`TwoLineCell` : le nom de l'immeuble, puis son adresse en petit et en gris (ticket 1246t8z8nad). La deuxième ligne n'a pas de nom : son adresse monte en première ligne, et rien ne reste dessous.",
+      },
+    },
+  },
+  render: () => (
+    <RecordTable
+      rows={IMMEUBLES}
+      rowKey={(e) => e.id}
+      identity={{ header: 'Équipement', render: (e) => e.numero, value: (e) => e.numero }}
+      columns={[{ id: 'immeuble', header: 'Immeuble', icon: 'fieldPlace', render: (e) => <TwoLineCell primary={e.nom} secondary={e.adresse} /> }]}
     />
   ),
 };
