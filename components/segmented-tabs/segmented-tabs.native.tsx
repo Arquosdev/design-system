@@ -89,6 +89,10 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
   );
 }
 
+// Le corps du libellé d'onglet sur le téléphone. Pas de jeton à 15 : le texte courant est à 14,
+// le sous-titre à 16 ; 14 se lisait petit dans une piste de 46 points.
+const LIBELLE = 15;
+
 const styles = StyleSheet.create({
   piste: {
     flexDirection: 'row',
@@ -97,7 +101,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     // Un cran plus soutenu que la toile grise des listes (design-eu).
     backgroundColor: colors.inactiveBg,
-    padding: spacing.xxs,
+    // Quatre points autour des segments, et non deux : l'onglet blanc se détache de sa piste
+    // (maquette de la page visite, validée par Louis le 09/12/2026 : « mieux que ceux qu'on a déjà »).
+    padding: spacing.xs,
   },
   segment: {
     flexDirection: 'row',
@@ -107,6 +113,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.sm,
+    // 38 points de haut : la piste fait 46 avec sa marge, un bouton du pied en fait 52.
+    minHeight: spacing['3xl'] - spacing.xxs,
   },
   segmentEgal: {
     flex: 1,
@@ -121,9 +129,19 @@ const styles = StyleSheet.create({
   segmentActif: {
     backgroundColor: colors.bg,
     ...shadowNative.card,
+    // Une ombre courte et un peu plus nette que `card`, teintée de l'encre : l'onglet actif se lit
+    // posé sur la piste (maquette du 09/12/2026, « 0 1px 3px », à 12 %).
+    shadowColor: colors.text,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.12,
+    shadowRadius: 3,
+    elevation: 2,
   },
   libelle: {
     flexShrink: 1,
+    // Un cran au-dessus du texte courant : 15 points, mesurés sur la maquette du 09/12/2026.
+    fontSize: LIBELLE,
+    lineHeight: LIBELLE + spacing.xs + spacing.xxs,
   },
   count: {
     fontVariant: ['tabular-nums'],
