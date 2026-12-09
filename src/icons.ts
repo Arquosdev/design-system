@@ -249,6 +249,8 @@ export const icons = {
   partQuote: 'Toolbox',
   /** « À faire » : une liste cochée, distincte du calendrier du Planning (12/11/2026). */
   todo: 'ListChecks',
+  /** L'ordre de service (web, 09/12/2026) : un tournevis, distinct de la clé de la visite (`maintenance`), de la caisse des devis de pièces et de la liste cochée des Tâches (Louis : « on a déjà la même icône pour les tâches »). */
+  serviceOrder: 'Screwdriver',
   /** Les deux stores où s'installe l'application mobile (page myArquos, 12/11/2026). */
   appStore: 'AppleLogo',
   playStore: 'GooglePlayLogo',
