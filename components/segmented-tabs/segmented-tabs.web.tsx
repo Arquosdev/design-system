@@ -51,7 +51,11 @@ export function SegmentedTabs({
       role="tablist"
       aria-label={ariaLabel}
       onKeyDown={auClavier}
-      className={cn('flex gap-xxs rounded-control bg-bg-muted p-xxs', className)}
+      /* `flex-wrap` : quand la place manque, un segment passe à la ligne SOUS les autres plutôt
+         que de sortir de son conteneur. « Qui s'en charge » (« Moi, maintenant » / « Quelqu'un
+         d'autre ») sortait de 5 px du panneau « Nouvelle demande », dans la colonne d'un
+         `FieldRow` (ticket 1246t8z8ppv, 09/12/2026). Avec la place, rien ne change. */
+      className={cn('flex min-w-0 max-w-full flex-wrap gap-xxs rounded-control bg-bg-muted p-xxs', className)}
     >
       {segments.map((segment) => {
         const active = segment.id === value;
@@ -70,8 +74,8 @@ export function SegmentedTabs({
               'flex h-[calc(var(--arq-control-sm)-var(--spacing-xs))] flex-1 items-center justify-center gap-xs rounded-control px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption outline-none [&_svg]:size-3.5',
               // Un libellé ne se coupe jamais en deux lignes : « Tous les
               // champs » rendait « Tous les / champs », et la piste doublait de
-              // hauteur. Mieux vaut une piste qui dépasse — l'appelant la fait
-              // passer à la ligne — qu'un onglet illisible.
+              // hauteur. C'est le SEGMENT entier qui passe à la ligne quand la
+              // place manque (`flex-wrap` de la piste), jamais son libellé.
               'whitespace-nowrap',
               fit === 'content' && 'flex-auto',
               // Et jamais plus étroit que son contenu. `flex-1` partage la

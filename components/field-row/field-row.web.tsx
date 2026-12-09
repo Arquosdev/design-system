@@ -191,7 +191,7 @@ const GRILLE = 'grid grid-cols-1 items-start gap-xxs text-description sm:grid-co
 function InputRow({ label, htmlFor, required, hint, error, errorId, hintId, children, className }: FieldRowInputProps) {
   const Libelle = htmlFor ? 'label' : 'span';
   return (
-    <div data-slot="field-row" data-mode="input" className={cn(GRILLE, 'py-xs', className)}>
+    <div data-slot="field-row" data-mode="input" data-required={required ? '' : undefined} className={cn(GRILLE, 'py-xs', className)}>
       {/* L'étoile vit À CÔTÉ du libellé, pas dedans : dedans, elle entrait dans le nom du
           champ (« Nom * »), et un champ ne se retrouvait plus par son libellé exact. */}
       <div className={cn('min-w-0 break-words sm:flex sm:min-h-(--arq-control-sm) sm:items-center', FIELD_PAIR.label)}>
