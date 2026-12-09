@@ -9,6 +9,8 @@
   `HEADER_ACTIONS`) ; `PageHeader` le prend. Hors production, il mesure la rangée et dit en
   console un écart à la règle : au plus un secondaire, au plus un bleu, tout à droite, aucun
   geste qui détruit en bouton. Un en-tête d'écran qui pose sa rangée lui-même le prend aussi.
+- **`MENU_CONTENT` grandit avec son contenu** : 224 px au moins (comme avant), 320 px au plus.
+  Une entrée longue ne se coupe plus à 224 px.
 - **`headerActionsDefects`, `headerControlKind`, `readHeaderControls`** exportés, pour qu'un
   test d'application juge comme lui.
 

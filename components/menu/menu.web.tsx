@@ -14,8 +14,12 @@ import { cn } from '../_lib/cn';
   après un séparateur.
 */
 
-/** Les classes du contenant d'un menu : à poser sur `PopoverContent`. */
-export const MENU_CONTENT = 'w-56 p-xs';
+/**
+ * Les classes du contenant d'un menu : à poser sur `PopoverContent`. 224 px au moins, et il grandit
+ * avec sa plus longue entrée jusqu'à 320 px (09/12/2026, ticket 1246t8z8mg4 : « Actions » range
+ * désormais les gestes d'un onglet, et « Déclarer une facture faite ailleurs » s'y coupait).
+ */
+export const MENU_CONTENT = 'w-max min-w-56 max-w-80 p-xs';
 
 export interface MenuItemProps extends Omit<React.ComponentPropsWithoutRef<'button'>, 'children'> {
   /** L'icône de l'entrée ; absente, sa place est gardée. */
