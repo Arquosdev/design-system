@@ -56,7 +56,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [SelectionBar](selection-bar/selection-bar.spec.md) | Offrir en bas de liste ce qu'on peut faire des enregistrements cochés. | 🖥️ | beta |
 | [Sheet](sheet/sheet.spec.md) | Un panneau qui entre par le bord pour une tâche annexe, sans quitter l'écran. | 🖥️ | beta |
 | [Skeleton](skeleton/skeleton.spec.md) | Occuper la place de ce qui charge, pour que l'écran ne mente pas en paraissant vide. | 🖥️ 📱 | stable |
-| [Surface](surface/surface.spec.md) | Pose les blocs qui s'empilent sur une page blanche, chacun dans une carte contourée par son ombre, son titre au-dessus. | 🖥️ | beta |
+| [Surface](surface/surface.spec.md) | Pose les rubriques d'une fiche sans carte (titre, filet doux, geste à droite, champs en colonnes selon la largeur) ; la carte ne sert plus qu'aux tuiles hors fiche. | 🖥️ | beta |
 | [Switch](switch/switch.spec.md) | Basculer un réglage qui s'applique immédiatement. | 🖥️ | stable |
 | [TableFooter](table-footer/table-footer.spec.md) | Dire sous un tableau combien il y a de lignes, et laisser changer de page et de nombre par page. | 🖥️ | beta |
 | [Tag](tag/tag.spec.md) | Distinguer une valeur de référentiel par sa couleur, sans la juger. | 🖥️ 📱 | stable |

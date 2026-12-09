@@ -1,5 +1,20 @@
 # Monter une app vers la version courante
 
+## Non publié · `RecordSection` et `FieldColumns` : une fiche sans carte
+
+Louis, 09/12/2026 (ticket 1246t8z8h9z) : « On enlève la notion de carte ». **Nouveau** :
+`RecordSection` (titre au niveau de la colonne, filet `border-soft` dessous, geste à droite,
+`SECTION_RULE`) et `FieldColumns` / `FIELD_COLUMNS` (lignes de champs en colonnes CSS d'au
+moins 340 px, écart de 64 px, jamais coupées, sans filet entre elles ; `FIELD_COLUMNS_NARROW`
+pour une colonne étroite). **Change de rôle** : `Surface`, `FieldSurface`, `SURFACE_TABLE`,
+`Group` et `SurfaceFooter` ne servent plus dans une fiche, seulement aux tuiles hors fiche
+(tableau de bord, portail, accès) ; ils seront retirés quand plus rien ne s'en servira.
+**À reprendre chez l'appelant** : une rubrique de fiche prend `RecordSection` ; ses champs
+`FieldColumns` ; un tableau posé dans une carte passe à plat sous le titre ; les pieds
+« Afficher N champs vides » et les liens « N à renseigner » cèdent à un bouton unique « Tout
+afficher » / « Masquer les vides » porté par la fiche. **Une cote à vérifier** : la colonne
+du libellé passe de 200 px (`FIELD_ROWS`) à 190 px, celle de `FieldRow`.
+
 ## Non publié · `SheetFooter` range ses boutons à droite
 
 Louis, 02/12/2026 (1246t8z7g5t). **Change** : le pied d'un panneau passe de `justify-between` à
