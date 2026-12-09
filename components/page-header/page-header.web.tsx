@@ -128,8 +128,11 @@ export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
  * cesse de bouger. Une rangée qui enfreint la règle porte `data-header-defects` et le dit en
  * console : les tests d'écran refusent une console qui parle, et c'est ce qui la garde partout.
  */
-export const HeaderActions = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'>>(
-  ({ className, children, ...props }, ref) => {
+export const HeaderActions = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'> & {
+  /** L'en-tête d'une FICHE : « Actions » y est le seul bleu, l'étape suivante en tête de son menu. */
+  record?: boolean;
+}>(
+  ({ className, children, record, ...props }, ref) => {
     const interne = React.useRef<HTMLSpanElement | null>(null);
     React.useEffect(() => {
       const zone = interne.current;
@@ -138,7 +141,7 @@ export const HeaderActions = React.forwardRef<HTMLSpanElement, React.ComponentPr
       let dit = '';
       const juger = () => {
         if (!zone.isConnected) return;
-        const defauts = headerActionsDefects(readHeaderControls(zone));
+        const defauts = headerActionsDefects(readHeaderControls(zone), { record: zone.dataset.record !== undefined });
         const texte = defauts.join(' ; ');
         if (texte) zone.dataset.headerDefects = texte;
         else delete zone.dataset.headerDefects;
@@ -160,6 +163,7 @@ export const HeaderActions = React.forwardRef<HTMLSpanElement, React.ComponentPr
           else if (ref) ref.current = el;
         }}
         data-actions-en-tete
+        data-record={record ? '' : undefined}
         className={cn(HEADER_ACTIONS, className)}
         {...props}
       >

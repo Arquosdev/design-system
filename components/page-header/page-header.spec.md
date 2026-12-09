@@ -79,23 +79,35 @@ centrage du 12/10). L'en-tête reçoit la même `width` (`page` ou `reading`) : 
 actions s'arrêtent au bord droit de la colonne, et son filet traverse toujours
 l'écran. Une page à rail garde `width="full"`, le défaut.
 
-## La rangée d'actions : un secondaire, « Actions », un bleu
+## La rangée d'actions : un secondaire, puis « Actions »
 
 Louis, le 09/12/2026 (ticket 1246t8z8mg4), sur un contrat qui montrait trois boutons
 secondaires et aucun menu : « les boutons d'action sur toutes les pages en haut à droite,
-ça part un peu toujours dans tous les sens ». La règle, de gauche à droite :
+ça part un peu toujours dans tous les sens ». Puis, le même jour, en voyant les captures :
+« ça me gêne que le bouton d'action ne soit pas le bouton principal […] générer le contrat
+doit être dans le bouton d'action ».
+
+**Sur une fiche** (`HeaderActions record`), de gauche à droite :
 
 1. **au plus UN bouton secondaire** (en contour) : celui de l'onglet ouvert, le geste le
    plus fréquent de cet onglet (« Programmer un changement » sur la facturation d'un contrat) ;
-2. **le menu « Actions ▾ »**, qui range TOUT le reste : les autres gestes de l'onglet, ceux
-   de l'objet (prendre rendez-vous, appeler, générer un document), et les suppressions en
-   bas, en rouge ;
-3. **tout à droite, UN bouton bleu** : l'étape suivante du travail.
+2. **le menu « Actions ▾ », LE bouton bleu**, tout à droite. Il range tout le reste, dans cet
+   ordre : l'étape suivante du travail en PREMIER (« Générer le contrat », « Envoyer au
+   client »), puis les autres gestes de l'onglet et de l'objet, puis, après un filet, les
+   suppressions en rouge.
 
-Sans étape suivante, « Actions » est le bleu, tout à droite. Une seule action en tout :
-elle est le bouton bleu, sans menu. **Un geste qui détruit (supprimer, archiver, résilier)
-n'est jamais un bouton**, même seul. Un bouton d'icône seule (la loupe) est un outil et ne
-compte pas.
+Une seule action en tout : elle est le bouton bleu, sans menu. Aucun autre bleu à côté
+d'« Actions ».
+
+**Sur une liste** (`PageHeader`), rien ne change : le bouton de création est le bleu, tout à
+droite, et un menu « Actions » s'y pose en contour à sa gauche.
+
+Partout : **un geste qui détruit (supprimer, archiver, résilier) n'est jamais un bouton**,
+même seul, et un bouton d'icône seule (la loupe) est un outil qui ne compte pas.
+
+**Dans le menu, toutes les entrées ont leur icône, ou aucune** (Louis : « c'est bizarre
+d'avoir des boutons avec un icône, genre supprimer le contrat, et des boutons sans icône »).
+`menuIconsDefect` le dit ; une entrée sans rôle d'icône en reçoit un, ajouté ici s'il manque.
 
 `HeaderActions` est le conteneur de cette rangée, dans `PageHeader` comme dans l'en-tête
 d'une fiche de l'application. Il porte la règle des icônes (`HEADER_ACTIONS`) et, hors

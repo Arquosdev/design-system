@@ -1,7 +1,7 @@
 import { deepStrictEqual, strictEqual } from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { headerActionsDefects, headerControlKind, type HeaderControl } from './header-actions.logic.ts';
+import { headerActionsDefects, headerControlKind, menuIconsDefect, type HeaderControl } from './header-actions.logic.ts';
 
 const sec = (label: string): HeaderControl => ({ label, kind: 'secondary' });
 const bleu = (label: string): HeaderControl => ({ label, kind: 'primary' });
@@ -30,6 +30,35 @@ describe('headerActionsDefects', () => {
     deepStrictEqual(headerActionsDefects([bleu('A'), { ...menu, primaryMenu: true }]).length, 2);
     deepStrictEqual(headerActionsDefects([sec('B'), menu]), []);
     deepStrictEqual(headerActionsDefects([menu, sec('B')]), ['un bouton secondaire à droite d’« Actions »']);
+  });
+});
+
+describe('headerActionsDefects sur une fiche', () => {
+  const bleuMenu: HeaderControl = { ...menu, primaryMenu: true };
+  it('accepte un secondaire puis « Actions » bleu, et une action seule en bleu', () => {
+    deepStrictEqual(headerActionsDefects([loupe, sec('Nouvelle note'), bleuMenu], { record: true }), []);
+    deepStrictEqual(headerActionsDefects([sec('Nouvelle note'), bleu('Générer le contrat')], { record: true }), []);
+  });
+  // Les captures du 09/12/2026 : « Générer le contrat » en bleu, « Actions » en contour à côté.
+  it('refuse l’étape suivante en bouton à côté d’« Actions »', () => {
+    deepStrictEqual(headerActionsDefects([sec('Programmer un changement'), menu, bleu('Générer le contrat')], { record: true }), [
+      '« Générer le contrat » est bleu à côté d’« Actions » : sur une fiche, l’étape suivante est la première entrée du menu',
+      '« Actions » n’est pas bleu : sur une fiche, il est le bouton principal',
+    ]);
+  });
+  it('laisse la liste à sa règle : création en bleu, « Actions » en contour', () => {
+    deepStrictEqual(headerActionsDefects([menu, bleu('Nouvel équipement')]), []);
+  });
+});
+
+describe('menuIconsDefect', () => {
+  it('accepte toutes les icônes, ou aucune', () => {
+    strictEqual(menuIconsDefect([{ label: 'Générer le contrat', icon: true }, { label: 'Supprimer le contrat', icon: true }]), null);
+    strictEqual(menuIconsDefect([{ label: 'A', icon: false }, { label: 'B', icon: false }]), null);
+  });
+  it('refuse un menu mélangé, en nommant les entrées nues', () => {
+    strictEqual(menuIconsDefect([{ label: 'Générer le contrat', icon: false }, { label: 'Supprimer le contrat', icon: true }]),
+      'le menu mêle des entrées avec et sans icône (sans : « Générer le contrat ») : toutes ont la leur, ou aucune');
   });
 });
 

@@ -8,6 +8,18 @@
   « Actions », qui range tout le reste, suppression comprise, puis tout à droite UN bouton bleu.
   Un bouton d'icône seule (la loupe) est un outil, pas une action : il ne compte pas.
 
+  SUR UNE FICHE, « ACTIONS » EST LE BLEU (Louis, 09/12/2026, en voyant les captures : « ça me gêne
+  que le bouton d'action ne soit pas le bouton principal […] générer le contrat doit être dans le
+  bouton d'action »). La rangée d'une fiche est : au plus UN secondaire, puis « Actions », LE bouton
+  bleu, tout à droite ; l'étape suivante (« Générer le contrat », « Envoyer au client ») est la
+  première entrée du menu, plus un bouton à côté de lui. Une seule action en tout : elle est le
+  bouton bleu, sans menu. Sur une LISTE rien ne change : le bouton de création est le bleu, et un
+  menu « Actions » s'y pose en contour à sa gauche (`{ record: false }`, le défaut).
+
+  ET DANS LE MENU, TOUTES LES ENTRÉES ONT LEUR ICÔNE, OU AUCUNE (Louis, le même jour : « c'est
+  bizarre d'avoir des boutons avec un icône, genre supprimer le contrat, et des boutons sans
+  icône ») : `menuIconsDefect`.
+
   La règle vit ici, en données pures, pour être lue par deux juges qui ne doivent pas diverger :
   `HeaderActions`, qui la mesure au rendu et la dit en console, et les tests de l'application.
 */
@@ -41,7 +53,7 @@ export function headerControlKind({ text, variant, size, ariaLabel }: {
 }
 
 /** Ce qui enfreint la règle, dit en clair ; vide quand la rangée est juste. Les contrôles vont de gauche à droite. */
-export function headerActionsDefects(controls: readonly HeaderControl[]): string[] {
+export function headerActionsDefects(controls: readonly HeaderControl[], { record = false }: { record?: boolean } = {}): string[] {
   const actifs = controls.filter((c) => c.kind !== 'tool');
   const out: string[] = [];
   const noms = (l: readonly HeaderControl[]) => l.map((c) => `« ${c.label} »`).join(', ');
@@ -56,5 +68,19 @@ export function headerActionsDefects(controls: readonly HeaderControl[]): string
   if (iBleu >= 0 && iBleu !== actifs.length - 1) out.push(`le bleu « ${actifs[iBleu].label} » n’est pas tout à droite`);
   const iMenu = actifs.findIndex((c) => c.kind === 'menu');
   if (iMenu >= 0 && actifs.slice(iMenu + 1).some((c) => c.kind === 'secondary')) out.push('un bouton secondaire à droite d’« Actions »');
+  if (record && menus.length > 0) {
+    for (const c of actifs) if (c.kind === 'primary') out.push(`« ${c.label} » est bleu à côté d’« Actions » : sur une fiche, l’étape suivante est la première entrée du menu`);
+    if (!menus.some((m) => m.primaryMenu)) out.push('« Actions » n’est pas bleu : sur une fiche, il est le bouton principal');
+  }
   return out;
+}
+
+/** Une entrée de menu, lue au rendu : son libellé, et si elle porte une icône. */
+export type MenuEntry = { label: string; icon: boolean };
+
+/** Un menu qui mêle des entrées avec et sans icône, dit en clair ; nul quand il est homogène. */
+export function menuIconsDefect(entries: readonly MenuEntry[]): string | null {
+  const sans = entries.filter((e) => !e.icon);
+  if (sans.length === 0 || sans.length === entries.length) return null;
+  return `le menu mêle des entrées avec et sans icône (sans : ${sans.map((e) => `« ${e.label} »`).join(', ')}) : toutes ont la leur, ou aucune`;
 }
