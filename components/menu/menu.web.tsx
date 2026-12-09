@@ -54,7 +54,8 @@ export const MenuItem = React.forwardRef<HTMLButtonElement, MenuItemProps>(
     const gouttiere = gutter ? <Gouttiere icon={icon} destructive={destructive} /> : null;
     if (href) {
       return (
-        <a href={href} className={classes} onClick={props.onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>}>
+        // Les autres attributs suivent l'entrée, lien compris (un `data-*` qu'un test cherche).
+        <a href={href} className={classes} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>
           {gouttiere}
           <span className="min-w-0 truncate">{children}</span>
         </a>
