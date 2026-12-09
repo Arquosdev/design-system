@@ -23,8 +23,7 @@ de liens, ni bloc sans titre.
 
 Tous portent la tête de `RecordSection` : titre à l'encre principale (14 px,
 graisse 600), filet doux dessous, geste ou badge à droite AU-DESSUS du filet. Le
-contenu part du bord du titre ; un filet entre deux lignes a exactement la
-largeur du filet de titre, seul le fond de survol déborde. Chaque pièce pose
+contenu part du bord du titre ; le seul filet d'une rubrique est celui de son titre (Louis, 09/12/2026 : « il y a trop de lignes […] ça complique la lecture ») : ni filet entre deux lignes d'une Liste, ni entre deux champs ; seul un Tableau garde ses traits de ligne. Chaque pièce pose
 `data-format` sur sa rubrique : l'application refuse, par un test, une rubrique
 de fiche qui n'en déclare aucun.
 

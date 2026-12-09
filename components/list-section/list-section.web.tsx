@@ -33,21 +33,10 @@ export function ListRows({ className, ...props }: React.ComponentPropsWithoutRef
   return <ul data-slot="record-list" className={cn('m-0 flex list-none flex-col p-0', className)} {...props} />;
 }
 
-const ICON_TONES = {
-  danger: 'bg-danger-bg text-on-danger-bg',
-  warning: 'bg-warning-bg text-on-warning-bg',
-  info: 'bg-info-bg text-on-info-bg',
-  success: 'bg-success-bg text-on-success-bg',
-  neutral: 'bg-bg-muted text-text-muted',
-} as const;
-
 export interface ListRowProps {
   title: React.ReactNode;
   /** La sous-ligne, en gris. */
   caption?: React.ReactNode;
-  /** Une icône à gauche, dans une pastille carrée à la teinte de `tone`. */
-  icon?: React.ReactNode;
-  tone?: keyof typeof ICON_TONES;
   /** À droite : un badge, un lien bleu ou un chevron. */
   end?: React.ReactNode;
   /** La ligne entière mène ailleurs : un lien ou un bouton de l'app (`Link`), avec ses props. */
@@ -56,26 +45,25 @@ export interface ListRowProps {
 }
 
 /**
- * Une ligne de liste. Son filet du bas a la largeur du filet de titre ; seul le fond de survol
- * déborde de part et d'autre, quand la ligne entière se clique.
+ * Une ligne de liste : son titre, sa sous-ligne, son badge, son lien ou son chevron à droite.
+ * NI ICÔNE NI FILET (Louis, 09/12/2026 : l'icône « ça ne sert pas à grand chose » ; « il y a
+ * trop de lignes […] ça complique la lecture ») : le seul filet d'une rubrique est celui de son
+ * titre, et les lignes se séparent par leur espace. Quand la ligne entière se clique, son fond
+ * de survol déborde de part et d'autre.
  */
-export function ListRow({ title, caption, icon, tone = 'neutral', end, as: Element, className, ...props }: ListRowProps & { className?: string }) {
+export function ListRow({ title, caption, end, as: Element, className, ...props }: ListRowProps & { className?: string }) {
   const interactive = Boolean(Element);
   const Inner = (Element ?? 'div') as React.ElementType;
   return (
-    <li data-slot="list-row" className="border-b border-border-soft last:border-b-0">
+    <li data-slot="list-row">
       <Inner
         className={cn(
-          'relative isolate grid w-full items-center gap-md py-md text-left',
-          icon ? 'grid-cols-[1.75rem_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]',
+          'relative isolate grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-md py-sm text-left',
           interactive && 'outline-none focus-ring before:absolute before:inset-y-0 before:-inset-x-sm before:-z-10 before:rounded-control hover:before:bg-bg-muted',
           className as string | undefined,
         )}
         {...props}
       >
-        {icon ? (
-          <span aria-hidden className={cn('inline-flex size-7 items-center justify-center rounded-control', ICON_TONES[tone])}>{icon}</span>
-        ) : null}
         <span className="flex min-w-0 flex-col">
           <span className="text-small text-text">{title}</span>
           {caption ? <span className="truncate text-caption text-text-muted">{caption}</span> : null}

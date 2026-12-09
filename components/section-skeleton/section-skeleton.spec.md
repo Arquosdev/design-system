@@ -23,7 +23,7 @@ et le corps de son format.
 | --- | --- |
 | `indicators` | une rangée de chiffres séparés par des traits verticaux |
 | `fields` | des paires libellé / valeur dans les colonnes de `FieldColumns` |
-| `list` | des lignes d'une colonne séparées d'un filet, un badge à droite |
+| `list` | des lignes d'une colonne, sans filet entre elles, un badge à droite |
 | `table` | une ligne d'en-tête puis des lignes de tableau de 36 px |
 | `gallery` | des vignettes en portrait |
 

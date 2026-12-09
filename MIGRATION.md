@@ -1,6 +1,15 @@
 # Monter une app vers la version courante
 
 
+## `ListRow` sans icône ni filet (09/12/2026, ticket 1246t8z8h9z)
+
+**Retiré** : les props `icon` et `tone` de `ListRow` (Louis : l'icône de gauche « ça ne sert
+pas à grand chose »), et le filet entre deux lignes d'une Liste (« il y a trop de lignes […] ça
+complique la lecture ») : le seul filet d'une rubrique est celui de son titre. Les lignes se
+séparent par leur espace (`py-sm`), le fond de survol reste. **À reprendre chez l'appelant** :
+retirer `icon` et `tone` des `ListRow`, et tout filet posé entre deux lignes ou deux champs
+d'une rubrique ; seul un Tableau garde ses traits de ligne.
+
 ## Squelettes de fiche au format des rubriques (09/12/2026, ticket 1246t8z8h9z)
 
 `SectionSkeleton` (un squelette par format : Indicateurs, Champs, Liste, Tableau, Galerie)

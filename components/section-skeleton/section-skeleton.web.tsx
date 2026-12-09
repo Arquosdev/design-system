@@ -59,7 +59,7 @@ function Liste({ count }: { count: number }) {
   return (
     <ul className="m-0 flex list-none flex-col p-0">
       {Array.from({ length: count }, (_, i) => (
-        <li key={i} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-md border-b border-border-soft py-md last:border-b-0">
+        <li key={i} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-md py-sm">
           <span className="flex flex-col gap-xs">
             <Skeleton className={cn('h-md', largeur(i))} />
             <Skeleton className="h-sm w-1/3" />
