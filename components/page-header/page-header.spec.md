@@ -105,14 +105,21 @@ droite, et un menu « Actions » s'y pose en contour à sa gauche.
 Partout : **un geste qui détruit (supprimer, archiver, résilier) n'est jamais un bouton**,
 même seul, et un bouton d'icône seule (la loupe) est un outil qui ne compte pas.
 
+**Chaque bouton de la rangée porte une icône qui dit son geste** (Louis, 09/12/2026, ticket
+1246t8z8pyt, sur « Préparer les factures » : « les boutons d'action en haut à droite, ce serait
+bien qu'ils aient toujours un icône […] je suis pas sûr que ce soit très pertinent de mettre un
+plus »). Le « + » dit une création, et seulement elle ; « Préparer les factures » prend la
+facture, « Envoyer » l'avion de papier, « Exporter » la flèche de téléchargement. Le menu
+« Actions » garde son chevron. Cela défait la règle du 12/11/2026, qui retirait toute icône hors
+le « + » et le chevron. `headerActionsDefects` dit un bouton sans icône.
+
 **Le menu « Actions » n'a aucune icône** (Louis, 09/12/2026 : les icônes sur chaque action « ne
 servent pas à grand-chose […] ça fait un peu jouet alors qu'on est sur un outil pro », sur le
 modèle du menu de l'app Claude). Du texte seul ; la suppression en rouge, en dernier, sous un
 trait. `menuIconsDefect` dit une entrée qui porte une icône.
 
 `HeaderActions` est le conteneur de cette rangée, dans `PageHeader` comme dans l'en-tête
-d'une fiche de l'application. Il porte la règle des icônes (`HEADER_ACTIONS`) et, hors
-production, **mesure la rangée au rendu** quand elle cesse de bouger
+d'une fiche de l'application. Hors production, il **mesure la rangée au rendu** quand elle cesse de bouger
 (`headerActionsDefects`, `header-actions.logic.ts`) : une rangée fautive porte
 `data-header-defects` et le dit en console, ce que les tests d'écran refusent. Les boutons
 portent leur variante dans le DOM (`data-variant`) pour que la mesure ne relise pas de classes.
@@ -136,7 +143,7 @@ du tableau (`TableFooter`), à gauche. `count` est ignoré et ne s'affiche plus.
   title="Devis 20539"
   status={<StatusBadge object="quote" status="envoye" />}
   figure="13 118,60 € TTC"
-  actions={<Button>Marquer accepté</Button>}
+  actions={<Button><Icon role="check" size="sm" aria-hidden />Marquer accepté</Button>}
 />
 
 <PageHeader

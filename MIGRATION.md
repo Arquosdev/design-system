@@ -1,5 +1,17 @@
 # Monter une app vers la version courante
 
+## En-tête : chaque bouton porte une icône qui dit son geste (09/12/2026, ticket 1246t8z8pyt)
+
+Louis défait la règle du 12/11/2026 : `HEADER_ACTIONS` ne retire plus aucune icône (la classe
+reste exportée, vide), et **`headerActionsDefects` refuse un bouton à texte sans icône**
+(`HeaderControl.icon`, lu au rendu par `readHeaderControls` : le rôle du glyphe visible, `null`
+sans glyphe). Le « + » (`add`) dit une création et seulement elle ; un autre geste prend le rôle
+qui le dit. Le menu « Actions » garde son chevron, un outil son glyphe.
+
+À reprendre chez un consommateur : tout bouton à texte posé dans un en-tête (`PageHeader.actions`,
+`HeaderActions`) reçoit une `Icon` ; sans elle, la console le dit hors production. Les icônes que
+l'ancienne règle masquait REPARAISSENT : relire qu'elles disent bien le geste.
+
 ## `MenuLabel` et l'icône `excel` (09/12/2026, ticket 1246t8z8pza)
 
 Ajout, rien ne casse. **`MenuLabel`** titre un groupe d'entrées de menu (« Visites », « Registre

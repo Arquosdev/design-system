@@ -71,3 +71,18 @@ describe('headerControlKind', () => {
     strictEqual(headerControlKind({ text: 'Nouvelle note', variant: 'outline' }), 'secondary');
   });
 });
+
+describe('headerActionsDefects : une icône à chaque bouton (Louis, 09/12/2026, ticket 1246t8z8pyt)', () => {
+  it('refuse un bouton à texte sans icône, bleu ou secondaire', () => {
+    deepStrictEqual(headerActionsDefects([{ ...bleu('Préparer les factures'), icon: null }]), [
+      '« Préparer les factures » n’a pas d’icône : un bouton d’en-tête dit son geste par une icône',
+    ]);
+    deepStrictEqual(headerActionsDefects([{ ...sec('Lancer la révision'), icon: null }, { ...bleu('Nouveau'), icon: 'add' }]).length, 1);
+  });
+  it('accepte un bouton qui porte son icône, et ne juge ni le menu ni un outil', () => {
+    deepStrictEqual(headerActionsDefects([{ ...loupe, icon: null }, { ...sec('Exporter'), icon: 'download' }, { ...menu, icon: null }, { ...bleu('Préparer les factures'), icon: 'invoice' }]), []);
+  });
+  it('ne juge pas un bouton dont l’icône n’a pas été mesurée', () => {
+    deepStrictEqual(headerActionsDefects([bleu('Préparer les factures')]), []);
+  });
+});
