@@ -116,6 +116,12 @@ export interface RecordRailProps {
    * bouton « Informations » qui rouvre la colonne d'informations, 12/11/2026).
    */
   fin?: React.ReactNode;
+  /**
+   * Au bout de la SECONDE rangée, tout à droite : un geste sur le contenu de la rubrique
+   * (« Tout afficher » / « Masquer les vides », 09/12/2026). Sans seconde rangée, il se pose
+   * au bout de la rangée principale, avant `fin`.
+   */
+  subEnd?: React.ReactNode;
 }
 
 /*
@@ -147,6 +153,7 @@ export function RecordRail({
   current,
   onChoose,
   fin,
+  subEnd,
 }: RecordRailProps) {
   const rangee = React.useRef<HTMLDivElement>(null);
   const sousRangee = React.useRef<HTMLDivElement>(null);
@@ -223,6 +230,7 @@ export function RecordRail({
         {mere.children.map((e) => onglet(e, e.id === current))}
       </div>
       <Chevrons rangee={sousRangee} />
+      {subEnd ? <span className="ml-sm flex shrink-0 items-center">{subEnd}</span> : null}
     </nav>
   ) : null;
 
@@ -257,6 +265,7 @@ export function RecordRail({
             className="shrink-0"
           />
         ) : null}
+        {subEnd && !seconde ? <span className="flex shrink-0 items-center">{subEnd}</span> : null}
         {fin ? <span className="flex shrink-0 items-center">{fin}</span> : null}
       </div>
 

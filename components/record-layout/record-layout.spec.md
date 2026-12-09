@@ -160,3 +160,9 @@ sur toutes les fiches ; plus étroit, son contenu devient automatiquement l'ongl
 (les rattachements en petites cartes en grille). Colonne affichée, l'onglet Général disparaît s'il
 ne lui reste rien.
 
+**Les champs vides d'une fiche** (09/12/2026, ticket 1246t8z8h9z) : masqués par défaut ; un
+bouton fantôme « Tout afficher » / « Masquer les vides » (icône d'œil, au dessin du bouton
+« Informations ») au bout de la SECONDE rangée d'onglets (`RecordRail subEnd`) les montre dans
+toutes les rubriques de l'onglet. Sans seconde rangée, il se pose au bout de la rangée
+principale, avant `fin`. C'est l'app qui porte le bouton et retient le choix.
+

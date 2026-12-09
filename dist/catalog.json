@@ -1517,15 +1517,19 @@
       "name": "Surface",
       "status": "beta",
       "layer": "generique",
-      "role": "Pose les blocs qui s'empilent sur une page blanche, chacun dans une carte contourée par son ombre, son titre au-dessus.",
+      "role": "Pose les rubriques d'une fiche sans carte (titre, filet doux, geste à droite, champs en colonnes selon la largeur) ; la carte ne sert plus qu'aux tuiles hors fiche.",
       "keywords": [
+        "rubrique",
+        "section",
         "carte",
         "bloc",
         "groupe",
         "champs",
+        "colonnes",
         "page blanche",
         "titre de groupe",
-        "à plat"
+        "à plat",
+        "tuile"
       ],
       "platforms": [
         "web"

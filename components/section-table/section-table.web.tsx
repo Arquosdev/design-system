@@ -4,6 +4,7 @@ import * as React from 'react';
 
 import type { IconRole } from '../../src/icons';
 import { cn } from '../_lib/cn';
+import { GROUP_TITLE } from '../surface/surface.web';
 import {
   RecordTable,
   type RecordColumn,
@@ -67,7 +68,7 @@ export interface SectionTableProps<T> {
 }
 
 /**
- * Le tableau d'une rubrique de fiche : le titre et son compte, puis le tableau
+ * Le tableau d'une rubrique de fiche : le titre (sans compte), puis le tableau
  * d'un bord à l'autre de la zone, un filet au-dessus.
  *
  * Le modèle est la rubrique Contrats d'une fiche client (Thomas, 09/11/2026 :
@@ -111,25 +112,26 @@ export function SectionTable<T>({
      acceptés et ignorés. */
   void count; void description;
   return (
-    <section className={cn('@container flex w-full flex-col gap-md pt-xl pb-lg', className)}>
-      <div className="flex flex-col gap-sm px-base sm:px-xl @min-[36rem]:flex-row @min-[36rem]:items-start @min-[36rem]:justify-between @min-[36rem]:gap-base">
-        <div className="min-w-0 flex-1">
-          {/* La hauteur d'un contrôle, centrée : le titre tombe au même endroit que
-              celui des autres rubriques de la fiche, qu'un bouton l'accompagne ou non. */}
-          <Titre className="flex min-h-(--arq-control-md) items-center gap-xs text-title">
-            {title}
-          </Titre>
-        </div>
+    /* LE TITRE D'UNE RUBRIQUE SANS CARTE (Louis, 09/12/2026, ticket 1246t8z8h9z, Att_10) : le
+       même que celui d'une rubrique de champs (`RecordSection`) : titre au niveau de la colonne,
+       geste tout à droite, un filet doux dessous. Ce filet est le haut du tableau, d'un bord à
+       l'autre ; sans tableau (l'état vide, une barre d'outils), il passe sous le titre. */
+    <section className={cn('@container flex w-full flex-col pt-xl pb-lg', className)}>
+      <div className={cn(
+        'flex flex-wrap items-end justify-between gap-x-md gap-y-xs px-base pb-sm sm:px-xl',
+        (toolbar || (rows.length === 0 && empty)) && 'border-b border-border-soft',
+      )}>
+        <Titre className={cn('min-w-0', GROUP_TITLE)}>{title}</Titre>
         {actions ? <div className="flex shrink-0 flex-wrap items-center gap-sm">{actions}</div> : null}
       </div>
 
-      {toolbar ? <div className="px-base sm:px-xl">{toolbar}</div> : null}
+      {toolbar ? <div className="px-base pt-md sm:px-xl">{toolbar}</div> : null}
 
       {rows.length === 0 && empty ? (
-        <div className="px-base sm:px-xl">{empty}</div>
+        <div className="px-base pt-md sm:px-xl">{empty}</div>
       ) : (
         <RecordTable<T>
-          className="border-t border-border-soft"
+          className={cn('border-t border-border-soft', toolbar && 'mt-md')}
           rows={rows}
           rowKey={rowKey}
           identity={identity}
@@ -147,7 +149,7 @@ export function SectionTable<T>({
         />
       )}
 
-      {footer ? <div className="px-base text-small text-text-muted sm:px-xl">{footer}</div> : null}
+      {footer ? <div className="px-base pt-md text-small text-text-muted sm:px-xl">{footer}</div> : null}
     </section>
   );
 }

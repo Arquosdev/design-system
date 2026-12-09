@@ -111,6 +111,70 @@ export const GroupLink = React.forwardRef<HTMLButtonElement, React.ComponentProp
 GroupLink.displayName = 'GroupLink';
 
 /*
+  LA RUBRIQUE SANS CARTE (Louis, 09/12/2026, ticket 1246t8z8h9z : « On enlève la notion de
+  carte […] c'est plus cohérent avec le reste du logiciel »). C'est la pièce par défaut d'une
+  fiche, au milieu comme dans la colonne de droite (`DetailGroup`) : ni carte, ni ombre, ni
+  fond ; son titre (le niveau de la colonne, `GROUP_TITLE`), un filet doux dessous, son geste
+  TOUT À DROITE du titre, au-dessus du filet (un seul dessin, `GroupLink`) ; aucun décompte
+  à côté du titre. Les rubriques s'empilent sur toute la largeur de la zone.
+
+  Une carte (`Surface`) ne sert plus qu'à séparer des TUILES hors d'une fiche : le tableau de
+  bord, le portail, les pages d'accès.
+*/
+
+/** Le filet doux sous le titre d'une rubrique, à la cote de celui de la colonne. */
+export const SECTION_RULE = 'border-b border-border-soft pb-sm';
+
+/** Une rubrique de fiche : son titre, un filet dessous, son geste à droite, puis son contenu. */
+export function RecordSection({ title, actions, children, className, as = 'h2', ...props }: {
+  title: React.ReactNode;
+  actions?: React.ReactNode;
+  children: React.ReactNode;
+  /** Le niveau du titre dans la page ; le dessin ne change pas. */
+  as?: 'h2' | 'h3' | 'h4';
+} & Omit<React.ComponentPropsWithoutRef<'section'>, 'title'>) {
+  return (
+    <section
+      data-slot="record-section"
+      aria-label={typeof title === 'string' ? title : undefined}
+      className={cn('flex min-w-0 flex-col gap-xs', className)}
+      {...props}
+    >
+      <div className={SECTION_RULE}>
+        <GroupTitle title={title} actions={actions} as={as} />
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/*
+  LES CHAMPS EN COLONNES SELON LA LARGEUR (Louis, 09/12/2026 : « dans chacune des rubriques
+  […] j'aurais fait 2 colonnes. Sur un très grand écran, 3 colonnes, puis un très très grand
+  écran, 4 colonnes »). Des colonnes CSS d'au moins 340 px (`column-width`), si bien que le
+  nombre suit la place sans point de rupture : 1 sur un téléphone, 2 sur un portable de 1 440
+  px colonne de droite ouverte, 3 à 1 920, 4 à 2 560. Une ligne n'est jamais coupée entre deux
+  colonnes (`break-inside: avoid`). Aucun filet entre les lignes, comme dans la colonne ; le
+  libellé tombe sur la verticale du titre.
+
+  L'ÉCART DE 64 PX EST UNE COTE, PAS UN GOÛT : `n = (largeur + écart) / (340 + écart)`, et à
+  48 px une zone de 2 560 px (1 932 px utiles) prenait CINQ colonnes. À 64, quatre.
+*/
+const COLONNES =
+  'columns-[340px] gap-x-5xl [&>*]:break-inside-avoid [&>*]:border-0 [&>*]:px-0 ' +
+  '[&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)]';
+/* La colonne du libellé : 190 px, celle de `FieldRow`, pour toute ligne qui se dessine en grille. */
+export const FIELD_COLUMNS = `${COLONNES} sm:[&>*]:grid-cols-[190px_minmax(0,1fr)]`;
+/** Les mêmes lignes sur une seule colonne étroite (les cotes à côté d'un schéma). */
+export const FIELD_COLUMNS_NARROW =
+  '[&>*]:border-0 [&>*]:px-0 [&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)] sm:[&>*]:grid-cols-[minmax(0,1fr)_auto] [&>*>div]:whitespace-nowrap';
+
+/** Les lignes d'une rubrique de champs : `FieldRow` ou lignes dessinées, en colonnes selon la largeur. */
+export function FieldColumns({ className, narrow = false, ...props }: Div & { narrow?: boolean }) {
+  return <div data-slot="field-columns" className={cn(narrow ? FIELD_COLUMNS_NARROW : FIELD_COLUMNS, className)} {...props} />;
+}
+
+/*
   LA COLONNE D'INFORMATIONS D'UNE FICHE (Louis, 12/11/2026, d'après les « Record details »
   d'Attio). Rien en carte : une liste de lignes attribut / valeur, sans bordure ni ombre ;
   les groupes se séparent par leur titre de niveau 3 et un espace. Lignes de 32 px, texte de
