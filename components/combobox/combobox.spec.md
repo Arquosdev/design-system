@@ -47,12 +47,12 @@ qui habille la palette plein écran et porte sa hauteur.
 | `options`     | `{valeur, libelle}[]`         | —               | La liste |
 | `valeur`      | `string`                      | —               | Ce qui est retenu ; hors catalogue, s'affiche tel quel |
 | `onValeur`    | `(valeur: string) => void`    | —               | |
-| `placeholder` | `string`                      | `Rechercher…`   | Quand rien n'est retenu ; sinon le filigrane montre la valeur en cours |
+| `placeholder` | `string`                      | `Rechercher`   | Quand rien n'est retenu ; sinon le filigrane montre la valeur en cours |
 
 | `options`     | `{value, label}[]`         | —               | La liste |
 | `value`      | `string`                      | —               | Ce qui est retenu ; hors catalogue, s'affiche tel quel |
 | `onValue`    | `(value: string) => void`    | —               | |
-| `placeholder` | `string`                      | `Rechercher…`   | Quand rien n'est retenu |
+| `placeholder` | `string`                      | `Rechercher`   | Quand rien n'est retenu |
 | `autoFocus`   | `boolean`                     | `false`         | Le champ prend le focus dès qu'il paraît |
 | `ariaLabel`   | `string`                      | —               | Quand aucun libellé visible ne nomme la gâchette |
 | `disabled`   | `boolean`                     | `false`         | |

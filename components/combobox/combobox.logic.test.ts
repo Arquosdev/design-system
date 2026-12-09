@@ -47,21 +47,21 @@ describe('contenuAffiche', () => {
 
 describe('invitAffichee', () => {
   it('rend l’invite ordinaire quand rien n’est retenu', () => {
-    strictEqual(displayedPlaceholder(AVEC_SENTINELLE, '', true, 'Rechercher…'), 'Rechercher…');
+    strictEqual(displayedPlaceholder(AVEC_SENTINELLE, '', true, 'Rechercher'), 'Rechercher');
   });
 
   it('garde la valeur retenue en filigrane pendant qu’on tape', () => {
     // Sans ça, ouvrir le champ efface sous les yeux ce qu'on venait remplacer.
-    strictEqual(displayedPlaceholder(AVEC_SENTINELLE, 'SEMATIC', true, 'Rechercher…'), 'SEMATIC');
+    strictEqual(displayedPlaceholder(AVEC_SENTINELLE, 'SEMATIC', true, 'Rechercher'), 'SEMATIC');
   });
 
   it('garde une valeur hors catalogue telle quelle', () => {
-    strictEqual(displayedPlaceholder(AVEC_SENTINELLE, 'INCONNUE', true, 'Rechercher…'), 'INCONNUE');
+    strictEqual(displayedPlaceholder(AVEC_SENTINELLE, 'INCONNUE', true, 'Rechercher'), 'INCONNUE');
   });
 
   it('rend l’invite ordinaire une fois le champ fermé', () => {
     // Fermé, c'est `contenuAffiche` qui montre la valeur : l'invite ne sert plus.
-    strictEqual(displayedPlaceholder(AVEC_SENTINELLE, 'SEMATIC', false, 'Rechercher…'), 'Rechercher…');
+    strictEqual(displayedPlaceholder(AVEC_SENTINELLE, 'SEMATIC', false, 'Rechercher'), 'Rechercher');
   });
 });
 

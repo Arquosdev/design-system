@@ -152,8 +152,8 @@ export interface FieldRowProps {
 /**
  * L'état « saisie » (Louis, 09/12/2026, ticket 1246t8z8h34) : le champ est OUVERT, et
  * c'est `children` — `Input`, `Select`, `Combobox`, `DateField`, `Textarea`, un sélecteur
- * de l'application. Même grille que la lecture : libellé gris à gauche sur 190 px, le
- * champ à droite ; sous 640 px, le libellé passe au-dessus. Un panneau qui CRÉE ou
+ * de l'application. Même grille que la lecture : libellé gris à gauche sur 190 px (un tiers de
+ * la ligne dans un panneau), le champ à droite ; sous 640 px, le libellé passe au-dessus. Un panneau qui CRÉE ou
  * MODIFIE plusieurs champs d'un coup le prend pour chaque ligne : on y remplit, on ne
  * corrige pas.
  */
@@ -180,8 +180,16 @@ export interface FieldRowInputProps {
   La grille commune aux deux états, et la seule : 190 px de libellé au-delà de 640 px,
   le libellé au-dessus en deçà. Écrite une fois pour que la lecture et la saisie ne
   puissent pas diverger d'un pixel.
+
+  DANS UN PANNEAU, un tiers au libellé et deux tiers au champ (Louis, 09/12/2026 : les
+  panneaux de création « laissent une place trop importante au label et pas assez au
+  champ […] 2 tiers, 1 tiers »). 190 px y prenaient la moitié de la ligne. C'est
+  `SheetContent` qui pose `--arq-field-cols`, si bien que tous les panneaux suivent d'un
+  coup ; ailleurs la variable est absente et la grille garde ses 190 px. Un libellé long
+  passe à la ligne (`break-words`), il ne se coupe pas.
 */
-const GRILLE = 'grid grid-cols-1 items-start gap-xxs text-description sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-md';
+const GRILLE =
+  'grid grid-cols-1 items-start gap-xxs text-description sm:grid-cols-[var(--arq-field-cols,190px_minmax(0,1fr))] sm:gap-md';
 
 /**
  * Une ligne de champ OUVERT. Le libellé se centre sur la hauteur d'un contrôle (28 px)
@@ -191,7 +199,7 @@ const GRILLE = 'grid grid-cols-1 items-start gap-xxs text-description sm:grid-co
 function InputRow({ label, htmlFor, required, hint, error, errorId, hintId, children, className }: FieldRowInputProps) {
   const Libelle = htmlFor ? 'label' : 'span';
   return (
-    <div data-slot="field-row" data-mode="input" className={cn(GRILLE, 'py-xs', className)}>
+    <div data-slot="field-row" data-mode="input" data-required={required ? '' : undefined} className={cn(GRILLE, 'py-xs', className)}>
       {/* L'étoile vit À CÔTÉ du libellé, pas dedans : dedans, elle entrait dans le nom du
           champ (« Nom * »), et un champ ne se retrouvait plus par son libellé exact. */}
       <div className={cn('min-w-0 break-words sm:flex sm:min-h-(--arq-control-sm) sm:items-center', FIELD_PAIR.label)}>
@@ -826,7 +834,7 @@ function MultiEditor({
             autoFocus
             aria-label={`${label}, autre`}
             value={otherText}
-            placeholder="Saisir une valeur…"
+            placeholder="Saisir une valeur"
             onChange={(e) => setOtherText(e.target.value)}
             className="h-(--arq-control-sm)"
           />
