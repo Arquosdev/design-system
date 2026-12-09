@@ -93,7 +93,7 @@ export interface TwoLineCellProps {
 }
 
 /**
- * UNE CELLULE À DEUX LIGNES (Louis, 09/12/2026, ticket 1246t8z8nad : « pour immeuble, il faut
+ * UNE CELLULE À DEUX LIGNES, reprise de la colonne Immeuble de la liste Équipements (Louis, 09/12/2026, ticket 1246t8z8nad : « pour immeuble, il faut
  * toujours le champ primaire + secondaire, à savoir le nom de l'immeuble et l'adresse »). La
  * première à l'encre de la ligne, la seconde en `text-caption` grise ; chacune sur une ligne,
  * tronquée, entière au survol. Un premier absent cède sa place au second (`twoLines`) : un
@@ -103,7 +103,7 @@ export function TwoLineCell({ primary, secondary, className }: TwoLineCellProps)
   const [haut, bas] = twoLines<React.ReactNode>(primary, secondary);
   if (haut === null) return null;
   return (
-    <span data-slot="two-line-cell" className={cn('flex max-w-72 min-w-0 flex-col text-left', className)}>
+    <span data-slot="two-line-cell" className={cn('flex max-w-60 min-w-0 flex-col text-left', className)}>
       <span className="truncate" onMouseEnter={titreSiCoupe}>{haut}</span>
       {bas === null ? null : (
         <span data-slot="two-line-cell-secondary" className="truncate text-caption text-text-muted" onMouseEnter={titreSiCoupe}>{bas}</span>
