@@ -7,6 +7,7 @@ import { IconButton } from '../icon-button/icon-button.web';
 import { NavDot, NavTarget, type NavItem } from '../nav-list/nav-list.web';
 import { SegmentedTabs, type Segment } from '../segmented-tabs/segmented-tabs.web';
 import { Skeleton } from '../skeleton/skeleton.web';
+import { RecordSkeleton } from '../section-skeleton/section-skeleton.web';
 import { cn } from '../_lib/cn';
 
 /*
@@ -560,10 +561,8 @@ function RecordZoneBody({ busy, zoneRef, children }: { busy: boolean; zoneRef?: 
     <div ref={c?.zone} aria-busy={busy || undefined} className="@container min-h-0 min-w-0 flex-1 overflow-y-auto">
       {busy ? (
         /* Les marges de la page chargée (24 px de côté et sous les onglets), pas un dessin à part. */
-        <div aria-hidden className="flex flex-col gap-xl px-base pt-xl sm:px-xl">
-          <Skeleton className="h-40 w-full rounded-block" />
-          <Skeleton className="h-24 w-full rounded-block" />
-        </div>
+        /* Les rubriques qui arrivent, dans leur format et sans carte (Louis, 09/12/2026). */
+        <RecordSkeleton className="px-base pt-xl sm:px-xl" />
       ) : null}
       {/* `contents` : l'enveloppe n'existe pas pour la mise en page tant qu'on ne charge pas. */}
       <div className={busy ? 'hidden' : 'contents'}>{children}</div>

@@ -294,4 +294,5 @@ export { IndicatorsSection, Indicator } from './components/indicators-section/in
 export { FieldsSection } from './components/fields-section/fields-section.web';
 export { ListSection, ListRows, ListRow, type ListRowProps } from './components/list-section/list-section.web';
 export { GallerySection } from './components/gallery-section/gallery-section.web';
+export { SectionSkeleton, RecordSkeleton, type SectionSkeletonProps, type RecordSkeletonProps } from './components/section-skeleton/section-skeleton.web';
 export { AddRow, CreationButton, LIBELLE_DE_CREATION, useHeaderCreation } from './components/creation/creation.web';

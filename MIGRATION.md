@@ -1,6 +1,13 @@
 # Monter une app vers la version courante
 
 
+## Squelettes de fiche au format des rubriques (09/12/2026, ticket 1246t8z8h9z)
+
+`SectionSkeleton` (un squelette par format : Indicateurs, Champs, Liste, Tableau, Galerie)
+et `RecordSkeleton` (des rubriques empilées, 32 px entre deux). `RecordZone` occupée les
+montre à la place de ses deux grands blocs arrondis. Une app remplace ses blocs
+`h-24 rounded-block` de fiche par `RecordSkeleton sections={[…]}`. Aucune API retirée.
+
 ## Quatre formats de rubrique de fiche (09/12/2026, ticket 1246t8z8h9z)
 
 Ajouts, rien ne casse. `IndicatorsSection` et `Indicator`, `FieldsSection`, `ListSection`,

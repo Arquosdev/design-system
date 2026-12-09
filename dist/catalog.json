@@ -1379,6 +1379,32 @@
       }
     },
     {
+      "name": "SectionSkeleton",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Montrer une rubrique de fiche qui charge dans son format (Indicateurs, Champs, Liste, Tableau, Galerie), sans carte, et une fiche entière qui charge (RecordSkeleton).",
+      "keywords": [
+        "squelette",
+        "chargement",
+        "rubrique",
+        "fiche",
+        "format",
+        "attente"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/section-skeleton",
+      "specFile": "components/section-skeleton/section-skeleton.spec.md",
+      "fichiers": {
+        "web": "components/section-skeleton/section-skeleton.web.tsx"
+      }
+    },
+    {
       "name": "SectionTable",
       "status": "beta",
       "layer": "generique",
