@@ -10,6 +10,17 @@ l'appelant : une colonne Immeuble qui recolle le nom et l'adresse (« nom · adr
 écrit l'adresse à défaut du nom passe par `TwoLineCell primary={nom} secondary={adresse}`.
 
 
+## `RecordColumn.href` : l'objet lié d'une cellule mène à sa fiche (09/12/2026, ticket 1246t8z8naf)
+
+- **`RecordColumn` prend `href: (row) => string | null`** et **`RecordTable` prend `link`** (le
+  `Link` du routeur, `'a'` à défaut). La cellule devient un lien discret : couleur du texte,
+  soulignement au survol, anneau de focus ; son clic ne remonte pas à la ligne.
+- **`QUIET_LINK`** exporté : les classes de ce lien discret, pour un lien de cellule qu'un
+  appelant dessine encore lui-même.
+
+À faire chez un consommateur : rien n'est cassé. Un lien de cellule dessiné à la main
+(`Link` + `stopPropagation` + `hover:underline`) peut passer par `href` sur sa colonne.
+
 ## `HeaderActions record` : sur une fiche, « Actions » est le bleu (09/12/2026, ticket 1246t8z8mg4)
 
 - **`HeaderActions` prend `record`** : l'en-tête d'une fiche le pose, et la mesure y refuse tout bleu

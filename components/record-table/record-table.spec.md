@@ -56,6 +56,7 @@ toutes.
 | `activeKey`  | `string \| null`                      | —            | La ligne choisie : fond d'information, filet bleu à gauche |
 | `onAdd`      | `() => void`                           | —            | La ligne « + » en fin de tableau : voir « La ligne d'ajout » |
 | `addLabel`   | `string`                               | —            | Le geste, ÉCRIT dans la ligne (« Nouvel équipement ») : c'est le texte visible autant que le nom accessible. Sans lui ni `onAdd`, pas de ligne |
+| `link`       | `React.ElementType`                    | `'a'`        | Ce qui dessine le lien d'une cellule (`RecordColumn.href`) : le `Link` du routeur |
 
 **La ligne d'ajout, façon Airtable** (Louis, 13/11/2026). Après la dernière ligne
 (de la page courante, avant `TableFooter`), une ligne fine de 32 px
@@ -96,6 +97,16 @@ qui s'affiche — une pastille « Parc » se trie sur le texte, pas sur le nœud
 `hint` met en infobulle de l'en-tête ce que la colonne mesure, quand son nom ne
 le dit pas (un taux moyen, un compte filtré) : une phrase, et l'en-tête reste un
 nom.
+
+**L'objet lié d'une cellule mène à sa fiche** (Louis, 09/12/2026, ticket 1246t8z8naf).
+`href: (row) => string | null` sur une colonne fait de sa cellule un **lien discret**
+(`QUIET_LINK`, exporté) : l'équipement d'un dépannage, l'immeuble d'un équipement, le client
+d'une affaire. **Pas de bleu** : le texte garde sa couleur, se souligne au survol, prend la
+main et l'anneau de focus au clavier — le dessin des étapes de `Trail`. Le bleu reste à
+l'identité, qui OUVRE la ligne. Le clic du lien ne remonte pas à la ligne (un écran qui ouvre
+la ligne au clic ne l'ouvre donc pas) ; clic du milieu et ⌘-clic ouvrent un onglet, c'est un
+vrai lien. Une cellule vide ou un `href` qui rend `null` reste du texte. Passer `link={Link}`
+au tableau pour une navigation sans rechargement.
 
 ## Exemples
 
