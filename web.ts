@@ -30,6 +30,7 @@ export {
 } from './components/card/card.web';
 export { FlatSurfaces, useFlatSurfaces } from './components/_lib/flat-surfaces';
 export { IDENTIFIER } from './components/_lib/identifier';
+export { QUIET_LINK } from './components/_lib/quiet-link';
 export { PAGE_TITLE } from './components/_lib/page-title';
 export { FIELD_PAIR } from './components/_lib/field-pair';
 export { TABLE_HEAD } from './components/_lib/table-head';

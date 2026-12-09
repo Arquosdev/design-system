@@ -8,6 +8,7 @@ import type { IconRole } from '../../src/icons';
 import { cn } from '../_lib/cn';
 import { TABLE_HEAD } from '../_lib/table-head';
 import { IDENTIFIER } from '../_lib/identifier';
+import { QUIET_LINK } from '../_lib/quiet-link';
 import {
   compare,
   decalageEntete,
@@ -57,6 +58,15 @@ export interface RecordColumn<T> {
    * Sans effet quand les largeurs sont réglées à la main.
    */
   grow?: boolean;
+  /**
+   * L'OBJET LIÉ d'une cellule mène à sa fiche (Louis, 09/12/2026, ticket 1246t8z8naf) :
+   * l'équipement d'un dépannage, l'immeuble d'un équipement, le client d'une affaire. La
+   * cellule devient un lien DISCRET (`QUIET_LINK`) : la couleur de son texte, le soulignement
+   * au survol, l'anneau au clavier. Son clic ne remonte pas à la ligne, qui ne s'ouvre donc
+   * pas ; un clic à côté l'ouvre comme avant. `null` ou une cellule vide : pas de lien.
+   * Le lien se dessine avec `link` (le `Link` du routeur), un `<a>` à défaut.
+   */
+  href?: (row: T) => string | null | undefined;
 }
 
 /** Le contenu d'une cellule qui prend la largeur libre : il ne pousse pas la colonne, il s'y tronque. */
@@ -196,6 +206,8 @@ export interface RecordTableProps<T> {
   onAdd?: () => void;
   /** Le nom du geste, lu par le lecteur d'écran et en info-bulle : « Nouvel équipement ». */
   addLabel?: string;
+  /** Ce qui dessine le lien d'une cellule (`RecordColumn.href`) : le `Link` du routeur. Un `<a>` à défaut. */
+  link?: React.ElementType;
   className?: string;
 }
 
@@ -222,6 +234,7 @@ export function RecordTable<T>({
   activeKey,
   onAdd,
   addLabel,
+  link: Lien = 'a',
   className,
 }: RecordTableProps<T>) {
   const retrait = RETRAIT[density] ?? RETRAIT.standard;
@@ -823,7 +836,11 @@ export function RecordTable<T>({
                   )}
                 </td>
                 {columns.map((c, i) => {
-                  const contenu = c.render(row);
+                  const brut = c.render(row);
+                  const lien = vide(brut) ? null : c.href?.(row);
+                  const contenu = lien
+                    ? <Lien href={lien} onClick={(e: React.MouseEvent) => e.stopPropagation()} className={QUIET_LINK}>{brut}</Lien>
+                    : brut;
                   return (
                   <td
                     key={c.id}
@@ -867,7 +884,7 @@ export function RecordTable<T>({
                       // Sans boîte au-delà de 640 px ; en dessous, la valeur se
                       // tronque à côté du nom de sa colonne.
                       <div className="contents max-sm:block max-sm:min-w-0 max-sm:truncate">
-                        {c.grow ? <Libre titre={texteDe(c.value?.(row), contenu)}>{contenu}</Libre> : contenu}
+                        {c.grow ? <Libre titre={texteDe(c.value?.(row), brut)}>{contenu}</Libre> : contenu}
                       </div>
                     )}
                   </td>
