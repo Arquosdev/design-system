@@ -16,6 +16,14 @@
   bouton bleu, sans menu. Sur une LISTE rien ne change : le bouton de création est le bleu, et un
   menu « Actions » s'y pose en contour à sa gauche (`{ record: false }`, le défaut).
 
+  CHAQUE BOUTON DE LA RANGÉE PORTE UNE ICÔNE QUI DIT SON GESTE (Louis, 09/12/2026, ticket
+  1246t8z8pyt, sur « Préparer les factures » : « les boutons d'action en haut à droite, ce serait
+  bien qu'ils aient toujours un icône […] je suis pas sûr que ce soit très pertinent de mettre un
+  plus »). Le « + » dit une création, et seulement elle ; un autre geste prend le rôle qui le dit
+  (`send`, `calculate`, `planning`…). Le menu « Actions » a son chevron, un outil son glyphe.
+  `headerActionsDefects` dit un bouton à texte sans icône. Cela défait la règle du 12/11/2026, qui
+  retirait toute icône d'en-tête hors le « + » et le chevron.
+
   ET LE MENU « ACTIONS » N'A AUCUNE ICÔNE (Louis, le même jour : les icônes sur chaque action « ne
   servent pas à grand-chose […] ça fait un peu jouet alors qu'on est sur un outil pro ») : du texte
   seul, et la suppression en rouge, en dernier, sous un trait. `menuIconsDefect` le dit.
@@ -35,6 +43,11 @@ export type HeaderControl = {
   primaryMenu?: boolean;
   /** Un geste qui détruit : supprimer, archiver, retirer… */
   destroys?: boolean;
+  /**
+   * Le rôle de l'icône que le bouton montre (`data-role`), `''` pour un glyphe sans rôle, `null`
+   * quand il n'en montre aucune. Absent : non mesuré, la règle des icônes ne le juge pas.
+   */
+  icon?: string | null;
 };
 
 /** Les verbes d'un geste qui détruit, en tête de libellé. */
@@ -63,6 +76,7 @@ export function headerActionsDefects(controls: readonly HeaderControl[], { recor
   if (secondaires.length > 1) out.push(`${secondaires.length} boutons secondaires (${noms(secondaires)}), un seul permis`);
   if (bleus.length > 1) out.push(`${bleus.length} boutons bleus (${noms(bleus)}), un seul permis`);
   if (menus.length > 1) out.push(`${menus.length} menus « Actions », un seul permis`);
+  for (const c of actifs) if (c.kind !== 'menu' && c.icon === null) out.push(`« ${c.label} » n’a pas d’icône : un bouton d’en-tête dit son geste par une icône`);
   for (const c of actifs) if (c.kind !== 'menu' && (c.destroys || DESTRUCTIVE_LABEL.test(c.label))) out.push(`« ${c.label} » détruit : il va dans « Actions », pas en bouton`);
   const iBleu = actifs.findIndex((c) => c.kind === 'primary' || c.primaryMenu);
   if (iBleu >= 0 && iBleu !== actifs.length - 1) out.push(`le bleu « ${actifs[iBleu].label} » n’est pas tout à droite`);

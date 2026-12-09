@@ -45,13 +45,6 @@ export interface PageHeaderProps {
 }
 
 /**
- * LES ICÔNES DES BOUTONS D'EN-TÊTE (Louis, 12/11/2026, « Charte de design ») : deux seulement,
- * le « + » d'une création (`add`) et le chevron d'un bouton qui ouvre un menu (`expand`,
- * `collapse`) ; la roue d'un bouton qui travaille reste. Toute autre icône d'un bouton À
- * TEXTE est retirée ici, d'un coup, plutôt que dans chaque appelant ; un bouton d'icône
- * seule (`IconButton`, `Button size="icon"`) garde la sienne, puisqu'il n'a qu'elle.
- */
-/**
  * LE RYTHME VERTICAL D'UNE TÊTE DE PAGE, déclaré une seule fois (Louis,
  * 13/11/2026).
  *
@@ -79,8 +72,14 @@ export const PAGE_HEAD = {
   ecart: 'mt-md',
 } as const;
 
-export const HEADER_ACTIONS =
-  '[&_[data-arq=button]:not([data-size=icon])_svg[data-role]:not([data-role=add]):not([data-role=expand]):not([data-role=collapse]):not([data-role=loading])]:hidden';
+/**
+ * LES ICÔNES DES BOUTONS D'EN-TÊTE. Du 12/11/2026 au 09/12/2026, cette classe RETIRAIT toute icône
+ * d'un bouton à texte hors le « + » et le chevron (« Charte de design »). Louis l'a défait le
+ * 09/12/2026 (ticket 1246t8z8pyt) : chaque bouton de la rangée porte une icône qui dit son geste,
+ * et `headerActionsDefects` dit celui qui n'en a pas. La classe reste exportée, vide, pour ne pas
+ * casser un appelant.
+ */
+export const HEADER_ACTIONS = '';
 
 /**
  * La variante d'un contrôle : `data-variant` quand c'est un `Button`, sinon sa CLASSE. Un lien
@@ -109,11 +108,14 @@ export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
       const ariaLabel = e.getAttribute('aria-label');
       const variant = variantOf(e);
       const kind = headerControlKind({ text, variant, size: e.dataset.size, ariaLabel });
+      // L'icône qui se VOIT : un glyphe masqué par une classe ne dit rien à qui regarde.
+      const glyphe = [...e.querySelectorAll<SVGElement>('svg')].find((g) => visible(g));
       return {
         label: text || ariaLabel || '',
         kind,
         primaryMenu: kind === 'menu' && variant === 'default',
         destroys: variant === 'destructive',
+        icon: glyphe ? (glyphe.getAttribute('data-role') ?? '') : null,
       };
     });
 }
@@ -124,7 +126,7 @@ export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
  * comprise, puis tout à droite UN bouton bleu. Voir `header-actions.logic.ts`.
  *
  * Le conteneur commun des deux en-têtes (`PageHeader`, et celui d'une fiche, qui le prend aussi) :
- * il porte la règle des icônes (`HEADER_ACTIONS`) et, hors production, MESURE la rangée quand elle
+ * il porte, hors production, MESURE la rangée quand elle
  * cesse de bouger. Une rangée qui enfreint la règle porte `data-header-defects` et le dit en
  * console : les tests d'écran refusent une console qui parle, et c'est ce qui la garde partout.
  */
