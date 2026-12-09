@@ -25,6 +25,9 @@ sur une fiche (« Pointillés : un clic corrige la valeur ») : l'aspect d'une v
 « Tout afficher » des champs vides) ; sans seconde rangée, au bout de la principale, avant `fin`.
 Deux rôles d'icône : `showEmpty` (œil) et `hideEmpty` (œil barré), web et mobile.
 
+`FieldRow` (lecture, web) porte `data-empty` quand sa valeur est vide : une fiche qui masque
+ses vides le lit, sans rien changer à l'appelant.
+
 ## Non publié · `FieldRow` : l'état « saisie », le bleu d'un autre objet, « Ajouter »
 
 Louis, 09/12/2026 (1246t8z8h34). **Nouveau** : `FieldRow mode="input"` (`FieldRowInputProps`),
