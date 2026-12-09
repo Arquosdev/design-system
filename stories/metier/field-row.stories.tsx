@@ -2,6 +2,8 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { FieldRow } from '../../components/field-row/field-row.web';
+import { Input } from '../../components/input/input.web';
+import { Textarea } from '../../components/textarea/textarea.web';
 import specification from '../../components/field-row/field-row.spec.md?raw';
 import { choices, docsDe } from '../fiche';
 
@@ -142,3 +144,42 @@ export const PhotoEtSchema: Story = {
 
 /** La recherche vient d'y emmener : la ligne défile sous les yeux et s'allume. */
 export const Designee: Story = { args: { label: 'Module GSM', value: 'Oui', landmark: true } };
+
+/**
+ * Les trois aspects d'une valeur, sur la même grille : pointillés (se corrige),
+ * bleu (un autre objet, s'ouvre), texte simple (calculé, se lit). Le vide qui se
+ * corrige dit « Ajouter ».
+ */
+export const TroisAspects: Story = {
+  render: () => (
+    <div className="max-w-[520px]">
+      <FieldRow label="Marque" value="Otis" onSave={() => {}} />
+      <FieldRow label="Vitesse" value={null} onSave={() => {}} />
+      <FieldRow label="Immeuble" value="Les Allées du Maine B" href="#immeuble" />
+      <FieldRow label="Taux de connaissance" value="82 %" />
+    </div>
+  ),
+};
+
+/**
+ * L'état « saisie » d'un panneau de création : la même grille, le champ ouvert.
+ * Sous 640 px, le libellé passe au-dessus.
+ */
+export const Saisie: Story = {
+  render: () => (
+    <div className="max-w-[480px]">
+      <FieldRow mode="input" label="Numéro d’équipement" htmlFor="s-numero" required>
+        <Input id="s-numero" defaultValue="ASC-0412" />
+      </FieldRow>
+      <FieldRow mode="input" label="Numéro de série" htmlFor="s-serie">
+        <Input id="s-serie" />
+      </FieldRow>
+      <FieldRow mode="input" label="Société de maintenance précédente" htmlFor="s-presta" error="Ce nom est trop long." errorId="s-presta-refus">
+        <Input id="s-presta" aria-invalid aria-describedby="s-presta-refus" />
+      </FieldRow>
+      <FieldRow mode="input" label="Consignes d’accès" htmlFor="s-acces">
+        <Textarea id="s-acces" rows={4} />
+      </FieldRow>
+    </div>
+  ),
+};

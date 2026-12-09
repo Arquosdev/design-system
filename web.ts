@@ -100,7 +100,7 @@ export { Icon, type IconProps } from './components/icon/icon.web';
 /* Le vocabulaire d'icônes, pour les apps qui doivent NOMMER un rôle — c'est le
    cas de `FieldRow.action`, dont l'appelant choisit l'icône. */
 export { type IconRole, type IconName } from './src/icons';
-export { FieldRow, type FieldRowProps } from './components/field-row/field-row.web';
+export { FieldRow, type FieldRowProps, type FieldRowInputProps } from './components/field-row/field-row.web';
 // La logique métier de FieldRow est aussi servie par le point d'entrée racine —
 // c'est la même source, deux portes : le mobile la prendra par la racine.
 export {
@@ -110,6 +110,8 @@ export {
   isEmpty,
   emailValide,
   EMPTY,
+  ADD,
+  emptyText,
   STATUS_TEXT,
   SAVE_TEXT,
   type FieldKind,

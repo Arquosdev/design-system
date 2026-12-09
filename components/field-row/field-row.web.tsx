@@ -17,6 +17,7 @@ import {
   SAVE_TEXT,
   STATUS_TEXT,
   EMPTY,
+  emptyText,
   type FieldKind,
   type FieldOption,
   type FieldSave,
@@ -54,6 +55,12 @@ const OTHER = '__autre__';
 const EMPTY_CHOICE = '__vide__';
 
 export interface FieldRowProps {
+  /**
+   * « lecture » (défaut) : la valeur se lit, et se corrige d'un clic quand `onSave` est là.
+   * Pour le champ OUVERT d'un panneau de création ou de modification, `mode="input"`
+   * (voir `FieldRowInputProps`).
+   */
+  mode?: 'read';
   label: string;
   value: string | string[] | null;
   /**
@@ -130,7 +137,78 @@ export interface FieldRowProps {
    */
   landmark?: boolean;
   readOnly?: boolean;
+  /**
+   * La valeur est UN AUTRE OBJET (le client d'un immeuble, l'immeuble d'un équipement) :
+   * elle se peint en bleu et un clic l'OUVRE, elle se corrige sur sa fiche (règle 4).
+   * `href` en fait un vrai lien (clic du milieu, nouvel onglet) ; `onOpen`, s'il est là,
+   * remplace la navigation du clic simple (le routeur de l'application). Exclut `onSave` :
+   * une valeur qui mène ailleurs ne se corrige pas sur place.
+   */
+  href?: string;
+  onOpen?: () => void;
   className?: string;
+}
+
+/**
+ * L'état « saisie » (Louis, 09/12/2026, ticket 1246t8z8h34) : le champ est OUVERT, et
+ * c'est `children` — `Input`, `Select`, `Combobox`, `DateField`, `Textarea`, un sélecteur
+ * de l'application. Même grille que la lecture : libellé gris à gauche sur 190 px, le
+ * champ à droite ; sous 640 px, le libellé passe au-dessus. Un panneau qui CRÉE ou
+ * MODIFIE plusieurs champs d'un coup le prend pour chaque ligne : on y remplit, on ne
+ * corrige pas.
+ */
+export interface FieldRowInputProps {
+  mode: 'input';
+  label: React.ReactNode;
+  /** L'`id` du champ : le libellé devient son `<label>`, et un clic dessus y met le curseur. */
+  htmlFor?: string;
+  /** Un astérisque rouge après le libellé. Le refus, lui, se dit dans `error`. */
+  required?: boolean;
+  /** Une précision sous le champ, en gris (12 px). Rare : une phrase qui décrit se retire. */
+  hint?: React.ReactNode;
+  /** Le refus sur ce champ, sous lui, en rouge : « Nom : obligatoire. » */
+  error?: React.ReactNode;
+  /** L'`id` posé sur le message d'erreur, que le champ cite dans `aria-describedby`. */
+  errorId?: string;
+  /** L'`id` posé sur la précision, idem. */
+  hintId?: string;
+  children: React.ReactNode;
+  className?: string;
+}
+
+/*
+  La grille commune aux deux états, et la seule : 190 px de libellé au-delà de 640 px,
+  le libellé au-dessus en deçà. Écrite une fois pour que la lecture et la saisie ne
+  puissent pas diverger d'un pixel.
+*/
+const GRILLE = 'grid grid-cols-1 items-start gap-xxs text-description sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-md';
+
+/**
+ * Une ligne de champ OUVERT. Le libellé se centre sur la hauteur d'un contrôle (28 px)
+ * plutôt que sur la ligne entière : sous une zone de texte de six lignes, il reste en face
+ * de la première.
+ */
+function InputRow({ label, htmlFor, required, hint, error, errorId, hintId, children, className }: FieldRowInputProps) {
+  const Libelle = htmlFor ? 'label' : 'span';
+  return (
+    <div data-slot="field-row" data-mode="input" className={cn(GRILLE, 'py-xs', className)}>
+      {/* L'étoile vit À CÔTÉ du libellé, pas dedans : dedans, elle entrait dans le nom du
+          champ (« Nom * »), et un champ ne se retrouvait plus par son libellé exact. */}
+      <div className={cn('min-w-0 break-words sm:flex sm:min-h-(--arq-control-sm) sm:items-center', FIELD_PAIR.label)}>
+        <span>
+          <Libelle {...(htmlFor ? { htmlFor } : {})}>{label}</Libelle>
+          {required ? <span className="text-danger" aria-hidden> *</span> : null}
+        </span>
+      </div>
+      <div className="flex min-w-0 flex-col gap-xs">
+        {children}
+        {error ? (
+          <span id={errorId} role="alert" className="text-caption text-on-danger-bg">{error}</span>
+        ) : null}
+        {hint ? <span id={hintId} className="text-caption text-text-muted">{hint}</span> : null}
+      </div>
+    </div>
+  );
 }
 
 /**
@@ -216,7 +294,13 @@ function afficher(value: string | string[] | null, kind: FieldKind): string {
   return value && value.trim() !== '' ? value : EMPTY;
 }
 
-export function FieldRow({
+export function FieldRow(props: FieldRowInputProps): React.JSX.Element;
+export function FieldRow(props: FieldRowProps): React.JSX.Element;
+export function FieldRow(props: FieldRowProps | FieldRowInputProps): React.JSX.Element {
+  return props.mode === 'input' ? <InputRow {...props} /> : <ReadRow {...props} />;
+}
+
+function ReadRow({
   label,
   value,
   display,
@@ -236,10 +320,13 @@ export function FieldRow({
   requestOpen,
   landmark = false,
   readOnly = false,
+  href,
+  onOpen,
   className,
 }: FieldRowProps) {
   const [enSaisie, setEnSaisie] = React.useState(false);
-  const editable = Boolean(onSave) && !readOnly;
+  const lien = Boolean(href || onOpen);
+  const editable = Boolean(onSave) && !readOnly && !lien;
 
   /*
     Une demande d'ouverture venue de l'extérieur. Ajustée pendant le rendu et
@@ -291,7 +378,7 @@ export function FieldRow({
           et valeur ont toute la largeur, comme dans les réglages d'iOS.
         */
         // La ligne de 32 px de la colonne d'informations (`FIELD_PAIR.row`, Louis, 14/11/2026).
-        'grid grid-cols-1 items-start gap-xxs text-description sm:grid-cols-[190px_1fr] sm:gap-md', FIELD_PAIR.row,
+        GRILLE, FIELD_PAIR.row,
         /*
           Le filet, et le `last:` qui le retire en bas de la pile.
 
@@ -332,6 +419,25 @@ export function FieldRow({
           />
         ) : (
           <div className="flex flex-wrap items-center gap-sm">
+            {lien && !isEmpty ? (
+              /* UN AUTRE OBJET : en bleu, un clic l'ouvre (Louis, 09/12/2026). Le pointillé dit
+                 « ceci se corrige ici », le bleu « ceci s'ouvre ailleurs », le texte simple
+                 « ceci se lit » : trois aspects, trois gestes. */
+              <a
+                href={href ?? '#'}
+                title={origin}
+                onClick={(e) => {
+                  if (!onOpen) return;
+                  // Le clic du milieu et ⌘-clic gardent leur nouvel onglet.
+                  if (href && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
+                  e.preventDefault();
+                  onOpen();
+                }}
+                className="min-w-0 break-words text-description text-primary outline-none hover:underline focus-ring rounded-control"
+              >
+                {display ?? (Array.isArray(value) ? value.join(', ') : value)}
+              </a>
+            ) : (
             <span
               role={editable ? 'button' : undefined}
               tabIndex={editable ? 0 : undefined}
@@ -366,8 +472,9 @@ export function FieldRow({
                 // libellé qui porte lui-même une virgule ne se confond plus avec son voisin.
                 : Array.isArray(value) && value.length > 0 && kind !== 'date'
                   ? <span className="inline-flex flex-wrap gap-xs py-xxs align-middle">{value.map((v) => <Tag key={v}>{v}</Tag>)}</span>
-                  : afficher(value, kind)}
+                  : isEmpty ? emptyText(editable) : afficher(value, kind)}
             </span>
+            )}
             {onViewPhotos && photos && photos.length > 0 ? (
               // Discret par construction : rien à l'écran tant qu'on ne le
               // cherche pas. La photo explique la valeur, elle ne la remplace
