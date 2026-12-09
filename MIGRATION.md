@@ -1,5 +1,11 @@
 # Monter une app vers la version courante
 
+## `Select` : la liste ne dépasse jamais l'écran (09/12/2026)
+
+La liste d'un `Select` (mode `popper`) prend au plus la hauteur qui reste du côté où elle
+s'ouvre, et défile au-delà. Sur un écran bas, elle sortait par le haut et ses premières
+entrées ne se cliquaient pas (« Panne » du type de demande, chez ASCAUM). Rien à reprendre.
+
 ## En-tête : chaque bouton porte une icône qui dit son geste (09/12/2026, ticket 1246t8z8pyt)
 
 Louis défait la règle du 12/11/2026 : `HEADER_ACTIONS` ne retire plus aucune icône (la classe
