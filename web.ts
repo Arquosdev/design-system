@@ -42,6 +42,8 @@ export { Gauge, type GaugeProps } from './components/gauge/gauge.web';
 export { Meter, type MeterProps } from './components/meter/meter.web';
 export {
   RecordTable,
+  TwoLineCell,
+  type TwoLineCellProps,
   type RecordTableProps,
   type RecordTableDensity,
   type RecordColumn,
@@ -56,6 +58,7 @@ export {
   paginationLabel,
   selectionLabel,
   nextSort,
+  twoLines,
   type SortState,
   type SortDirection,
 } from './components/record-table/record-table.logic';

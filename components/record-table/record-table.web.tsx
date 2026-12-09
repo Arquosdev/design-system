@@ -13,6 +13,7 @@ import {
   decalageEntete,
   selectionLabel,
   nextSort,
+  twoLines,
   type SortState,
 } from './record-table.logic';
 
@@ -82,6 +83,34 @@ const titreSiCoupe = (e: React.MouseEvent<HTMLElement>) => {
   if (el.scrollWidth > el.clientWidth + 1) el.title = (el.textContent ?? '').trim();
   else el.removeAttribute('title');
 };
+
+export interface TwoLineCellProps {
+  /** Ce qui se lit en premier : le nom d'un immeuble. */
+  primary?: React.ReactNode;
+  /** Ce qui le précise, dessous, plus petit et en gris : son adresse. */
+  secondary?: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * UNE CELLULE À DEUX LIGNES, reprise de la colonne Immeuble de la liste Équipements (Louis, 09/12/2026, ticket 1246t8z8nad : « pour immeuble, il faut
+ * toujours le champ primaire + secondaire, à savoir le nom de l'immeuble et l'adresse »). La
+ * première à l'encre de la ligne, la seconde en `text-caption` grise ; chacune sur une ligne,
+ * tronquée, entière au survol. Un premier absent cède sa place au second (`twoLines`) : un
+ * immeuble sans nom montre son adresse, et rien dessous. Pour `RecordTable` et `SectionTable`.
+ */
+export function TwoLineCell({ primary, secondary, className }: TwoLineCellProps) {
+  const [haut, bas] = twoLines<React.ReactNode>(primary, secondary);
+  if (haut === null) return null;
+  return (
+    <span data-slot="two-line-cell" className={cn('flex max-w-60 min-w-0 flex-col text-left', className)}>
+      <span className="truncate" onMouseEnter={titreSiCoupe}>{haut}</span>
+      {bas === null ? null : (
+        <span data-slot="two-line-cell-secondary" className="truncate text-caption text-text-muted" onMouseEnter={titreSiCoupe}>{bas}</span>
+      )}
+    </span>
+  );
+}
 
 export interface RecordTableProps<T> {
   rows: readonly T[];

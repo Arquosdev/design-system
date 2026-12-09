@@ -1,5 +1,14 @@
 # Monter une app vers la version courante
 
+## `TwoLineCell` : une cellule à deux lignes, nom et adresse (09/12/2026, ticket 1246t8z8nad)
+
+Ajout, rien ne casse. **`TwoLineCell`** (`primary`, `secondary`) rend une cellule de
+`RecordTable` ou de `SectionTable` sur deux lignes : la principale à l'encre de la ligne, la
+seconde en `text-caption` grise, chacune tronquée et entière au survol. **`twoLines`** (logique)
+dit la règle : un premier absent cède sa place au second, sans ligne vide. À reprendre chez
+l'appelant : une colonne Immeuble qui recolle le nom et l'adresse (« nom · adresse ») ou qui
+écrit l'adresse à défaut du nom passe par `TwoLineCell primary={nom} secondary={adresse}`.
+
 
 ## `HeaderActions record` : sur une fiche, « Actions » est le bleu (09/12/2026, ticket 1246t8z8mg4)
 
