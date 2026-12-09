@@ -82,6 +82,18 @@ export const PAGE_HEAD = {
 export const HEADER_ACTIONS =
   '[&_[data-arq=button]:not([data-size=icon])_svg[data-role]:not([data-role=add]):not([data-role=expand]):not([data-role=collapse]):not([data-role=loading])]:hidden';
 
+/**
+ * La variante d'un contrôle : `data-variant` quand c'est un `Button`, sinon sa CLASSE. Un lien
+ * dessiné par `buttonVariants` (un `Link` de Next) ne porte aucun attribut, et un bleu passait
+ * pour un secondaire : « Préparer dans l'affaire » sur un devis, 09/12/2026.
+ */
+function variantOf(e: HTMLElement): string | undefined {
+  if (e.dataset.variant) return e.dataset.variant;
+  if (e.classList.contains('bg-primary')) return 'default';
+  if (e.classList.contains('bg-destructive')) return 'destructive';
+  return undefined;
+}
+
 /** Les contrôles d'une rangée d'actions, lus au rendu, de gauche à droite (un lien dans un bouton n'en fait qu'un). */
 export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
   const visible = (e: Element) => {
@@ -95,12 +107,13 @@ export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
     .map((e) => {
       const text = (e.innerText || '').replace(/\s+/g, ' ').trim();
       const ariaLabel = e.getAttribute('aria-label');
-      const kind = headerControlKind({ text, variant: e.dataset.variant, size: e.dataset.size, ariaLabel });
+      const variant = variantOf(e);
+      const kind = headerControlKind({ text, variant, size: e.dataset.size, ariaLabel });
       return {
         label: text || ariaLabel || '',
         kind,
-        primaryMenu: kind === 'menu' && e.dataset.variant === 'default',
-        destroys: e.dataset.variant === 'destructive',
+        primaryMenu: kind === 'menu' && variant === 'default',
+        destroys: variant === 'destructive',
       };
     });
 }
