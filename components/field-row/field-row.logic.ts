@@ -34,6 +34,19 @@ export interface FieldOption {
  */
 export const EMPTY = 'Non renseigné';
 
+/**
+ * Ce que dit une valeur vide QUI SE CORRIGE (Louis, 09/12/2026, ticket 1246t8z8h34) :
+ * « Ajouter », et non « Non renseigné ». Le pointillé dit déjà qu'un clic ouvre la
+ * valeur ; le mot dit ce que ce clic fera. Une valeur vide qui ne se corrige pas
+ * (calculée, ou sans chemin d'écriture) garde « Non renseigné ».
+ */
+export const ADD = 'Ajouter';
+
+/** Le mot d'une valeur vide : « Ajouter » si la ligne se corrige, « Non renseigné » sinon. */
+export function emptyText(editable: boolean): string {
+  return editable ? ADD : EMPTY;
+}
+
 /** Ce que chaque statut de champ s'appelle. Les mots, pas la couleur. */
 export const STATUS_TEXT: Record<FieldStatus, string> = {
   filled: 'Renseigné',

@@ -25,6 +25,18 @@ sur une fiche (« Pointillés : un clic corrige la valeur ») : l'aspect d'une v
 « Tout afficher » des champs vides) ; sans seconde rangée, au bout de la principale, avant `fin`.
 Deux rôles d'icône : `showEmpty` (œil) et `hideEmpty` (œil barré), web et mobile.
 
+## Non publié · `FieldRow` : l'état « saisie », le bleu d'un autre objet, « Ajouter »
+
+Louis, 09/12/2026 (1246t8z8h34). **Nouveau** : `FieldRow mode="input"` (`FieldRowInputProps`),
+le champ OUVERT d'un panneau sur la grille de la fiche — libellé à gauche sur 190 px, le
+contrôle en enfant, `htmlFor`, `required`, `error`, `hint` ; `href` et `onOpen` en lecture,
+pour une valeur qui est un autre objet (en `primary`, un clic l'ouvre) ; `ADD` et
+`emptyText(editable)` dans la logique ; `scripts/check-champs.mjs`, le garde du libellé
+au-dessus. **Change** : une valeur vide qui se corrige dit « Ajouter » au lieu de « Non
+renseigné » (web et natif) ; un test qui cherchait « Non renseigné » sur une ligne
+corrigible cherche « Ajouter ». **À reprendre chez l'appelant** : tout libellé posé
+au-dessus de son champ (`<Label>` dans une colonne) devient `FieldRow mode="input"`.
+
 ## Non publié · `SheetContent size="double"`, deux formulaires côte à côte
 
 Quentin, 08/12/2026 (back-office, pop-ups des composants d'un relevé). **Nouveau** : la largeur

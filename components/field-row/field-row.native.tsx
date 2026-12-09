@@ -11,6 +11,7 @@ import {
   emailValide,
   isEmpty as estVideLogique,
   valueText,
+  emptyText,
   SAVE_TEXT,
   STATUS_TEXT,
   type FieldKind,
@@ -102,7 +103,8 @@ export function FieldRow({
   const [brouillon, setBrouillon] = React.useState('');
   const vide = estVideLogique(value);
   // Ce que la ligne montre et annonce ; l'éditeur, lui, part de la valeur brute.
-  const lu = display && !vide ? display : valueText(value);
+  // Vide et corrigible : « Ajouter », comme sur le web (1246t8z8h34).
+  const lu = vide ? emptyText(editable) : display ? display : valueText(value);
 
   const ouvrir = () => {
     if (!editable) return;

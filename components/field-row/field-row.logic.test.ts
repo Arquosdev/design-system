@@ -9,6 +9,8 @@ import {
   splitMultipleChoice,
   valueText,
   EMPTY,
+  ADD,
+  emptyText,
 } from './field-row.logic.ts';
 
 const STATES = [
@@ -225,5 +227,13 @@ describe('emailValide', () => {
     for (const v of ['contact', 'contact@', '@exemple.fr', 'contact@exemple', 'jean dupont@exemple.fr', 'a@@b.fr', 'contact@exemple.']) {
       strictEqual(emailValide(v), false, v);
     }
+  });
+});
+
+describe('emptyText', () => {
+  it('dit « Ajouter » quand la valeur vide se corrige, « Non renseigné » sinon (1246t8z8h34)', () => {
+    strictEqual(emptyText(true), ADD);
+    strictEqual(emptyText(true), 'Ajouter');
+    strictEqual(emptyText(false), EMPTY);
   });
 });

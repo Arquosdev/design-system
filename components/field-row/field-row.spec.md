@@ -17,17 +17,63 @@ replaces:
 # FieldRow
 
 Une ligne « libellé → valeur », éditable sur place. Le composant le plus employé
-de la fiche : c'est lui qui la rend modifiable sans formulaire séparé.
+de la fiche : c'est lui qui la rend modifiable sans formulaire séparé. Depuis le
+09/12/2026, il porte aussi le champ OUVERT d'un panneau (`mode="input"`) : **un
+champ s'affiche d'une seule façon dans tout Arquos**.
+
+## La règle (Louis, 09/12/2026, ticket 1246t8z8h34)
+
+**Une seule mise en page.** Libellé gris à gauche dans une colonne de 190 px,
+valeur à droite ; un libellé long passe sur deux lignes ; sous 640 px (un
+téléphone), le libellé repasse au-dessus. C'est la même grille sur une fiche,
+dans un panneau de création ou de modification, dans les Réglages et au portail.
+Le libellé AU-DESSUS du champ, sur un écran large, est l'écart à ne plus écrire :
+`scripts/check-champs.mjs` le refuse (voir plus bas). Seule exception de largeur,
+la colonne d'informations d'une fiche (340 px) garde ses 120 px de libellé
+(`DetailRow`, `DETAIL_FIELD_ROWS`) : la grille est la même, plus étroite.
+
+**Pas d'icône devant un libellé.** HubSpot, Intercom, Fibery, Linear n'en mettent
+pas ; Attio le fait parce que ses clients créent leurs propres champs. Les icônes
+de nature restent dans les en-têtes de tableau (`SectionTable`).
+
+**Seule la valeur change, selon le geste.**
+
+| Le geste | La valeur | `FieldRow` |
+| --- | --- | --- |
+| **Corriger** une valeur qu'on lit (fiche, colonne d'informations) | soulignée en pointillés, un clic l'ouvre | `onSave` |
+| **Remplir** plusieurs champs d'un coup (panneau de création ou de modification) | le champ toujours ouvert | `mode="input"` + le contrôle en enfant |
+
+**L'aspect de la valeur dit ce que fait un clic.**
+
+| Aspect | Ce que c'est | Ce que fait un clic | `FieldRow` |
+| --- | --- | --- | --- |
+| **Pointillés** | une valeur de l'objet | la corrige, sur place | `onSave` |
+| **Bleu** | un autre objet (le client d'un immeuble) | l'ouvre ; il se corrige sur SA fiche (règle 4) | `href` / `onOpen` |
+| **Texte simple** | calculé par Arquos, ou sans chemin d'écriture | rien, il se lit | ni l'un ni l'autre |
+
+**Toute valeur propre à l'objet se corrige partout où elle s'affiche**, panneaux
+latéraux compris (la colonne d'informations, « Rattachements » d'un équipement),
+**par un chemin d'écriture existant et vérifié au serveur**. Une valeur sans
+chemin d'écriture reste en texte simple plutôt que de promettre une correction
+qui n'enregistrerait rien.
+
+**Un champ vide qui se corrige dit « Ajouter »** (`ADD`), et non « Non
+renseigné » : le pointillé dit qu'un clic ouvre la valeur, le mot dit ce qu'il
+fera. Un vide qui ne se corrige pas garde « Non renseigné » (`EMPTY`).
+`emptyText(editable)` rend l'un ou l'autre, sur le web comme en natif.
 
 ## Quand l'utiliser
 
 - Afficher une donnée technique dans une rubrique.
 - Corriger une valeur là où elle se lit, sans changer de page.
 
+- Poser un champ OUVERT dans un panneau de création ou de modification, dans les Réglages : `mode="input"`.
+
 ## Quand NE PAS l'utiliser
 
-- **Une donnée qui ne sera jamais corrigée** → un simple libellé/valeur. Rendre éditable ce qui ne doit pas l'être invite à l'erreur.
-- **Saisir plusieurs champs d'un coup** → un formulaire avec un bouton unique. L'édition en place sert à corriger, pas à remplir.
+- **Une donnée qui ne sera jamais corrigée** → `FieldRow` sans `onSave` (texte simple). Rendre éditable ce qui ne doit pas l'être invite à l'erreur.
+- **Saisir plusieurs champs d'un coup** → un formulaire avec un bouton unique, dont chaque ligne est un `FieldRow mode="input"`. L'édition en place sert à corriger, pas à remplir.
+- **Une case à cocher, un interrupteur** posés seuls → leur intitulé reste À CÔTÉ du contrôle, comme partout. Dans une liste de champs, la ligne prend `mode="input"` et le contrôle sans intitulé (le libellé de la ligne le nomme, `aria-label` le répète).
 - **Une valeur dérivée d'un calcul** → sans édition. Sur la fiche consolidée, une écriture serait effacée à la prochaine consolidation.
 
 ## Props
@@ -51,6 +97,48 @@ de la fiche : c'est lui qui la rend modifiable sans formulaire séparé.
 | `requestOpen` | `number`                              | —          | Rouvre l'éditeur depuis l'extérieur. C'est le **changement** de valeur qui ouvre |
 | `origin`    | `string`                                    | —          | Provenance de la valeur, en infobulle          |
 | `readOnly`   | `boolean`                                   | `false`    | Force la lecture seule                         |
+| `href`       | `string`                                    | —          | La valeur est un AUTRE objet : en bleu, un vrai lien vers sa fiche. Exclut `onSave` |
+| `onOpen`     | `() => void`                                | —          | Remplace la navigation du clic simple (le routeur de l'application) ; ⌘-clic garde le nouvel onglet |
+
+### `mode="input"` — le champ ouvert d'un panneau
+
+| Prop | Type | Rôle |
+| --- | --- | --- |
+| `mode` | `'input'` | Le champ est ouvert : `children` est le contrôle |
+| `label` | `ReactNode` | Le libellé, à gauche |
+| `htmlFor` | `string` | L'`id` du contrôle : le libellé devient son `<label>` |
+| `required` | `boolean` | Astérisque rouge après le libellé |
+| `error`, `errorId` | `ReactNode`, `string` | Le refus SUR ce champ, sous lui ; le contrôle cite `errorId` dans `aria-describedby` |
+| `hint`, `hintId` | `ReactNode`, `string` | Une précision sous le champ, en gris. Rare : une phrase qui décrit se retire |
+| `children` | `ReactNode` | `Input`, `Select`, `Combobox`, `DateField`, `Textarea`, un sélecteur de l'application |
+
+```tsx
+<FieldRow mode="input" label="Numéro de série" htmlFor="eq-serie">
+  <Input id="eq-serie" value={serie} onChange={(e) => setSerie(e.target.value)} />
+</FieldRow>
+<FieldRow mode="input" label="Nom" htmlFor="nom" required error={manquant ? 'Nom : obligatoire.' : undefined} errorId="nom-refus">
+  <Input id="nom" aria-invalid={manquant || undefined} aria-describedby={manquant ? 'nom-refus' : undefined} … />
+</FieldRow>
+```
+
+La ligne fait 36 px (un contrôle de 28 et 4 de part et d'autre), **sans filet** : un
+formulaire n'est pas une pile de valeurs lues. Le libellé se centre sur la hauteur
+d'un contrôle, pas sur la ligne : sous une zone de texte, il reste en face de la
+première ligne. Un titre de groupe (`overline` ou `GroupTitle`) sépare les blocs.
+
+### Le garde : `scripts/check-champs.mjs`
+
+```
+node node_modules/@arquos/design-system/scripts/check-champs.mjs --attente scripts/champs-a-reprendre.json app components
+```
+
+Il refuse un `<Label>` (ou un `<label>` en colonne ou relié par `htmlFor`) posé
+au-dessus d'un champ, hors de l'intitulé d'une case, d'un interrupteur, d'un bouton
+radio ou d'une zone de dépôt. Une exception se déclare sur sa ligne ou celle d'avant :
+`champ: libellé au-dessus — <raison>`. La liste d'attente de l'application dit ce que
+chaque lot doit encore reprendre ; une entrée qui n'a plus rien à reprendre fait échouer
+le garde, pour que la liste ne mente pas. `--inventaire` rend le tableau de tout ce qui
+affiche ou saisit un champ.
 
 ## Exemple
 
@@ -112,7 +200,8 @@ est une corruption de données réelle.
 
 - **Une seule échelle, `FIELD_PAIR`** (Louis, 14/11/2026 : « je préfère le format de la partie droite, en taille ») : libellé et valeur en 13 px (`description`), graisse 400, libellé gris, ligne de 32 px à une ligne seule, celle de la colonne d'informations (`DetailRow`). La valeur était en 14 px graisse 500. Le pointillé ne grandit pas la ligne. Marqueur `data-slot="field-row"` (`DetailRow` : `detail-row`).
 - Valeur éditable : **soulignement pointillé** en `colors.textSubtle` — le signal « ceci se corrige d'un clic ».
-- Au-delà de 640 px, le libellé à gauche (190 px) et la valeur à droite ; **en dessous, le libellé au-dessus de la valeur**, chacun sur toute la largeur.
+- Valeur qui est un autre objet (`href`, `onOpen`) : **en `primary`**, soulignée au survol — « ceci s'ouvre ».
+- Au-delà de 640 px, le libellé à gauche (190 px) et la valeur à droite ; **en dessous, le libellé au-dessus de la valeur**, chacun sur toute la largeur. La même grille (`GRILLE`) sert aux deux états : lecture et saisie ne peuvent pas diverger.
 
 ## `FieldRow` suppose une pile, et l'écran doit le savoir
 
@@ -138,8 +227,9 @@ enfant du DOM n'est pas le dernier de chaque colonne.
 
 ## États
 
-- **Vide** : « Non renseigné », jamais un tiret — qui laisserait croire à une
-  donnée sans objet. Reste cliquable.
+- **Vide** : « Ajouter » quand la ligne se corrige, « Non renseigné » sinon
+  (09/12/2026) ; jamais un tiret — qui laisserait croire à une donnée sans
+  objet.
 - **Valeur hors catalogue** : gardée en tête du menu, suffixée « · valeur
   actuelle ». La retirer la remplacerait en silence.
 - **« Autre »** : bascule le menu en saisie libre. À n'offrir que là où le
@@ -184,6 +274,13 @@ Deux divergences, et la première est structurelle :
 - **l'édition s'ouvre au TOUCHER, sans survol pour l'annoncer.** Le
   soulignement pointillé porte donc seul le signal « ceci se corrige », ce qui
   lui donne plus de poids qu'en web.
+
+**La règle du 09/12/2026 y tient déjà**, vérifiée le jour même : libellé à
+gauche (sa colonne de 40 %), pointillés pour ce qui se corrige, `primary` pour ce
+qui s'ouvre (`onPress`), texte simple sinon ; le vide corrigible dit « Ajouter »
+par la même `emptyText`. **Un écart reste, noté au ticket** : le natif n'a pas
+d'état `mode="input"`. Les formulaires de création de myArquos (relevé, écart)
+dessinent leurs champs eux-mêmes ; ils prendront cet état quand ils seront repris.
 
 **Une prop de plus, `onPress`** : la valeur MÈNE quelque part — une adresse
 ouvre Plans, un téléphone compose. Sur le web ce serait un lien ; React Native
