@@ -6,6 +6,10 @@ La liste d'un `Select` (mode `popper`) prend au plus la hauteur qui reste du cô
 s'ouvre, et défile au-delà. Sur un écran bas, elle sortait par le haut et ses premières
 entrées ne se cliquaient pas (« Panne » du type de demande, chez ASCAUM). Rien à reprendre.
 
+`PopoverContent` suit la même règle : un menu (Actions, Exporter), un combobox ou une fenêtre
+flottante prend au plus la hauteur disponible et défile au-delà. Le menu Actions d'une fiche
+Équipement finissait à 467 px sur un écran de 420.
+
 ## En-tête : chaque bouton porte une icône qui dit son geste (09/12/2026, ticket 1246t8z8pyt)
 
 Louis défait la règle du 12/11/2026 : `HEADER_ACTIONS` ne retire plus aucune icône (la classe

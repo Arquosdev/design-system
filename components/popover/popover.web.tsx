@@ -43,6 +43,10 @@ export const PopoverContent = React.forwardRef<
          Le menu restait dans la page, fermé mais présent, et les couches
          empilées finissaient par avaler le clic qui rouvrait le champ. */
         'data-[state=open]:animate-voile-entree',
+        /* JAMAIS AU-DELÀ DU BORD DE L'ÉCRAN (Louis, 09/12/2026, après « Panne » hors d'atteinte
+           chez Céline) : un menu, un combobox ou une fenêtre flottante prend au plus la hauteur
+           qui reste du côté où il s'ouvre, et défile au-delà. Même règle que `Select`. */
+        'max-h-(--radix-popover-content-available-height) overflow-y-auto',
         className,
       )}
       {...props}
