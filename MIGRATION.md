@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## `RecordTable` : une seule taille de texte dans les lignes (09/12/2026)
+
+Les lignes écrivent en `text-description` (13 px) ; une cellule qui demandait `text-small`
+(14 px) sortait d'un pixel au-dessus de ses voisines (date, numéro d'équipement des Visites).
+Dans le `tbody`, `text-small` prend désormais la taille du tableau ; graisse et couleur restent
+celles de la cellule. Rien à reprendre chez l'appelant.
+
 ## `TwoLineCell` : une cellule à deux lignes, nom et adresse (09/12/2026, ticket 1246t8z8nad)
 
 Ajout, rien ne casse. **`TwoLineCell`** (`primary`, `secondary`) rend une cellule de

@@ -722,7 +722,15 @@ export function RecordTable<T>({
           </tr>
         </thead>
 
-        <tbody className="max-sm:block">
+        {/*
+          UNE SEULE TAILLE DE TEXTE DANS LES LIGNES (Louis, 09/12/2026 : « il y a des trucs
+          qui sont très gros […] ça tranche avec le reste »). Le tableau écrit en
+          `text-description` (13 px) depuis le 12/11/2026, et une cellule qui demande
+          `text-small` (14 px), comme la date ou le numéro d'équipement des Visites,
+          sortait d'un pixel au-dessus de ses voisines. Ici, la taille du tableau l'emporte ;
+          la graisse et la couleur de la cellule restent les siennes.
+        */}
+        <tbody className="max-sm:block [&_.text-small]:text-description">
           {sorted.map((row, rang) => {
             const id = rowKey(row);
             const check = selection?.values.has(id) ?? false;
