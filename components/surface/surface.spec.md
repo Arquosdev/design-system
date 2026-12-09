@@ -20,6 +20,15 @@ son geste tout à droite du titre, puis son contenu, comme les groupes de la col
 logiciel. » **Une carte ne sert qu'à séparer des tuiles HORS d'une fiche** : le tableau de
 bord, le portail client, l'extranet, la connexion, les pages d'accès.
 
+**Quatre formats de rubrique, et rien d'autre** (Louis, 09/12/2026 : « il faut se forcer à
+limiter le nombre de formats »). `RecordSection` est la TÊTE commune ; une rubrique se pose par
+l'une des pièces de format, qui la remplit et déclare `data-format` : `IndicatorsSection`
+(une rangée de chiffres clés, titrée « Indicateurs », au plus une par onglet, en tête),
+`FieldsSection` (libellé / valeur, le seul format en plusieurs colonnes), `ListSection` (une
+ligne par élément, une seule colonne), `SectionTable` (données en colonnes) ; `GallerySection`
+pour les seules photos. Aucune rubrique sans titre. Même espace entre deux rubriques partout
+(`2xl`, 32 px). Texte, filets et lignes partent du bord du titre.
+
 ## Quand l'utiliser
 
 - `RecordSection` : toute rubrique d'une fiche, qu'elle porte des champs ou un tableau. Titre

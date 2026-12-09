@@ -1,5 +1,15 @@
 # Monter une app vers la version courante
 
+
+## Quatre formats de rubrique de fiche (09/12/2026, ticket 1246t8z8h9z)
+
+Ajouts, rien ne casse. `IndicatorsSection` et `Indicator`, `FieldsSection`, `ListSection`,
+`ListRows` et `ListRow`, `GallerySection` ; `RecordSection` prend `format` et pose
+`data-format` ; `SectionTable` pose `data-slot="record-section"` et `data-format="table"` sur
+sa rubrique (et `aria-label` quand le titre est un texte). Le type `SectionProps` est exporté.
+Une application qui veut tenir la règle « quatre formats et rien d'autre » vérifie que toute
+rubrique de fiche porte `data-format`.
+
 ## Non publié · `RecordSection` et `FieldColumns` : une fiche sans carte
 
 Louis, 09/12/2026 (ticket 1246t8z8h9z) : « On enlève la notion de carte ». **Nouveau** :

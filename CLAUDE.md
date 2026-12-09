@@ -128,14 +128,14 @@ façon) et **minimalisme** (rien qui ne serve à lire ou à agir).
 **Validé par Louis le 12/11/2026 sur la fiche Équipement** (essai « fiche en cartes »,
 d'après Supabase) ; ces règles remplacent les blocs « à plat » de novembre.
 
-**Page blanche, à plat ou en cartes.** Le fond de la zone est blanc ; le gris est réservé
+**Remplacé sur les fiches le 09/12/2026 (voir « Des fiches sans cartes » plus bas).** **Page blanche, à plat ou en cartes.** Le fond de la zone est blanc ; le gris est réservé
 à la barre latérale (`navBg`). Une rubrique qui n'est QU'UN tableau ou une liste en fait le
 sujet de la page : à plat, d'un bord à l'autre, sans carte ni largeur maximale. Une rubrique
 qui EMPILE des blocs (groupes de champs, un résumé suivi d'un tableau) les sépare par des
 cartes (`Surface`, `FieldSurface`) : une carte sépare des blocs, elle n'encadre jamais un
 élément seul. Son contour est son ombre (`shadow-surface`), sans bordure.
 
-**Les cartes, 02/12/2026** (Louis, après Attio, Shopify, Mangomint et Polar). Fond blanc, cartes
+**Les cartes, 02/12/2026** — **remplacé sur les fiches le 09/12/2026** : les cartes ne restent que HORS d'une fiche (Louis, après Attio, Shopify, Mangomint et Polar). Fond blanc, cartes
 blanches : TOUTE carte (`Card`, `AccordionItem`, `StatTile`, `DataTable`, `Surface`) se détache
 par `shadow-surface` seule, sans bordure et sans fond gris ; traits et séparateurs gardent
 `border-border-soft`, ce qui se clique `border-border`. Un groupe de CHAMPS garde son titre
@@ -146,9 +146,9 @@ gauche du titre : `px-base py-md`, l'interligne ajoutant ce qui manque en haut e
 | Règle | Comment |
 | --- | --- |
 | **Une liste d'objets est toujours un tableau** | Plusieurs lignes qui partagent les mêmes colonnes : `RecordTable`, `SectionTable`, ou `DataTable` pour des mesures. Jamais une liste de cartes. Une carte ne sert qu'à un bloc de champs d'un même objet, ou à un petit résumé de liens vers d'autres objets (l'identité d'une fiche) |
-| **Largeurs** | Une rubrique de champs s'étend jusqu'à 1 440 px ; ses cartes prennent toutes la largeur de la rubrique (jamais deux cartes côte à côte, sauf les petites cartes de liens et les cotes par zone) ; ce sont les CHAMPS qui passent sur deux colonnes au-delà de 900 px de carte, jamais trois. Une rubrique à plat prend toute la largeur. Marge de page 24 px (sur la verticale du nom de la fiche et des onglets) |
+| **Largeurs** | **Remplacé le 09/12/2026 : les champs se répartissent en colonnes d'au moins 340 px, 2 à 4 selon l'écran (voir plus bas).** Une rubrique de champs s'étend jusqu'à 1 440 px ; ses cartes prennent toutes la largeur de la rubrique (jamais deux cartes côte à côte, sauf les petites cartes de liens et les cotes par zone) ; ce sont les CHAMPS qui passent sur deux colonnes au-delà de 900 px de carte, jamais trois. Une rubrique à plat prend toute la largeur. Marge de page 24 px (sur la verticale du nom de la fiche et des onglets) |
 | **Un seul titre d'écran, `PAGE_TITLE`** | Le `h1` de tout écran, titre de liste, nom de fiche, Tableau de bord, Paramètres et ses rubriques, pages de configuration, connexion, portail : `PAGE_TITLE` (`headline`, 20 px, graisse 700, `brand`). `PageHeader` et l'en-tête d'une fiche le lisent ; un écran qui pose son `h1` lui-même le prend aussi, sans lui ajouter de classe de texte. Le nom d'une fiche n'est pas en `IDENTIFIER` (Louis, 14/11/2026 : « la même police que les noms des pages »). La police vient du corps de page : DM Sans, ou celle de la marque dans le portail |
-| **Trois niveaux de titre** | Nom de la fiche 20 px (`PAGE_TITLE`) ; titre de rubrique (18 px, `title`) masqué à l'écran quand il répète l'onglet, gardé pour le lecteur d'écran ; titre de groupe 13 px, graisse 600, gris (`GroupTitle`), 8 px au-dessus de sa carte, 24 px entre deux groupes |
+| **Trois niveaux de titre** | Nom de la fiche 20 px (`PAGE_TITLE`) ; titre de rubrique (18 px, `title`) masqué à l'écran quand il répète l'onglet, gardé pour le lecteur d'écran ; titre de groupe 13 px, graisse 600, gris (`GroupTitle`) — **remplacé le 09/12/2026 : titre de rubrique à l'encre principale, 14 px, graisse 600, filet dessous**, 8 px au-dessus de sa carte, 24 px entre deux groupes |
 | **Le nom d'une fiche sur une ligne** | Trente-deux caractères de large au plus (`max-w-[32ch]`), « … » au-delà, le nom complet au survol (Louis, 12/11/2026) |
 | **Les boutons d'en-tête, partout pareil** | De gauche à droite : au plus deux boutons secondaires (`outline`), puis le menu « Actions » (`outline`) qui range tout le reste, puis, TOUT À DROITE, un seul bouton bleu vif : l'étape suivante du travail (« Nouveau paiement », « Envoyer au client », « Enregistrer le contrôle suivant »). Sans étape suivante, c'est « Actions » qui est bleu et tout à droite. Jamais deux bleus, jamais plus de deux secondaires (Louis, 12/11/2026, d'après PayPal et Stripe) |
 | **Deux icônes seulement dans les boutons d'en-tête** | Le « + » d'une création (« Nouvel équipement », « Nouvelle absence ») et le chevron d'un bouton qui ouvre un menu (« Actions ▾ ») ; tout autre bouton à texte est sans icône (« Paramètres », « Télécharger le rapport »). Un bouton d'icône seule (loupe, croix) garde la sienne. Appliqué d'un coup par `HEADER_ACTIONS` dans `PageHeader` et l'en-tête de fiche (Louis, 12/11/2026) |
@@ -193,7 +193,25 @@ gauche du titre : `px-base py-md`, l'interligne ajoutant ce qui manque en haut e
 | **Le pied d'un panneau** | Les boutons groupés à DROITE, « Annuler » puis le bleu, toujours le dernier ; un geste à part (Supprimer, Retirer, Remettre par défaut, Éprouver la connexion) seul à gauche par `mr-auto` ; rien au milieu ; un bouton seul (« Fermer », « Terminé ») à droite en `outline`, bleu seulement s'il fait avancer le travail ; confirmer une suppression : `destructive` à la place du bleu ; jamais `ghost` ni `secondary`. `SheetFooter` et `AlertDialogFooter` le portent (Louis, 02/12/2026, 1246t8z7g5t ; remplace « Annuler à gauche, l'action à droite ») |
 | **Un onglet vide n'apparaît pas** | Un onglet ou un sous-onglet qui n'a rien à montrer ne paraît pas, et la fiche s'ouvre sur le premier qui a du contenu ; le calcul se fait au serveur avec les données de la fiche, jamais en affichant puis en cachant. Exception : un onglet dont la rubrique propose une création (« Nouvelle note ») reste, avec son état vide (Louis, 12/11/2026) |
 | **L'anneau de focus au clavier seulement** | `focus-ring` (`:focus-visible`), `focus-ring-within` (un champ enveloppé qui a `:focus-visible`) ; jamais `focus:` ni `focus-within:` sur ce qui se clique. Un panneau, une boîte de dialogue, un menu ou la palette refermés À LA SOURIS ne rendent pas le focus à leur gâchette (`_lib/modalite`) : sinon l'anneau restait autour du bouton après un clic (Louis, 12/11/2026) |
-| **Les champs vides se replient** | Derrière un seul « Afficher N champs vides » au pied de la carte (`SurfaceFooter`) |
+| **Les champs vides se replient** | **Remplacé le 09/12/2026** : vides masqués par défaut, un seul bouton « Tout afficher » au bout des sous-onglets (voir plus bas) |
+
+### Des fiches sans cartes, quatre formats de rubrique (09/12/2026)
+
+Décidé par Louis le 09/12/2026 (ticket 1246t8z8h9z). Louis : « on enlève la notion de carte […]
+c'est plus cohérent avec le reste du logiciel », puis « il faut se forcer à limiter le nombre de
+formats […] parfois c'est sur 2 colonnes, parfois sur une seule […] on s'y perd ». Remplace sur
+les fiches les cartes du 12/11 et du 02/12. Copie de la Charte de ClickUp, à tenir à l'identique.
+
+| Règle | Comment |
+| --- | --- |
+| **Aucune carte sur une fiche** | Ni ombre, ni fond, ni cadre autour d'une rubrique. Les rubriques s'empilent sur toute la largeur de la zone, le même espace entre deux rubriques partout |
+| **Une seule tête de rubrique** | Toujours un titre, jamais de rubrique sans titre. Titre à l'encre principale (#232B2F), 14 px, graisse 600 : foncé, pour que la page ait une structure. Un filet doux dessous. Le geste (« Modifier », « Voir le plan ») ou le badge de la rubrique à droite du titre, tout à droite, au-dessus du filet. Même tête dans la colonne d'informations (`RecordSection`, `DetailGroup`) |
+| **Une seule verticale** | Titre, filet, lignes et alertes commencent sur la verticale des sous-onglets. Les filets entre les lignes ont exactement la largeur du filet de titre ; seul le fond de survol peut déborder |
+| **Quatre formats (plus la Galerie des photos), et rien d'autre** | 1) Indicateurs (`IndicatorsSection`) : une rangée de chiffres clés (libellé, grand chiffre, sous-ligne), titrée « Indicateurs », au plus une par onglet, en tête ; la période va dans le libellé du chiffre (« Facturé sur 12 mois »). 2) Champs (`FieldsSection`) : libellé / valeur, le seul format en plusieurs colonnes. 3) Liste (`ListSection`, `ListRow`) : une ligne par élément, toujours sur une seule colonne, icône facultative à gauche, badge, lien ou chevron à droite (« À traiter », « Contrôles réglementaires », « Dans la maintenance »). 4) Tableau (`SectionTable`) : des données en colonnes. Une seule exception, réservée aux photos : 5) Galerie (`GallerySection`), des vignettes sous la même tête de rubrique (« Toutes les photos » à droite), choisie par Louis le 09/12/2026 parce qu'une photo se regarde. Ni tuiles, ni grille de liens |
+| **Les colonnes suivent l'écran** | Les champs d'une rubrique se répartissent en colonnes d'au moins 340 px environ (`FieldColumns`) : 2 sur un portable de 1 440 px avec la colonne d'informations, 3 à 1 920 px, 4 à 2 560 px, 1 sur un téléphone. Un champ n'est jamais coupé entre deux colonnes |
+| **Les vides masqués, un seul bouton** | Par défaut une rubrique ne montre que ses champs renseignés. Au bout de la rangée des sous-onglets, « Tout afficher » (dessin du bouton « Informations » : fantôme, icône d'œil, gris, bleu au survol) montre les vides de toutes les rubriques, chacun avec « Ajouter » ; il devient « Masquer les vides ». Plus de « N à renseigner », plus de pied « Afficher N champs vides » |
+| **Une rubrique sans aucun champ renseigné disparaît** | Vides masqués, elle disparaît, titre compris ; « Tout afficher » la fait revenir. Un onglet qui ne montre plus rien le dit en une phrase |
+| **Aucun décompte, aucune légende** | Pas de nombre à côté d'un titre de rubrique, tableau compris (« Contrats 4 », « Équipements 12 » : non). Pas de phrase qui explique l'interface (« Pointillés : un clic corrige la valeur ») : l'aspect d'une valeur se comprend sans légende |
 
 ### Un tableau de bord
 

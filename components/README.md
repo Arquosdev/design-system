@@ -32,12 +32,16 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [DateField](date-field/date-field.spec.md) | Saisir une date au clavier, ou la choisir dans un calendrier, et la rendre en ISO. | 🖥️ | beta |
 | [Drawer](drawer/drawer.spec.md) | Ouvrir un panneau latéral pour régler ce qu'on regarde, sans quitter l'écran. | 🖥️ | beta |
 | [EmptyState](empty-state/empty-state.spec.md) | Dire pourquoi une zone est vide, et ce qu'on peut y faire. | 🖥️ 📱 | stable |
+| [FieldsSection](fields-section/fields-section.spec.md) | Ranger les champs d'une rubrique de fiche (libellé / valeur) en colonnes selon la largeur, sous sa tête. | 🖥️ | beta |
 | [FileField](file-field/file-field.spec.md) | Joindre un ou plusieurs fichiers, en disant ce qui est permis et en refusant sur le champ ce qui ne l'est pas. | 🖥️ | beta |
 | [FilterChips](filter-chips/filter-chips.spec.md) | Restreindre une liste à une de ses parties, par une barre de puces. | 🖥️ | beta |
+| [GallerySection](gallery-section/gallery-section.spec.md) | Montrer des vignettes de photos dans une rubrique de fiche, sous la même tête que les autres rubriques. | 🖥️ | beta |
 | [Icon](icon/icon.spec.md) | Poser une icône du vocabulaire Arquos, désignée par son rôle et non par son dessin. | 🖥️ 📱 | stable |
 | [IconButton](icon-button/icon-button.spec.md) | Déclencher une action représentée par une icône seule, sans perdre son nom accessible. | 🖥️ 📱 | stable |
+| [IndicatorsSection](indicators-section/indicators-section.spec.md) | Montrer en tête d'un onglet de fiche une rangée de chiffres clés, titrée « Indicateurs ». | 🖥️ | beta |
 | [Input](input/input.spec.md) | Recueillir une valeur courte tapée au clavier, dans un formulaire. | 🖥️ 📱 | stable |
 | [Label](label/label.spec.md) | Nommer un champ, et agrandir sa cible de clic à tout l'intitulé. | 🖥️ 📱 | stable |
+| [ListSection](list-section/list-section.spec.md) | Montrer dans une rubrique de fiche une ligne par élément, sur une seule colonne, chacune avec son badge, son lien ou son chevron. | 🖥️ | beta |
 | [Markdown](markdown/markdown.spec.md) | Mettre en forme un texte écrit en markdown, comme la réponse d'un assistant IA, pareil sur le web et le téléphone. | 🖥️ 📱 | beta |
 | [MenuItem](menu/menu.spec.md) | Poser les entrées d'un menu déroulant à la densité d'un menu, alignées, la destructive isolée en bas. | 🖥️ | beta |
 | [Meter](meter/meter.spec.md) | Montrer une proportion dans une série, quand plusieurs valeurs se comparent ligne à ligne. | 🖥️ | beta |

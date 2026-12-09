@@ -116,7 +116,7 @@ export function SectionTable<T>({
        même que celui d'une rubrique de champs (`RecordSection`) : titre au niveau de la colonne,
        geste tout à droite, un filet doux dessous. Ce filet est le haut du tableau, d'un bord à
        l'autre ; sans tableau (l'état vide, une barre d'outils), il passe sous le titre. */
-    <section className={cn('@container flex w-full flex-col pt-xl pb-lg', className)}>
+    <section data-slot="record-section" data-format="table" aria-label={typeof title === 'string' ? title : undefined} className={cn('@container flex w-full flex-col pt-xl pb-lg', className)}>
       <div className={cn(
         'flex flex-wrap items-end justify-between gap-x-md gap-y-xs px-base pb-sm sm:px-xl',
         (toolbar || (rows.length === 0 && empty)) && 'border-b border-border-soft',

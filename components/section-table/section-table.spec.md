@@ -12,6 +12,9 @@ replaces:
 
 # SectionTable
 
+**Le format Tableau** des quatre formats d'une fiche (Louis, 09/12/2026, voir
+`ListSection`) : des données en colonnes. Sa rubrique déclare `data-format="table"`.
+
 ## Quand l'utiliser
 
 - **Toute rubrique de fiche qui montre des lignes** : les Contrats d'un client,

@@ -129,17 +129,30 @@ GroupLink.displayName = 'GroupLink';
 /** Le filet doux sous le titre d'une rubrique, à la cote de celui de la colonne. */
 export const SECTION_RULE = 'border-b border-border-soft pb-sm';
 
+/*
+  QUATRE FORMATS DE RUBRIQUE, ET RIEN D'AUTRE (Louis, 09/12/2026 : « il faut se forcer à limiter
+  le nombre de formats […] parfois c'est sur 2 colonnes, parfois sur une seule […] on s'y perd »).
+  Indicateurs (`IndicatorsSection`), Champs (`FieldsSection`), Liste (`ListSection`), Tableau
+  (`SectionTable`) ; la Galerie des photos (`GallerySection`) est la seule exception. Chacun
+  porte la MÊME tête, celle-ci, et dit son format (`data-format`) : un test de l'application
+  refuse une rubrique de fiche qui n'en déclare aucun.
+*/
+export type RecordSectionFormat = 'indicators' | 'fields' | 'list' | 'table' | 'gallery';
+
 /** Une rubrique de fiche : son titre, un filet dessous, son geste à droite, puis son contenu. */
-export function RecordSection({ title, actions, children, className, as = 'h2', ...props }: {
+export function RecordSection({ title, actions, children, className, as = 'h2', format, ...props }: {
   title: React.ReactNode;
   actions?: React.ReactNode;
   children: React.ReactNode;
   /** Le niveau du titre dans la page ; le dessin ne change pas. */
   as?: 'h2' | 'h3' | 'h4';
+  /** Le format de la rubrique ; les pièces de format le posent elles-mêmes. */
+  format?: RecordSectionFormat;
 } & Omit<React.ComponentPropsWithoutRef<'section'>, 'title'>) {
   return (
     <section
       data-slot="record-section"
+      data-format={format}
       aria-label={typeof title === 'string' ? title : undefined}
       className={cn('flex min-w-0 flex-col gap-xs', className)}
       {...props}
@@ -228,3 +241,13 @@ export function DetailRow({ icon, label, children }: { icon?: React.ReactNode; l
  */
 export const DETAIL_FIELD_ROWS =
   'flex min-w-0 flex-col [&>*]:grid [&>*]:min-h-8 [&>*]:grid-cols-[120px_minmax(0,1fr)] [&>*]:items-baseline [&>*]:gap-sm [&>*]:border-0 [&>*]:px-0 [&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)] [&>*]:text-description';
+
+/** Les props communes des pièces de format (`IndicatorsSection`, `FieldsSection`, `ListSection`, `GallerySection`). */
+export type SectionProps = {
+  /** Le geste (« Voir le plan ») ou le badge de la rubrique, à droite du titre. */
+  actions?: React.ReactNode;
+  /** Le niveau du titre dans la page ; le dessin ne change pas. */
+  as?: 'h2' | 'h3' | 'h4';
+  className?: string;
+  children: React.ReactNode;
+} & Omit<React.ComponentPropsWithoutRef<'section'>, 'title' | 'children'>;
