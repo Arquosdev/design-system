@@ -23,6 +23,7 @@ sur une fiche (« Pointillés : un clic corrige la valeur ») : l'aspect d'une v
 
 **Nouveau** : `RecordRail subEnd`, un geste au bout de la seconde rangée d'onglets (le bouton
 « Tout afficher » des champs vides) ; sans seconde rangée, au bout de la principale, avant `fin`.
+Deux rôles d'icône : `showEmpty` (œil) et `hideEmpty` (œil barré), web et mobile.
 
 ## Non publié · `SheetFooter` range ses boutons à droite
 

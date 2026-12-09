@@ -306,6 +306,8 @@ const GLYPHS: Record<IconRole, PhosphorIcon> = {
   cabin: Elevator,
   mechanism: Gear,
   controls: Sliders,
+  showEmpty: Eye,
+  hideEmpty: EyeSlash,
 
   fieldText: TextAa,
   fieldNumber: Hash,
