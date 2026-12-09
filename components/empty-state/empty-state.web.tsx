@@ -56,7 +56,7 @@ export function EmptyState({
     cartes, c'est la carte qui l'entoure. `density` ne règle plus que la marge.
   */
   return (
-    <div className={cn('flex flex-col items-center justify-center px-base text-center', density === 'page' ? 'py-5xl' : 'py-4xl', className)}>
+    <div data-slot="empty-state" className={cn('flex flex-col items-center justify-center px-base text-center', density === 'page' ? 'py-5xl' : 'py-4xl', className)}>
       <span aria-hidden className="mb-md grid size-9 place-items-center rounded-md bg-bg text-text-muted shadow-control">
         <Icon role={icon} size="sm" />
       </span>
