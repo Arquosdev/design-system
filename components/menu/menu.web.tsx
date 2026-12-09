@@ -12,14 +12,24 @@ import { cn } from '../_lib/cn';
   chaque entrée fait 28 px en 13 px, son icône 14 px en gris, et une entrée sans icône
   garde la gouttière pour rester alignée. Une entrée destructive est rouge, isolée en bas
   après un séparateur.
+
+  LE MENU « ACTIONS » D'UNE FICHE EST EN TEXTE SEUL (Louis, 09/12/2026, ticket 1246t8z8mg4 : les
+  icônes « ça fait un peu jouet alors qu'on est sur un outil pro ») : ses entrées passent
+  `gutter={false}`, sans icône ni place gardée pour elle.
 */
 
-/** Les classes du contenant d'un menu : à poser sur `PopoverContent`. */
-export const MENU_CONTENT = 'w-56 p-xs';
+/**
+ * Les classes du contenant d'un menu : à poser sur `PopoverContent`. 224 px au moins, et il grandit
+ * avec sa plus longue entrée jusqu'à 320 px (09/12/2026, ticket 1246t8z8mg4 : « Actions » range
+ * désormais les gestes d'un onglet, et « Déclarer une facture faite ailleurs » s'y coupait).
+ */
+export const MENU_CONTENT = 'w-max min-w-56 max-w-80 p-xs';
 
 export interface MenuItemProps extends Omit<React.ComponentPropsWithoutRef<'button'>, 'children'> {
-  /** L'icône de l'entrée ; absente, sa place est gardée. */
+  /** L'icône de l'entrée ; absente, sa place est gardée (sauf `gutter={false}`). */
   icon?: IconRole;
+  /** `false` : ni icône ni place gardée pour elle, pour un menu en texte seul (« Actions » d'une fiche). */
+  gutter?: boolean;
   /** Un geste qui détruit : rouge, et posé en bas après un `MenuSeparator`. */
   destructive?: boolean;
   /** Un lien plutôt qu'un bouton. */
@@ -39,19 +49,20 @@ function Gouttiere({ icon, destructive }: { icon?: IconRole; destructive?: boole
 
 /** Une entrée de menu : 28 px, 13 px, icône de 14 px en gris. */
 export const MenuItem = React.forwardRef<HTMLButtonElement, MenuItemProps>(
-  ({ icon, destructive, href, className, children, type, ...props }, ref) => {
+  ({ icon, gutter = true, destructive, href, className, children, type, ...props }, ref) => {
     const classes = cn(ENTREE, destructive && 'text-danger', className);
+    const gouttiere = gutter ? <Gouttiere icon={icon} destructive={destructive} /> : null;
     if (href) {
       return (
         <a href={href} className={classes} onClick={props.onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>}>
-          <Gouttiere icon={icon} destructive={destructive} />
+          {gouttiere}
           <span className="min-w-0 truncate">{children}</span>
         </a>
       );
     }
     return (
       <button ref={ref} type={type ?? 'button'} className={classes} {...props}>
-        <Gouttiere icon={icon} destructive={destructive} />
+        {gouttiere}
         <span className="min-w-0 truncate">{children}</span>
       </button>
     );

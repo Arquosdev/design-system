@@ -79,6 +79,48 @@ centrage du 12/10). L'en-tête reçoit la même `width` (`page` ou `reading`) : 
 actions s'arrêtent au bord droit de la colonne, et son filet traverse toujours
 l'écran. Une page à rail garde `width="full"`, le défaut.
 
+## La rangée d'actions : un secondaire, puis « Actions »
+
+Louis, le 09/12/2026 (ticket 1246t8z8mg4), sur un contrat qui montrait trois boutons
+secondaires et aucun menu : « les boutons d'action sur toutes les pages en haut à droite,
+ça part un peu toujours dans tous les sens ». Puis, le même jour, en voyant les captures :
+« ça me gêne que le bouton d'action ne soit pas le bouton principal […] générer le contrat
+doit être dans le bouton d'action ».
+
+**Sur une fiche** (`HeaderActions record`), de gauche à droite :
+
+1. **au plus UN bouton secondaire** (en contour) : celui de l'onglet ouvert, le geste le
+   plus fréquent de cet onglet (« Programmer un changement » sur la facturation d'un contrat) ;
+2. **le menu « Actions ▾ », LE bouton bleu**, tout à droite. Il range tout le reste, dans cet
+   ordre : l'étape suivante du travail en PREMIER (« Générer le contrat », « Envoyer au
+   client »), puis les autres gestes de l'onglet et de l'objet, puis, après un filet, les
+   suppressions en rouge.
+
+Une seule action en tout : elle est le bouton bleu, sans menu. Aucun autre bleu à côté
+d'« Actions ».
+
+**Sur une liste** (`PageHeader`), rien ne change : le bouton de création est le bleu, tout à
+droite, et un menu « Actions » s'y pose en contour à sa gauche.
+
+Partout : **un geste qui détruit (supprimer, archiver, résilier) n'est jamais un bouton**,
+même seul, et un bouton d'icône seule (la loupe) est un outil qui ne compte pas.
+
+**Le menu « Actions » n'a aucune icône** (Louis, 09/12/2026 : les icônes sur chaque action « ne
+servent pas à grand-chose […] ça fait un peu jouet alors qu'on est sur un outil pro », sur le
+modèle du menu de l'app Claude). Du texte seul ; la suppression en rouge, en dernier, sous un
+trait. `menuIconsDefect` dit une entrée qui porte une icône.
+
+`HeaderActions` est le conteneur de cette rangée, dans `PageHeader` comme dans l'en-tête
+d'une fiche de l'application. Il porte la règle des icônes (`HEADER_ACTIONS`) et, hors
+production, **mesure la rangée au rendu** quand elle cesse de bouger
+(`headerActionsDefects`, `header-actions.logic.ts`) : une rangée fautive porte
+`data-header-defects` et le dit en console, ce que les tests d'écran refusent. Les boutons
+portent leur variante dans le DOM (`data-variant`) pour que la mesure ne relise pas de classes.
+
+Ce qu'il ne fait pas : choisir à la place de l'écran QUEL geste est le bouton et lesquels
+vont au menu. L'application range les gestes d'un onglet dans le menu de l'en-tête
+(`useGestesDansActions`, côté web) ; le design system dit seulement si le résultat tient.
+
 ## Le total n'est plus à côté du titre
 
 Depuis l'essai « fiche en cartes » (Louis, 12/11/2026), le titre d'une liste est
