@@ -15,6 +15,12 @@ pour une colonne étroite). **Change de rôle** : `Surface`, `FieldSurface`, `SU
 afficher » / « Masquer les vides » porté par la fiche. **Une cote à vérifier** : la colonne
 du libellé passe de 200 px (`FIELD_ROWS`) à 190 px, celle de `FieldRow`.
 
+**`SectionTable` change de titre** : plus en `title` (18 px) mais au niveau des titres de la
+colonne (`GROUP_TITLE`), geste à droite, et le haut du tableau sert de filet sous le titre.
+**Aucun décompte** à côté d'un titre de rubrique, tableaux compris (« Contrats 4 » devient
+« Contrats ») : `count` reste accepté et ignoré. Aucune phrase d'explication de l'interface
+sur une fiche (« Pointillés : un clic corrige la valeur ») : l'aspect d'une valeur se lit seul.
+
 ## Non publié · `SheetFooter` range ses boutons à droite
 
 Louis, 02/12/2026 (1246t8z7g5t). **Change** : le pied d'un panneau passe de `justify-between` à
