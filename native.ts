@@ -66,6 +66,8 @@ export { FieldRow, type FieldRowProps } from './components/field-row/field-row.n
    source, deux portes. */
 export {
   EMPTY,
+  ADD,
+  emptyText,
   type FieldKind,
   type FieldOption,
   type FieldSave,
