@@ -25,6 +25,9 @@ sur une fiche (« Pointillés : un clic corrige la valeur ») : l'aspect d'une v
 « Tout afficher » des champs vides) ; sans seconde rangée, au bout de la principale, avant `fin`.
 Deux rôles d'icône : `showEmpty` (œil) et `hideEmpty` (œil barré), web et mobile.
 
+**`GROUP_TITLE` passe à l'encre principale**, 14 px, graisse 600 (`text-small-bold text-text`) :
+tout titre de rubrique, de groupe et de `SectionTable`, colonne de droite comprise.
+
 `FieldRow` (lecture, web) porte `data-empty` quand sa valeur est vide : une fiche qui masque
 ses vides le lit, sans rien changer à l'appelant.
 

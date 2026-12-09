@@ -35,8 +35,12 @@ export const FIELD_ROWS_NARROW = `${LIGNES} sm:[&>*]:grid-cols-[minmax(0,1fr)_au
 /** Un tableau dans une carte : il la remplit, les coins restent arrondis, l'en-tête est blanc. */
 export const SURFACE_TABLE = `${SURFACE} overflow-clip [&_tbody>tr:last-child>*]:border-b-0 [&_th]:bg-bg`;
 
-/** Le titre d'un groupe : le troisième niveau (sous le nom de la fiche et le titre de rubrique). */
-export const GROUP_TITLE = 'text-description font-semibold text-text-muted';
+/**
+ * Le titre d'une rubrique ou d'un groupe : à l'ENCRE PRINCIPALE, 14 px, graisse 600 (Louis,
+ * 09/12/2026 : « le fait que c'était assez foncé, ça crée une structure dans la page »). Jamais
+ * le gris `text-text-muted` : sans carte, c'est le titre qui porte la structure de la fiche.
+ */
+export const GROUP_TITLE = 'text-small-bold text-text';
 
 /** Le geste à droite d'un titre de groupe : un seul dessin, un petit lien bleu souligné au survol. */
 export const GROUP_LINK = 'rounded-control text-description font-medium text-primary hover:underline focus-ring';
