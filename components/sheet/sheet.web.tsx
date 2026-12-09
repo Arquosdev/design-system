@@ -78,6 +78,7 @@ export const SheetContent = React.forwardRef<
     />
     <SheetPrimitive.Content
       ref={relier}
+      data-slot="sheet-content"
       data-side={side}
       data-size={size}
       className={cn(
@@ -85,6 +86,8 @@ export const SheetContent = React.forwardRef<
         size === 'double' ? 'w-panel-double' : size === 'large' ? 'w-panel-wide' : 'w-panel',
         // Collé au bord : AUCUN arrondi (12/11/2026), seulement l'ombre des fenêtres.
         'border-l border-border-soft bg-bg shadow-card outline-none',
+        // Un tiers au libellé, deux tiers au champ, pour chaque `FieldRow` du panneau (voir sa grille).
+        '[--arq-field-cols:minmax(0,1fr)_minmax(0,2fr)]',
         'data-[state=open]:animate-tiroir-entree data-[state=closed]:animate-tiroir-sortie',
         className,
       )}
