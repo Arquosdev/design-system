@@ -192,15 +192,14 @@ function InputRow({ label, htmlFor, required, hint, error, errorId, hintId, chil
   const Libelle = htmlFor ? 'label' : 'span';
   return (
     <div data-slot="field-row" data-mode="input" className={cn(GRILLE, 'py-xs', className)}>
-      <Libelle
-        {...(htmlFor ? { htmlFor } : {})}
-        className={cn('min-w-0 break-words sm:flex sm:min-h-(--arq-control-sm) sm:items-center', FIELD_PAIR.label)}
-      >
+      {/* L'étoile vit À CÔTÉ du libellé, pas dedans : dedans, elle entrait dans le nom du
+          champ (« Nom * »), et un champ ne se retrouvait plus par son libellé exact. */}
+      <div className={cn('min-w-0 break-words sm:flex sm:min-h-(--arq-control-sm) sm:items-center', FIELD_PAIR.label)}>
         <span>
-          {label}
+          <Libelle {...(htmlFor ? { htmlFor } : {})}>{label}</Libelle>
           {required ? <span className="text-danger" aria-hidden> *</span> : null}
         </span>
-      </Libelle>
+      </div>
       <div className="flex min-w-0 flex-col gap-xs">
         {children}
         {error ? (
