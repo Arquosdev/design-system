@@ -12,6 +12,9 @@ replaces:
 
 # SectionTable
 
+**Le format Tableau** des quatre formats d'une fiche (Louis, 09/12/2026, voir
+`ListSection`) : des données en colonnes. Sa rubrique déclare `data-format="table"`.
+
 ## Quand l'utiliser
 
 - **Toute rubrique de fiche qui montre des lignes** : les Contrats d'un client,
@@ -27,7 +30,7 @@ finissait par différer :
 
 | Règle | Ce que le composant fait |
 | --- | --- |
-| Le titre dit combien | `title` puis `count` en gris (défaut : `rows.length`) |
+| Le titre, sans compte | `title` au niveau des titres de la colonne (`GROUP_TITLE`), geste à droite, filet dessous ; aucun décompte (Louis, 09/12/2026) |
 | Le tableau touche les bords | retrait de côté sur le titre et le pied, pas sur le tableau |
 | Un seul filet | au-dessus du tableau ; pas en dessous |
 | Densité des listes | jamais `compact` : la prop n'existe pas ici |
@@ -48,7 +51,7 @@ finissait par différer :
 | Prop | Type | Défaut | Rôle |
 | --- | --- | --- | --- |
 | `title` | `string` | — | Le nom de la rubrique |
-| `count` | `number` | `rows.length` | Le total, pas les lignes rendues |
+| `count` | `number` | — | Ignoré depuis le 09/12/2026 : aucun décompte à côté d'un titre |
 | `description` | `ReactNode` | — | Une phrase sous le titre |
 | `actions` | `ReactNode` | — | À droite du titre (sous lui sur un téléphone) |
 | `rows` | `readonly T[]` | — | Les lignes |
@@ -94,8 +97,8 @@ import { EmptyState, SectionTable } from '@arquos/design-system/web';
 
 ## Accessibilité
 
-- Le titre est un vrai titre (`h2`, ou `h3`), et son compte en fait partie :
-  un lecteur d'écran entend « Contrats 4 ».
+- Le titre est un vrai titre (`h2`, ou `h3`), sans compte : un lecteur d'écran
+  entend « Contrats », et le nombre de lignes du tableau.
 - Le reste est celui de `RecordTable` : en-têtes de colonnes, identité en lien
   quand `onOpen` est donné, carte par ligne sous 640 px.
 

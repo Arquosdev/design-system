@@ -1,5 +1,62 @@
 # Monter une app vers la version courante
 
+
+## `ListRow` sans icône ni filet (09/12/2026, ticket 1246t8z8h9z)
+
+**Retiré** : les props `icon` et `tone` de `ListRow` (Louis : l'icône de gauche « ça ne sert
+pas à grand chose »), et le filet entre deux lignes d'une Liste (« il y a trop de lignes […] ça
+complique la lecture ») : le seul filet d'une rubrique est celui de son titre. Les lignes se
+séparent par leur espace (`py-sm`), le fond de survol reste. **À reprendre chez l'appelant** :
+retirer `icon` et `tone` des `ListRow`, et tout filet posé entre deux lignes ou deux champs
+d'une rubrique ; seul un Tableau garde ses traits de ligne.
+
+## Squelettes de fiche au format des rubriques (09/12/2026, ticket 1246t8z8h9z)
+
+`SectionSkeleton` (un squelette par format : Indicateurs, Champs, Liste, Tableau, Galerie)
+et `RecordSkeleton` (des rubriques empilées, 32 px entre deux). `RecordZone` occupée les
+montre à la place de ses deux grands blocs arrondis. Une app remplace ses blocs
+`h-24 rounded-block` de fiche par `RecordSkeleton sections={[…]}`. Aucune API retirée.
+
+## Quatre formats de rubrique de fiche (09/12/2026, ticket 1246t8z8h9z)
+
+Ajouts, rien ne casse. `IndicatorsSection` et `Indicator`, `FieldsSection`, `ListSection`,
+`ListRows` et `ListRow`, `GallerySection` ; `RecordSection` prend `format` et pose
+`data-format` ; `SectionTable` pose `data-slot="record-section"` et `data-format="table"` sur
+sa rubrique (et `aria-label` quand le titre est un texte). Le type `SectionProps` est exporté.
+Une application qui veut tenir la règle « quatre formats et rien d'autre » vérifie que toute
+rubrique de fiche porte `data-format`.
+
+## Non publié · `RecordSection` et `FieldColumns` : une fiche sans carte
+
+Louis, 09/12/2026 (ticket 1246t8z8h9z) : « On enlève la notion de carte ». **Nouveau** :
+`RecordSection` (titre au niveau de la colonne, filet `border-soft` dessous, geste à droite,
+`SECTION_RULE`) et `FieldColumns` / `FIELD_COLUMNS` (lignes de champs en colonnes CSS d'au
+moins 340 px, écart de 64 px, jamais coupées, sans filet entre elles ; `FIELD_COLUMNS_NARROW`
+pour une colonne étroite). **Change de rôle** : `Surface`, `FieldSurface`, `SURFACE_TABLE`,
+`Group` et `SurfaceFooter` ne servent plus dans une fiche, seulement aux tuiles hors fiche
+(tableau de bord, portail, accès) ; ils seront retirés quand plus rien ne s'en servira.
+**À reprendre chez l'appelant** : une rubrique de fiche prend `RecordSection` ; ses champs
+`FieldColumns` ; un tableau posé dans une carte passe à plat sous le titre ; les pieds
+« Afficher N champs vides » et les liens « N à renseigner » cèdent à un bouton unique « Tout
+afficher » / « Masquer les vides » porté par la fiche. **Une cote à vérifier** : la colonne
+du libellé passe de 200 px (`FIELD_ROWS`) à 190 px, celle de `FieldRow`.
+
+**`SectionTable` change de titre** : plus en `title` (18 px) mais au niveau des titres de la
+colonne (`GROUP_TITLE`), geste à droite, et le haut du tableau sert de filet sous le titre.
+**Aucun décompte** à côté d'un titre de rubrique, tableaux compris (« Contrats 4 » devient
+« Contrats ») : `count` reste accepté et ignoré. Aucune phrase d'explication de l'interface
+sur une fiche (« Pointillés : un clic corrige la valeur ») : l'aspect d'une valeur se lit seul.
+
+**Nouveau** : `RecordRail subEnd`, un geste au bout de la seconde rangée d'onglets (le bouton
+« Tout afficher » des champs vides) ; sans seconde rangée, au bout de la principale, avant `fin`.
+Deux rôles d'icône : `showEmpty` (œil) et `hideEmpty` (œil barré), web et mobile.
+
+**`GROUP_TITLE` passe à l'encre principale**, 14 px, graisse 600 (`text-small-bold text-text`) :
+tout titre de rubrique, de groupe et de `SectionTable`, colonne de droite comprise.
+
+`FieldRow` (lecture, web) porte `data-empty` quand sa valeur est vide : une fiche qui masque
+ses vides le lit, sans rien changer à l'appelant.
+
 ## Non publié · `FieldRow` : l'état « saisie », le bleu d'un autre objet, « Ajouter »
 
 Louis, 09/12/2026 (1246t8z8h34). **Nouveau** : `FieldRow mode="input"` (`FieldRowInputProps`),

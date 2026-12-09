@@ -288,5 +288,11 @@ export {
 export {
   Surface, FieldSurface, SurfaceFooter, Group, GroupTitle, GroupLink, DetailGroup, DetailRow, DETAIL_FIELD_ROWS,
   SURFACE, FIELD_ROWS, FIELD_ROWS_NARROW, SURFACE_TABLE, GROUP_TITLE, GROUP_LINK,
+  RecordSection, FieldColumns, SECTION_RULE, FIELD_COLUMNS, FIELD_COLUMNS_NARROW, type RecordSectionFormat, type SectionProps,
 } from './components/surface/surface.web';
+export { IndicatorsSection, Indicator } from './components/indicators-section/indicators-section.web';
+export { FieldsSection } from './components/fields-section/fields-section.web';
+export { ListSection, ListRows, ListRow, type ListRowProps } from './components/list-section/list-section.web';
+export { GallerySection } from './components/gallery-section/gallery-section.web';
+export { SectionSkeleton, RecordSkeleton, type SectionSkeletonProps, type RecordSkeletonProps } from './components/section-skeleton/section-skeleton.web';
 export { AddRow, CreationButton, LIBELLE_DE_CREATION, useHeaderCreation } from './components/creation/creation.web';

@@ -368,6 +368,8 @@ function ReadRow({
   return (
     <div
       data-slot="field-row"
+      /* Une ligne sans valeur se dit (`data-empty`) : une fiche qui masque ses vides la cache. */
+      data-empty={isEmpty ? '' : undefined}
       ref={landmark ? amener : undefined}
       className={cn(
         /*

@@ -402,6 +402,11 @@ export const icons = {
   /** Les commandes d'un composant (« Platine de commande »). Le dessin de
    *  `filter`, pour un autre sens : ce qui commande l'équipement, pas la liste. */
   controls: 'Sliders',
+  /** Montrer les champs vides d'une fiche (« Tout afficher », 09/12/2026). L'œil de
+   *  `view`, pour un autre sens : on fait paraître ce qui manque, on n'agrandit rien. */
+  showEmpty: 'Eye',
+  /** Les remasquer (« Masquer les vides »). L'œil barré de `hidePassword`, pour un autre sens. */
+  hideEmpty: 'EyeSlash',
 
   // -- La nature d'une colonne ---------------------------------------------
   //

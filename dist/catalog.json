@@ -607,6 +607,33 @@
       }
     },
     {
+      "name": "FieldsSection",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Ranger les champs d'une rubrique de fiche (libellé / valeur) en colonnes selon la largeur, sous sa tête.",
+      "keywords": [
+        "champs",
+        "rubrique",
+        "colonnes",
+        "libellé",
+        "valeur",
+        "fieldrow",
+        "fiche"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/fields-section",
+      "specFile": "components/fields-section/fields-section.spec.md",
+      "fichiers": {
+        "web": "components/fields-section/fields-section.web.tsx"
+      }
+    },
+    {
       "name": "FileField",
       "status": "beta",
       "layer": "generique",
@@ -667,6 +694,31 @@
       "specFile": "components/filter-chips/filter-chips.spec.md",
       "fichiers": {
         "web": "components/filter-chips/filter-chips.web.tsx"
+      }
+    },
+    {
+      "name": "GallerySection",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Montrer des vignettes de photos dans une rubrique de fiche, sous la même tête que les autres rubriques.",
+      "keywords": [
+        "galerie",
+        "photos",
+        "vignettes",
+        "rubrique",
+        "fiche"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/gallery-section",
+      "specFile": "components/gallery-section/gallery-section.spec.md",
+      "fichiers": {
+        "web": "components/gallery-section/gallery-section.web.tsx"
       }
     },
     {
@@ -761,6 +813,33 @@
       }
     },
     {
+      "name": "IndicatorsSection",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Montrer en tête d'un onglet de fiche une rangée de chiffres clés, titrée « Indicateurs ».",
+      "keywords": [
+        "indicateurs",
+        "kpi",
+        "chiffres clés",
+        "synthèse",
+        "disponibilité",
+        "facturé",
+        "rubrique"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/indicators-section",
+      "specFile": "components/indicators-section/indicators-section.spec.md",
+      "fichiers": {
+        "web": "components/indicators-section/indicators-section.web.tsx"
+      }
+    },
+    {
       "name": "Input",
       "status": "stable",
       "layer": "generique",
@@ -817,6 +896,34 @@
       "fichiers": {
         "web": "components/label/label.web.tsx",
         "mobile": "components/label/label.native.tsx"
+      }
+    },
+    {
+      "name": "ListSection",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Montrer dans une rubrique de fiche une ligne par élément, sur une seule colonne, chacune avec son badge, son lien ou son chevron.",
+      "keywords": [
+        "liste",
+        "lignes",
+        "à traiter",
+        "alertes",
+        "contrôles",
+        "renvois",
+        "chevron",
+        "rubrique"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/list-section",
+      "specFile": "components/list-section/list-section.spec.md",
+      "fichiers": {
+        "web": "components/list-section/list-section.web.tsx"
       }
     },
     {
@@ -1272,6 +1379,32 @@
       }
     },
     {
+      "name": "SectionSkeleton",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Montrer une rubrique de fiche qui charge dans son format (Indicateurs, Champs, Liste, Tableau, Galerie), sans carte, et une fiche entière qui charge (RecordSkeleton).",
+      "keywords": [
+        "squelette",
+        "chargement",
+        "rubrique",
+        "fiche",
+        "format",
+        "attente"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/section-skeleton",
+      "specFile": "components/section-skeleton/section-skeleton.spec.md",
+      "fichiers": {
+        "web": "components/section-skeleton/section-skeleton.web.tsx"
+      }
+    },
+    {
       "name": "SectionTable",
       "status": "beta",
       "layer": "generique",
@@ -1517,15 +1650,19 @@
       "name": "Surface",
       "status": "beta",
       "layer": "generique",
-      "role": "Pose les blocs qui s'empilent sur une page blanche, chacun dans une carte contourée par son ombre, son titre au-dessus.",
+      "role": "Pose les rubriques d'une fiche sans carte (titre, filet doux, geste à droite, champs en colonnes selon la largeur) ; la carte ne sert plus qu'aux tuiles hors fiche.",
       "keywords": [
+        "rubrique",
+        "section",
         "carte",
         "bloc",
         "groupe",
         "champs",
+        "colonnes",
         "page blanche",
         "titre de groupe",
-        "à plat"
+        "à plat",
+        "tuile"
       ],
       "platforms": [
         "web"

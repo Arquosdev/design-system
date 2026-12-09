@@ -7,6 +7,7 @@ import { IconButton } from '../icon-button/icon-button.web';
 import { NavDot, NavTarget, type NavItem } from '../nav-list/nav-list.web';
 import { SegmentedTabs, type Segment } from '../segmented-tabs/segmented-tabs.web';
 import { Skeleton } from '../skeleton/skeleton.web';
+import { RecordSkeleton } from '../section-skeleton/section-skeleton.web';
 import { cn } from '../_lib/cn';
 
 /*
@@ -116,6 +117,12 @@ export interface RecordRailProps {
    * bouton « Informations » qui rouvre la colonne d'informations, 12/11/2026).
    */
   fin?: React.ReactNode;
+  /**
+   * Au bout de la SECONDE rangée, tout à droite : un geste sur le contenu de la rubrique
+   * (« Tout afficher » / « Masquer les vides », 09/12/2026). Sans seconde rangée, il se pose
+   * au bout de la rangée principale, avant `fin`.
+   */
+  subEnd?: React.ReactNode;
 }
 
 /*
@@ -147,6 +154,7 @@ export function RecordRail({
   current,
   onChoose,
   fin,
+  subEnd,
 }: RecordRailProps) {
   const rangee = React.useRef<HTMLDivElement>(null);
   const sousRangee = React.useRef<HTMLDivElement>(null);
@@ -223,6 +231,7 @@ export function RecordRail({
         {mere.children.map((e) => onglet(e, e.id === current))}
       </div>
       <Chevrons rangee={sousRangee} />
+      {subEnd ? <span className="ml-sm flex shrink-0 items-center">{subEnd}</span> : null}
     </nav>
   ) : null;
 
@@ -257,6 +266,7 @@ export function RecordRail({
             className="shrink-0"
           />
         ) : null}
+        {subEnd && !seconde ? <span className="flex shrink-0 items-center">{subEnd}</span> : null}
         {fin ? <span className="flex shrink-0 items-center">{fin}</span> : null}
       </div>
 
@@ -551,10 +561,8 @@ function RecordZoneBody({ busy, zoneRef, children }: { busy: boolean; zoneRef?: 
     <div ref={c?.zone} aria-busy={busy || undefined} className="@container min-h-0 min-w-0 flex-1 overflow-y-auto">
       {busy ? (
         /* Les marges de la page chargée (24 px de côté et sous les onglets), pas un dessin à part. */
-        <div aria-hidden className="flex flex-col gap-xl px-base pt-xl sm:px-xl">
-          <Skeleton className="h-40 w-full rounded-block" />
-          <Skeleton className="h-24 w-full rounded-block" />
-        </div>
+        /* Les rubriques qui arrivent, dans leur format et sans carte (Louis, 09/12/2026). */
+        <RecordSkeleton className="px-base pt-xl sm:px-xl" />
       ) : null}
       {/* `contents` : l'enveloppe n'existe pas pour la mise en page tant qu'on ne charge pas. */}
       <div className={busy ? 'hidden' : 'contents'}>{children}</div>
