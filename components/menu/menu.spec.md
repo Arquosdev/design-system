@@ -31,6 +31,10 @@ menu de compte, un menu contextuel. Le contenant est un `PopoverContent` qui re�
   `text-muted` ; sans icône, la gouttière est gardée (« Fusionner l'équipement » reste aligné).
 - `MenuSeparator` : un filet de 1 px `borderSoft`, de bord à bord.
 - `destructive` : rouge, texte et icône ; toujours en bas, après un séparateur (Louis, 12/11/2026).
+- `gutter={false}` : ni icône ni gouttière. **Le menu « Actions » d'une fiche est en texte seul**
+  (Louis, 09/12/2026 : les icônes « ça fait un peu jouet alors qu'on est sur un outil pro », sur le
+  modèle du menu de l'app Claude) : toutes ses entrées le passent, la suppression restant rouge,
+  en dernier, sous un trait.
 
 ## Exemple
 
