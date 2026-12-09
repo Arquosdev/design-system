@@ -21,6 +21,9 @@ colonne (`GROUP_TITLE`), geste à droite, et le haut du tableau sert de filet so
 « Contrats ») : `count` reste accepté et ignoré. Aucune phrase d'explication de l'interface
 sur une fiche (« Pointillés : un clic corrige la valeur ») : l'aspect d'une valeur se lit seul.
 
+**Nouveau** : `RecordRail subEnd`, un geste au bout de la seconde rangée d'onglets (le bouton
+« Tout afficher » des champs vides) ; sans seconde rangée, au bout de la principale, avant `fin`.
+
 ## Non publié · `SheetFooter` range ses boutons à droite
 
 Louis, 02/12/2026 (1246t8z7g5t). **Change** : le pied d'un panneau passe de `justify-between` à
