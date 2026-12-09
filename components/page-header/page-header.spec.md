@@ -79,6 +79,35 @@ centrage du 12/10). L'en-tête reçoit la même `width` (`page` ou `reading`) : 
 actions s'arrêtent au bord droit de la colonne, et son filet traverse toujours
 l'écran. Une page à rail garde `width="full"`, le défaut.
 
+## La rangée d'actions : un secondaire, « Actions », un bleu
+
+Louis, le 09/12/2026 (ticket 1246t8z8mg4), sur un contrat qui montrait trois boutons
+secondaires et aucun menu : « les boutons d'action sur toutes les pages en haut à droite,
+ça part un peu toujours dans tous les sens ». La règle, de gauche à droite :
+
+1. **au plus UN bouton secondaire** (en contour) : celui de l'onglet ouvert, le geste le
+   plus fréquent de cet onglet (« Programmer un changement » sur la facturation d'un contrat) ;
+2. **le menu « Actions ▾ »**, qui range TOUT le reste : les autres gestes de l'onglet, ceux
+   de l'objet (prendre rendez-vous, appeler, générer un document), et les suppressions en
+   bas, en rouge ;
+3. **tout à droite, UN bouton bleu** : l'étape suivante du travail.
+
+Sans étape suivante, « Actions » est le bleu, tout à droite. Une seule action en tout :
+elle est le bouton bleu, sans menu. **Un geste qui détruit (supprimer, archiver, résilier)
+n'est jamais un bouton**, même seul. Un bouton d'icône seule (la loupe) est un outil et ne
+compte pas.
+
+`HeaderActions` est le conteneur de cette rangée, dans `PageHeader` comme dans l'en-tête
+d'une fiche de l'application. Il porte la règle des icônes (`HEADER_ACTIONS`) et, hors
+production, **mesure la rangée au rendu** quand elle cesse de bouger
+(`headerActionsDefects`, `header-actions.logic.ts`) : une rangée fautive porte
+`data-header-defects` et le dit en console, ce que les tests d'écran refusent. Les boutons
+portent leur variante dans le DOM (`data-variant`) pour que la mesure ne relise pas de classes.
+
+Ce qu'il ne fait pas : choisir à la place de l'écran QUEL geste est le bouton et lesquels
+vont au menu. L'application range les gestes d'un onglet dans le menu de l'en-tête
+(`useGestesDansActions`, côté web) ; le design system dit seulement si le résultat tient.
+
 ## Le total n'est plus à côté du titre
 
 Depuis l'essai « fiche en cartes » (Louis, 12/11/2026), le titre d'une liste est

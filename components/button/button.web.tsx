@@ -161,6 +161,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         // La taille dans le DOM : un bouton d'icône seule (`icon`) garde son glyphe là où la
         // règle des en-têtes retire les autres (`HEADER_ACTIONS`, Louis, 12/11/2026).
         data-size={size ?? 'default'}
+        // La variante dans le DOM : la règle de l'en-tête (`HeaderActions`) compte les bleus et les
+        // secondaires au rendu, sans relire des classes qui changent avec le dessin.
+        data-variant={variant ?? 'default'}
         {...availabilityAttributes(state, inactiveReason)}
         /*
           Un bouton inactif REÇOIT le clic — c'est le prix de son atteignabilité,

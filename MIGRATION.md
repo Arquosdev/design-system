@@ -1,6 +1,20 @@
 # Monter une app vers la version courante
 
 
+## `HeaderActions` : la rangée d'actions d'un en-tête, mesurée (09/12/2026, ticket 1246t8z8mg4)
+
+- **`Button` porte `data-variant`** (`default`, `outline`…) à côté de `data-size`. Rien ne
+  change au rendu ; la mesure de l'en-tête lit la variante sans relire les classes.
+- **`HeaderActions`** est le conteneur de la rangée d'actions (`data-actions-en-tete`,
+  `HEADER_ACTIONS`) ; `PageHeader` le prend. Hors production, il mesure la rangée et dit en
+  console un écart à la règle : au plus un secondaire, au plus un bleu, tout à droite, aucun
+  geste qui détruit en bouton. Un en-tête d'écran qui pose sa rangée lui-même le prend aussi.
+- **`headerActionsDefects`, `headerControlKind`, `readHeaderControls`** exportés, pour qu'un
+  test d'application juge comme lui.
+
+À faire chez un consommateur : une rangée qui montrait deux boutons secondaires, ou une
+suppression en bouton, parle désormais en console. Ranger le geste dans « Actions ».
+
 ## `ListRow` sans icône ni filet (09/12/2026, ticket 1246t8z8h9z)
 
 **Retiré** : les props `icon` et `tone` de `ListRow` (Louis : l'icône de gauche « ça ne sert

@@ -267,7 +267,8 @@ export {
 export { TableFooter, type TableFooterProps } from './components/table-footer/table-footer.web';
 export { MenuItem, MenuSeparator, MENU_CONTENT, type MenuItemProps } from './components/menu/menu.web';
 
-export { HEADER_ACTIONS, PAGE_HEAD, PageHeader, type PageHeaderProps } from './components/page-header/page-header.web';
+export { HEADER_ACTIONS, HeaderActions, PAGE_HEAD, PageHeader, readHeaderControls, type PageHeaderProps } from './components/page-header/page-header.web';
+export { DESTRUCTIVE_LABEL, headerActionsDefects, headerControlKind, type HeaderControl, type HeaderControlKind } from './components/page-header/header-actions.logic';
 export { Trail, type TrailProps, type TrailStep } from './components/trail/trail.web';
 export { Timeline, type TimelineProps, type TimelineStep, type TimelineState } from './components/timeline/timeline.web';
 export { PageBody, type PageBodyProps } from './components/page-body/page-body.web';
