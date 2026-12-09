@@ -1,5 +1,11 @@
 # Monter une app vers la version courante
 
+## `MenuLabel` et l'icône `excel` (09/12/2026, ticket 1246t8z8pza)
+
+Ajout, rien ne casse. **`MenuLabel`** titre un groupe d'entrées de menu (« Visites », « Registre
+de sécurité » dans « Exporter »). Le rôle d'icône **`excel`** (`FileXls`) dit un classeur `.xlsx`,
+à côté de `csv` et `pdf` : les trois formats d'export.
+
 ## `RecordTable` : une seule taille de texte dans les lignes (09/12/2026)
 
 Les lignes écrivent en `text-description` (13 px) ; une cellule qui demandait `text-small`

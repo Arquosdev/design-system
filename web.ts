@@ -269,7 +269,7 @@ export {
   ActiveFilters, type ActiveFilter, type ActiveFiltersProps,
 } from './components/active-filters/active-filters.web';
 export { TableFooter, type TableFooterProps } from './components/table-footer/table-footer.web';
-export { MenuItem, MenuSeparator, MENU_CONTENT, type MenuItemProps } from './components/menu/menu.web';
+export { MenuItem, MenuLabel, MenuSeparator, MENU_CONTENT, type MenuItemProps } from './components/menu/menu.web';
 
 export { HEADER_ACTIONS, HeaderActions, PAGE_HEAD, PageHeader, readHeaderControls, type PageHeaderProps } from './components/page-header/page-header.web';
 export { DESTRUCTIVE_LABEL, headerActionsDefects, headerControlKind, menuIconsDefect, type HeaderControl, type HeaderControlKind, type MenuEntry } from './components/page-header/header-actions.logic';

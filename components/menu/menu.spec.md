@@ -10,7 +10,7 @@ replaces:
   mobile: []
 ---
 
-# MenuItem, MenuSeparator, MENU_CONTENT
+# MenuItem, MenuLabel, MenuSeparator, MENU_CONTENT
 
 ## Quand l'utiliser
 
@@ -35,6 +35,9 @@ menu de compte, un menu contextuel. Le contenant est un `PopoverContent` qui re�
   (Louis, 09/12/2026 : les icônes « ça fait un peu jouet alors qu'on est sur un outil pro », sur le
   modèle du menu de l'app Claude) : toutes ses entrées le passent, la suppression restant rouge,
   en dernier, sous un trait.
+- `MenuLabel` : le titre d'un groupe d'entrées, en légende grise (`text-caption`, graisse 600),
+  à la gouttière des entrées. Il nomme, il ne se clique pas : le menu « Exporter » des Visites
+  range ainsi « Visites » et « Registre de sécurité », chacun en Excel, CSV et PDF (ticket 1246t8z8pza).
 
 ## Exemple
 

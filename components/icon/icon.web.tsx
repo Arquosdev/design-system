@@ -42,6 +42,7 @@ import {
   EyeSlash,
   GearSix,
   FileCsv,
+  FileXls,
   FilePdf,
   FileText,
   FileArrowUp,
@@ -223,6 +224,7 @@ const GLYPHS: Record<IconRole, PhosphorIcon> = {
   map: MapTrifold,
   pdf: FilePdf,
   csv: FileCsv,
+  excel: FileXls,
 
   document: FileText,
   tag: Tag,

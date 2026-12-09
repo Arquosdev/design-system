@@ -74,3 +74,16 @@ MenuItem.displayName = 'MenuItem';
 export function MenuSeparator({ className }: { className?: string }) {
   return <div role="separator" className={cn('-mx-xs my-xs h-px bg-border-soft', className)} />;
 }
+
+/**
+ * Le titre d'un groupe d'entrées (ticket 1246t8z8pza) : « Exporter » sur les Visites range
+ * « Visites » et « Registre de sécurité », chacun avec ses trois formats. En légende, gris, à la
+ * gouttière des entrées : il nomme le groupe, il ne se clique pas.
+ */
+export function MenuLabel({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div role="presentation" className={cn('px-sm pb-xxs pt-xs text-caption font-semibold text-text-muted', className)}>
+      {children}
+    </div>
+  );
+}

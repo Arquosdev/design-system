@@ -173,6 +173,8 @@ export const icons = {
   map: 'MapTrifold',
   pdf: 'FilePdf',
   csv: 'FileCsv',
+  /** Un classeur Excel (.xlsx), le premier des trois formats d'export (ticket 1246t8z8pza). */
+  excel: 'FileXls',
 
   // -- Le métier -----------------------------------------------------------
   document: 'FileText',
