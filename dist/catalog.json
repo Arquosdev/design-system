@@ -935,6 +935,36 @@
       }
     },
     {
+      "name": "MultiFilter",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Restreindre une liste à plusieurs valeurs d'un critère, cochées dans un menu.",
+      "keywords": [
+        "filtre",
+        "plusieurs",
+        "multiple",
+        "cases",
+        "cocher",
+        "checkbox",
+        "menu",
+        "liste",
+        "restreindre"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/multi-filter",
+      "specFile": "components/multi-filter/multi-filter.spec.md",
+      "fichiers": {
+        "web": "components/multi-filter/multi-filter.web.tsx",
+        "logique": "components/multi-filter/multi-filter.logic.ts"
+      }
+    },
+    {
       "name": "NavList",
       "status": "beta",
       "layer": "metier",

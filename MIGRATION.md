@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## Non publié · `MultiFilter`, un filtre de liste à cases à cocher
+
+Quentin, 11/12/2026 (Cockpit, tous les tableaux). **Nouveau** : `MultiFilter`, une gâchette au
+format de `SelectTrigger size="sm"` et une case à cocher par valeur ; rien de coché = tout montrer,
+recherche au-delà de douze valeurs. `matchesFilter(values, valeur)` dit si une ligne passe.
+Rien ne change pour l'existant.
+
 ## Non publié · `SheetContent size="double"`, deux formulaires côte à côte
 
 Quentin, 08/12/2026 (back-office, pop-ups des composants d'un relevé). **Nouveau** : la largeur
