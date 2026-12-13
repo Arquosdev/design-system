@@ -35,18 +35,21 @@ Un message long reste plus longtemps : une seconde, plus 50 ms par signe, sans
 dépasser 8 s (« Absence enregistrée : 4 visites et 0 dépannage basculés sur
 Florian Mandin. » reste 4,5 s). Le survol le retient.
 
-## Toast ou Banner : ce qui PASSE, ce qui DURE
+## Toast ou Banner : toute alerte passe en bas de l'écran
 
-- **Un geste qui vient de réussir ou d'échouer → `Toast`**, en bas de l'écran.
-  « Absence enregistrée », « Devis envoyé », « Impossible de supprimer ». Un
-  bandeau vert posé dans la page après un enregistrement y reste jusqu'au
-  rechargement, et se relit comme un état de la fiche.
-- **Un état qui dure → `Banner`**, dans la page : un devis déjà enregistré, une
-  demande envoyée qu'on retrouve en revenant, un module fermé, une lecture
-  seule. Il est vrai tant que la page l'est.
-- **Un refus qu'il faut lire pour corriger un formulaire → `Banner` `danger`**,
-  dans le formulaire, à côté de ce qu'il faut corriger. Un toast partirait
-  avant que la correction soit faite.
+Louis, 13/12/2026 : « il faut que toutes les alertes passent en bas de l'écran
+avec ce même format ».
+
+- **Toute alerte → `Toast`**, du ton de son verdict : un geste qui vient de
+  réussir (« Absence enregistrée », « Devis envoyé »), un geste ou un envoi
+  refusé (« Impossible de supprimer », le refus d'un panneau qu'on vient de
+  valider). Le panneau refusé reste ouvert : seul le message part en bas.
+- **Reste dans la page ce qui n'est pas une alerte mais le contenu de
+  l'écran** : un état qui dure et se relit en revenant (un devis déjà déposé,
+  une lecture seule, un module fermé, un accès refusé), une erreur de
+  chargement qui remplace le contenu, un bilan à lire ligne à ligne. C'est un
+  `Banner`.
+- **La validation d'un champ** reste sur son champ (`FieldRow error`).
 
 ## Quand l'utiliser
 

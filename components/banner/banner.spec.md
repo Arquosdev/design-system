@@ -22,6 +22,7 @@ replaces:
 ## Quand NE PAS l'utiliser
 
 - **Pour annoncer un résultat** → `Toast`. « ✓ Enregistré » n'est pas une condition, c'est un événement : il passe. Le ton `success` n'est PAS cela : voir « Choisir le ton ».
+- **Pour le refus d'un geste ou d'un envoi, panneau compris** → `Toast` `error` (Louis, 13/12/2026 : « il faut que toutes les alertes passent en bas de l'écran avec ce même format »). Le panneau reste ouvert, le message part en bas. Un bandeau garde ce qui DURE : lecture seule, accès refusé, module fermé, erreur de chargement qui remplace le contenu.
 - **Pour une erreur de champ** → le message sous le champ, relié par `aria-describedby`. Un bandeau en haut oblige à chercher lequel des vingt champs est en cause.
 - **Quand la zone est vide** → `EmptyState`. Un bandeau au-dessus du néant explique un contenu qui n'est pas là.
 - **En rafale.** Deux bandeaux empilés, personne n'en lit aucun. S'il y en a deux, c'est qu'un seul dit vraiment quelque chose.
