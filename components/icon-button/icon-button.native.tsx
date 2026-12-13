@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors } from '../../src/colors';
+import { shadow } from '../../src/elevation';
 import { touchHeight } from '../../src/control';
 import type { IconRole } from '../../src/icons';
 import { radius } from '../../src/radius';
@@ -83,8 +84,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.control,
     flexShrink: 0,
   },
-  outline: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg },
-  outlinePresse: { backgroundColor: colors.bgMuted },
+  // Comme le bouton secondaire (Louis, 13/12/2026) : fond blanc, le contour est l'ombre `control` du web.
+  outline: { backgroundColor: colors.bg, boxShadow: shadow.control },
+  outlinePresse: { backgroundColor: colors.bgMuted, boxShadow: shadow.controlHover },
   soft: { backgroundColor: colors.infoBg },
   softPresse: { opacity: 0.8 },
   ghost: { backgroundColor: 'transparent' },
