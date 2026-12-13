@@ -105,6 +105,8 @@ export { Icon, type IconProps } from './components/icon/icon.web';
    cas de `FieldRow.action`, dont l'appelant choisit l'icône. */
 export { type IconRole, type IconName } from './src/icons';
 export { FieldRow, type FieldRowProps, type FieldRowInputProps } from './components/field-row/field-row.web';
+// L'aide d'un champ ou d'un titre, en bulle sombre sur une icône (ticket 1246t8z94wh).
+export { InfoTip, type InfoTipProps } from './components/info-tip/info-tip.web';
 // La logique métier de FieldRow est aussi servie par le point d'entrée racine —
 // c'est la même source, deux portes : le mobile la prendra par la racine.
 export {

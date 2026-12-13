@@ -840,6 +840,36 @@
       }
     },
     {
+      "name": "InfoTip",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Expliquer un champ ou un titre dans une bulle sombre, ouverte depuis une petite icône à droite de son libellé.",
+      "keywords": [
+        "aide",
+        "infobulle",
+        "info-bulle",
+        "bulle",
+        "tooltip",
+        "explication",
+        "libelle",
+        "info"
+      ],
+      "platforms": [
+        "web",
+        "mobile"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/info-tip",
+      "specFile": "components/info-tip/info-tip.spec.md",
+      "fichiers": {
+        "web": "components/info-tip/info-tip.web.tsx",
+        "mobile": "components/info-tip/info-tip.native.tsx"
+      }
+    },
+    {
       "name": "Input",
       "status": "stable",
       "layer": "generique",

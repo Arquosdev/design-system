@@ -62,6 +62,26 @@ renseigné » : le pointillé dit qu'un clic ouvre la valeur, le mot dit ce qu'i
 fera. Un vide qui ne se corrige pas garde « Non renseigné » (`EMPTY`).
 `emptyText(editable)` rend l'un ou l'autre, sur le web comme en natif.
 
+## L'aide d'un champ est une bulle, jamais une phrase sous lui (Louis, 13/12/2026, ticket 1246t8z94wh)
+
+« La règle normalement c'est une petite bulle d'info à côté du label, à droite du label […]
+en survol, ça affiche une bulle en couleur foncée. » `info` pose une icône d'info grise juste
+à droite du libellé ; au survol, au focus clavier, au clic ou au toucher, une bulle sombre
+(`InfoTip`) dit l'explication. Toute aide va là : comment le champ est rempli, à quoi il sert,
+qui le reçoit.
+
+**Sous le champ ne restent que deux choses** : le REFUS (`error`, en rouge : « Ce champ est
+obligatoire ») et un ÉTAT qui change avec la saisie (`hint`, en gris : « Préavis plus court que
+les 3 mois du contrat »). Une explication en `hint` est l'écart que le garde de l'application
+refuse (`npm run aides` dans `web`).
+
+```tsx
+<FieldRow mode="input" label="Technicien" htmlFor="tech" info="Proposée en journée au secteur…">
+  <Select …/>
+</FieldRow>
+<FieldRow label="Taux de connaissance" value="82 %" info="La part des emplacements photo attendus qui ont leur photo." />
+```
+
 ## Quand l'utiliser
 
 - Afficher une donnée technique dans une rubrique.
@@ -95,6 +115,7 @@ fera. Un vide qui ne se corrige pas garde « Non renseigné » (`EMPTY`).
 | `landmark`     | `boolean`                                   | `false`    | Désigne la ligne : la recherche vient d'y emmener |
 | `other`      | `boolean`                                   | `false`    | Ajoute « Autre, saisir une valeur… » au menu, qui bascule en saisie libre |
 | `requestOpen` | `number`                              | —          | Rouvre l'éditeur depuis l'extérieur. C'est le **changement** de valeur qui ouvre |
+| `info`      | `ReactNode` (`string` en natif)             | —          | L'aide du champ, en bulle sombre sur une icône à droite du libellé (voir plus bas) |
 | `origin`    | `string`                                    | —          | Provenance de la valeur, en infobulle          |
 | `readOnly`   | `boolean`                                   | `false`    | Force la lecture seule                         |
 | `href`       | `string`                                    | —          | La valeur est un AUTRE objet : en bleu, un vrai lien vers sa fiche. Exclut `onSave` |
@@ -109,7 +130,8 @@ fera. Un vide qui ne se corrige pas garde « Non renseigné » (`EMPTY`).
 | `htmlFor` | `string` | L'`id` du contrôle : le libellé devient son `<label>` |
 | `required` | `boolean` | Astérisque rouge après le libellé |
 | `error`, `errorId` | `ReactNode`, `string` | Le refus SUR ce champ, sous lui ; le contrôle cite `errorId` dans `aria-describedby` |
-| `hint`, `hintId` | `ReactNode`, `string` | Une précision sous le champ, en gris. Rare : une phrase qui décrit se retire |
+| `info` | `ReactNode` | L'aide du champ, en bulle sur l'icône à droite du libellé ; avec `hintId`, le contrôle peut la citer |
+| `hint`, `hintId` | `ReactNode`, `string` | Un ÉTAT sous le champ, en gris (« Préavis plus court que le contrat »). Jamais une explication, qui va dans `info` |
 | `children` | `ReactNode` | `Input`, `Select`, `Combobox`, `DateField`, `Textarea`, un sélecteur de l'application |
 
 ```tsx

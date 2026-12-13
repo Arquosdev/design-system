@@ -39,6 +39,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [Icon](icon/icon.spec.md) | Poser une icône du vocabulaire Arquos, désignée par son rôle et non par son dessin. | 🖥️ 📱 | stable |
 | [IconButton](icon-button/icon-button.spec.md) | Déclencher une action représentée par une icône seule, sans perdre son nom accessible. | 🖥️ 📱 | stable |
 | [IndicatorsSection](indicators-section/indicators-section.spec.md) | Montrer en tête d'un onglet de fiche une rangée de chiffres clés, titrée « Indicateurs ». | 🖥️ | beta |
+| [InfoTip](info-tip/info-tip.spec.md) | Expliquer un champ ou un titre dans une bulle sombre, ouverte depuis une petite icône à droite de son libellé. | 🖥️ 📱 | beta |
 | [Input](input/input.spec.md) | Recueillir une valeur courte tapée au clavier, dans un formulaire. | 🖥️ 📱 | stable |
 | [Label](label/label.spec.md) | Nommer un champ, et agrandir sa cible de clic à tout l'intitulé. | 🖥️ 📱 | stable |
 | [ListSection](list-section/list-section.spec.md) | Montrer dans une rubrique de fiche une ligne par élément, sur une seule colonne, chacune avec son badge, son lien ou son chevron. | 🖥️ | beta |
