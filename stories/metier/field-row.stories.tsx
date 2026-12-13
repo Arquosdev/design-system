@@ -183,3 +183,32 @@ export const Saisie: Story = {
     </div>
   ),
 };
+
+/**
+ * `info` — **l'aide du champ, en bulle.** Une petite icône à droite du libellé ; au survol,
+ * au focus clavier ou au clic, une bulle sombre dit ce qu'il faut savoir. Rien sous le
+ * champ : sous lui ne restent que le refus et un état.
+ */
+export const AvecSonAide: Story = {
+  render: function Rendu() {
+    const [technicien, setTechnicien] = React.useState('');
+    return (
+      <div className="max-w-[520px]">
+        <FieldRow
+          label="Taux de connaissance"
+          value="82 %"
+          readOnly
+          info="La part des emplacements photo attendus qui ont leur photo."
+        />
+        <FieldRow
+          mode="input"
+          label="Technicien"
+          htmlFor="aide-technicien"
+          info="Proposée en journée au secteur, à celui qui connaît l’équipement et au plus proche, la nuit et le week-end à l’astreinte : le premier technicien qui la prend l’a."
+        >
+          <Input id="aide-technicien" value={technicien} onChange={(e) => setTechnicien(e.target.value)} />
+        </FieldRow>
+      </div>
+    );
+  },
+};

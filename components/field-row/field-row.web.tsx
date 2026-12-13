@@ -3,6 +3,7 @@
 import * as React from 'react';
 
 import { Icon } from '../icon/icon.web';
+import { InfoTip } from '../info-tip/info-tip.web';
 import type { IconRole } from '../../src/icons';
 import { cn } from '../_lib/cn';
 import { FIELD_PAIR } from '../_lib/field-pair';
@@ -88,6 +89,13 @@ export interface FieldRowProps {
    * un bandeau en bas d'écran ne dirait pas QUEL champ a échoué.
    */
   save?: FieldSave;
+  /**
+   * L'AIDE du champ, en bulle sur une petite icône à droite du libellé (Louis, 13/12/2026,
+   * ticket 1246t8z94wh) : au survol, au focus clavier, au clic ou au toucher. C'est la place
+   * de toute explication — « Proposée en journée au secteur… ». Jamais une phrase grise sous
+   * le champ : sous lui ne restent que le refus (`error`) et un ÉTAT (`hint`).
+   */
+  info?: React.ReactNode;
   /** Provenance de la valeur, affichée en infobulle (ex. « Relevé du 12/03 »). */
   origin?: string;
   /**
@@ -164,13 +172,25 @@ export interface FieldRowInputProps {
   htmlFor?: string;
   /** Un astérisque rouge après le libellé. Le refus, lui, se dit dans `error`. */
   required?: boolean;
-  /** Une précision sous le champ, en gris (12 px). Rare : une phrase qui décrit se retire. */
+  /**
+   * L'AIDE du champ, en bulle sur une petite icône à droite du libellé (Louis, 13/12/2026,
+   * ticket 1246t8z94wh) : au survol, au focus clavier, au clic ou au toucher. C'est la place
+   * de toute explication — « Proposée en journée au secteur… ». Jamais une phrase grise sous
+   * le champ : sous lui ne restent que le refus (`error`) et un ÉTAT (`hint`).
+   */
+  info?: React.ReactNode;
+  /**
+   * Un ÉTAT sous le champ, en gris (12 px) : ce que la saisie a produit et qui change
+   * (« Préavis plus court que les 3 mois du contrat »). JAMAIS une explication, qui va
+   * dans `info` : le garde de l'application (`npm run aides`) refuse un `hint` qui n'est
+   * pas déclaré comme un état.
+   */
   hint?: React.ReactNode;
   /** Le refus sur ce champ, sous lui, en rouge : « Nom : obligatoire. » */
   error?: React.ReactNode;
   /** L'`id` posé sur le message d'erreur, que le champ cite dans `aria-describedby`. */
   errorId?: string;
-  /** L'`id` posé sur la précision, idem. */
+  /** L'`id` posé sur la précision (ou sur le texte de l'aide, avec `info`), idem. */
   hintId?: string;
   children: React.ReactNode;
   className?: string;
@@ -196,17 +216,19 @@ const GRILLE =
  * plutôt que sur la ligne entière : sous une zone de texte de six lignes, il reste en face
  * de la première.
  */
-function InputRow({ label, htmlFor, required, hint, error, errorId, hintId, children, className }: FieldRowInputProps) {
+function InputRow({ label, htmlFor, required, info, hint, error, errorId, hintId, children, className }: FieldRowInputProps) {
   const Libelle = htmlFor ? 'label' : 'span';
   return (
     <div data-slot="field-row" data-mode="input" data-required={required ? '' : undefined} className={cn(GRILLE, 'py-xs', className)}>
       {/* L'étoile vit À CÔTÉ du libellé, pas dedans : dedans, elle entrait dans le nom du
           champ (« Nom * »), et un champ ne se retrouvait plus par son libellé exact. */}
-      <div className={cn('min-w-0 break-words sm:flex sm:min-h-(--arq-control-sm) sm:items-center', FIELD_PAIR.label)}>
-        <span>
+      <div className={cn('flex min-w-0 items-center gap-xs break-words sm:min-h-(--arq-control-sm)', FIELD_PAIR.label)}>
+        <span className="min-w-0">
           <Libelle {...(htmlFor ? { htmlFor } : {})}>{label}</Libelle>
           {required ? <span className="text-danger" aria-hidden> *</span> : null}
         </span>
+        {/* HORS du `<label>` : un clic sur l'icône ouvre la bulle, il ne met pas le curseur dans le champ. */}
+        {info ? <InfoTip label={label} describedById={hint ? undefined : hintId}>{info}</InfoTip> : null}
       </div>
       <div className="flex min-w-0 flex-col gap-xs">
         {children}
@@ -319,6 +341,7 @@ function ReadRow({
   tone,
   save,
   origin,
+  info,
   photos,
   onViewPhotos,
   schematics,
@@ -414,6 +437,7 @@ function ReadRow({
         )}
       >
         {label}
+        {info ? <InfoTip label={label} className="ml-xs -mt-xxs">{info}</InfoTip> : null}
       </span>
 
       <div className="min-w-0">

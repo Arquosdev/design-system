@@ -1,5 +1,15 @@
 # Monter une app vers la version courante
 
+## `FieldRow info` et `InfoTip` : l'aide d'un champ en bulle (13/12/2026, ticket 1246t8z94wh)
+
+Ajout. **`FieldRow info`** (lecture et `mode="input"`, web et natif) pose une icône d'info à
+droite du libellé ; au survol, au focus clavier, au clic ou au toucher, une bulle sombre dit
+l'aide. **`InfoTip`** est la pièce seule, pour un titre. `hint` reste, mais pour un ÉTAT sous le
+champ seulement (« Préavis plus court que le contrat ») : une explication passe en `info`.
+
+À reprendre chez un consommateur : toute phrase d'aide posée sous un champ (`hint`, un `<p>`
+gris sous un `FieldRow`, une ligne d'aide d'un panneau) passe en `info` sur le libellé.
+
 ## `Select` : la liste ne dépasse jamais l'écran (09/12/2026)
 
 La liste d'un `Select` (mode `popper`) prend au plus la hauteur qui reste du côté où elle
