@@ -1,5 +1,6 @@
 import * as React from 'react';
 import {
+  Alert,
   ActivityIndicator,
   Pressable,
   StyleSheet,
@@ -47,7 +48,12 @@ export interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> 
   loading?: boolean;
   /** Le geste est impossible ici, et on peut dire pourquoi. Voir la fiche. */
   inactive?: boolean;
-  /** La raison, lue par le lecteur d'écran. À l'écran, elle s'écrit à côté. */
+  /**
+   * La raison. Toucher le bouton inactif l'affiche dans une alerte native, et le lecteur
+   * d'écran la lit. Elle ne s'écrit PAS sous le bouton (Louis, 13/12/2026 : « tu cliques sur
+   * un bouton grisé […] un truc natif qui t'explique pourquoi […] j'aime pas les textes en
+   * dessous »).
+   */
   inactiveReason?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -104,9 +110,9 @@ export function Button({
       accessibilityState={{ disabled: bloque || inactive, busy: loading }}
       accessibilityHint={inactive ? inactiveReason : undefined}
       disabled={bloque}
-      // Un bouton inactif RESTE pressable : il avale le geste, pour que le
-      // lecteur d'écran puisse le trouver et lire sa raison.
-      onPress={inactive ? undefined : onPress}
+      // Un bouton inactif RESTE pressable : le lecteur d'écran le trouve, et le toucher dit
+      // pourquoi il est gris, dans une alerte native, au lieu d'une ligne sous le bouton.
+      onPress={inactive ? (inactiveReason ? () => Alert.alert(inactiveReason) : undefined) : onPress}
       // Le petit (36) se touche sur 44 points, comme le petit `IconButton` :
       // la cible tactile ne descend pas sous 44, le dessin si.
       hitSlop={petit ? debordTactile(touchHeight.sm) : undefined}

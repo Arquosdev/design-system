@@ -185,7 +185,9 @@ la cible tactile** :
   enfant et se place où on l'écrit.
 
 `inactive` porte sa raison en `accessibilityHint` ; il n'y a pas d'infobulle au
-doigt, donc la raison s'écrit à côté du bouton, à l'écran. `children` est une
+doigt, donc **toucher le bouton gris affiche sa raison dans une alerte native**.
+Elle ne s'écrit pas sous le bouton (Louis, 13/12/2026 : « j'aime pas les textes
+en dessous »). `children` est une
 chaîne : un bouton dit ce qu'il fait en mots.
 
 - Un bouton `inactive` porte `aria-disabled` et **reste dans l'ordre de
