@@ -11,6 +11,12 @@ export interface Segment {
   id: string;
   label: string;
   count?: number | string;
+  /**
+   * Un point rouge juste après le libellé : il y a quelque chose à y regarder
+   * (« Propositions » quand une panne attend une réponse, Louis, 13/12/2026).
+   * Il dit qu'il y a, pas combien : un compte prendrait la largeur du libellé.
+   */
+  alerte?: boolean;
 }
 
 export interface SegmentedTabsProps {
@@ -50,9 +56,9 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
             accessibilityRole="tab"
             accessibilityState={{ selected: actif }}
             accessibilityLabel={
-              segment.count !== undefined && segment.count !== ''
+              (segment.count !== undefined && segment.count !== ''
                 ? `${segment.label}, ${segment.count}`
-                : segment.label
+                : segment.label) + (segment.alerte ? ', à regarder' : '')
             }
             onPress={() => onChange(segment.id)}
             style={[styles.segment, fit === 'content' ? styles.segmentAuContenu : styles.segmentEgal, actif && styles.segmentActif]}
@@ -82,6 +88,7 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
                 {segment.count}
               </Text>
             ) : null}
+            {segment.alerte ? <View style={styles.alerte} /> : null}
           </Pressable>
         );
       })}
@@ -127,5 +134,13 @@ const styles = StyleSheet.create({
   },
   count: {
     fontVariant: ['tabular-nums'],
+  },
+  // Collé au libellé (le `gap` du segment l'écarterait de 8) : il le qualifie.
+  alerte: {
+    width: 7,
+    height: 7,
+    borderRadius: radius.full,
+    backgroundColor: colors.danger,
+    marginLeft: -spacing.xs,
   },
 });

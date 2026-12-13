@@ -41,6 +41,8 @@ replaces:
 
 `Segment` : `{ id, label, count? }`. Le compteur suit le libellé, en retrait.
 
+`alerte` (mobile) pose un point rouge juste après le libellé : il y a quelque chose à y regarder, sans dire combien.
+
 ## Exemples
 
 ```tsx
