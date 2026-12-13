@@ -221,6 +221,22 @@ Ce qui s'est PASSÉ, lu ou non ; le travail à faire vit dans « À faire » (Lo
 | **Deux lignes au plus** | Le point de non-lu, l'icône de l'objet (14 px, grise, sur la première ligne), le titre (gras tant qu'il n'est pas lu) puis l'aperçu en gris, chacun tronqué avec info-bulle ; à droite, en colonnes de largeur fixe, l'objet concerné en lien (absent quand le titre le nomme) et l'heure (12 px, gris, jamais à la ligne) |
 | **Pas de file de travail** | Une alerte à traiter n'est pas une notification : elle est dans « À faire » › Urgent, avec ses gestes. La pastille du rail ne compte que les non lues |
 
+### L'application mobile (myArquos), décidé le 13/12/2026
+
+La refonte du téléphone, validée par Louis le 13/12/2026. Ces règles valent pour le seul téléphone ; le web garde les siennes.
+
+| Règle | Comment |
+| --- | --- |
+| Trois en-têtes, chacun sa place | Un ONGLET (Mon travail, Équipements, Relevés) et une FICHE (équipement, relevé, visite, dépannage) ont le bloc marine à grand titre : retour au-dessus du titre pour une fiche, recherche et onglets segmentés dessous. Une PAGE POUSSÉE sans objet à présenter (formulaire, sous-page d'un parcours, aide, assistant) a la barre marine fine : bouton rond du retour à gauche, titre à sa droite, gestes en boutons ronds à droite (`EnTetePage` de myArquos). Une FEUILLE qui glisse du bas garde l'en-tête clair (`ScreenHeader`) |
+| Aucun geste dans le bloc marine | Dépanner, Modifier, Appeler, Y aller… vont dans le ⋯ ; le bloc dit quoi, où et où on en est, et porte ce qui change la vue |
+| 12 points d'arrondi pour ce qui se manipule | Bouton, champ (une ou plusieurs lignes), mot de passe, onglets segmentés, recherche, sélecteur, zone de saisie de l'assistant : `radius.lg`. Plus de pilule (décision du 07/10/2026 défaite). Restent ronds : bouton à icône seule, pastille, point, jauge, avatar, la barre d'onglets flottante |
+| Le champ et son bouton d'envoi ont la même hauteur | Une zone de saisie sur une ligne fait la hauteur exacte du bouton qui l'accompagne, bordure comprise |
+| Une étiquette de type a sa couleur | Dépannage, Visite, Relevé… chacun sa teinte, la même que sur le web, avec une fine bordure |
+| Un immeuble sans nom se dit par son adresse courte | « 120 Av. Jean Jaurès, Nantes » : la rue et la ville, sans code postal, de la même façon sur toutes les listes |
+| Un interrupteur est centré dans sa ligne | Un `Switch` posé nu dans une rangée se dessine trop haut sur iOS 26 : il s'enveloppe d'une vue |
+| Les onglets suivent les modules | Mon travail seulement pour un technicien dont l'organisation a la GMAO ; un seul onglet : pas de barre, la bulle de l'assistant reste ; l'application s'ouvre sur Mon travail, sinon Équipements, sinon Relevés |
+| Le fond d'une page est gris, ses blocs blancs | Fond `bgMuted`, cartes de lignes blanches ; une icône devant une ligne seulement quand les lignes d'une carte sont de natures différentes |
+
 ## Anatomie d'un composant
 
 | Fichier | Contenu |

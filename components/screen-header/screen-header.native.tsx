@@ -30,6 +30,10 @@ export interface ScreenHeaderProps {
 }
 
 /**
+ * Depuis la refonte du 13/12/2026, myArquos ne le pose plus que sur ses FEUILLES (présentation
+ * `formSheet`) : ses pages poussées en plein écran prennent la barre marine de l'application
+ * (`EnTetePage`), le titre à droite du retour. Voir la charte, « L'application mobile ».
+ *
  * L'en-tête d'un écran de myArquos, le même partout (audit A4-11) : une
  * rangée avec la flèche de retour et des boutons d'icône, puis le titre DANS
  * LE CORPS, aligné à gauche, sur deux lignes au plus. C'est le gabarit de
