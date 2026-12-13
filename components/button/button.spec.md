@@ -94,7 +94,7 @@ Sur une fiche, c'est **toujours le menu « Actions »** en haut à droite (Louis
 les boutons de rubrique posés à sa gauche, l'étape suivante comprise, sont en `outline`, et une
 fiche sans menu « Actions » n'a pas de bleu vif dans son en-tête. Sur une liste, c'est
 « Nouveau … » ; `outline` pour toutes les
-autres actions — gris pâle à bordure douce depuis le 07/10/2026 (Louis), comme les
+autres actions — fond blanc cerné de l’ombre `control`, sur le web comme sur le mobile depuis le 13/12/2026 (Louis), comme les
 boutons de la barre d'outils ; `ghost` pour une action discrète en fin de ligne ; `destructive` pour
 une action irréversible ; `link` pour ce qui se comporte comme un lien sans en être un.
 **`secondary` ne sert plus à une action** (Louis, 06/10/2026) : son bleu pâle dit

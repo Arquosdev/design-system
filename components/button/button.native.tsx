@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 
 import { colors } from '../../src/colors';
+import { shadow } from '../../src/elevation';
 import { touchHeight } from '../../src/control';
 import type { IconRole } from '../../src/icons';
 import { radius } from '../../src/radius';
@@ -53,8 +54,8 @@ export interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> 
 
 /*
   Les six variantes du web, aux mêmes teintes, lues dans `tokens.tailwind.css` :
-  `secondary` est `infoBg` / `onInfoBg`, `outline` un gris pâle à bordure douce
-  (07/10/2026), `destructive` le rouge `danger` sous du blanc.
+  `secondary` est `infoBg` / `onInfoBg`, `outline` un fond blanc cerné de l'ombre `control`, comme le web
+  (13/12/2026), `destructive` le rouge `danger` sous du blanc.
 
   **L'état inactif est la même plaque grise pour toutes les variantes**, comme
   sur le web : un bouton indisponible doit cesser de ressembler à la variante
@@ -66,10 +67,12 @@ const VARIANTES: Record<ButtonVariant, { fond: ViewStyle; encre: string; presse:
   default: { fond: { backgroundColor: colors.primary }, encre: colors.textOnDark, presse: { backgroundColor: colors.primaryDark } },
   secondary: { fond: { backgroundColor: colors.infoBg }, encre: colors.onInfoBg, presse: { opacity: 0.8 } },
   // Gris pâle à bordure douce, comme sur le web (Louis, 07/10/2026).
+  // Comme le web (Louis, 13/12/2026 : « en fond blanc comme sur la partie web ») : fond blanc, AUCUNE
+  // bordure, le contour est l'ombre `control` — la même chaîne que le web, que la nouvelle architecture lit.
   outline: {
-    fond: { backgroundColor: colors.bgMuted, borderWidth: 1, borderColor: colors.borderSoft },
+    fond: { backgroundColor: colors.bg, boxShadow: shadow.control },
     encre: colors.text,
-    presse: { backgroundColor: colors.borderSoft },
+    presse: { backgroundColor: colors.bgMuted, boxShadow: shadow.controlHover },
   },
   ghost: { fond: { backgroundColor: 'transparent' }, encre: colors.textMuted, presse: { backgroundColor: colors.bgMuted } },
   destructive: { fond: { backgroundColor: colors.danger }, encre: colors.textOnDark, presse: { opacity: 0.9 } },
