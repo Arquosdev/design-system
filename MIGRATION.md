@@ -1,5 +1,18 @@
 # Monter une app vers la version courante
 
+## `Toast` : un succès en vert, un échec en rouge (13/12/2026, ticket 1246t8z94xx)
+
+Ajout. **`ToastTone`** gagne `success` : la paire `success-bg` / `on-success-bg` et le glyphe
+`compliant`. `error` passe sur la paire `danger-bg` / `on-danger-bg` avec le glyphe `warning`
+(il était sombre comme le reste). `info`, le défaut, reste sombre et neutre, avec le glyphe
+`info`. Un message long reste plus longtemps (une seconde plus 50 ms par signe, 8 s au plus).
+Chaque bandeau porte `data-tone`.
+
+À reprendre chez un consommateur : tout `announce` qui dit qu'un geste a RÉUSSI passe
+`{ tone: 'success' }` ; un `Banner` qui annonce un geste qui vient de réussir ou d'échouer
+(« … enregistrée », « Impossible de … ») devient un `Toast` du même ton. Un `Banner` garde ce
+qui DURE (un état de la page) et le refus à lire pour corriger un formulaire.
+
 ## `FieldRow info` et `InfoTip` : l'aide d'un champ en bulle (13/12/2026, ticket 1246t8z94wh)
 
 Ajout. **`FieldRow info`** (lecture et `mode="input"`, web et natif) pose une icône d'info à

@@ -16,6 +16,38 @@ déjà présente dans le paquet `radix-ui` du design system — plutôt que sur
 `sonner`, que shadcn recommande aujourd'hui : `sonner` ajouterait une
 dépendance et son thème propre pour un bandeau dont on maîtrise déjà l'aspect.
 
+## Trois tons, et le bon pour chaque message
+
+Louis, 13/12/2026 : les messages en bas de l'écran étaient « toujours noirs »,
+qu'une action ait réussi ou non. **Un message dit son verdict par sa couleur.**
+
+| Ton | Quand | Teinte | Glyphe | Durée |
+| --- | --- | --- | --- | --- |
+| `success` | ce qu'on vient de faire a réussi : « Absence enregistrée », « Devis envoyé », « Client créé » | `success-bg` / `on-success-bg`, filet `success/20` | `compliant` | 2,2 s au moins |
+| `error` | ce qu'on vient de faire a échoué : « Impossible d'enregistrer… » | `danger-bg` / `on-danger-bg`, filet `danger/20` | `warning` | 12 s |
+| `info` (défaut) | une information sans verdict : « Lien copié », « Téléchargement lancé » | fond sombre neutre (`text` / `text-on-dark`) | `info` | 2,2 s au moins |
+
+Les teintes sont celles du `Banner` du même ton : le même vert dit la même
+chose dans la page et en bas de l'écran. **Un succès ne se publie jamais sans
+`tone: 'success'`** : le défaut `info` est neutre, il ne dit pas « ça a marché ».
+
+Un message long reste plus longtemps : une seconde, plus 50 ms par signe, sans
+dépasser 8 s (« Absence enregistrée : 4 visites et 0 dépannage basculés sur
+Florian Mandin. » reste 4,5 s). Le survol le retient.
+
+## Toast ou Banner : ce qui PASSE, ce qui DURE
+
+- **Un geste qui vient de réussir ou d'échouer → `Toast`**, en bas de l'écran.
+  « Absence enregistrée », « Devis envoyé », « Impossible de supprimer ». Un
+  bandeau vert posé dans la page après un enregistrement y reste jusqu'au
+  rechargement, et se relit comme un état de la fiche.
+- **Un état qui dure → `Banner`**, dans la page : un devis déjà enregistré, une
+  demande envoyée qu'on retrouve en revenant, un module fermé, une lecture
+  seule. Il est vrai tant que la page l'est.
+- **Un refus qu'il faut lire pour corriger un formulaire → `Banner` `danger`**,
+  dans le formulaire, à côté de ce qu'il faut corriger. Un toast partirait
+  avant que la correction soit faite.
+
 ## Quand l'utiliser
 
 - **Un enregistrement refusé** que l'utilisateur doit apprendre tout de suite, parce que sa saisie vient de disparaître sous ses yeux.
@@ -44,7 +76,7 @@ plus haut de l'écran.
 | ---------- | -------------------------------------------------------- | ------------------------ |
 | `announce` | `(message: string, options?: AnnounceOptions) => void` | Publier un message       |
 
-`ToastTone` vaut `'info'` (défaut) ou `'error'`.
+`ToastTone` vaut `'info'` (défaut), `'success'` ou `'error'`.
 
 `AnnounceOptions` :
 
@@ -85,19 +117,23 @@ import { ToastProvider, useToast } from '@arquos/design-system/web';
 // Partout dessous :
 const { announce } = useToast();
 announce('Document poussé vers le téléchargement.');
+announce('Absence enregistrée.', { tone: 'success' });
 announce("La correction n'a pas pu être enregistrée.", { tone: 'error' });
 ```
 
 ## États
 
-- **info** : 2,2 s. Une confirmation se lit d'un œil.
-- **echec** : 12 s. Un refus doit être lu — six fois plus longtemps, comme dans
+- **success** et **info** : 2,2 s au moins, plus pour un message long. Une confirmation se lit d'un œil.
+- **error** : 12 s. Un refus doit être lu — six fois plus longtemps, comme dans
   le module actuel.
 - **Empilement** : trois messages au plus, le plus ancien s'efface. Au-delà, la
   pile couvre ce qui vient d'être corrigé.
 
 ## Accessibilité
 
-- `error` interrompt le lecteur d'écran (`type="foreground"`), `info` attend qu'il ait fini (`type="background"`).
+- `error` interrompt le lecteur d'écran (`type="foreground"`), `success` et `info` attendent qu'il ait fini (`type="background"`).
+- Le ton ne repose pas sur la couleur seule : chaque ton a son glyphe, et le message dit le verdict en toutes lettres.
+- Contraste : `on-success-bg` sur `success-bg` 4,63, `on-danger-bg` sur `danger-bg` 6,46 (`src/colors.ts`).
+- Chaque bandeau porte `data-tone` : un test le lit pour vérifier le ton au rendu.
 - Le bandeau se ferme au clavier ; Radix pose le raccourci F6 vers la zone.
 - La zone d'affichage ne capte pas les clics — seuls les bandeaux le font.
