@@ -73,7 +73,8 @@ const styles = StyleSheet.create({
     height: touchHeight.md,
     width: '100%',
     minWidth: 0,
-    borderRadius: radius.full,
+    // 12 points d'arrondi sur le mobile, comme la recherche et les onglets de la refonte (Louis, 13/12/2026 : « avant, c'était vraiment un format pilule […] il faut aligner ça partout ») ; la pilule du 07/10/2026 est défaite.
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.bg,
@@ -90,9 +91,9 @@ const styles = StyleSheet.create({
     // le texte ne saute pas au focus.
     paddingHorizontal: spacing.base - 1,
   },
-  // Plusieurs lignes : un arrondi de carte, la hauteur libre, le texte en haut.
+  // Plusieurs lignes : le même arrondi que sur une ligne, la hauteur libre, le texte en haut.
   plusieursLignes: {
-    borderRadius: radius.xl,
+    borderRadius: radius.lg,
     height: undefined,
     minHeight: touchHeight.md * 2,
     paddingVertical: spacing.sm,

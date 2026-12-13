@@ -100,8 +100,8 @@ const styles = StyleSheet.create({
   piste: {
     flexDirection: 'row',
     gap: spacing.xxs,
-    // En pilule sur le mobile seulement, comme le bouton (Louis, 07/10/2026).
-    borderRadius: radius.full,
+    // 12 points d'arrondi sur le mobile, comme la recherche et les onglets de la refonte (Louis, 13/12/2026 : « avant, c'était vraiment un format pilule […] il faut aligner ça partout ») ; la pilule du 07/10/2026 est défaite.
+    borderRadius: radius.lg,
     // Un cran plus soutenu que la toile grise des listes (design-eu).
     backgroundColor: colors.inactiveBg,
     padding: spacing.xxs,
@@ -111,7 +111,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
-    borderRadius: radius.full,
+    // Le segment choisi suit la piste, au retrait près.
+    borderRadius: radius.lg - spacing.xxs,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.sm,
   },

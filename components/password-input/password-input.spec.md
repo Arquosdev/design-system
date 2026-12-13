@@ -130,8 +130,8 @@ quelqu'un sur un poste partagé, la fois suivante, sans qu'il l'ait demandé.
 - Cible de 34 × 34 px sur le web — le creux de l'enveloppe, bordure déduite.
   Le côté vient de `aspect-square` et non d'une largeur écrite en dur, qui
   donnait un bouton plus large que haut de deux pixels. **Sur mobile, l'œil
-  fait 44 × 44**, la cible tactile, aux cotes d'`Input` natif (pilule de 44) ;
-  il n'a pas de filet vertical, qui couperait la courbe de la pilule.
+  fait 44 × 44**, la cible tactile, aux cotes d'`Input` natif (44 de haut, 12 d'arrondi) ;
+  il n'a pas de filet vertical, qui couperait le champ en deux.
   `accessibilityState.selected` y est le pendant d'`aria-pressed`.
 - L'anneau de mise au point du bouton est tourné vers l'intérieur : posé dehors,
   il serait coupé par l'enveloppe et deviendrait invisible au clavier.

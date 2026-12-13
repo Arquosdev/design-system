@@ -149,10 +149,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
-    // **En pilule sur le mobile, et seulement là** (Louis, 07/10/2026 : « ça va
-    // bien avec le format appli mobile […] il faut réserver ce style
-    // uniquement à l'app mobile »). Le bouton web garde `radius.control`.
-    borderRadius: radius.full,
+    // 12 points d'arrondi sur le mobile, comme la recherche et les onglets de la refonte (Louis, 13/12/2026 : « avant, c'était vraiment un format pilule […] il faut aligner ça partout ») ; la pilule du 07/10/2026 est défaite.
+    // Le bouton web garde `radius.control`.
+    borderRadius: radius.lg,
   },
   normal: { minHeight: touchHeight.md, paddingHorizontal: spacing.base },
   petit: { minHeight: touchHeight.sm, paddingHorizontal: spacing.md },

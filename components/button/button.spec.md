@@ -83,8 +83,9 @@ pas, il se dessine (Louis, 12/11/2026). `aria-busy` l'annonce.
 Plus tous les attributs d'un `<button>` HTML.
 
 **Web et mobile n'ont pas la même forme** (Louis, 07/10/2026). Sur le mobile
-(`button.native.tsx`), le bouton est une pilule (`radius.full`) : c'est la forme
-des applications iPhone, et elle se prend au pouce. Sur le web
+(`button.native.tsx`), le bouton a 12 points d'arrondi (`radius.lg`), comme les
+champs et les onglets de la refonte (Louis, 13/12/2026 : la pilule du 07/10/2026
+est défaite, « il faut aligner ça partout »). Sur le web
 (`button.web.tsx`), il a les angles d'Intercom (`radius.control`, 6 px) et sa
 hauteur, relevés sur Refero (Thomas, 04/11/2026) ; il fait 28 px depuis le 12/11/2026,
 comme les champs (14/11/2026) et les barres d'outils qu'il côtoie. Ne pas aligner l'un sur l'autre.
