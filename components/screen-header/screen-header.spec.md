@@ -33,7 +33,7 @@ replaces:
 | Prop | Type | Défaut | Rôle |
 | --- | --- | --- | --- |
 | `title` | `string` | | **Obligatoire.** Ce qu'est l'écran, deux lignes au plus |
-| `subtitle` | `string` | | Une précision discrète (les numéros) ; jamais une redite du titre, qui est alors omise |
+| `subtitle` | `string` | | Une précision discrète (les numéros) ; jamais une redite du titre, qui est alors omise. En `compact`, elle se pose sous le titre, à droite du retour |
 | `onBack` | `() => void` | | Le retour ; absent, pas de flèche |
 | `backLabel` | `string` | `'Retour'` | `'Fermer'` dessine une croix |
 | `actions` | `ReactNode` | | Des `IconButton` en `ghost`, à droite |

@@ -55,9 +55,18 @@ export function ScreenHeader({
           ) : null}
           {/* Deux lignes : « Cheminement relatif à l'IMMEUBLE » se coupait en « …IMMEUB… » sur la
               page d'une zone de l'étude de sécurité (revue de Thomas, 30/10/2026). */}
-          <Text variant="subhead" numberOfLines={2} accessibilityRole="header" style={styles.titreCompact}>
-            {title}
-          </Text>
+          {/* Le sous-titre sous le titre, à droite du retour : « immeuble · adresse » puis « Nº … » sur la
+              page d'une panne (Louis, 13/12/2026). */}
+          {subtitle && subtitle !== title ? (
+            <View style={styles.titreCompact}>
+              <Text variant="subhead" numberOfLines={2} accessibilityRole="header">{title}</Text>
+              <Text variant="caption" tone="muted" numberOfLines={1}>{subtitle}</Text>
+            </View>
+          ) : (
+            <Text variant="subhead" numberOfLines={2} accessibilityRole="header" style={styles.titreCompact}>
+              {title}
+            </Text>
+          )}
           {actions ? <View style={styles.actions}>{actions}</View> : null}
         </View>
       </View>
