@@ -185,8 +185,23 @@ export function RecordRail({
     indépendante P9) : sur une fiche Écart, « Constat » seul occupait une
     rangée. Sans recherche ni bascule, il se retire et le contenu prend la
     place. Deux rubriques et plus, il revient.
+
+    MAIS LE FILET RESTE (Louis, 13/12/2026, sur la fiche d'une astreinte : « il manque juste une
+    ligne de séparation entre le header et le reste ») : sans onglet, la rangée devient ce seul
+    filet, sur toute la largeur, comme celui d'une rangée d'onglets. Il garde au bout `fin` (le
+    bouton « Informations » qui rouvre la colonne : sans lui, une fiche d'un seul onglet ne
+    pouvait plus la rouvrir) et `subEnd` ; un bouton qui ne rend rien laisse le filet seul.
   */
-  if (items.length <= 1 && !recherche && !onglets) return null;
+  if (items.length <= 1 && !recherche && !onglets) {
+    return (
+      <div role="presentation" data-role="filet-de-fiche" className="shrink-0 border-b border-border-soft bg-bg">
+        <div className="flex items-center justify-end gap-sm px-base @min-[640px]/fiche:px-xl">
+          {subEnd ? <span className="flex shrink-0 items-center">{subEnd}</span> : null}
+          {fin ? <span className="flex shrink-0 items-center">{fin}</span> : null}
+        </div>
+      </div>
+    );
+  }
 
   const mere = mereDe(items, current);
   /* UN ENFANT QUI PORTE LA CLÉ DE SA MÈRE FAIT DE CELLE-CI UN CONTENEUR
