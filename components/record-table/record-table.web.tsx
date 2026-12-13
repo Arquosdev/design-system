@@ -247,7 +247,7 @@ export function RecordTable<T>({
       return suite;
     });
   /* Toute la largeur du tableau, pour une bande ou un détail. */
-  const toutesColonnes = (selection ? 1 : 0) + 1 + columns.length;
+  const colonnesSansRemplissage = (selection ? 1 : 0) + 1 + columns.length;
   const sorted = React.useMemo(() => {
     if (!sort?.state) return rows;
     const col = columns.find((c) => c.id === sort.state!.column);
@@ -384,6 +384,8 @@ export function RecordTable<T>({
   const largeurs = enCours ?? widths;
 
   const regle = largeurs && Object.keys(largeurs).length > 0;
+  // Une colonne réglée ajoute la colonne de remplissage : une ligne pleine (bande, détail, « + ») la couvre aussi.
+  const toutesColonnes = colonnesSansRemplissage + (regle ? 1 : 0);
   const LARGEUR_PAR_DEFAUT = 160;
   /*
     La largeur RÉELLE de la colonne des cases, et non celle qu'on souhaite.
@@ -604,7 +606,11 @@ export function RecordTable<T>({
     <div className={cn('relative flex min-h-0 flex-1 flex-col', className)}>
     <div ref={boite} onScroll={mesurerLesBords} className="min-h-0 flex-1 overflow-auto">
       <table
-        style={largeurTable ? { width: largeurTable } : undefined}
+        /* `min-width: 100%` : rétrécir une colonne ne raccourcit pas le tableau (Louis,
+           13/12/2026 : « elle va pas jusqu'au bout de l'écran […] ça doit continuer »). La place
+           qui reste va à la colonne de remplissage, en dernier ; les colonnes réglées gardent
+           exactement leur largeur. */
+        style={largeurTable ? { width: largeurTable, minWidth: '100%' } : undefined}
         className={cn(
           'border-separate border-spacing-0 text-left text-description',
           regle ? 'table-fixed' : 'w-max min-w-full',
@@ -719,6 +725,7 @@ export function RecordTable<T>({
                 {poignee(c.id, widths?.[c.id])}
               </th>
             ))}
+            {regle ? <th aria-hidden data-remplissage="" className={cn(headerStyle, 'p-0')} /> : null}
           </tr>
         </thead>
 
@@ -898,6 +905,8 @@ export function RecordTable<T>({
                   </td>
                   );
                 })}
+                {/* La colonne de remplissage : sans largeur, elle prend ce qui reste jusqu'au bord. */}
+                {regle ? <td aria-hidden data-remplissage="" className="border-b border-border-soft p-0 max-sm:hidden" /> : null}
               </tr>
               {deplie ? (
                 <tr className="max-sm:block">
