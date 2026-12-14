@@ -87,7 +87,12 @@ export const STATUSES = {
   /** Un appel de panne. */
   serviceCall: {
     unassigned: { label: 'Non affecté', tone: 'warning', clientLabel: 'Signalée' },
-    onTheWay: { label: 'En route', tone: 'warning', clientLabel: 'Technicien en route' },
+    /* Un technicien est désigné et n'a pas encore accepté (ticket 1246t8z97z2, demandé par
+       Sachot) : en attente d'un tiers, donc bleu. Le web le DÉDUIT du code en_route et de
+       l'acceptation (lib/gmao/statut-du-depannage.ts) ; la base ne le stocke pas. */
+    awaitingAcceptance: { label: 'En attente d’acceptation', tone: 'info', clientLabel: 'Technicien désigné' },
+    /* Accepté par le technicien : il part. « En route » se lisait avant l'acceptation aussi. */
+    onTheWay: { label: 'Accepté', tone: 'warning', clientLabel: 'Technicien en route' },
     onSite: { label: 'Sur place', tone: 'warning', clientLabel: 'Technicien sur place' },
     stopped: { label: 'À l’arrêt', tone: 'destructive' },
     resolved: { label: 'Résolu', tone: 'success' },
@@ -150,7 +155,7 @@ const ALIASES: { [O in StatusObject]?: Record<string, StatusKey<O>> } = {
   },
   invoice: { brouillon: 'draft', emise: 'issued', envoyee: 'sent', payee: 'paid', en_retard: 'late' },
   contract: { propose: 'proposed', retenu: 'retained', ecarte: 'discarded', en_vigueur: 'active', a_venir: 'upcoming', resilie: 'terminated' },
-  serviceCall: { ouverte: 'unassigned', en_route: 'onTheWay', sur_place: 'onSite', a_l_arret: 'stopped', resolue: 'resolved' },
+  serviceCall: { ouverte: 'unassigned', a_accepter: 'awaitingAcceptance', en_route: 'onTheWay', sur_place: 'onSite', a_l_arret: 'stopped', resolue: 'resolved' },
   visit: { planifiee: 'scheduled', en_cours: 'inProgress', faite: 'done' },
   partRequest: { demandee: 'requested', commandee: 'ordered', recue: 'received', refusee: 'refused' },
   equipmentState: { en_service: 'inService', en_panne: 'broken', a_l_arret: 'stopped' },
