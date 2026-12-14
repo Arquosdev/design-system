@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## `Timeline` : ce qui vit dans une étape, en petites lignes sous elle (14/12/2026, ticket 1246t8z95gx)
+
+Ajout. **`TimelineStep.items`** (`TimelineItem[]` : `key`, `label`, `name`, `href`, `note`) pose
+sous une étape une petite ligne grise par pièce qui en fait partie, sans pastille, quel que soit
+l'état : « Devis n° 20592 · accepté » sous l'affaire. Rien à monter : une étape sans `items` se
+rend comme avant.
+
 ## `HeaderActions` : le contexte de la page ne compte pas comme un bouton (14/12/2026, ticket 1246t8z94y8)
 
 Un contrôle posé dans un élément `data-header-context` (l'agence d'une page de réglages, « Agence :

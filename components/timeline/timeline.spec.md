@@ -58,6 +58,12 @@ tient sur une ligne grise, une étape à venir n'est qu'un mot en creux.
 | `status` | `ReactNode` | Le statut de l'étape en cours (`StatusBadge`) |
 | `detail` | `ReactNode` | Le détail de l'étape en cours : « Au tour de … » |
 | `alert` | `boolean` | Le détail appelle l'attention |
+| `items` | `TimelineItem[]` | Ce qui vit DANS l'étape, une petite ligne chacun sous elle : les devis d'une affaire |
+
+`TimelineItem` : `key`, `label` (« Devis »), `name` (« n° 20592 », un lien si `href`),
+`href`, `note` (« accepté »). Une ligne grise sans pastille, rendue quel que soit l'état de
+l'étape : ce n'est pas une étape de plus, c'est une partie de celle-ci (Louis, 14/12/2026 :
+« Le devis n'est qu'une partie de l'affaire »).
 
 `status`, `detail` et `alert` ne s'affichent que sur l'étape `current` : c'est la règle
 du composant, pas un oubli.
@@ -72,8 +78,9 @@ du composant, pas un oubli.
 | `dropped` | en creux, grise | une ligne grise : nature · nom · note | plein |
 | `end` | pleine, grise | une ligne grise | plein |
 
-Plusieurs étapes de même nature (deux devis pour une affaire) sont simplement plusieurs
-lignes : la frise n'a pas de branche.
+Plusieurs étapes de même nature (deux dépannages sur une facture) sont simplement plusieurs
+lignes : la frise n'a pas de branche. Ce qui fait PARTIE d'une étape (les devis d'une
+affaire) n'est pas une étape : il passe en `items`, sous elle.
 
 ## Exemples
 

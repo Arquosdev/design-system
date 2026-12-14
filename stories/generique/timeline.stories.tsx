@@ -25,13 +25,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Defaut: Story = {};
 
-/** Deux devis pour une affaire : le refusé reste dans la suite, en creux. La facture est à venir. */
+/** Deux devis pour une affaire : ils font partie d'elle, en petites lignes sous elle (`items`). La facture est à venir. */
 export const PlusieursDevis: Story = {
   args: {
     steps: [
-      { key: 'a', state: 'done', label: 'Affaire', name: 'Remplacement portes', here: true },
-      { key: 'q1', state: 'dropped', label: 'Devis', name: 'n° 20476', href: '#', note: 'refusé' },
-      { key: 'q2', state: 'done', label: 'Devis', name: 'n° 20488', href: '#' },
+      { key: 'a', state: 'done', label: 'Affaire', name: 'Remplacement portes', here: true, items: [
+        { key: 'q1', label: 'Devis', name: 'n° 20476', href: '#', note: 'refusé' },
+        { key: 'q2', label: 'Devis', name: 'n° 20488', href: '#', note: 'accepté' },
+      ] },
       { key: 't', state: 'current', label: 'Travaux', name: 'Semaine 51', href: '#',
         status: <StatusBadge object="quote" status="planifie" />, detail: 'Au tour de Laura Marchand' },
       { key: 'f', state: 'upcoming', label: 'Facture' },

@@ -46,6 +46,23 @@ export interface TimelineStep {
   detail?: React.ReactNode;
   /** Le détail appelle l'attention : personne n'a la main, par exemple. */
   alert?: boolean;
+  /**
+   * Ce qui vit DANS l'étape, une petite ligne chacun, sous elle et sans pastille : les devis
+   * d'une affaire (« Devis n° 20592 · accepté »). Affiché quel que soit l'état.
+   */
+  items?: TimelineItem[];
+}
+
+/** Une pièce qui vit dans une étape : sa nature, son nom (un lien si `href`), et ce qui le suit. */
+export interface TimelineItem {
+  key: string;
+  /** « Devis ». */
+  label: string;
+  /** « n° 20592 ». Un lien si `href` est donné ; sans nom, la nature porte le lien. */
+  name?: string;
+  href?: string;
+  /** « accepté ». */
+  note?: string;
 }
 
 export interface TimelineProps {
@@ -148,6 +165,19 @@ export function Timeline({
                   {libelle}{nom ? <> · {nom}</> : null}{e.note ? <> · {e.note}</> : null}
                 </span>
               )}
+              {e.items?.length ? (
+                <ul className="flex min-w-0 flex-col">
+                  {e.items.map((p) => (
+                    <li key={p.key} className="truncate text-description text-text-muted">
+                      {p.name ? <>{p.label}{' '}</> : null}
+                      {p.href
+                        ? <Lien href={p.href} className="rounded-control font-medium text-primary hover:underline focus-ring">{p.name ?? p.label}</Lien>
+                        : p.name ? <span className="font-medium text-text">{p.name}</span> : p.label}
+                      {p.note ? <> · {p.note}</> : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </span>
           </li>
         );
