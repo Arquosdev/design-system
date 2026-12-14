@@ -181,7 +181,9 @@ export function FileField({
           )}
         >
           {champ}
-          <Icon role={loading ? 'loading' : 'import'} size="sm" className={loading ? 'animate-spin motion-reduce:animate-none' : undefined} aria-hidden />
+          {/* Un bouton à texte n'a pas d'icône (Louis, 14/12/2026, ticket 1246t8z99we) : la roue seule
+              dit l'envoi en cours, comme celle de `Button loading`. */}
+          {loading ? <Icon role="loading" size="sm" className="animate-spin motion-reduce:animate-none" aria-hidden /> : null}
           {libelle}
         </label>
         {erreur}

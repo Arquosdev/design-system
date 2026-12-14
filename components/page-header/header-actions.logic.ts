@@ -16,13 +16,19 @@
   bouton bleu, sans menu. Sur une LISTE rien ne change : le bouton de création est le bleu, et un
   menu « Actions » s'y pose en contour à sa gauche (`{ record: false }`, le défaut).
 
-  CHAQUE BOUTON DE LA RANGÉE PORTE UNE ICÔNE QUI DIT SON GESTE (Louis, 09/12/2026, ticket
-  1246t8z8pyt, sur « Préparer les factures » : « les boutons d'action en haut à droite, ce serait
-  bien qu'ils aient toujours un icône […] je suis pas sûr que ce soit très pertinent de mettre un
-  plus »). Le « + » dit une création, et seulement elle ; un autre geste prend le rôle qui le dit
-  (`send`, `calculate`, `planning`…). Le menu « Actions » a son chevron, un outil son glyphe.
-  `headerActionsDefects` dit un bouton à texte sans icône. Cela défait la règle du 12/11/2026, qui
-  retirait toute icône d'en-tête hors le « + » et le chevron.
+  SUR UNE FICHE, « ACTIONS » EST LE SEUL BOUTON (Louis, 14/12/2026, ticket 1246t8z99we : « j'en ai
+  marre d'avoir des boutons d'action et des boutons secondaires […] Il faudrait un seul bouton d'action
+  partout, toujours »). Le paragraphe précédent tient encore pour le bleu ; il ne tient plus pour le
+  secondaire de l'onglet ni pour l'action seule : tout geste d'une fiche est une entrée d'« Actions »,
+  ceux de la fiche d'abord, puis, sous un trait, ceux de l'onglet ouvert. `{ record: true }` refuse
+  donc tout bouton à texte qui n'est pas « Actions ». Seul un outil (la loupe) reste à côté de lui.
+
+  UN BOUTON À TEXTE N'A PAS D'ICÔNE (Louis, 14/12/2026, ticket 1246t8z99we, la règle qu'il a validée).
+  Trois exceptions : le « + » d'un bouton qui crée (`add`), le chevron d'un bouton qui ouvre un menu
+  (`expand`, `collapse`), et le bouton sans texte, qui n'a que son icône (un outil). Cela défait la
+  règle du 09/12/2026 (ticket 1246t8z8pyt, « une icône sur chaque bouton ») et revient à celle du
+  12/11/2026, étendue à tous les boutons du produit. `headerActionsDefects` dit un bouton à texte qui
+  porte une autre icône ; `buttonIconDefect` porte le même jugement pour un bouton quelconque.
 
   ET LE MENU « ACTIONS » N'A AUCUNE ICÔNE (Louis, le même jour : les icônes sur chaque action « ne
   servent pas à grand-chose […] ça fait un peu jouet alors qu'on est sur un outil pro ») : du texte
@@ -76,17 +82,37 @@ export function headerActionsDefects(controls: readonly HeaderControl[], { recor
   if (secondaires.length > 1) out.push(`${secondaires.length} boutons secondaires (${noms(secondaires)}), un seul permis`);
   if (bleus.length > 1) out.push(`${bleus.length} boutons bleus (${noms(bleus)}), un seul permis`);
   if (menus.length > 1) out.push(`${menus.length} menus « Actions », un seul permis`);
-  for (const c of actifs) if (c.kind !== 'menu' && c.icon === null) out.push(`« ${c.label} » n’a pas d’icône : un bouton d’en-tête dit son geste par une icône`);
+  for (const c of actifs) {
+    const d = buttonIconDefect({ label: c.label, icon: c.icon, menu: c.kind === 'menu' });
+    if (d) out.push(d);
+  }
   for (const c of actifs) if (c.kind !== 'menu' && (c.destroys || DESTRUCTIVE_LABEL.test(c.label))) out.push(`« ${c.label} » détruit : il va dans « Actions », pas en bouton`);
   const iBleu = actifs.findIndex((c) => c.kind === 'primary' || c.primaryMenu);
   if (iBleu >= 0 && iBleu !== actifs.length - 1) out.push(`le bleu « ${actifs[iBleu].label} » n’est pas tout à droite`);
   const iMenu = actifs.findIndex((c) => c.kind === 'menu');
   if (iMenu >= 0 && actifs.slice(iMenu + 1).some((c) => c.kind === 'secondary')) out.push('un bouton secondaire à droite d’« Actions »');
-  if (record && menus.length > 0) {
-    for (const c of actifs) if (c.kind === 'primary') out.push(`« ${c.label} » est bleu à côté d’« Actions » : sur une fiche, l’étape suivante est la première entrée du menu`);
-    if (!menus.some((m) => m.primaryMenu)) out.push('« Actions » n’est pas bleu : sur une fiche, il est le bouton principal');
+  if (record) {
+    // Sur une fiche, tout geste est une entrée d'« Actions » (14/12/2026) : aucun bouton à côté de lui.
+    for (const c of actifs) if (c.kind !== 'menu') out.push(`« ${c.label} » est un bouton à côté d’« Actions » : sur une fiche, tout geste est une entrée du menu`);
+    if (menus.length > 0 && !menus.some((m) => m.primaryMenu)) out.push('« Actions » n’est pas bleu : sur une fiche, il est le bouton principal');
   }
   return out;
+}
+
+/** Les icônes qu'un bouton à texte peut porter : le « + » d'une création, le chevron d'un menu. */
+export const TEXT_BUTTON_ICONS: readonly string[] = ['add', 'expand', 'collapse'];
+
+/**
+ * Un bouton à texte qui porte une icône hors exception, dit en clair ; nul quand il est juste.
+ * `icon` : le rôle de l'icône visible (`''` sans rôle), `null` sans icône, absent si non mesuré.
+ * Le chevron n'est permis qu'à un bouton qui ouvre un menu (`menu`), le « + » à tout bouton.
+ */
+export function buttonIconDefect({ label, icon, menu = false }: { label: string; icon?: string | null; menu?: boolean }): string | null {
+  if (icon === undefined || icon === null || !label.trim()) return null;
+  // Le « + » d'une création ; la roue d'un geste en cours, qui est un état et non une icône.
+  if (icon === 'add' || icon === 'loading') return null;
+  if (menu && (icon === 'expand' || icon === 'collapse')) return null;
+  return `« ${label} » porte une icône${icon ? ` (${icon})` : ''} : un bouton à texte n’en a pas, sauf le « + » d’une création et le chevron d’un menu`;
 }
 
 /** Une entrée de menu, lue au rendu : son libellé, et si elle porte une icône. */
