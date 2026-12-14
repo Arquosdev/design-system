@@ -44,6 +44,7 @@ d'alerte.
 | `label` | `string` | `'Parcours'` | Ce que la suite dit à un lecteur d'écran |
 | `hereLabel` | `string` | `'cette fiche'` | Ce qu'entend un lecteur d'écran de l'étape qu'on regarde |
 | `link` | `React.ElementType` | `'a'` | Comment un nom se rend en lien ; une app à routeur passe le sien |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Vertical dans une colonne étroite ; horizontal, une étape par colonne, dans une zone large (Louis, 14/12/2026 : sur toute la largeur, la frise verticale renvoyait l'état à l'autre bout de l'écran). Une app qui change de largeur rend les deux et en cache une par requête de conteneur |
 | `className` | `string` | — | Les marges, qui appartiennent à l'accueil |
 
 `TimelineStep` :
