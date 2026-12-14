@@ -264,6 +264,9 @@ export const colors = {
   navBorder: palette.grey[200],
   textOnNav: palette.grey[800],
   textOnNavMuted: palette.grey[500],
+  /** Le champ posé dans la barre (la recherche du menu, celle des Paramètres) : son fond et son cadre. */
+  navFieldBg: palette.white,
+  navFieldBorder: palette.grey[100],
   /** L'orange de la marque comme MARQUEUR : trait, barre, jamais un texte. */
   brandAccent: core.orange,
   black: palette.black,

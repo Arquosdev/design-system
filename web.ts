@@ -243,6 +243,8 @@ export { Avatar, type AvatarProps } from './components/avatar/avatar.web';
 // Les primitives de saisie. `Select` et `Combobox` sont plus haut : ils
 // choisissent dans une liste, ils ne recueillent pas une frappe.
 export { Input } from './components/input/input.web';
+export { SearchField, searchFrameClass, type SearchFieldProps, type SearchFieldTone } from './components/search-field/search-field.web';
+export { searchKeyAction, type SearchKeyAction } from './components/search-field/search-field.logic';
 export {
   PasswordInput,
   type PasswordInputProps,

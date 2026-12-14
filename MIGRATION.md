@@ -1,5 +1,18 @@
 # Monter une app vers la version courante
 
+
+## `SearchField` : le champ de recherche en ligne (14/12/2026, ticket 1246t8z9apu)
+
+**Nouveau** : `SearchField`, le champ toujours ouvert qui filtre une colonne de gauche, une rubrique
+ou la liste d'un panneau. Loupe, cadre pâle de 34 px, texte `small` : la forme du bouton
+« Rechercher » du menu principal, dont le cadre est exporté (`searchFrameClass(tone)`) pour que ce bouton
+le prenne au lieu de le recopier. `tone="nav"` (et `searchFrameClass('nav')`) pour une barre de
+navigation : ses couleurs viennent des seuls jetons `nav*`, et suivent la barre quand elle passe en marine. Entrée (`onEnter`) et flèche bas (`onArrowDown`) quand
+l'appelant les branche, Échap et une croix effacent. `searchKeyAction` porte la règle du clavier.
+**À reprendre chez un consommateur** : tout `Input` de recherche dessiné à la main (loupe posée
+par-dessus, texte d'attente « Chercher… ») et tout `ToolbarSearch repliable={false}` qui filtre
+une rubrique passent à `SearchField`.
+
 ## Fiche : « Actions » est le seul bouton ; un bouton à texte n'a pas d'icône (14/12/2026, ticket 1246t8z99we)
 
 **Change** : `headerActionsDefects(…, { record: true })` refuse désormais TOUT bouton à texte à côté

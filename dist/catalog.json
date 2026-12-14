@@ -1409,6 +1409,35 @@
       }
     },
     {
+      "name": "SearchField",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Filtrer en tapant ce qui est à côté ou dessous — une colonne de gauche, une rubrique, la liste d'un panneau.",
+      "keywords": [
+        "recherche",
+        "chercher",
+        "filtrer",
+        "loupe",
+        "champ",
+        "colonne",
+        "rubrique",
+        "panneau"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/search-field",
+      "specFile": "components/search-field/search-field.spec.md",
+      "fichiers": {
+        "web": "components/search-field/search-field.web.tsx",
+        "logique": "components/search-field/search-field.logic.ts"
+      }
+    },
+    {
       "name": "SectionSkeleton",
       "status": "beta",
       "layer": "generique",
