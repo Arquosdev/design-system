@@ -16,6 +16,8 @@ dit au lecteur d'écran).
   couleur que la règle retire ;
 - `name` ne porte plus de « n° » : le numéro seul.
 
+Ajout, le même jour : **`orientation="horizontal"`**, une étape par colonne (au plus 18 rem), pour une zone large. Le retrait de la bande de l'étape `here` passe à `md` (12 px) : à `sm`, Louis la trouvait collée au contenu.
+
 ## `Timeline` : ce qui vit dans une étape, en petites lignes sous elle (14/12/2026, ticket 1246t8z95gx)
 
 Ajout. **`TimelineStep.items`** (`TimelineItem[]` : `key`, `label`, `name`, `href`, `note`) pose

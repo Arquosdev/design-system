@@ -79,6 +79,12 @@ export interface TimelineProps {
   hereLabel?: string;
   /** Comment un nom se rend en lien. Défaut : une ancre ; une app à routeur passe le sien. */
   link?: React.ElementType;
+  /**
+   * `vertical` (défaut) : une étape sous l'autre, pour une colonne étroite. `horizontal` : une
+   * étape par colonne, côte à côte, pour une zone large (Louis, 14/12/2026 : sur toute la
+   * largeur, la frise verticale renvoyait l'état à l'autre bout de l'écran).
+   */
+  orientation?: 'vertical' | 'horizontal';
   className?: string;
 }
 
@@ -106,10 +112,13 @@ function Pastille({ state }: { state: TimelineState }) {
   );
 }
 
-/** Une ligne : la nature et son nom à gauche, l'état à droite, le détail dessous. */
-function Ligne({ label, name, href, here, status, detail, alert, pale, Lien }: {
+/**
+ * Une ligne : la nature et son nom à gauche, l'état à droite, le détail dessous. En colonne
+ * (`serre`), l'état suit le nom au lieu d'être poussé au bord.
+ */
+function Ligne({ label, name, href, here, status, detail, alert, pale, Lien, serre = false }: {
   label: string; name?: string; href?: string; here?: boolean; status?: React.ReactNode;
-  detail?: React.ReactNode; alert?: boolean; pale: boolean; Lien: React.ElementType;
+  detail?: React.ReactNode; alert?: boolean; pale: boolean; Lien: React.ElementType; serre?: boolean;
 }) {
   // La fiche qu'on regarde ne se nomme pas (l'en-tête le fait) et ne mène pas à elle-même.
   const nom = here || !name ? null
@@ -122,7 +131,7 @@ function Ligne({ label, name, href, here, status, detail, alert, pale, Lien }: {
   return (
     <span className="flex min-w-0 flex-col">
       <span className="flex min-w-0 items-baseline gap-sm">
-        <span className={cn('min-w-0 flex-1 truncate', pale ? 'text-text-subtle' : 'text-text', here && 'font-semibold')}>
+        <span className={cn('min-w-0 truncate', !serre && 'flex-1', pale ? 'text-text-subtle' : 'text-text', here && 'font-semibold')}>
           {nature}{nom ? <> {nom}</> : null}
         </span>
         {status ? <span className={cn('shrink-0', pale ? 'text-text-subtle' : 'text-text-muted')}>{status}</span> : null}
@@ -142,8 +151,56 @@ export function Timeline({
   label = 'Parcours',
   hereLabel = 'cette fiche',
   link: Lien = 'a',
+  orientation = 'vertical',
   className,
 }: TimelineProps) {
+  if (orientation === 'horizontal') {
+    return (
+      // Le retrait de chaque colonne déborde à gauche : le texte de la première part du bord du titre.
+      <ol aria-label={label} className={cn('-mx-md flex min-w-0 text-description', className)}>
+        {steps.map((e, rang) => {
+          const pale = e.state === 'upcoming' || e.state === 'dropped';
+          const derniere = rang === steps.length - 1;
+          return (
+            <li
+              key={e.key}
+              aria-current={e.state === 'current' ? 'step' : undefined}
+              className={cn('flex min-w-0 max-w-72 flex-1 flex-col gap-sm rounded-control px-md py-md', e.here && 'bg-bg-selected')}
+            >
+              {/* La gouttière court d'un bord à l'autre de la colonne, retrait compris : les traits de
+                  deux colonnes voisines se rejoignent, bande ou pas. */}
+              <span className="-mx-md flex h-[var(--text-description--line-height)] items-center">
+                {/* bordure: frise — le trait relie deux étapes, il ne sépare pas deux contenants. */}
+                <span aria-hidden className={cn('w-md shrink-0', rang > 0 && 'border-t border-border')} />
+                <Pastille state={e.state} />
+                {/* bordure: frise — le même trait, vers l'étape suivante. */}
+                <span aria-hidden className={cn('flex-1', !derniere && 'border-t border-border')} />
+              </span>
+              <span className="flex min-w-0 flex-col gap-xxs">
+                <span className="sr-only">{ETAT_DIT[e.state]}{e.here ? `, ${hereLabel}` : ''} : </span>
+                <Ligne
+                  label={e.label} name={e.name} href={e.href} here={e.here} status={e.status}
+                  detail={e.detail} alert={e.alert} pale={pale} Lien={Lien} serre
+                />
+                {e.items?.length ? (
+                  <ul className="flex min-w-0 flex-col gap-xxs">
+                    {e.items.map((p) => (
+                      <li key={p.key} className="min-w-0">
+                        <Ligne
+                          label={p.label} name={p.name} href={p.href} status={p.status} detail={p.detail}
+                          alert={p.alert} pale={!!p.dropped || pale} Lien={Lien} serre
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    );
+  }
   return (
     <ol aria-label={label} className={cn('flex min-w-0 flex-col text-description', className)}>
       {steps.map((e, rang) => {
@@ -154,16 +211,16 @@ export function Timeline({
             key={e.key}
             aria-current={e.state === 'current' ? 'step' : undefined}
             className={cn(
-              '-mx-sm grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-sm rounded-control px-sm',
-              e.here && 'my-xs bg-bg-selected py-sm',
+              '-mx-md grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-sm rounded-control px-md',
+              e.here && 'my-xs bg-bg-selected py-md',
             )}
           >
             {/* La gouttière : la pastille sur la première ligne, puis le trait vers la suivante. Sur
                 la bande, la gouttière traverse le retrait pour que le trait reste continu. */}
-            <span className={cn('flex flex-col items-center', e.here && '-my-sm')}>
+            <span className={cn('flex flex-col items-center', e.here && '-my-md')}>
               {e.here ? (
                 // bordure: frise — le même trait que plus bas, prolongé dans le retrait de la bande.
-                <span aria-hidden className={cn('h-sm w-0', rang > 0 && 'border-l border-border')} />
+                <span aria-hidden className={cn('h-md w-0', rang > 0 && 'border-l border-border')} />
               ) : null}
               <span className="flex h-[var(--text-description--line-height)] shrink-0 items-center">
                 <Pastille state={e.state} />
