@@ -69,11 +69,27 @@ export interface RecordColumn<T> {
   href?: (row: T) => string | null | undefined;
 }
 
-/** Le contenu d'une cellule qui prend la largeur libre : il ne pousse pas la colonne, il s'y tronque. */
+/**
+ * Le contenu d'une cellule qui prend la largeur libre : il ne pousse pas la colonne, il s'y tronque.
+ *
+ * IL NE SE COUPE QUE SUR LE CÔTÉ (Louis, 14/12/2026, ticket 1246t8z9apx : « Bug ici de tag »,
+ * sur les Modules des Droits). La boîte a la hauteur d'UNE ligne de texte (18,2 px) et une
+ * étiquette en fait 22 : en `overflow: hidden`, elle perdait ses 4 px du bas, bordure comprise,
+ * et une liste d'étiquettes qui passait à la ligne y cachait tout ce qui suivait la première.
+ * Le contenu se rogne donc en `overflow-x: clip` seul (le haut et le bas débordent dans le
+ * retrait de la cellule, la hauteur d'une ligne ne bouge pas), il se centre sur la ligne, et
+ * rien n'y passe à la ligne (`flex-nowrap` sur ce qu'il contient). Mesuré au rendu dans le web,
+ * `tests/etiquettes-entieres.spec.ts`.
+ */
 function Libre({ titre, children }: { titre?: string; children: React.ReactNode }) {
   return (
     <span className="relative block h-[1lh] min-w-48 max-sm:static max-sm:h-auto max-sm:min-w-0">
-      <span title={titre} className="absolute inset-0 truncate text-left max-sm:static">{children}</span>
+      <span
+        title={titre}
+        className="absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-x-clip overflow-y-visible text-left text-ellipsis whitespace-nowrap [&_*]:flex-nowrap max-sm:static max-sm:translate-y-0 max-sm:truncate"
+      >
+        {children}
+      </span>
     </span>
   );
 }

@@ -1,5 +1,42 @@
 # Monter une app vers la version courante
 
+## La barre de navigation passe en marine (14/12/2026, ticket 1246t8z9arb)
+
+**Change** : les jetons `nav*` décrivent désormais une barre MARINE, comme le bandeau de myArquos
+(maquette validée par Louis, « 2 · Menu marine ») : `navBg` #00234F (un peu plus foncé que la
+maquette, à sa demande), `navBgHover` blanc à 8 %,
+`navBorder` blanc à 14 %, `textOnNav` marine 50, `textOnNavMuted` marine 200. **`navBgActive`
+change de sens** : c'était le fond blanc d'une entrée active cernée d'un filet, c'est le marine
+clair (marine 600) de l'entrée active, avec son encre blanche. **Nouveau** : `textOnNavHeading`
+(titres de groupe), `textOnNavActive`, `navFieldBg` / `navFieldBorder` (le champ posé dans la
+barre), `navKbdBg` / `textOnNavKbd` (le ⌘K), `navDangerBg` / `navDangerBorder` / `textOnNavDanger`
+(l'étiquette d'alerte au format sombre de myArquos), `navFocus` et l'utilité `focus-ring-nav`, à poser sur
+la barre : tout `focus-ring` dedans prend un anneau bleu pâle (le bleu d'action n'y fait que 2,15).
+**À reprendre chez un consommateur** : tout ce qui est posé sur `nav-bg` avec une encre de page
+(`text-text`, `text-text-muted`, `border-border-soft`, `bg-info-bg`) devient illisible ou
+déplacé ; un écran qui empruntait `bg-nav-bg` pour un gris pâle (portail, connexion) doit prendre
+un autre jeton.
+
+## `RecordTable` : une étiquette d'une colonne libre n'est plus coupée (14/12/2026, ticket 1246t8z9apx)
+
+**Change** : le contenu d'une colonne `grow` ne se rogne plus que sur le côté (`overflow-x: clip`),
+centré sur la ligne. Une étiquette (22 px) y perdait ses 4 px du bas, et une liste d'étiquettes
+qui passait à la ligne y cachait tout ce qui suivait la première ligne (Paramètres › Droits et
+Utilisateurs). Rien n'y passe plus à la ligne : ce qui dépasse se coupe au bord, comme un texte.
+Aucune cote ne change, la hauteur d'une ligne reste la même. Rien à reprendre chez un consommateur.
+
+## `SearchField` : le champ de recherche en ligne (14/12/2026, ticket 1246t8z9apu)
+
+**Nouveau** : `SearchField`, le champ toujours ouvert qui filtre une colonne de gauche, une rubrique
+ou la liste d'un panneau. Loupe, cadre pâle de 34 px, texte `small` : la forme du bouton
+« Rechercher » du menu principal, dont le cadre est exporté (`searchFrameClass(tone)`) pour que ce bouton
+le prenne au lieu de le recopier. `tone="nav"` (et `searchFrameClass('nav')`) pour une barre de
+navigation : ses couleurs viennent des seuls jetons `nav*`, et suivent la barre quand elle passe en marine. Entrée (`onEnter`) et flèche bas (`onArrowDown`) quand
+l'appelant les branche, Échap et une croix effacent. `searchKeyAction` porte la règle du clavier.
+**À reprendre chez un consommateur** : tout `Input` de recherche dessiné à la main (loupe posée
+par-dessus, texte d'attente « Chercher… ») et tout `ToolbarSearch repliable={false}` qui filtre
+une rubrique passent à `SearchField`.
+
 ## Fiche : « Actions » est le seul bouton ; un bouton à texte n'a pas d'icône (14/12/2026, ticket 1246t8z99we)
 
 **Change** : `headerActionsDefects(…, { record: true })` refuse désormais TOUT bouton à texte à côté

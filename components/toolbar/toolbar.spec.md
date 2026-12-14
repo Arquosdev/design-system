@@ -49,7 +49,9 @@ dans l'adresse. « / » l'ouvre et y place le curseur ; Échap la vide, puis la
 referme. Le champ n'affiche plus de repère « / » (Louis, 13/10/2026) : il ne
 paraissait qu'une fois le champ ouvert, quand on n'en avait plus besoin ; le
 raccourci se lit dans l'aide du clavier. Pleine largeur sur un téléphone, 256 px au-delà. `repliable={false}`
-la garde toujours ouverte, pour une page dont chercher est le sujet.
+la garde toujours ouverte, pour une page dont chercher est le sujet. **Un champ qui filtre une
+colonne de gauche ou une rubrique n'est pas une barre d'outils** : il prend `SearchField`, la forme
+du bouton « Rechercher » du menu principal (Louis, 14/12/2026, ticket 1246t8z9apu).
 
 ## Sur un téléphone
 
