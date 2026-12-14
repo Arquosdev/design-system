@@ -279,8 +279,6 @@ export function RecordTable<T>({
     return [...rows].sort((a, b) => compare(read(a), read(b), sort.state!.direction));
   }, [rows, columns, sort?.state, identity]);
 
-  if (rows.length === 0 && empty) return <>{empty}</>;
-
   const keys = sorted.map(rowKey);
   // `selection` est optionnelle — « sans elle, pas de colonne de cases », dit
   // la fiche — et elle est gardée partout ailleurs. Ici elle ne l'était pas :
@@ -422,6 +420,10 @@ export function RecordTable<T>({
   React.useEffect(() => {
     if (enCours && memesLargeurs(enCours, widths)) setEnCours(null);
   });
+
+  /* L'état vide APRÈS le dernier hook : rendu plus tôt, il sautait les hooks ci-dessus dès
+     qu'une recherche vidait la liste, et React faisait tomber la page (« Rendered fewer hooks »). */
+  if (rows.length === 0 && empty) return <>{empty}</>;
 
   const largeurs = enCours ?? widths;
 
