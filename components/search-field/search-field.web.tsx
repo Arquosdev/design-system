@@ -47,6 +47,25 @@ export function SearchField({
   value, onChange, label, placeholder = 'Rechercher', onEnter, onArrowDown, onKeyDown, className, ref, ...props
 }: SearchFieldProps) {
   const interne = React.useRef<HTMLInputElement | null>(null);
+  /*
+    Échap sur un champ rempli EFFACE, et rien d'autre. Un panneau (`Sheet`), une boîte de dialogue
+    ou un menu écoutent Échap sur le document, à la capture, donc AVANT le champ : ils se
+    fermaient en gardant le texte. Le champ l'intercepte un cran plus haut, sur la fenêtre, et
+    arrête sa course. Vide, il la laisse passer : Échap ferme alors ce qui le porte.
+  */
+  const valeur = React.useRef(value);
+  const effacer = React.useRef(onChange);
+  React.useLayoutEffect(() => { valeur.current = value; effacer.current = onChange; });
+  React.useEffect(() => {
+    const surEchap = (e: KeyboardEvent) => {
+      if (e.target !== interne.current || searchKeyAction(e.key, valeur.current, { open: false, down: false }) !== 'clear') return;
+      e.preventDefault();
+      e.stopPropagation();
+      effacer.current('');
+    };
+    window.addEventListener('keydown', surEchap, true);
+    return () => window.removeEventListener('keydown', surEchap, true);
+  }, []);
   const attacher = (el: HTMLInputElement | null) => {
     interne.current = el;
     if (typeof ref === 'function') ref(el);
@@ -65,11 +84,10 @@ export function SearchField({
           onKeyDown?.(e);
           if (e.defaultPrevented) return;
           const geste = searchKeyAction(e.key, value, { open: !!onEnter, down: !!onArrowDown });
-          if (!geste) return;
+          // Échap est pris plus haut, à la capture (voir surEchap).
+          if (!geste || geste === 'clear') return;
           e.preventDefault();
-          // Échap efface sans fermer le panneau qui porte le champ.
-          if (geste === 'clear') { e.stopPropagation(); onChange(''); }
-          else if (geste === 'open') onEnter?.();
+          if (geste === 'open') onEnter?.();
           else onArrowDown?.();
         }}
         placeholder={placeholder}

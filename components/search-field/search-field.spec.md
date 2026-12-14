@@ -54,8 +54,12 @@ champs qui filtrent une colonne ou une rubrique étaient dessinés à la main, c
 | Flèche bas | `onArrowDown` : poser le focus sur le premier résultat |
 | Échap | efface ce qu'on a tapé, sans fermer le panneau ; sur un champ vide, elle passe |
 
-Un `onKeyDown` de l'appelant passe d'abord ; s'il appelle `preventDefault()`, le champ ne fait rien
-de plus. Aucun raccourci de page : plusieurs champs peuvent vivre sur un même écran.
+Un `onKeyDown` de l'appelant passe d'abord ; s'il appelle `preventDefault()`, Entrée et la flèche bas ne
+font rien de plus. **Échap sur un champ rempli est pris à la capture, sur la fenêtre** : un panneau
+ou un menu l'écoutent sur le document avant le champ, et se fermaient en gardant le texte. Il
+n'atteint donc ni l'appelant ni ce qui porte le champ ; sur un champ vide, il passe.
+
+Aucun raccourci de page : plusieurs champs peuvent vivre sur un même écran.
 
 ## Props
 
