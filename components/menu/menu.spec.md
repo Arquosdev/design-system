@@ -10,7 +10,7 @@ replaces:
   mobile: []
 ---
 
-# MenuItem, MenuLabel, MenuSeparator, MENU_CONTENT
+# MenuItem, MenuLabel, MenuSeparator, MenuSub, MENU_CONTENT
 
 ## Quand l'utiliser
 
@@ -39,12 +39,24 @@ menu de compte, un menu contextuel. Le contenant est un `PopoverContent` qui re�
   à la gouttière des entrées. Il nomme, il ne se clique pas : le menu « Exporter » des Visites
   range ainsi « Visites » et « Registre de sécurité », chacun en Excel, CSV et PDF (ticket 1246t8z8pza).
 
+## Sous-menu
+
+`MenuSub` est une entrée qui ouvre un SOUS-MENU, un chevron au bout (Louis, 14/12/2026 : « en 2
+temps […] comme fait Claude »). L'entrée porte le geste commun, le sous-menu ses variantes :
+« Exporter » › Excel, CSV, PDF, Photos, plutôt que quatre lignes « Exporter … ». Il s'ouvre à
+GAUCHE par défaut (un menu d'en-tête est déjà au bord droit), au survol, au clic ou aux flèches.
+Un seul ouvert à la fois : le menu parent tient l'état (`open`, `onOpenChange`).
+
 ## Exemple
 
 ```tsx
 <PopoverContent align="end" className={MENU_CONTENT}>
   <MenuItem icon="edit" onClick={modifier}>Modifier l’équipement</MenuItem>
   <MenuItem onClick={fusionner}>Fusionner l’équipement</MenuItem>
+  <MenuSub label="Exporter">
+    <MenuItem gutter={false} href={excel}>Excel</MenuItem>
+    <MenuItem gutter={false} onClick={photos}>Photos</MenuItem>
+  </MenuSub>
   <MenuSeparator />
   <MenuItem icon="delete" destructive onClick={supprimer}>Supprimer l’équipement</MenuItem>
 </PopoverContent>

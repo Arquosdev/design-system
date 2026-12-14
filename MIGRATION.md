@@ -1,5 +1,11 @@
 # Monter une app vers la version courante
 
+## `MenuSub` : une entrée qui ouvre un sous-menu (14/12/2026, ticket 1246t8z90pj)
+
+**Nouveau**, rien ne change pour l'existant : `MenuSub` (menu.web), une entrée de menu à chevron
+qui ouvre ses variantes à côté, à gauche par défaut. Le menu « Actions » de la fiche équipement
+y range « Exporter » › Excel, CSV, PDF, Photos.
+
 ## `Timeline` : un seul format de ligne (14/12/2026, ticket 1246t8z95mp)
 
 Rupture, sur maquette choisie par Louis. Chaque étape est une ligne : la nature, le nom en
