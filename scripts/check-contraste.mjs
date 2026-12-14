@@ -192,6 +192,7 @@ const PAIRES = [
   ['navBgActive', 'textOnNavActive'],
   ['navFieldBg', 'textOnNavMuted'],
   ['navKbdBg', 'textOnNavKbd'],
+  ['navDangerBg', 'textOnNavDanger'],
 ];
 
 const pairesFaibles = [];
