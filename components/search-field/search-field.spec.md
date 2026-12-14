@@ -51,7 +51,7 @@ champs qui filtrent une colonne ou une rubrique étaient dessinés à la main, c
 `tone="page"` (défaut) pour un champ posé dans une rubrique ou un panneau ; `tone="nav"` pour un
 champ posé dans une barre de navigation (la colonne des Paramètres) et pour le bouton du menu
 principal (`searchFrameClass('nav')`). La seconde ne prend que des jetons `nav*` : cadre
-`navBgHover`, fond `navBgActive`, texte `textOnNav`, loupe et texte d'attente `textOnNavMuted`,
+`navFieldBorder`, fond `navFieldBg` (les jetons du champ posé dans la barre, pas ceux d'une entrée), texte `textOnNav`, loupe et texte d'attente `textOnNavMuted`,
 survol `navBorder`. Sur la navigation claire d'aujourd'hui les deux rendent la même chose ; quand
 la barre passe en marine (ticket 1246t8z9arb), seuls ses jetons changent et le champ suit. Ne
 jamais recopier les couleurs claires dans un écran : choisir le fond.
