@@ -3,12 +3,14 @@
 ## La barre de navigation passe en marine (14/12/2026, ticket 1246t8z9arb)
 
 **Change** : les jetons `nav*` décrivent désormais une barre MARINE, comme le bandeau de myArquos
-(maquette validée par Louis, « 2 · Menu marine ») : `navBg` marine 700, `navBgHover` blanc à 8 %,
+(maquette validée par Louis, « 2 · Menu marine ») : `navBg` marine 800 (un cran plus foncé que la
+maquette, à sa demande), `navBgHover` blanc à 8 %,
 `navBorder` blanc à 14 %, `textOnNav` marine 50, `textOnNavMuted` marine 200. **`navBgActive`
 change de sens** : c'était le fond blanc d'une entrée active cernée d'un filet, c'est le marine
 clair (marine 600) de l'entrée active, avec son encre blanche. **Nouveau** : `textOnNavHeading`
 (titres de groupe), `textOnNavActive`, `navFieldBg` / `navFieldBorder` (le champ posé dans la
-barre), `navKbdBg` / `textOnNavKbd` (le ⌘K), `navFocus` et l'utilité `focus-ring-nav`, à poser sur
+barre), `navKbdBg` / `textOnNavKbd` (le ⌘K), `navDangerBg` / `navDangerBorder` / `textOnNavDanger`
+(l'étiquette d'alerte au format sombre de myArquos), `navFocus` et l'utilité `focus-ring-nav`, à poser sur
 la barre : tout `focus-ring` dedans prend un anneau bleu pâle (le bleu d'action n'y fait que 2,15).
 **À reprendre chez un consommateur** : tout ce qui est posé sur `nav-bg` avec une encre de page
 (`text-text`, `text-text-muted`, `border-border-soft`, `bg-info-bg`) devient illisible ou
