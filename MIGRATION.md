@@ -3,7 +3,7 @@
 ## La barre de navigation passe en marine (14/12/2026, ticket 1246t8z9arb)
 
 **Change** : les jetons `nav*` décrivent désormais une barre MARINE, comme le bandeau de myArquos
-(maquette validée par Louis, « 2 · Menu marine ») : `navBg` marine 800 (un cran plus foncé que la
+(maquette validée par Louis, « 2 · Menu marine ») : `navBg` #00234F (un peu plus foncé que la
 maquette, à sa demande), `navBgHover` blanc à 8 %,
 `navBorder` blanc à 14 %, `textOnNav` marine 50, `textOnNavMuted` marine 200. **`navBgActive`
 change de sens** : c'était le fond blanc d'une entrée active cernée d'un filet, c'est le marine

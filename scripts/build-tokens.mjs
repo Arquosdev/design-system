@@ -82,7 +82,7 @@ const DESCRIPTIONS = {
     textSubtle:
       "Gris le plus clair — JAMAIS pour du texte (3,14 pour 1 sur blanc, il en faut 4,5). Réservé aux icônes, chevrons et bordures. Pour un texte discret, prendre `textMuted`.",
     textOnDark: 'Texte posé sur une surface foncée (brand, primary).',
-    navBg: 'Fond de la barre de navigation principale : marine 800, comme le bandeau de myArquos (14/12/2026).',
+    navBg: 'Fond de la barre de navigation principale : #00234F, comme le bandeau de myArquos (14/12/2026).',
     navBgHover: 'Survol d’une entrée de la barre (blanc à 8 % sur le marine).',
     navBgActive: 'Entrée ACTIVE de la barre : marine clair, avec `textOnNavActive` en gras.',
     navBorder: 'Filet de la barre : séparateurs de blocs, tête et pied (blanc à 14 %).',
