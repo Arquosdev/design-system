@@ -1,7 +1,7 @@
 import { deepStrictEqual, strictEqual } from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { headerActionsDefects, headerControlKind, menuIconsDefect, type HeaderControl } from './header-actions.logic.ts';
+import { buttonIconDefect, headerActionsDefects, headerControlKind, menuIconsDefect, type HeaderControl } from './header-actions.logic.ts';
 
 const sec = (label: string): HeaderControl => ({ label, kind: 'secondary' });
 const bleu = (label: string): HeaderControl => ({ label, kind: 'primary' });
@@ -33,18 +33,22 @@ describe('headerActionsDefects', () => {
   });
 });
 
-describe('headerActionsDefects sur une fiche', () => {
+describe('headerActionsDefects sur une fiche (Louis, 14/12/2026, ticket 1246t8z99we)', () => {
   const bleuMenu: HeaderControl = { ...menu, primaryMenu: true };
-  it('accepte un secondaire puis « Actions » bleu, et une action seule en bleu', () => {
-    deepStrictEqual(headerActionsDefects([loupe, sec('Nouvelle note'), bleuMenu], { record: true }), []);
-    deepStrictEqual(headerActionsDefects([sec('Nouvelle note'), bleu('Générer le contrat')], { record: true }), []);
+  it('accepte « Actions » bleu seul, la loupe à côté, et une fiche sans geste', () => {
+    deepStrictEqual(headerActionsDefects([loupe, bleuMenu], { record: true }), []);
+    deepStrictEqual(headerActionsDefects([], { record: true }), []);
   });
-  // Les captures du 09/12/2026 : « Générer le contrat » en bleu, « Actions » en contour à côté.
-  it('refuse l’étape suivante en bouton à côté d’« Actions »', () => {
-    deepStrictEqual(headerActionsDefects([sec('Programmer un changement'), menu, bleu('Générer le contrat')], { record: true }), [
-      '« Générer le contrat » est bleu à côté d’« Actions » : sur une fiche, l’étape suivante est la première entrée du menu',
-      '« Actions » n’est pas bleu : sur une fiche, il est le bouton principal',
+  it('refuse le secondaire de l’onglet et l’action seule en bouton : tout va dans « Actions »', () => {
+    deepStrictEqual(headerActionsDefects([sec('Nouvelle note'), bleuMenu], { record: true }), [
+      '« Nouvelle note » est un bouton à côté d’« Actions » : sur une fiche, tout geste est une entrée du menu',
     ]);
+    deepStrictEqual(headerActionsDefects([bleu('Générer le contrat')], { record: true }), [
+      '« Générer le contrat » est un bouton à côté d’« Actions » : sur une fiche, tout geste est une entrée du menu',
+    ]);
+  });
+  it('refuse « Actions » en contour sur une fiche', () => {
+    deepStrictEqual(headerActionsDefects([menu], { record: true }), ['« Actions » n’est pas bleu : sur une fiche, il est le bouton principal']);
   });
   it('laisse la liste à sa règle : création en bleu, « Actions » en contour', () => {
     deepStrictEqual(headerActionsDefects([menu, bleu('Nouvel équipement')]), []);
@@ -72,17 +76,21 @@ describe('headerControlKind', () => {
   });
 });
 
-describe('headerActionsDefects : une icône à chaque bouton (Louis, 09/12/2026, ticket 1246t8z8pyt)', () => {
-  it('refuse un bouton à texte sans icône, bleu ou secondaire', () => {
-    deepStrictEqual(headerActionsDefects([{ ...bleu('Préparer les factures'), icon: null }]), [
-      '« Préparer les factures » n’a pas d’icône : un bouton d’en-tête dit son geste par une icône',
+describe('les icônes d’un bouton à texte (Louis, 14/12/2026, ticket 1246t8z99we)', () => {
+  it('accepte un bouton sans icône, le « + » d’une création, le chevron d’« Actions », un outil', () => {
+    deepStrictEqual(headerActionsDefects([
+      { ...loupe, icon: 'search' }, { ...sec('Préparer les factures'), icon: null }, { ...menu, icon: 'expand' }, { ...bleu('Nouveau client'), icon: 'add' },
+    ]), []);
+  });
+  it('refuse toute autre icône sur un bouton à texte', () => {
+    deepStrictEqual(headerActionsDefects([{ ...bleu('Préparer les factures'), icon: 'invoice' }]), [
+      '« Préparer les factures » porte une icône (invoice) : un bouton à texte n’en a pas, sauf le « + » d’une création et le chevron d’un menu',
     ]);
-    deepStrictEqual(headerActionsDefects([{ ...sec('Lancer la révision'), icon: null }, { ...bleu('Nouveau'), icon: 'add' }]).length, 1);
   });
-  it('accepte un bouton qui porte son icône, et ne juge ni le menu ni un outil', () => {
-    deepStrictEqual(headerActionsDefects([{ ...loupe, icon: null }, { ...sec('Exporter'), icon: 'download' }, { ...menu, icon: null }, { ...bleu('Préparer les factures'), icon: 'invoice' }]), []);
-  });
-  it('ne juge pas un bouton dont l’icône n’a pas été mesurée', () => {
-    deepStrictEqual(headerActionsDefects([bleu('Préparer les factures')]), []);
+  it('ne permet le chevron qu’à un menu, et ne juge pas une icône non mesurée', () => {
+    strictEqual(buttonIconDefect({ label: 'Exporter', icon: 'expand' }) !== null, true);
+    strictEqual(buttonIconDefect({ label: 'Actions', icon: 'expand', menu: true }), null);
+    strictEqual(buttonIconDefect({ label: 'Préparer' }), null);
+    strictEqual(buttonIconDefect({ label: '', icon: 'search' }), null);
   });
 });

@@ -125,9 +125,9 @@ export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
 }
 
 /**
- * LA RANGÉE D'ACTIONS D'UN EN-TÊTE (Louis, 09/12/2026, ticket 1246t8z8mg4) : au plus UN bouton
- * secondaire, celui de l'onglet ouvert, puis « Actions », qui range tout le reste, suppression
- * comprise, puis tout à droite UN bouton bleu. Voir `header-actions.logic.ts`.
+ * LA RANGÉE D'ACTIONS D'UN EN-TÊTE (Louis, 09/12/2026, ticket 1246t8z8mg4) : sur une liste, au
+ * plus UN bouton secondaire, puis « Actions », puis tout à droite UN bouton bleu ; sur une fiche,
+ * « Actions » seul (14/12/2026, ticket 1246t8z99we). Voir `header-actions.logic.ts`.
  *
  * Le conteneur commun des deux en-têtes (`PageHeader`, et celui d'une fiche, qui le prend aussi) :
  * il porte, hors production, MESURE la rangée quand elle
@@ -135,7 +135,7 @@ export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
  * console : les tests d'écran refusent une console qui parle, et c'est ce qui la garde partout.
  */
 export const HeaderActions = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'> & {
-  /** L'en-tête d'une FICHE : « Actions » y est le seul bleu, l'étape suivante en tête de son menu. */
+  /** L'en-tête d'une FICHE : « Actions » y est le SEUL bouton, et bleu (14/12/2026, ticket 1246t8z99we). */
   record?: boolean;
 }>(
   ({ className, children, record, ...props }, ref) => {

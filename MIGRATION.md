@@ -1,5 +1,16 @@
 # Monter une app vers la version courante
 
+## Fiche : « Actions » est le seul bouton ; un bouton à texte n'a pas d'icône (14/12/2026, ticket 1246t8z99we)
+
+**Change** : `headerActionsDefects(…, { record: true })` refuse désormais TOUT bouton à texte à côté
+d'« Actions » sur une fiche (le secondaire de l'onglet, l'action seule en bleu). La règle des icônes
+s'inverse : un bouton à texte n'a pas d'icône, sauf `add` (une création) et `expand` / `collapse`
+(un menu) ; un bouton d'en-tête sans icône n'est plus un écart, un bouton avec une autre icône l'est.
+**Nouveau** : `buttonIconDefect` et `TEXT_BUTTON_ICONS`, pour qu'un consommateur juge ses boutons
+comme `HeaderActions`. `FileField compact` ne montre plus d'icône d'import (la roue reste pendant
+l'envoi). **À reprendre chez un consommateur** : retirer l'icône des boutons à texte, et faire
+entrer les gestes d'une fiche dans son menu « Actions ».
+
 ## `RecordTable` : un seul trait au-dessus de l'en-tête, toujours (14/12/2026, ticket 1246t8z96yh)
 
 Changement de cote : chaque cellule d'en-tête porte un trait haut de 1 px (l'en-tête gagne
