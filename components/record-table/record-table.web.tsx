@@ -213,6 +213,27 @@ export interface RecordTableProps<T> {
 
 export type RecordTableDensity = 'standard' | 'compact';
 
+/**
+ * Un trait déjà tiré sur le bord haut de l'en-tête : le haut d'une enveloppe (le filet que pose
+ * l'écran autour du tableau), ou le bas d'une barre posée juste au-dessus (les onglets d'une fiche).
+ * Les lignes du tableau, qui passent sous l'en-tête au défilement, ne comptent pas.
+ */
+function traitSurLeBord(table: HTMLElement, x: number, bord: number): boolean {
+  const tire = (s: CSSStyleDeclaration, cote: 'Top' | 'Bottom') =>
+    parseFloat(s[`border${cote}Width`]) >= 1 && s[`border${cote}Style`] !== 'none'
+    && !/^transparent$|rgba\(.*,\s*0\)$/.test(s[`border${cote}Color`]);
+  for (let a = table.parentElement; a && a !== document.body; a = a.parentElement) {
+    const s = getComputedStyle(a);
+    if (tire(s, 'Top') && Math.abs(a.getBoundingClientRect().top + parseFloat(s.borderTopWidth) - bord) < 1.5) return true;
+  }
+  if (bord < 1) return false;
+  for (const e of document.elementsFromPoint(x, bord - 0.5)) {
+    if (e.contains(table) || table.contains(e)) continue;
+    if (tire(getComputedStyle(e), 'Bottom') && Math.abs(e.getBoundingClientRect().bottom - bord) < 1.5) return true;
+  }
+  return false;
+}
+
 /** Le retrait vertical d'une cellule du corps, par densité. */
 // La densité façon Supabase (12/11/2026) : des lignes d'environ 36 px en texte de 13.
 const RETRAIT: Record<RecordTableDensity, string> = { standard: 'py-sm', compact: 'py-xs' };
@@ -334,6 +355,19 @@ export function RecordTable<T>({
     rien ne change : le collant suffit, et le décalage vaut zéro.
   */
   const entete = React.useRef<HTMLTableSectionElement>(null);
+  /*
+    UN TRAIT AU-DESSUS DE L'EN-TÊTE, ET UN SEUL (Louis, 14/12/2026, ticket 1246t8z96yh, sur la
+    Facturation : « il n'y a pas de ligne au-dessus […] Normalement, on a ça partout »).
+
+    Le trait du haut venait de l'écran, posé AUTOUR du tableau (`border-t` sur l'enveloppe) ou par
+    la barre au-dessus. Quand c'est la page qui défile et non la boîte du tableau, l'en-tête suit en
+    collant et le trait de l'enveloppe part avec elle ; et un écran qui ne posait rien n'en avait
+    pas. La cellule d'en-tête porte donc toujours un trait haut, mais ne le COLORE que si aucun
+    autre n'est déjà sur son bord : au repos sous une enveloppe filetée, collée sous une barre
+    filetée, elle s'efface ; seule en haut de ce qui défile, elle le tire. Jamais deux traits, et
+    la hauteur ne bouge pas d'un état à l'autre.
+  */
+  const [traitPropre, setTraitPropre] = React.useState(false);
   React.useEffect(() => {
     const b = boite.current;
     const t = entete.current;
@@ -357,13 +391,21 @@ export function RecordTable<T>({
       const r = table.getBoundingClientRect();
       const d = defileSeule ? 0 : decalageEntete(haut, r.top, r.height, t.offsetHeight);
       t.style.transform = d ? `translateY(${d}px)` : '';
+      // Le bord se lit sur une CELLULE : c'est elle qui colle (`sticky`), la ligne d'en-tête part
+      // avec le défilement de la boîte. Caché (un téléphone), l'en-tête n'a pas de bord à juger.
+      const cellule = t.querySelector('th');
+      if (t.offsetHeight && cellule) setTraitPropre(!traitSurLeBord(table, b.getBoundingClientRect().left + 12, cellule.getBoundingClientRect().top));
     };
     const demander = () => { if (!image) image = requestAnimationFrame(suivre); };
     suivre();
     // En capture sur le document : le défilement d'un ancêtre ne remonte pas, mais il s'y capte.
     document.addEventListener('scroll', demander, { capture: true, passive: true });
     window.addEventListener('resize', demander);
+    // Ce qui entoure le tableau peut changer sans défilement (une barre qui paraît au-dessus).
+    const o = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(demander);
+    for (let a: Element | null = b; o && a && a !== document.body; a = a.parentElement) o.observe(a);
     return () => {
+      o?.disconnect();
       document.removeEventListener('scroll', demander, { capture: true });
       window.removeEventListener('resize', demander);
       if (image) cancelAnimationFrame(image);
@@ -462,7 +504,8 @@ export function RecordTable<T>({
   // Les en-têtes : petites capitales, sur le fond discret, collées en haut.
   const headerStyle =
     // L'en-tête est blanc, un simple filet dessous : le gris est réservé à la barre latérale (12/11/2026).
-    `sticky top-0 border-b border-border-soft bg-bg px-md py-sm whitespace-nowrap ${TABLE_HEAD}`;
+    // Le trait du haut : voir `traitPropre`, qui l'efface depuis le `thead`.
+    `sticky top-0 border-t border-b border-border-soft bg-bg px-md py-sm whitespace-nowrap ${TABLE_HEAD}`;
 
   /**
    * La poignée de redimensionnement, au bord droit d'un en-tête.
@@ -632,7 +675,10 @@ export function RecordTable<T>({
           lignes qui défilent dessous. Les plans des cellules figées redeviennent
           ainsi les mêmes que dans le corps.
         */}
-        <thead ref={entete} className="relative z-30 max-sm:hidden">
+        {/* L'effacement du trait du haut se pose ICI et non sur la cellule : `cn` fusionne les
+            classes, et le `border-border-soft` qu'une cellule repose après (son trait de droite)
+            effaçait un `border-t-transparent` posé avant. Depuis le `thead`, la règle l'emporte. */}
+        <thead ref={entete} className={cn('relative z-30 max-sm:hidden', !traitPropre && '[&>tr>th]:border-t-transparent')}>
           <tr>
             {selection && (
               <th

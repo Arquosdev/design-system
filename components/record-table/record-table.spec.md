@@ -179,6 +179,12 @@ couple principal + secondaire.
   `sticky` s'y accroche. Le composant décale alors l'en-tête du défilement de
   l'ancêtre qui défile vraiment, sans jamais le sortir du tableau
   (`decalageEntete`). L'appelant n'a rien à faire.
+- En-tête : **un seul trait au-dessus, toujours** (Louis, 14/12/2026, ticket 1246t8z96yh :
+  « Normalement, on a ça partout »). Chaque cellule d'en-tête porte un trait haut de 1 px,
+  coloré en `colors.borderSoft` seulement si rien n'en tire déjà un sur son bord : ni le
+  filet que l'écran pose autour du tableau, ni la barre juste au-dessus (`traitSurLeBord`).
+  Il se rejuge au défilement : quand c'est la page qui défile, l'en-tête collé a quitté le
+  filet de l'enveloppe et tire le sien. La hauteur ne change pas d'un état à l'autre
 - Ligne : fond `colors.bg`, séparateur `colors.borderSoft`, survol `colors.bgMuted`
 - Ligne cochée : `colors.infoBg` — la même teinte que la barre d'actions qu'elle
   alimente, pour qu'on voie d'où vient le décompte

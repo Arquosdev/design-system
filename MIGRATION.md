@@ -1,5 +1,13 @@
 # Monter une app vers la version courante
 
+## `RecordTable` : un seul trait au-dessus de l'en-tête, toujours (14/12/2026, ticket 1246t8z96yh)
+
+Changement de cote : chaque cellule d'en-tête porte un trait haut de 1 px (l'en-tête gagne
+**1 px**), coloré seulement quand rien d'autre n'en tire un sur son bord (le filet posé autour du
+tableau, une barre au-dessus). Rien à reprendre chez un consommateur : un écran qui pose déjà son
+filet le garde, un écran qui n'en posait pas en reçoit un, et un en-tête collé en haut de la page
+qui défile (la Facturation) garde le sien quand le filet de l'enveloppe est parti.
+
 ## `MenuSub` : une entrée qui ouvre un sous-menu (14/12/2026, ticket 1246t8z90pj)
 
 **Nouveau**, rien ne change pour l'existant : `MenuSub` (menu.web), une entrée de menu à chevron
