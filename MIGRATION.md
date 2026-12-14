@@ -24,6 +24,8 @@ dit au lecteur d'écran).
 
 Ajout, le même jour : **`orientation="horizontal"`**, une étape par colonne (au plus 18 rem), pour une zone large. Le retrait de la bande de l'étape `here` passe à `md` (12 px) : à `sm`, Louis la trouvait collée au contenu.
 
+Puis, le même jour : **la bande bleu pâle de l'étape `here` est retirée** (Louis : « j'aime pas le fond bleu de l'étape en cours »). L'étape qu'on regarde reste en gras, sans son nom.
+
 ## `Timeline` : ce qui vit dans une étape, en petites lignes sous elle (14/12/2026, ticket 1246t8z95gx)
 
 Ajout. **`TimelineStep.items`** (`TimelineItem[]` : `key`, `label`, `name`, `href`, `note`) pose
