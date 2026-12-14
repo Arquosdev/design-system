@@ -38,13 +38,23 @@ champs qui filtrent une colonne ou une rubrique étaient dessinés à la main, c
 
 ## Anatomie
 
-- Cadre : `searchFrameClass`, **34 px** de haut (la hauteur du bouton du menu principal et de la
+- Cadre : `searchFrameClass(tone)`, **34 px** de haut (la hauteur du bouton du menu principal et de la
   cloche voisine, mesurée au rendu), bordure `colors.borderSoft` qui se marque au survol, fond
-  `colors.bg`, retrait `spacing.sm`, `radius.control`
+  `colors.bg` (sur la page ; les jetons `nav*` dans une navigation), retrait `spacing.sm`, `radius.control`
 - Loupe : rôle `search`, 16 px, `colors.textMuted`
 - Texte : `small` (14 px), le texte d'attente en `colors.textMuted`
 - Croix : rôle `close`, paraît dès qu'on a tapé ; elle efface et rend le focus au champ
 - Focus : bordure `colors.primary` et l'anneau du dépôt
+
+## Deux fonds : la page, la navigation
+
+`tone="page"` (défaut) pour un champ posé dans une rubrique ou un panneau ; `tone="nav"` pour un
+champ posé dans une barre de navigation (la colonne des Paramètres) et pour le bouton du menu
+principal (`searchFrameClass('nav')`). La seconde ne prend que des jetons `nav*` : cadre
+`navBgHover`, fond `navBgActive`, texte `textOnNav`, loupe et texte d'attente `textOnNavMuted`,
+survol `navBorder`. Sur la navigation claire d'aujourd'hui les deux rendent la même chose ; quand
+la barre passe en marine (ticket 1246t8z9arb), seuls ses jetons changent et le champ suit. Ne
+jamais recopier les couleurs claires dans un écran : choisir le fond.
 
 ## Le clavier
 

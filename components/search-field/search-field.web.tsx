@@ -7,19 +7,49 @@ import { cn } from '../_lib/cn';
 import { searchKeyAction } from './search-field.logic';
 
 /**
+ * Où le champ est posé : sur la page (une rubrique, un panneau) ou dans une barre de navigation
+ * (la colonne des Paramètres, la barre latérale). La navigation passe en marine (Louis,
+ * 14/12/2026, ticket 1246t8z9arb) : un champ qui y vit prend ses couleurs des jetons `nav*`, et
+ * suit la barre quand elle change de fond, sans qu'on y revienne.
+ */
+export type SearchFieldTone = 'page' | 'nav';
+
+const CADRE =
+  'flex h-[34px] min-w-0 items-center gap-sm rounded-control border px-sm text-small transition-colors';
+
+/*
+  Les couleurs, par fond. Sur la navigation claire d'aujourd'hui, les deux teintes rendent la
+  même chose (mesuré le 14/12/2026) : `navBgHover` vaut le filet doux, `navBgActive` le blanc,
+  `textOnNavMuted` le gris discret. Seuls les jetons `nav*` changent avec le fond de la barre.
+*/
+const TEINTE: Record<SearchFieldTone, { cadre: string; encre: string; croix: string }> = {
+  page: {
+    cadre: 'border-border-soft bg-bg text-text-muted hover:border-border',
+    encre: 'text-text placeholder:text-text-muted',
+    croix: 'hover:bg-bg-hover hover:text-text',
+  },
+  nav: {
+    cadre: 'border-nav-bg-hover bg-nav-bg-active text-text-on-nav-muted hover:border-nav-border',
+    encre: 'text-text-on-nav placeholder:text-text-on-nav-muted',
+    croix: 'hover:bg-nav-bg-hover hover:text-text-on-nav',
+  },
+};
+
+/**
  * Le cadre du bouton « Rechercher » du menu principal, et de tout champ qui filtre une colonne
  * ou une rubrique (Louis, 14/12/2026, ticket 1246t8z9apu : « La barre de recherche dans les
  * réglages est différente de la barre de recherche dans la barre de navigation principale »).
+ * Il porte la couleur discrète de son fond : une loupe dedans la prend sans la redire.
  *
  * Exporté pour que le bouton du menu principal le PRENNE au lieu de le recopier : les deux ne
  * peuvent plus diverger. **34 px** est la hauteur du bouton du menu et de la cloche voisine
  * dans la barre latérale, mesurée au rendu le 14/12/2026 ; elle n'est pas dans l'échelle des
  * contrôles (28 / 32 / 40), et c'est voulu : le champ s'aligne sur la barre latérale, pas sur
- * un bouton. Cadre pâle (`border-border-soft`), qui se marque au survol.
+ * un bouton. Cadre pâle, qui se marque au survol.
  */
-export const searchFrameClass =
-  'flex h-[34px] min-w-0 items-center gap-sm rounded-control border border-border-soft bg-bg px-sm text-small ' +
-  'transition-colors hover:border-border';
+export function searchFrameClass(tone: SearchFieldTone = 'page'): string {
+  return `${CADRE} ${TEINTE[tone].cadre}`;
+}
 
 export interface SearchFieldProps
   extends Omit<React.ComponentProps<'input'>, 'type' | 'value' | 'onChange' | 'size'> {
@@ -31,6 +61,8 @@ export interface SearchFieldProps
   onEnter?: () => void;
   /** Flèche bas : poser le focus sur le premier résultat. */
   onArrowDown?: () => void;
+  /** Le fond où il est posé : la page (défaut) ou une barre de navigation (jetons `nav*`). */
+  tone?: SearchFieldTone;
   /** Classes du cadre (largeur, marge), pas du champ. */
   className?: string;
 }
@@ -44,7 +76,7 @@ export interface SearchFieldProps
  * (`ToolbarSearch`, repliée en loupe, « / »), ni une palette (`CommandInput`).
  */
 export function SearchField({
-  value, onChange, label, placeholder = 'Rechercher', onEnter, onArrowDown, onKeyDown, className, ref, ...props
+  value, onChange, label, placeholder = 'Rechercher', onEnter, onArrowDown, onKeyDown, tone = 'page', className, ref, ...props
 }: SearchFieldProps) {
   const interne = React.useRef<HTMLInputElement | null>(null);
   /*
@@ -72,8 +104,8 @@ export function SearchField({
     else if (ref) ref.current = el;
   };
   return (
-    <label data-slot="search-field" className={cn(searchFrameClass, 'w-full focus-within:border-primary focus-ring-within', className)}>
-      <Icon role="search" className="size-4 shrink-0 text-text-muted" aria-hidden />
+    <label data-slot="search-field" className={cn(searchFrameClass(tone), 'w-full focus-within:border-primary focus-ring-within', className)}>
+      <Icon role="search" className="size-4 shrink-0" aria-hidden />
       <input
         {...props}
         ref={attacher}
@@ -94,7 +126,7 @@ export function SearchField({
         aria-label={label ?? placeholder}
         autoComplete="off"
         spellCheck={false}
-        className="h-full min-w-0 flex-1 bg-transparent text-small text-text outline-none placeholder:text-text-muted [&::-webkit-search-cancel-button]:hidden"
+        className={cn('h-full min-w-0 flex-1 bg-transparent text-small outline-none [&::-webkit-search-cancel-button]:hidden', TEINTE[tone].encre)}
       />
       {value ? (
         <button
@@ -104,7 +136,7 @@ export function SearchField({
           // Le focus reste dans le champ : on efface pour retaper.
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => { onChange(''); interne.current?.focus(); }}
-          className="grid size-5 shrink-0 place-items-center rounded-control text-text-muted hover:bg-bg-hover hover:text-text focus-ring"
+          className={cn('grid size-5 shrink-0 place-items-center rounded-control focus-ring', TEINTE[tone].croix)}
         >
           <Icon role="close" className="size-3.5" aria-hidden />
         </button>

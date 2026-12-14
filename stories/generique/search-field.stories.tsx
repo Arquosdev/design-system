@@ -50,8 +50,8 @@ export const AuPresDuBoutonDuMenu: Story = {
     const [q, setQ] = React.useState('');
     return (
       <div className="flex w-60 flex-col gap-sm">
-        <button type="button" className={`${searchFrameClass} w-full text-left text-text-muted`}>
-          <Icon role="search" className="size-4 text-text-muted" aria-hidden />
+        <button type="button" className={`${searchFrameClass()} w-full text-left`}>
+          <Icon role="search" className="size-4" aria-hidden />
           <span className="flex-1 truncate">Rechercher</span>
         </button>
         <SearchField {...a} value={q} onChange={setQ} />
@@ -64,5 +64,21 @@ export const Rempli: Story = {
   render: function Rendu(a) {
     const [q, setQ] = React.useState('GSM');
     return <div className="w-60"><SearchField {...a} value={q} onChange={setQ} placeholder="Chercher un produit" /></div>;
+  },
+};
+
+/** Dans une barre de navigation (la colonne des Paramètres) : les couleurs viennent des jetons `nav*`. */
+export const DansLaNavigation: Story = {
+  render: function Rendu(a) {
+    const [q, setQ] = React.useState('');
+    return (
+      <div className="flex w-60 flex-col gap-sm bg-nav-bg p-base">
+        <button type="button" className={`${searchFrameClass('nav')} w-full text-left`}>
+          <Icon role="search" className="size-4" aria-hidden />
+          <span className="flex-1 truncate">Rechercher</span>
+        </button>
+        <SearchField {...a} tone="nav" value={q} onChange={setQ} />
+      </div>
+    );
   },
 };
