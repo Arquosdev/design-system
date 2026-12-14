@@ -152,7 +152,9 @@ function Constellation({ size = 18, color = colors.text, weight, ...props }: { s
 /** Le panneau simple EN MIROIR : la barre à droite, comme la colonne d'une fiche (12/11/2026). */
 const SidebarSimpleADroite = React.forwardRef<unknown, React.ComponentProps<typeof SidebarSimple>>(
   function SidebarSimpleADroite(props, ref) {
-    return <SidebarSimple ref={ref as never} mirrored {...props} />;
+    // Le dessin passe par un type large : les types de React du mobile (19.1) ne portent pas `ref` dans IconProps.
+    const Dessin = SidebarSimple as unknown as React.ComponentType<Record<string, unknown>>;
+    return <Dessin ref={ref} mirrored {...props} />;
   },
 ) as unknown as PhosphorIcon;
 
