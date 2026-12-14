@@ -1,5 +1,21 @@
 # Monter une app vers la version courante
 
+## `Timeline` : un seul format de ligne (14/12/2026, ticket 1246t8z95mp)
+
+Rupture, sur maquette choisie par Louis. Chaque étape est une ligne : la nature, le nom en
+bleu, **`status` en mot gris à droite, sur TOUS les états** (il ne s'affichait que sur l'étape
+en cours, en pastille), et **`detail` dessous, sur tous les états**, en orange si `alert`.
+Trois pastilles (pleine grise, anneau bleu, creuse) au lieu de cinq teintes ; l'étape `here`
+est une bande bleu pâle aérée, sans son nom ni « · cette fiche » (`hereLabel` n'est plus que
+dit au lecteur d'écran).
+
+À reprendre chez un consommateur :
+- `TimelineStep.note` disparaît : l'état passe en `status` (un mot), ce qui suit en `detail` ;
+- `TimelineItem.note` devient `status` ; un élément abandonné prend `dropped` ;
+- `status` est du TEXTE : un `StatusBadge` ou un `Badge` passé là redonnerait la pastille de
+  couleur que la règle retire ;
+- `name` ne porte plus de « n° » : le numéro seul.
+
 ## `Timeline` : ce qui vit dans une étape, en petites lignes sous elle (14/12/2026, ticket 1246t8z95gx)
 
 Ajout. **`TimelineStep.items`** (`TimelineItem[]` : `key`, `label`, `name`, `href`, `note`) pose
