@@ -88,6 +88,8 @@ const DESCRIPTIONS = {
     navBorder: 'Filet du rail : séparateurs de blocs et contour de l’entrée active.',
     textOnNav: 'Texte principal du rail.',
     textOnNavMuted: 'Texte secondaire du rail : titres de bloc, compteurs.',
+    navFieldBg: 'Fond d’un champ posé dans la barre : la recherche du menu, celle des Paramètres.',
+    navFieldBorder: 'Cadre d’un champ posé dans la barre.',
     brandAccent: 'L’orange de la marque comme marqueur : trait d’entrée active, barre. Jamais un texte.',
     black: 'Noir pur — overlays, ombres. Éviter pour du texte, préférer `text`.',
     borderSoft: 'Bordure discrète — séparateurs internes, contour de carte.',
