@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## `RecordTable` : une étiquette d'une colonne libre n'est plus coupée (14/12/2026, ticket 1246t8z9apx)
+
+**Change** : le contenu d'une colonne `grow` ne se rogne plus que sur le côté (`overflow-x: clip`),
+centré sur la ligne. Une étiquette (22 px) y perdait ses 4 px du bas, et une liste d'étiquettes
+qui passait à la ligne y cachait tout ce qui suivait la première ligne (Paramètres › Droits et
+Utilisateurs). Rien n'y passe plus à la ligne : ce qui dépasse se coupe au bord, comme un texte.
+Aucune cote ne change, la hauteur d'une ligne reste la même. Rien à reprendre chez un consommateur.
 
 ## `SearchField` : le champ de recherche en ligne (14/12/2026, ticket 1246t8z9apu)
 
