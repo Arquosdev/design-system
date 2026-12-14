@@ -92,6 +92,20 @@ export const colors = {
   primary: core.blue, // main interactive accent (CTAs, links, active state)
   primaryDark: palette.blue[700],
   brand: core.marine, // dominant brand surface (headers, hero blocks)
+  /**
+   * Le bandeau marine de myArquos : l'en-tête des écrans, sa barre repliée,
+   * la barre d'état et tout ce qui s'y raccorde.
+   *
+   * **Un cran plus foncé que `brand`** (Louis, 14/12/2026 : « une teinte un
+   * poil plus foncée sur web et mobile », #001C40 choisi contre #00234F). Le
+   * pendant web est `navBg`, la barre de navigation passée en marine. `brand`
+   * ne bouge pas : il sert aussi d'encre aux titres et aux repères.
+   *
+   * Les encres posées dessus y gagnent : blanc 16,93 (14,30 avant), le bleu
+   * pâle des surtitres #B9CCE6 10,36, et la plus faible des étiquettes
+   * sombres (rouge, sur son voile) 8,06.
+   */
+  brandBand: palette.marine[800],
   /*
     PAS DE JETON `accent` ICI, ET C'EST DÉLIBÉRÉ.
 
