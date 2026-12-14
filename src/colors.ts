@@ -258,8 +258,9 @@ export const colors = {
   /**
    * LA BARRE DE NAVIGATION EN MARINE (Louis, 14/12/2026, ticket 1246t8z9arb : « Option 2,
    * j'adore »). Le bandeau de myArquos est marine (`EnTeteMarine.tsx`) ; la barre de gauche du web
-   * prend la même couleur pour que les deux se ressemblent. **Marine 800 et non 700** : Louis a
-   * voulu, le même soir, « une teinte un poil plus foncée sur web et mobile » et a choisi #001C40. Avant : un gris
+   * prend la même couleur pour que les deux se ressemblent. **#00234F, entre marine 700 et 800** :
+   * Louis a voulu, le même soir, « une teinte un poil plus foncée sur web et mobile », puis, le
+   * marine 800 (#001C40) se lisant presque comme du noir à côté du blanc, « OK pour B ». Avant : un gris
    * presque blanc (« design-eu », 25/09/2026), l'entrée active en bleu pâle et encre de marque.
    *
    * **Les teintes sont celles de la maquette validée**, artboard « 2 · Menu marine » : la rampe
@@ -275,27 +276,27 @@ export const colors = {
    * a fait sur mobile […] étiquette sombre »), les `TONS_SOMBRES` de myArquos : un fond teinté
    * translucide, un filet de la même teinte, une encre pâle. Jamais le rond rouge plein.
    */
-  navBg: palette.marine[800],
-  navBgHover: '#142E4F', // blanc à 8 % sur le marine
+  navBg: '#00234F',
+  navBgHover: '#14355D', // blanc à 8 % sur le marine
   /** L'entrée ACTIVE : marine clair, encre blanche, en gras. Défait « l'encre de la marque » du 31/08/2026 sur la barre. */
   navBgActive: palette.marine[600],
-  navBorder: '#243C5B', // blanc à 14 % sur le marine : filets, séparateurs de blocs
+  navBorder: '#244268', // blanc à 14 % sur le marine : filets, séparateurs de blocs
   textOnNav: palette.marine[50],
   textOnNavMuted: palette.marine[200],
   /** Le titre d'un groupe de la barre (Général, Parc…), un cran plus discret que le texte secondaire. */
   textOnNavHeading: palette.marine[300],
   textOnNavActive: palette.white,
   /** Le champ posé dans la barre (la recherche du menu, celle des Paramètres) : son fond et son cadre. */
-  navFieldBg: '#142E4F', // blanc à 8 %
-  navFieldBorder: '#29405F', // blanc à 16 %
+  navFieldBg: '#14355D', // blanc à 8 %
+  navFieldBorder: '#29466B', // blanc à 16 %
   /** Le raccourci clavier (⌘K) dans le champ de la barre. */
-  navKbdBg: '#1F3757', // blanc à 12 %
+  navKbdBg: '#1F3D64', // blanc à 12 %
   textOnNavKbd: palette.marine[100],
   /** L'anneau du clavier dans la barre : le bleu d'action n'y fait que 2,15 sur le marine. */
   navFocus: palette.marine[200],
   /** L'étiquette d'alerte posée sur la barre (le compte des tâches, des notifications) : rouge sombre de myArquos. */
-  navDangerBg: '#352844', // rgba(239,83,80,0.22) sur le marine
-  navDangerBorder: '#833A49', // rgba(239,83,80,0.55)
+  navDangerBg: '#352E4F', // rgba(239,83,80,0.22) sur le marine
+  navDangerBorder: '#833D50', // rgba(239,83,80,0.55)
   textOnNavDanger: '#FFB4AE',
   /** L'orange de la marque comme MARQUEUR : trait, barre, jamais un texte. */
   brandAccent: core.orange,
