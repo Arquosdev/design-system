@@ -432,12 +432,15 @@ function ReadRow({
       <span
         className={cn(
           // Libellé et valeur à l'échelle de la colonne d'informations, 13 px (`FIELD_PAIR`, Louis, 14/11/2026).
-          'min-w-0 break-words', FIELD_PAIR.label,
+          // Le i reste À DROITE du libellé : c'est le libellé qui passe à la ligne, jamais le i seul
+          // dessous (Louis, 14/12/2026).
+          'flex min-w-0 items-start gap-xs', FIELD_PAIR.label,
           landmark && 'animate-repere-libelle underline decoration-transparent decoration-2 underline-offset-4',
         )}
       >
-        {label}
-        {info ? <InfoTip label={label} className="ml-xs -mt-xxs">{info}</InfoTip> : null}
+        <span className="min-w-0 break-words">{label}</span>
+        {/* Centré sur la PREMIÈRE ligne du libellé : une boîte de la hauteur d'une ligne. */}
+        {info ? <span className="flex h-[1lh] shrink-0 items-center"><InfoTip label={label}>{info}</InfoTip></span> : null}
       </span>
 
       <div className="min-w-0">
