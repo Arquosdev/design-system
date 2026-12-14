@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## `HeaderActions` : le contexte de la page ne compte pas comme un bouton (14/12/2026, ticket 1246t8z94y8)
+
+Un contrôle posé dans un élément `data-header-context` (l'agence d'une page de réglages, « Agence :
+Nantes 5 », quand aucune barre d'outils ne la porte) n'entre plus dans la règle des boutons
+d'en-tête : il dit OÙ l'on est, il n'agit pas sur l'objet. Rien à monter : un en-tête sans cet
+attribut se mesure comme avant.
+
 ## `Toast` : un succès en vert, un échec en rouge (13/12/2026, ticket 1246t8z94xx)
 
 Ajout. **`ToastTone`** gagne `success` : la paire `success-bg` / `on-success-bg` et le glyphe

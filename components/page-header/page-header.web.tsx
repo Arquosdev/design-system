@@ -102,6 +102,10 @@ export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
   return [...zone.querySelectorAll<HTMLElement>('button, a[href], [role="button"]')]
     .filter((e) => visible(e) && !e.parentElement?.closest('button, a[href], [role="button"]'))
     .filter((e) => !e.closest('[role="dialog"], [data-radix-popper-content-wrapper]'))
+    /* Le CONTEXTE de la page n'est pas une action : l'agence dont la page règle les réglages, posée
+       à droite de l'en-tête quand aucune barre d'outils ne la porte (Louis, 13/12/2026, ticket
+       1246t8z94y8). Elle se marque `data-header-context` et la règle des boutons ne la compte pas. */
+    .filter((e) => !e.closest('[data-header-context]'))
     .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
     .map((e) => {
       const text = (e.innerText || '').replace(/\s+/g, ' ').trim();
