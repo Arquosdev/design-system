@@ -1,5 +1,14 @@
 # Monter une app vers la version courante
 
+## Non publié · Dépannage : « En attente d'acceptation », et « Accepté » au lieu de « En route »
+
+Louis, 14/12/2026 (ticket 1246t8z97z2, demandé par Sachot). **Nouveau** : le statut
+`serviceCall.awaitingAcceptance` (« En attente d'acceptation », bleu ; au portail « Technicien
+désigné »), code `a_accepter`. **Change** : `onTheWay` se dit « Accepté » (au portail, toujours
+« Technicien en route »). **À reprendre chez l'appelant** : `a_accepter` n'existe pas en base, il
+se déduit de `en_route` et de l'acceptation ; un écran qui passe le code brut `en_route` d'un
+dépannage pas encore accepté dira « Accepté » à tort.
+
 ## `MenuSub` : une entrée qui ouvre un sous-menu (14/12/2026, ticket 1246t8z90pj)
 
 **Nouveau**, rien ne change pour l'existant : `MenuSub` (menu.web), une entrée de menu à chevron
