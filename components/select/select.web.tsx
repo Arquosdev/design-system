@@ -149,6 +149,10 @@ export const SelectContent = React.forwardRef<
       position={position}
       className={cn(
         'relative z-(--arq-layer-flottant) max-h-[320px] min-w-[8rem] overflow-hidden rounded-block',
+        /* JAMAIS PLUS HAUT QUE LA PLACE QUI RESTE (Louis, 09/12/2026 : sur l'écran de Céline,
+           « Panne » était au-dessus du bord et ne se cliquait pas). Le positionneur donne la
+           hauteur disponible du côté où la liste s'ouvre ; au-delà, la liste défile. */
+        position === 'popper' && 'max-h-[min(320px,var(--radix-select-content-available-height))]',
         /* Un seul contour, celui de `shadow-pop` (Louis, 12/11/2026). */
         'bg-bg text-text shadow-pop',
       /*

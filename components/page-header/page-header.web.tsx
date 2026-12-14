@@ -5,6 +5,7 @@ import * as React from 'react';
 import { cn } from '../_lib/cn';
 import { PAGE_TITLE } from '../_lib/page-title';
 import { Trail } from '../trail/trail.web';
+import { headerActionsDefects, headerControlKind, type HeaderControl } from './header-actions.logic';
 
 export interface PageHeaderProps {
   /** Le nom de l'écran. Pluriel pour une liste, singulier pour une fiche. */
@@ -44,13 +45,6 @@ export interface PageHeaderProps {
 }
 
 /**
- * LES ICÔNES DES BOUTONS D'EN-TÊTE (Louis, 12/11/2026, « Charte de design ») : deux seulement,
- * le « + » d'une création (`add`) et le chevron d'un bouton qui ouvre un menu (`expand`,
- * `collapse`) ; la roue d'un bouton qui travaille reste. Toute autre icône d'un bouton À
- * TEXTE est retirée ici, d'un coup, plutôt que dans chaque appelant ; un bouton d'icône
- * seule (`IconButton`, `Button size="icon"`) garde la sienne, puisqu'il n'a qu'elle.
- */
-/**
  * LE RYTHME VERTICAL D'UNE TÊTE DE PAGE, déclaré une seule fois (Louis,
  * 13/11/2026).
  *
@@ -78,8 +72,113 @@ export const PAGE_HEAD = {
   ecart: 'mt-md',
 } as const;
 
-export const HEADER_ACTIONS =
-  '[&_[data-arq=button]:not([data-size=icon])_svg[data-role]:not([data-role=add]):not([data-role=expand]):not([data-role=collapse]):not([data-role=loading])]:hidden';
+/**
+ * LES ICÔNES DES BOUTONS D'EN-TÊTE. Du 12/11/2026 au 09/12/2026, cette classe RETIRAIT toute icône
+ * d'un bouton à texte hors le « + » et le chevron (« Charte de design »). Louis l'a défait le
+ * 09/12/2026 (ticket 1246t8z8pyt) : chaque bouton de la rangée porte une icône qui dit son geste,
+ * et `headerActionsDefects` dit celui qui n'en a pas. La classe reste exportée, vide, pour ne pas
+ * casser un appelant.
+ */
+export const HEADER_ACTIONS = '';
+
+/**
+ * La variante d'un contrôle : `data-variant` quand c'est un `Button`, sinon sa CLASSE. Un lien
+ * dessiné par `buttonVariants` (un `Link` de Next) ne porte aucun attribut, et un bleu passait
+ * pour un secondaire : « Préparer dans l'affaire » sur un devis, 09/12/2026.
+ */
+function variantOf(e: HTMLElement): string | undefined {
+  if (e.dataset.variant) return e.dataset.variant;
+  if (e.classList.contains('bg-primary')) return 'default';
+  if (e.classList.contains('bg-destructive')) return 'destructive';
+  return undefined;
+}
+
+/** Les contrôles d'une rangée d'actions, lus au rendu, de gauche à droite (un lien dans un bouton n'en fait qu'un). */
+export function readHeaderControls(zone: HTMLElement): HeaderControl[] {
+  const visible = (e: Element) => {
+    const r = e.getBoundingClientRect();
+    return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden';
+  };
+  return [...zone.querySelectorAll<HTMLElement>('button, a[href], [role="button"]')]
+    .filter((e) => visible(e) && !e.parentElement?.closest('button, a[href], [role="button"]'))
+    .filter((e) => !e.closest('[role="dialog"], [data-radix-popper-content-wrapper]'))
+    /* Le CONTEXTE de la page n'est pas une action : l'agence dont la page règle les réglages, posée
+       à droite de l'en-tête quand aucune barre d'outils ne la porte (Louis, 13/12/2026, ticket
+       1246t8z94y8). Elle se marque `data-header-context` et la règle des boutons ne la compte pas. */
+    .filter((e) => !e.closest('[data-header-context]'))
+    .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+    .map((e) => {
+      const text = (e.innerText || '').replace(/\s+/g, ' ').trim();
+      const ariaLabel = e.getAttribute('aria-label');
+      const variant = variantOf(e);
+      const kind = headerControlKind({ text, variant, size: e.dataset.size, ariaLabel });
+      // L'icône qui se VOIT : un glyphe masqué par une classe ne dit rien à qui regarde.
+      const glyphe = [...e.querySelectorAll<SVGElement>('svg')].find((g) => visible(g));
+      return {
+        label: text || ariaLabel || '',
+        kind,
+        primaryMenu: kind === 'menu' && variant === 'default',
+        destroys: variant === 'destructive',
+        icon: glyphe ? (glyphe.getAttribute('data-role') ?? '') : null,
+      };
+    });
+}
+
+/**
+ * LA RANGÉE D'ACTIONS D'UN EN-TÊTE (Louis, 09/12/2026, ticket 1246t8z8mg4) : sur une liste, au
+ * plus UN bouton secondaire, puis « Actions », puis tout à droite UN bouton bleu ; sur une fiche,
+ * « Actions » seul (14/12/2026, ticket 1246t8z99we). Voir `header-actions.logic.ts`.
+ *
+ * Le conteneur commun des deux en-têtes (`PageHeader`, et celui d'une fiche, qui le prend aussi) :
+ * il porte, hors production, MESURE la rangée quand elle
+ * cesse de bouger. Une rangée qui enfreint la règle porte `data-header-defects` et le dit en
+ * console : les tests d'écran refusent une console qui parle, et c'est ce qui la garde partout.
+ */
+export const HeaderActions = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'> & {
+  /** L'en-tête d'une FICHE : « Actions » y est le SEUL bouton, et bleu (14/12/2026, ticket 1246t8z99we). */
+  record?: boolean;
+}>(
+  ({ className, children, record, ...props }, ref) => {
+    const interne = React.useRef<HTMLSpanElement | null>(null);
+    React.useEffect(() => {
+      const zone = interne.current;
+      if (!zone || process.env.NODE_ENV === 'production' || typeof MutationObserver === 'undefined') return;
+      let minuterie: ReturnType<typeof setTimeout> | undefined;
+      let dit = '';
+      const juger = () => {
+        if (!zone.isConnected) return;
+        const defauts = headerActionsDefects(readHeaderControls(zone), { record: zone.dataset.record !== undefined });
+        const texte = defauts.join(' ; ');
+        if (texte) zone.dataset.headerDefects = texte;
+        else delete zone.dataset.headerDefects;
+        if (texte && texte !== dit) console.error(`En-tête de page : ${texte} (règle des boutons, ticket 1246t8z8mg4)`);
+        dit = texte;
+      };
+      // Mesurée quand la rangée cesse de bouger : un changement d'onglet retire un bouton et en pose un autre.
+      const plusTard = () => { clearTimeout(minuterie); minuterie = setTimeout(juger, 800); };
+      const veille = new MutationObserver(plusTard);
+      veille.observe(zone, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-variant', 'class', 'hidden'] });
+      plusTard();
+      return () => { clearTimeout(minuterie); veille.disconnect(); };
+    }, []);
+    return (
+      <span
+        ref={(el) => {
+          interne.current = el;
+          if (typeof ref === 'function') ref(el);
+          else if (ref) ref.current = el;
+        }}
+        data-actions-en-tete
+        data-record={record ? '' : undefined}
+        className={cn(HEADER_ACTIONS, className)}
+        {...props}
+      >
+        {children}
+      </span>
+    );
+  },
+);
+HeaderActions.displayName = 'HeaderActions';
 
 /**
  * L'en-tête d'un écran : d'où l'on vient, ce qu'on regarde, ce qu'on peut faire.
@@ -195,7 +294,7 @@ export function PageHeader({
         {/* Sur un téléphone, les actions prennent leur ligne entière, alignées à
             gauche sous le titre : à droite, chacune passait sur sa propre ligne
             et le contenu commençait à 330 px (A3-14). */}
-        {actions && <span data-actions-en-tete className={cn('flex w-full shrink-0 flex-wrap items-center gap-sm sm:ml-auto sm:w-auto sm:max-w-full sm:justify-end', HEADER_ACTIONS)}>{actions}</span>}
+        {actions && <HeaderActions className="flex w-full shrink-0 flex-wrap items-center gap-sm sm:ml-auto sm:w-auto sm:max-w-full sm:justify-end">{actions}</HeaderActions>}
       </div>
       </div>
     </div>

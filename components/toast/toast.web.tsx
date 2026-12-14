@@ -3,16 +3,74 @@
 import * as React from 'react';
 import { Toast as ToastPrimitive } from 'radix-ui';
 
+import { Icon } from '../icon/icon.web';
 import { cn } from '../_lib/cn';
+import type { IconRole } from '../../src/icons';
 
 /**
+ * Trois tons, et chacun dit ce qui vient de se passer (Louis, 13/12/2026 :
+ * « il faudrait qu'elles soient vertes quand c'est un succès ») :
+ *
+ * - `success` : ce qu'on vient de faire a réussi. Vert, sur la paire du succès.
+ * - `error` : ce qu'on vient de faire a échoué. Rouge, sur la paire du danger.
+ * - `info` : une information sans verdict (un lien copié, un téléchargement
+ *   lancé). Neutre, sombre, comme avant.
+ *
  * Une confirmation se lit d'un œil et disparaît ; un refus doit être lu.
  * D'où deux durées, et deux façons de l'annoncer à un lecteur d'écran.
  */
-export type ToastTone = 'info' | 'error';
+export type ToastTone = 'info' | 'success' | 'error';
 
-/** Reprises du module actuel (index.html:3908) — 2,2 s et 12 s. */
-const DURATIONS: Record<ToastTone, number> = { info: 2200, error: 12000 };
+/**
+ * Le plancher de chaque ton. Reprises du module actuel (index.html:3908) :
+ * 2,2 s pour une confirmation, 12 s pour un refus.
+ */
+const DURATIONS: Record<ToastTone, number> = { info: 2200, success: 2200, error: 12000 };
+
+/**
+ * Un message long se lit plus longtemps qu'« Enregistré ». Depuis que les
+ * bandeaux de confirmation sont devenus des toasts (13/12/2026), certains
+ * comptent soixante-dix signes : « Absence enregistrée : 4 visites et 0
+ * dépannage basculés sur Florian Mandin. » À 2,2 s, il partait avant d'être lu.
+ * Une seconde, puis 50 ms par signe, sans dépasser 8 s ; le survol l'arrête.
+ */
+function duree(message: string, tone: ToastTone): number {
+  return Math.max(DURATIONS[tone], Math.min(8000, 1000 + message.length * 50));
+}
+
+/**
+ * La teinte de chaque ton. Le succès et l'échec prennent la paire de leur état
+ * et le filet du `Banner` du même ton : le même vert dit la même chose dans la
+ * page et en bas de l'écran. L'information garde le fond sombre neutre.
+ */
+const TEINTES: Record<ToastTone, string> = {
+  info: 'border-text bg-text text-text-on-dark',
+  success: 'border-success/20 bg-success-bg text-on-success-bg',
+  error: 'border-danger/20 bg-danger-bg text-on-danger-bg',
+};
+
+/** Le glyphe de chaque ton : les mêmes que ceux des bandeaux du produit. */
+const ICONES: Record<ToastTone, IconRole> = {
+  info: 'info',
+  success: 'compliant',
+  error: 'warning',
+};
+
+/** Le bouton de fermeture et l'action, sur le fond sombre ou sur un fond pâle. */
+const SUR_FOND: Record<ToastTone, { action: string; fermer: string }> = {
+  info: {
+    action: 'text-text-on-dark focus-visible:ring-white',
+    fermer: 'bg-white/15 hover:bg-white/25 focus-visible:ring-white',
+  },
+  success: {
+    action: 'text-on-success-bg focus-visible:ring-success',
+    fermer: 'bg-success/10 hover:bg-success/20 focus-visible:ring-success',
+  },
+  error: {
+    action: 'text-on-danger-bg focus-visible:ring-danger',
+    fermer: 'bg-danger/10 hover:bg-danger/20 focus-visible:ring-danger',
+  },
+};
 
 /**
  * Le temps de se raviser (audit design du 11/10/2026, A3-10) : cinq secondes,
@@ -140,26 +198,34 @@ export function ToastProvider({ children }: ToastProviderProps) {
         {announcements.map((a) => (
           <ToastPrimitive.Root
             key={a.id}
-            duration={a.action ? DUREE_ANNULABLE : DURATIONS[a.tone]}
+            duration={a.action ? Math.max(DUREE_ANNULABLE, duree(a.message, a.tone)) : duree(a.message, a.tone)}
             // `foreground` interrompt le lecteur d'écran, `background` attend
             // qu'il ait fini. Un refus ne peut pas attendre.
             type={a.tone === 'error' ? 'foreground' : 'background'}
             onOpenChange={(ouvert) => !ouvert && retirer(a.id)}
+            data-tone={a.tone}
             className={cn(
               'pointer-events-auto flex max-w-[min(640px,calc(100vw-48px))] items-start gap-md',
-              'rounded-control bg-text py-sm pr-sm pl-base text-small font-medium text-text-on-dark shadow-pop',
+              'rounded-control border py-sm pr-sm pl-md text-small font-medium shadow-pop',
+              TEINTES[a.tone],
               'data-[state=closed]:opacity-0 data-[swipe=end]:opacity-0',
               'transition-opacity duration-(--arq-duration-rapide)',
             )}
           >
-            <ToastPrimitive.Title className="text-pretty">{a.message}</ToastPrimitive.Title>
+            {/* Le glyphe se centre sur la PREMIÈRE ligne du message : sur un
+                message de deux lignes, il reste en face du début de la phrase. */}
+            <span aria-hidden className="flex h-[22px] shrink-0 items-center">
+              <Icon role={ICONES[a.tone]} size="sm" className="size-3.5" />
+            </span>
+            <ToastPrimitive.Title className="self-center text-pretty">{a.message}</ToastPrimitive.Title>
             {a.action ? (
               <ToastPrimitive.Action
                 altText={a.action.label}
                 onClick={(e) => { e.preventDefault(); agir(a); }}
                 className={cn(
-                  'shrink-0 rounded-control px-xs text-small font-semibold text-text-on-dark underline-offset-2',
-                  'outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white',
+                  'shrink-0 rounded-control px-xs text-small font-semibold underline-offset-2',
+                  'outline-none hover:underline focus-visible:ring-2',
+                  SUR_FOND[a.tone].action,
                 )}
               >
                 {a.action.label}
@@ -169,8 +235,9 @@ export function ToastProvider({ children }: ToastProviderProps) {
               aria-label="Masquer ce message"
               title="Masquer ce message"
               className={cn(
-                'size-[22px] shrink-0 rounded-control bg-white/15 text-caption leading-none',
-                'outline-none hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-white',
+                'size-[22px] shrink-0 rounded-control text-caption leading-none',
+                'outline-none focus-visible:ring-2',
+                SUR_FOND[a.tone].fermer,
               )}
             >
               ✕

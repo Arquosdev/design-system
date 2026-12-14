@@ -8,11 +8,13 @@ import type { IconRole } from '../../src/icons';
 import { cn } from '../_lib/cn';
 import { TABLE_HEAD } from '../_lib/table-head';
 import { IDENTIFIER } from '../_lib/identifier';
+import { QUIET_LINK } from '../_lib/quiet-link';
 import {
   compare,
   decalageEntete,
   selectionLabel,
   nextSort,
+  twoLines,
   type SortState,
 } from './record-table.logic';
 
@@ -56,6 +58,15 @@ export interface RecordColumn<T> {
    * Sans effet quand les largeurs sont réglées à la main.
    */
   grow?: boolean;
+  /**
+   * L'OBJET LIÉ d'une cellule mène à sa fiche (Louis, 09/12/2026, ticket 1246t8z8naf) :
+   * l'équipement d'un dépannage, l'immeuble d'un équipement, le client d'une affaire. La
+   * cellule devient un lien DISCRET (`QUIET_LINK`) : la couleur de son texte, le soulignement
+   * au survol, l'anneau au clavier. Son clic ne remonte pas à la ligne, qui ne s'ouvre donc
+   * pas ; un clic à côté l'ouvre comme avant. `null` ou une cellule vide : pas de lien.
+   * Le lien se dessine avec `link` (le `Link` du routeur), un `<a>` à défaut.
+   */
+  href?: (row: T) => string | null | undefined;
 }
 
 /** Le contenu d'une cellule qui prend la largeur libre : il ne pousse pas la colonne, il s'y tronque. */
@@ -82,6 +93,34 @@ const titreSiCoupe = (e: React.MouseEvent<HTMLElement>) => {
   if (el.scrollWidth > el.clientWidth + 1) el.title = (el.textContent ?? '').trim();
   else el.removeAttribute('title');
 };
+
+export interface TwoLineCellProps {
+  /** Ce qui se lit en premier : le nom d'un immeuble. */
+  primary?: React.ReactNode;
+  /** Ce qui le précise, dessous, plus petit et en gris : son adresse. */
+  secondary?: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * UNE CELLULE À DEUX LIGNES, reprise de la colonne Immeuble de la liste Équipements (Louis, 09/12/2026, ticket 1246t8z8nad : « pour immeuble, il faut
+ * toujours le champ primaire + secondaire, à savoir le nom de l'immeuble et l'adresse »). La
+ * première à l'encre de la ligne, la seconde en `text-caption` grise ; chacune sur une ligne,
+ * tronquée, entière au survol. Un premier absent cède sa place au second (`twoLines`) : un
+ * immeuble sans nom montre son adresse, et rien dessous. Pour `RecordTable` et `SectionTable`.
+ */
+export function TwoLineCell({ primary, secondary, className }: TwoLineCellProps) {
+  const [haut, bas] = twoLines<React.ReactNode>(primary, secondary);
+  if (haut === null) return null;
+  return (
+    <span data-slot="two-line-cell" className={cn('flex max-w-60 min-w-0 flex-col text-left', className)}>
+      <span className="truncate" onMouseEnter={titreSiCoupe}>{haut}</span>
+      {bas === null ? null : (
+        <span data-slot="two-line-cell-secondary" className="truncate text-caption text-text-muted" onMouseEnter={titreSiCoupe}>{bas}</span>
+      )}
+    </span>
+  );
+}
 
 export interface RecordTableProps<T> {
   rows: readonly T[];
@@ -167,10 +206,33 @@ export interface RecordTableProps<T> {
   onAdd?: () => void;
   /** Le nom du geste, lu par le lecteur d'écran et en info-bulle : « Nouvel équipement ». */
   addLabel?: string;
+  /** Ce qui dessine le lien d'une cellule (`RecordColumn.href`) : le `Link` du routeur. Un `<a>` à défaut. */
+  link?: React.ElementType;
   className?: string;
 }
 
 export type RecordTableDensity = 'standard' | 'compact';
+
+/**
+ * Un trait déjà tiré sur le bord haut de l'en-tête : le haut d'une enveloppe (le filet que pose
+ * l'écran autour du tableau), ou le bas d'une barre posée juste au-dessus (les onglets d'une fiche).
+ * Les lignes du tableau, qui passent sous l'en-tête au défilement, ne comptent pas.
+ */
+function traitSurLeBord(table: HTMLElement, x: number, bord: number): boolean {
+  const tire = (s: CSSStyleDeclaration, cote: 'Top' | 'Bottom') =>
+    parseFloat(s[`border${cote}Width`]) >= 1 && s[`border${cote}Style`] !== 'none'
+    && !/^transparent$|rgba\(.*,\s*0\)$/.test(s[`border${cote}Color`]);
+  for (let a = table.parentElement; a && a !== document.body; a = a.parentElement) {
+    const s = getComputedStyle(a);
+    if (tire(s, 'Top') && Math.abs(a.getBoundingClientRect().top + parseFloat(s.borderTopWidth) - bord) < 1.5) return true;
+  }
+  if (bord < 1) return false;
+  for (const e of document.elementsFromPoint(x, bord - 0.5)) {
+    if (e.contains(table) || table.contains(e)) continue;
+    if (tire(getComputedStyle(e), 'Bottom') && Math.abs(e.getBoundingClientRect().bottom - bord) < 1.5) return true;
+  }
+  return false;
+}
 
 /** Le retrait vertical d'une cellule du corps, par densité. */
 // La densité façon Supabase (12/11/2026) : des lignes d'environ 36 px en texte de 13.
@@ -193,6 +255,7 @@ export function RecordTable<T>({
   activeKey,
   onAdd,
   addLabel,
+  link: Lien = 'a',
   className,
 }: RecordTableProps<T>) {
   const retrait = RETRAIT[density] ?? RETRAIT.standard;
@@ -205,7 +268,7 @@ export function RecordTable<T>({
       return suite;
     });
   /* Toute la largeur du tableau, pour une bande ou un détail. */
-  const toutesColonnes = (selection ? 1 : 0) + 1 + columns.length;
+  const colonnesSansRemplissage = (selection ? 1 : 0) + 1 + columns.length;
   const sorted = React.useMemo(() => {
     if (!sort?.state) return rows;
     const col = columns.find((c) => c.id === sort.state!.column);
@@ -292,6 +355,19 @@ export function RecordTable<T>({
     rien ne change : le collant suffit, et le décalage vaut zéro.
   */
   const entete = React.useRef<HTMLTableSectionElement>(null);
+  /*
+    UN TRAIT AU-DESSUS DE L'EN-TÊTE, ET UN SEUL (Louis, 14/12/2026, ticket 1246t8z96yh, sur la
+    Facturation : « il n'y a pas de ligne au-dessus […] Normalement, on a ça partout »).
+
+    Le trait du haut venait de l'écran, posé AUTOUR du tableau (`border-t` sur l'enveloppe) ou par
+    la barre au-dessus. Quand c'est la page qui défile et non la boîte du tableau, l'en-tête suit en
+    collant et le trait de l'enveloppe part avec elle ; et un écran qui ne posait rien n'en avait
+    pas. La cellule d'en-tête porte donc toujours un trait haut, mais ne le COLORE que si aucun
+    autre n'est déjà sur son bord : au repos sous une enveloppe filetée, collée sous une barre
+    filetée, elle s'efface ; seule en haut de ce qui défile, elle le tire. Jamais deux traits, et
+    la hauteur ne bouge pas d'un état à l'autre.
+  */
+  const [traitPropre, setTraitPropre] = React.useState(false);
   React.useEffect(() => {
     const b = boite.current;
     const t = entete.current;
@@ -315,13 +391,21 @@ export function RecordTable<T>({
       const r = table.getBoundingClientRect();
       const d = defileSeule ? 0 : decalageEntete(haut, r.top, r.height, t.offsetHeight);
       t.style.transform = d ? `translateY(${d}px)` : '';
+      // Le bord se lit sur une CELLULE : c'est elle qui colle (`sticky`), la ligne d'en-tête part
+      // avec le défilement de la boîte. Caché (un téléphone), l'en-tête n'a pas de bord à juger.
+      const cellule = t.querySelector('th');
+      if (t.offsetHeight && cellule) setTraitPropre(!traitSurLeBord(table, b.getBoundingClientRect().left + 12, cellule.getBoundingClientRect().top));
     };
     const demander = () => { if (!image) image = requestAnimationFrame(suivre); };
     suivre();
     // En capture sur le document : le défilement d'un ancêtre ne remonte pas, mais il s'y capte.
     document.addEventListener('scroll', demander, { capture: true, passive: true });
     window.addEventListener('resize', demander);
+    // Ce qui entoure le tableau peut changer sans défilement (une barre qui paraît au-dessus).
+    const o = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(demander);
+    for (let a: Element | null = b; o && a && a !== document.body; a = a.parentElement) o.observe(a);
     return () => {
+      o?.disconnect();
       document.removeEventListener('scroll', demander, { capture: true });
       window.removeEventListener('resize', demander);
       if (image) cancelAnimationFrame(image);
@@ -342,6 +426,8 @@ export function RecordTable<T>({
   const largeurs = enCours ?? widths;
 
   const regle = largeurs && Object.keys(largeurs).length > 0;
+  // Une colonne réglée ajoute la colonne de remplissage : une ligne pleine (bande, détail, « + ») la couvre aussi.
+  const toutesColonnes = colonnesSansRemplissage + (regle ? 1 : 0);
   const LARGEUR_PAR_DEFAUT = 160;
   /*
     La largeur RÉELLE de la colonne des cases, et non celle qu'on souhaite.
@@ -418,7 +504,8 @@ export function RecordTable<T>({
   // Les en-têtes : petites capitales, sur le fond discret, collées en haut.
   const headerStyle =
     // L'en-tête est blanc, un simple filet dessous : le gris est réservé à la barre latérale (12/11/2026).
-    `sticky top-0 border-b border-border-soft bg-bg px-md py-sm whitespace-nowrap ${TABLE_HEAD}`;
+    // Le trait du haut : voir `traitPropre`, qui l'efface depuis le `thead`.
+    `sticky top-0 border-t border-b border-border-soft bg-bg px-md py-sm whitespace-nowrap ${TABLE_HEAD}`;
 
   /**
    * La poignée de redimensionnement, au bord droit d'un en-tête.
@@ -562,7 +649,11 @@ export function RecordTable<T>({
     <div className={cn('relative flex min-h-0 flex-1 flex-col', className)}>
     <div ref={boite} onScroll={mesurerLesBords} className="min-h-0 flex-1 overflow-auto">
       <table
-        style={largeurTable ? { width: largeurTable } : undefined}
+        /* `min-width: 100%` : rétrécir une colonne ne raccourcit pas le tableau (Louis,
+           13/12/2026 : « elle va pas jusqu'au bout de l'écran […] ça doit continuer »). La place
+           qui reste va à la colonne de remplissage, en dernier ; les colonnes réglées gardent
+           exactement leur largeur. */
+        style={largeurTable ? { width: largeurTable, minWidth: '100%' } : undefined}
         className={cn(
           'border-separate border-spacing-0 text-left text-description',
           regle ? 'table-fixed' : 'w-max min-w-full',
@@ -584,7 +675,10 @@ export function RecordTable<T>({
           lignes qui défilent dessous. Les plans des cellules figées redeviennent
           ainsi les mêmes que dans le corps.
         */}
-        <thead ref={entete} className="relative z-30 max-sm:hidden">
+        {/* L'effacement du trait du haut se pose ICI et non sur la cellule : `cn` fusionne les
+            classes, et le `border-border-soft` qu'une cellule repose après (son trait de droite)
+            effaçait un `border-t-transparent` posé avant. Depuis le `thead`, la règle l'emporte. */}
+        <thead ref={entete} className={cn('relative z-30 max-sm:hidden', !traitPropre && '[&>tr>th]:border-t-transparent')}>
           <tr>
             {selection && (
               <th
@@ -677,10 +771,19 @@ export function RecordTable<T>({
                 {poignee(c.id, widths?.[c.id])}
               </th>
             ))}
+            {regle ? <th aria-hidden data-remplissage="" className={cn(headerStyle, 'p-0')} /> : null}
           </tr>
         </thead>
 
-        <tbody className="max-sm:block">
+        {/*
+          UNE SEULE TAILLE DE TEXTE DANS LES LIGNES (Louis, 09/12/2026 : « il y a des trucs
+          qui sont très gros […] ça tranche avec le reste »). Le tableau écrit en
+          `text-description` (13 px) depuis le 12/11/2026, et une cellule qui demande
+          `text-small` (14 px), comme la date ou le numéro d'équipement des Visites,
+          sortait d'un pixel au-dessus de ses voisines. Ici, la taille du tableau l'emporte ;
+          la graisse et la couleur de la cellule restent les siennes.
+        */}
+        <tbody className="max-sm:block [&_.text-small]:text-description">
           {sorted.map((row, rang) => {
             const id = rowKey(row);
             const check = selection?.values.has(id) ?? false;
@@ -794,7 +897,11 @@ export function RecordTable<T>({
                   )}
                 </td>
                 {columns.map((c, i) => {
-                  const contenu = c.render(row);
+                  const brut = c.render(row);
+                  const lien = vide(brut) ? null : c.href?.(row);
+                  const contenu = lien
+                    ? <Lien href={lien} onClick={(e: React.MouseEvent) => e.stopPropagation()} className={QUIET_LINK}>{brut}</Lien>
+                    : brut;
                   return (
                   <td
                     key={c.id}
@@ -838,12 +945,14 @@ export function RecordTable<T>({
                       // Sans boîte au-delà de 640 px ; en dessous, la valeur se
                       // tronque à côté du nom de sa colonne.
                       <div className="contents max-sm:block max-sm:min-w-0 max-sm:truncate">
-                        {c.grow ? <Libre titre={texteDe(c.value?.(row), contenu)}>{contenu}</Libre> : contenu}
+                        {c.grow ? <Libre titre={texteDe(c.value?.(row), brut)}>{contenu}</Libre> : contenu}
                       </div>
                     )}
                   </td>
                   );
                 })}
+                {/* La colonne de remplissage : sans largeur, elle prend ce qui reste jusqu'au bord. */}
+                {regle ? <td aria-hidden data-remplissage="" className="border-b border-border-soft p-0 max-sm:hidden" /> : null}
               </tr>
               {deplie ? (
                 <tr className="max-sm:block">
@@ -902,7 +1011,7 @@ export function RecordTable<T>({
     <span
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-y-0 right-0 z-30 w-10 max-sm:hidden bg-gradient-to-l from-text/[0.14] to-transparent transition-opacity duration-(--arq-duration-normal)',
+        'pointer-events-none absolute inset-y-0 right-0 z-30 w-8 max-sm:hidden bg-gradient-to-l from-text/[0.06] to-transparent transition-opacity duration-(--arq-duration-normal)',
         bords.droite ? 'opacity-100' : 'opacity-0',
       )}
     />

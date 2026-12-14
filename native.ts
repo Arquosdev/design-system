@@ -62,10 +62,13 @@ export { Skeleton, type SkeletonProps } from './components/skeleton/skeleton.nat
 export { Banner, type BannerProps, type BannerTone } from './components/banner/banner.native';
 export { Accordion, type AccordionProps } from './components/accordion/accordion.native';
 export { FieldRow, type FieldRowProps } from './components/field-row/field-row.native';
+export { InfoTip, InfoTipBubble, InfoTipButton, useInfoTip } from './components/info-tip/info-tip.native';
 /* La logique de FieldRow est aussi servie par le point d'entrée racine — même
    source, deux portes. */
 export {
   EMPTY,
+  ADD,
+  emptyText,
   type FieldKind,
   type FieldOption,
   type FieldSave,

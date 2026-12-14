@@ -1,5 +1,24 @@
 # Monter une app vers la version courante
 
+## Fiche : « Actions » est le seul bouton ; un bouton à texte n'a pas d'icône (14/12/2026, ticket 1246t8z99we)
+
+**Change** : `headerActionsDefects(…, { record: true })` refuse désormais TOUT bouton à texte à côté
+d'« Actions » sur une fiche (le secondaire de l'onglet, l'action seule en bleu). La règle des icônes
+s'inverse : un bouton à texte n'a pas d'icône, sauf `add` (une création) et `expand` / `collapse`
+(un menu) ; un bouton d'en-tête sans icône n'est plus un écart, un bouton avec une autre icône l'est.
+**Nouveau** : `buttonIconDefect` et `TEXT_BUTTON_ICONS`, pour qu'un consommateur juge ses boutons
+comme `HeaderActions`. `FileField compact` ne montre plus d'icône d'import (la roue reste pendant
+l'envoi). **À reprendre chez un consommateur** : retirer l'icône des boutons à texte, et faire
+entrer les gestes d'une fiche dans son menu « Actions ».
+
+## `RecordTable` : un seul trait au-dessus de l'en-tête, toujours (14/12/2026, ticket 1246t8z96yh)
+
+Changement de cote : chaque cellule d'en-tête porte un trait haut de 1 px (l'en-tête gagne
+**1 px**), coloré seulement quand rien d'autre n'en tire un sur son bord (le filet posé autour du
+tableau, une barre au-dessus). Rien à reprendre chez un consommateur : un écran qui pose déjà son
+filet le garde, un écran qui n'en posait pas en reçoit un, et un en-tête collé en haut de la page
+qui défile (la Facturation) garde le sien quand le filet de l'enveloppe est parti.
+
 ## Non publié · Dépannage : « En attente d'acceptation », et « Accepté » au lieu de « En route »
 
 Louis, 14/12/2026 (ticket 1246t8z97z2, demandé par Sachot). **Nouveau** : le statut
@@ -8,6 +27,176 @@ désigné »), code `a_accepter`. **Change** : `onTheWay` se dit « Accepté » 
 « Technicien en route »). **À reprendre chez l'appelant** : `a_accepter` n'existe pas en base, il
 se déduit de `en_route` et de l'acceptation ; un écran qui passe le code brut `en_route` d'un
 dépannage pas encore accepté dira « Accepté » à tort.
+
+## `MenuSub` : une entrée qui ouvre un sous-menu (14/12/2026, ticket 1246t8z90pj)
+
+**Nouveau**, rien ne change pour l'existant : `MenuSub` (menu.web), une entrée de menu à chevron
+qui ouvre ses variantes à côté, à gauche par défaut. Le menu « Actions » de la fiche équipement
+y range « Exporter » › Excel, CSV, PDF, Photos.
+
+## `Timeline` : un seul format de ligne (14/12/2026, ticket 1246t8z95mp)
+
+Rupture, sur maquette choisie par Louis. Chaque étape est une ligne : la nature, le nom en
+bleu, **`status` en mot gris à droite, sur TOUS les états** (il ne s'affichait que sur l'étape
+en cours, en pastille), et **`detail` dessous, sur tous les états**, en orange si `alert`.
+Trois pastilles (pleine grise, anneau bleu, creuse) au lieu de cinq teintes ; l'étape `here`
+est une bande bleu pâle aérée, sans son nom ni « · cette fiche » (`hereLabel` n'est plus que
+dit au lecteur d'écran).
+
+À reprendre chez un consommateur :
+- `TimelineStep.note` disparaît : l'état passe en `status` (un mot), ce qui suit en `detail` ;
+- `TimelineItem.note` devient `status` ; un élément abandonné prend `dropped` ;
+- `status` est du TEXTE : un `StatusBadge` ou un `Badge` passé là redonnerait la pastille de
+  couleur que la règle retire ;
+- `name` ne porte plus de « n° » : le numéro seul.
+
+Ajout, le même jour : **`orientation="horizontal"`**, une étape par colonne (au plus 18 rem), pour une zone large. Le retrait de la bande de l'étape `here` passe à `md` (12 px) : à `sm`, Louis la trouvait collée au contenu.
+
+Puis, le même jour : **la bande bleu pâle de l'étape `here` est retirée** (Louis : « j'aime pas le fond bleu de l'étape en cours »). L'étape qu'on regarde reste en gras, sans son nom.
+
+## `Timeline` : ce qui vit dans une étape, en petites lignes sous elle (14/12/2026, ticket 1246t8z95gx)
+
+Ajout. **`TimelineStep.items`** (`TimelineItem[]` : `key`, `label`, `name`, `href`, `note`) pose
+sous une étape une petite ligne grise par pièce qui en fait partie, sans pastille, quel que soit
+l'état : « Devis n° 20592 · accepté » sous l'affaire. Rien à monter : une étape sans `items` se
+rend comme avant.
+
+## `HeaderActions` : le contexte de la page ne compte pas comme un bouton (14/12/2026, ticket 1246t8z94y8)
+
+Un contrôle posé dans un élément `data-header-context` (l'agence d'une page de réglages, « Agence :
+Nantes 5 », quand aucune barre d'outils ne la porte) n'entre plus dans la règle des boutons
+d'en-tête : il dit OÙ l'on est, il n'agit pas sur l'objet. Rien à monter : un en-tête sans cet
+attribut se mesure comme avant.
+
+## `Toast` : un succès en vert, un échec en rouge (13/12/2026, ticket 1246t8z94xx)
+
+Ajout. **`ToastTone`** gagne `success` : la paire `success-bg` / `on-success-bg` et le glyphe
+`compliant`. `error` passe sur la paire `danger-bg` / `on-danger-bg` avec le glyphe `warning`
+(il était sombre comme le reste). `info`, le défaut, reste sombre et neutre, avec le glyphe
+`info`. Un message long reste plus longtemps (une seconde plus 50 ms par signe, 8 s au plus).
+Chaque bandeau porte `data-tone`.
+
+À reprendre chez un consommateur : tout `announce` qui dit qu'un geste a RÉUSSI passe
+`{ tone: 'success' }` ; un `Banner` qui annonce un geste qui vient de réussir ou d'échouer
+(« … enregistrée », « Impossible de … ») devient un `Toast` du même ton. Un `Banner` garde ce
+qui DURE (un état de la page) et le refus à lire pour corriger un formulaire.
+
+## `FieldRow info` et `InfoTip` : l'aide d'un champ en bulle (13/12/2026, ticket 1246t8z94wh)
+
+Ajout. **`FieldRow info`** (lecture et `mode="input"`, web et natif) pose une icône d'info à
+droite du libellé ; au survol, au focus clavier, au clic ou au toucher, une bulle sombre dit
+l'aide. **`InfoTip`** est la pièce seule, pour un titre. `hint` reste, mais pour un ÉTAT sous le
+champ seulement (« Préavis plus court que le contrat ») : une explication passe en `info`.
+
+À reprendre chez un consommateur : toute phrase d'aide posée sous un champ (`hint`, un `<p>`
+gris sous un `FieldRow`, une ligne d'aide d'un panneau) passe en `info` sur le libellé.
+
+## `Select` : la liste ne dépasse jamais l'écran (09/12/2026)
+
+La liste d'un `Select` (mode `popper`) prend au plus la hauteur qui reste du côté où elle
+s'ouvre, et défile au-delà. Sur un écran bas, elle sortait par le haut et ses premières
+entrées ne se cliquaient pas (« Panne » du type de demande, chez ASCAUM). Rien à reprendre.
+
+`PopoverContent` suit la même règle : un menu (Actions, Exporter), un combobox ou une fenêtre
+flottante prend au plus la hauteur disponible et défile au-delà. Le menu Actions d'une fiche
+Équipement finissait à 467 px sur un écran de 420.
+
+## En-tête : chaque bouton porte une icône qui dit son geste (09/12/2026, ticket 1246t8z8pyt)
+
+Louis défait la règle du 12/11/2026 : `HEADER_ACTIONS` ne retire plus aucune icône (la classe
+reste exportée, vide), et **`headerActionsDefects` refuse un bouton à texte sans icône**
+(`HeaderControl.icon`, lu au rendu par `readHeaderControls` : le rôle du glyphe visible, `null`
+sans glyphe). Le « + » (`add`) dit une création et seulement elle ; un autre geste prend le rôle
+qui le dit. Le menu « Actions » garde son chevron, un outil son glyphe.
+
+À reprendre chez un consommateur : tout bouton à texte posé dans un en-tête (`PageHeader.actions`,
+`HeaderActions`) reçoit une `Icon` ; sans elle, la console le dit hors production. Les icônes que
+l'ancienne règle masquait REPARAISSENT : relire qu'elles disent bien le geste.
+
+## `MenuLabel` et l'icône `excel` (09/12/2026, ticket 1246t8z8pza)
+
+Ajout, rien ne casse. **`MenuLabel`** titre un groupe d'entrées de menu (« Visites », « Registre
+de sécurité » dans « Exporter »). Le rôle d'icône **`excel`** (`FileXls`) dit un classeur `.xlsx`,
+à côté de `csv` et `pdf` : les trois formats d'export.
+
+## `RecordTable` : une seule taille de texte dans les lignes (09/12/2026)
+
+Les lignes écrivent en `text-description` (13 px) ; une cellule qui demandait `text-small`
+(14 px) sortait d'un pixel au-dessus de ses voisines (date, numéro d'équipement des Visites).
+Dans le `tbody`, `text-small` prend désormais la taille du tableau ; graisse et couleur restent
+celles de la cellule. Rien à reprendre chez l'appelant.
+
+## `TwoLineCell` : une cellule à deux lignes, nom et adresse (09/12/2026, ticket 1246t8z8nad)
+
+Ajout, rien ne casse. **`TwoLineCell`** (`primary`, `secondary`) rend une cellule de
+`RecordTable` ou de `SectionTable` sur deux lignes : la principale à l'encre de la ligne, la
+seconde en `text-caption` grise, chacune tronquée et entière au survol. **`twoLines`** (logique)
+dit la règle : un premier absent cède sa place au second, sans ligne vide. À reprendre chez
+l'appelant : une colonne Immeuble qui recolle le nom et l'adresse (« nom · adresse ») ou qui
+écrit l'adresse à défaut du nom passe par `TwoLineCell primary={nom} secondary={adresse}`.
+
+
+## `RecordColumn.href` : l'objet lié d'une cellule mène à sa fiche (09/12/2026, ticket 1246t8z8naf)
+
+- **`RecordColumn` prend `href: (row) => string | null`** et **`RecordTable` prend `link`** (le
+  `Link` du routeur, `'a'` à défaut). La cellule devient un lien discret : couleur du texte,
+  soulignement au survol, anneau de focus ; son clic ne remonte pas à la ligne.
+- **`QUIET_LINK`** exporté : les classes de ce lien discret, pour un lien de cellule qu'un
+  appelant dessine encore lui-même.
+
+À faire chez un consommateur : rien n'est cassé. Un lien de cellule dessiné à la main
+(`Link` + `stopPropagation` + `hover:underline`) peut passer par `href` sur sa colonne.
+
+## `HeaderActions record` : sur une fiche, « Actions » est le bleu (09/12/2026, ticket 1246t8z8mg4)
+
+- **`HeaderActions` prend `record`** : l'en-tête d'une fiche le pose, et la mesure y refuse tout bleu
+  à côté d'« Actions » et un « Actions » en contour. L'étape suivante devient la première entrée du
+  menu. `PageHeader` (les listes) ne le pose pas : la création y reste le bleu.
+- **`menuIconsDefect(entries)`** : un menu « Actions » dont une entrée porte une icône (le menu est
+  en texte seul). Exporté pour le menu d'actions de l'application, qui le dit en console hors
+  production. `MenuItem` garde sa prop `icon` pour les autres menus, et prend `gutter={false}`
+  pour une entrée en texte seul, sans place gardée pour l'icône.
+
+## `HeaderActions` : la rangée d'actions d'un en-tête, mesurée (09/12/2026, ticket 1246t8z8mg4)
+
+- **`Button` porte `data-variant`** (`default`, `outline`…) à côté de `data-size`. Rien ne
+  change au rendu ; la mesure de l'en-tête lit la variante sans relire les classes.
+- **`HeaderActions`** est le conteneur de la rangée d'actions (`data-actions-en-tete`,
+  `HEADER_ACTIONS`) ; `PageHeader` le prend. Hors production, il mesure la rangée et dit en
+  console un écart à la règle : au plus un secondaire, au plus un bleu, tout à droite, aucun
+  geste qui détruit en bouton. Un en-tête d'écran qui pose sa rangée lui-même le prend aussi.
+- **`MENU_CONTENT` grandit avec son contenu** : 224 px au moins (comme avant), 320 px au plus.
+  Une entrée longue ne se coupe plus à 224 px.
+- **`headerActionsDefects`, `headerControlKind`, `readHeaderControls`** exportés, pour qu'un
+  test d'application juge comme lui.
+
+À faire chez un consommateur : une rangée qui montrait deux boutons secondaires, ou une
+suppression en bouton, parle désormais en console. Ranger le geste dans « Actions ».
+
+## `ListRow` sans icône ni filet (09/12/2026, ticket 1246t8z8h9z)
+
+**Retiré** : les props `icon` et `tone` de `ListRow` (Louis : l'icône de gauche « ça ne sert
+pas à grand chose »), et le filet entre deux lignes d'une Liste (« il y a trop de lignes […] ça
+complique la lecture ») : le seul filet d'une rubrique est celui de son titre. Les lignes se
+séparent par leur espace (`py-sm`), le fond de survol reste. **À reprendre chez l'appelant** :
+retirer `icon` et `tone` des `ListRow`, et tout filet posé entre deux lignes ou deux champs
+d'une rubrique ; seul un Tableau garde ses traits de ligne.
+
+## Squelettes de fiche au format des rubriques (09/12/2026, ticket 1246t8z8h9z)
+
+`SectionSkeleton` (un squelette par format : Indicateurs, Champs, Liste, Tableau, Galerie)
+et `RecordSkeleton` (des rubriques empilées, 32 px entre deux). `RecordZone` occupée les
+montre à la place de ses deux grands blocs arrondis. Une app remplace ses blocs
+`h-24 rounded-block` de fiche par `RecordSkeleton sections={[…]}`. Aucune API retirée.
+
+## Quatre formats de rubrique de fiche (09/12/2026, ticket 1246t8z8h9z)
+
+Ajouts, rien ne casse. `IndicatorsSection` et `Indicator`, `FieldsSection`, `ListSection`,
+`ListRows` et `ListRow`, `GallerySection` ; `RecordSection` prend `format` et pose
+`data-format` ; `SectionTable` pose `data-slot="record-section"` et `data-format="table"` sur
+sa rubrique (et `aria-label` quand le titre est un texte). Le type `SectionProps` est exporté.
+Une application qui veut tenir la règle « quatre formats et rien d'autre » vérifie que toute
+rubrique de fiche porte `data-format`.
 
 ## Non publié · `RecordSection` et `FieldColumns` : une fiche sans carte
 
@@ -34,12 +223,69 @@ sur une fiche (« Pointillés : un clic corrige la valeur ») : l'aspect d'une v
 « Tout afficher » des champs vides) ; sans seconde rangée, au bout de la principale, avant `fin`.
 Deux rôles d'icône : `showEmpty` (œil) et `hideEmpty` (œil barré), web et mobile.
 
+**`GROUP_TITLE` passe à l'encre principale**, 14 px, graisse 600 (`text-small-bold text-text`) :
+tout titre de rubrique, de groupe et de `SectionTable`, colonne de droite comprise.
+
+`FieldRow` (lecture, web) porte `data-empty` quand sa valeur est vide : une fiche qui masque
+ses vides le lit, sans rien changer à l'appelant.
+
+## Non publié · `FieldRow` : l'état « saisie », le bleu d'un autre objet, « Ajouter »
+
+Louis, 09/12/2026 (1246t8z8h34). **Nouveau** : `FieldRow mode="input"` (`FieldRowInputProps`),
+le champ OUVERT d'un panneau sur la grille de la fiche — libellé à gauche sur 190 px, le
+contrôle en enfant, `htmlFor`, `required`, `error`, `hint` ; `href` et `onOpen` en lecture,
+pour une valeur qui est un autre objet (en `primary`, un clic l'ouvre) ; `ADD` et
+`emptyText(editable)` dans la logique ; `scripts/check-champs.mjs`, le garde du libellé
+au-dessus. **Change** : une valeur vide qui se corrige dit « Ajouter » au lieu de « Non
+renseigné » (web et natif) ; un test qui cherchait « Non renseigné » sur une ligne
+corrigible cherche « Ajouter ». **À reprendre chez l'appelant** : tout libellé posé
+au-dessus de son champ (`<Label>` dans une colonne) devient `FieldRow mode="input"`.
+
+## Non publié · `SheetContent size="double"`, deux formulaires côte à côte
+
+Quentin, 08/12/2026 (back-office, pop-ups des composants d'un relevé). **Nouveau** : la largeur
+`panelDouble` (1400, `w-panel-double`) et `SheetContent size="double"`, pour un panneau qui pose
+deux formulaires côte à côte, chacun avec ses photos. Bornée par l'écran comme les deux autres.
+Rien ne change pour l'existant.
+
+## Non publié · `Timeline`, la frise du parcours, et le statut « À faire » d'une facture
+
+Ticket 1246t8z7nv7, 03/12/2026. **Nouveau** : `Timeline`, une liste ordonnée d'étapes (faite, en
+cours, à venir, abandonnée, fin), chacune avec sa nature, son nom en lien (`link` pour le `Link`
+de Next), la mention « cette fiche » sur la fiche ouverte, un statut et une ligne de détail
+(`alert` la passe en teinte d'avertissement). Sans nom, la nature porte le lien. Le trait entre
+deux étapes prend la bordure marquée, déclarée `bordure: frise` à `check-bordures`. **Nouveau
+statut** : `invoice.toBill` (« À faire », ton avertissement), alias `a_faire`. Rien ne change
+pour l'existant.
+
 ## Non publié · `SheetFooter` range ses boutons à droite
 
 Louis, 02/12/2026 (1246t8z7g5t). **Change** : le pied d'un panneau passe de `justify-between` à
 `justify-end` ; « Annuler » et l'action se groupent à droite, le bleu en dernier. **À reprendre
 chez l'appelant** : un geste à part (Supprimer, Retirer…) ou un texte d'état posé avant les
 boutons prend `mr-auto` pour rester à gauche ; un pied qui forçait `justify-between` le retire.
+
+## Non publié · Une seule ombre de carte, sans bordure, et la tête de carte à marges égales
+
+Louis, 02/12/2026 : le blanc sur blanc ne ressortait pas, sans vouloir de fond gris. **Change** :
+`shadow-surface` passe à quatre couches teintées du marine, un peu plus présentes ; `Card`,
+`AccordionItem`, `StatTile` et `DataTable` perdent leur bordure et prennent cette ombre.
+`CardHeader` centre ses enfants (`items-center`, il les alignait sur la ligne de base) ; ses
+marges ne bougent pas, `px-base py-md`, qui se lisent égales à l'œil. **Nouveau** :
+`CardActions`, les gestes d'une tête de carte, rentrés dans la ligne du titre. **À reprendre
+chez l'appelant** : toute carte dessinée à la main (`rounded-block border border-border-soft …
+shadow-block`) devient `rounded-block bg-bg shadow-surface`, sans bordure ; `shadow-block`
+n'est plus porté par aucun composant.
+
+## Non publié · Les graphiques (`Chart`) et les teintes de série
+
+Tableau de bord à composer, 01/12/2026 (ticket 1246t8z6ytj, décision 0160 de la web). **Nouveau** :
+`ChartBars` (colonnes ou barres couchées, empilées ou non), `ChartLine`, `ChartShare`,
+`ChartPivot`, `ChartRanking`, `KeyFigure` et `ChartLegend`, dont chaque marque porte son `href`
+et se rend en lien (`linkAs` pour le `Link` de Next), avec une bulle au survol et au focus. Huit
+jetons de couleur : `chart1` à `chart6`, `chartComparison`, `chartGrid`. Rien ne change pour
+l'existant ; **à reprendre chez l'appelant** : les barres dessinées en `div` des tableaux de bord
+prennent ces composants.
 
 ## Non publié · `SegmentedTabs fit="content"` : quatre segments sur un téléphone
 

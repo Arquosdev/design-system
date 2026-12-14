@@ -20,13 +20,24 @@ son geste tout à droite du titre, puis son contenu, comme les groupes de la col
 logiciel. » **Une carte ne sert qu'à séparer des tuiles HORS d'une fiche** : le tableau de
 bord, le portail client, l'extranet, la connexion, les pages d'accès.
 
+**Quatre formats de rubrique, et rien d'autre** (Louis, 09/12/2026 : « il faut se forcer à
+limiter le nombre de formats »). `RecordSection` est la TÊTE commune ; une rubrique se pose par
+l'une des pièces de format, qui la remplit et déclare `data-format` : `IndicatorsSection`
+(une rangée de chiffres clés, titrée « Indicateurs », au plus une par onglet, en tête),
+`FieldsSection` (libellé / valeur, le seul format en plusieurs colonnes), `ListSection` (une
+ligne par élément, une seule colonne), `SectionTable` (données en colonnes) ; `GallerySection`
+pour les seules photos. Aucune rubrique sans titre. Même espace entre deux rubriques partout
+(`2xl`, 32 px). Texte, filets et lignes partent du bord du titre.
+
 ## Quand l'utiliser
 
 - `RecordSection` : toute rubrique d'une fiche, qu'elle porte des champs ou un tableau. Titre
-  au niveau de la colonne (`GROUP_TITLE`), filet `border-soft` dessous (`SECTION_RULE`), geste
-  à droite en `GroupLink` (« Modifier », « Nouveau contrat », « Tout voir »). Aucun décompte à
-  côté du titre d'une rubrique de champs ; le compte d'un tableau (« Contrats 4 ») reste celui
-  que pose `SectionTable`.
+  `GROUP_TITLE` : **à l'encre principale (`text-text`), 14 px, graisse 600**, jamais le gris
+  `text-text-muted` (Louis, 09/12/2026 : « c'était noir un peu plus profond […] le fait que
+  c'était assez foncé, ça crée une structure dans la page ») ; filet `border-soft` dessous
+  (`SECTION_RULE`), qui part du même bord que le titre ; geste à droite en `GroupLink`
+  (« Modifier », « Nouveau contrat », « Tout voir »). Aucun décompte à côté du titre, tableaux
+  compris (`SectionTable` ignore `count`).
 - `FieldColumns` (ou la classe `FIELD_COLUMNS`) : les lignes d'une rubrique de champs, en
   colonnes CSS d'au moins 340 px (`column-width`), écart de 64 px. Le nombre suit la place :
   1 sur un téléphone, 2 à 1 440 px colonne de droite ouverte, 3 à 1 920, 4 à 2 560. Une ligne
@@ -49,6 +60,9 @@ bord, le portail client, l'extranet, la connexion, les pages d'accès.
 - Un seul geste par titre, tout à droite, au-dessus du filet ; un seul dessin (`GroupLink`).
 - Les vides sont masqués par défaut ; c'est la fiche qui les montre, toutes rubriques à la fois.
 - Un tableau sous une rubrique est à plat : pas de second filet au-dessus de son en-tête.
+- Une carte, HORS fiche seulement : contour par l'ombre (`shadow-surface`), aucune bordure,
+  rayon 8 ; depuis le 02/12/2026 la même ombre contoure toute carte du système (`Card`,
+  `AccordionItem`, `StatTile`, `DataTable`), et une carte autonome porte son titre dedans (`Card`).
 
 ## La colonne d'informations : `DetailGroup`, `DetailRow`, `DETAIL_FIELD_ROWS`
 

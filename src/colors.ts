@@ -267,6 +267,26 @@ export const colors = {
   /** L'orange de la marque comme MARQUEUR : trait, barre, jamais un texte. */
   brandAccent: core.orange,
   black: palette.black,
+
+  /**
+   * LES SÉRIES D'UN GRAPHIQUE (tableau de bord à composer, décision 0160).
+   *
+   * Six teintes, de la marine au bleu pâle, puis l'orange et le gris : la
+   * maquette validée par Louis le 01/12/2026 empile ses barres en marine, bleu,
+   * bleu moyen, bleu pâle. Les quatre bleus se distinguent par leur CLARTÉ, pas
+   * seulement leur teinte, si bien qu'une barre empilée se lit en niveaux de
+   * gris. Elles ne disent rien : le rouge reste réservé à l'alerte (`danger`).
+   */
+  chart1: palette.marine[700],
+  chart2: palette.blue[500],
+  chart3: palette.blue[300],
+  chart4: palette.blue[100],
+  chart5: palette.orange[500],
+  chart6: palette.grey[400],
+  /** La série de comparaison (N-1, la période d'avant) : un gris, en pointillé ou en barre fantôme. */
+  chartComparison: palette.grey[300],
+  /** Les lignes de graduation, plus douces qu'un filet de tableau. */
+  chartGrid: palette.grey[100],
 } as const;
 
 /**

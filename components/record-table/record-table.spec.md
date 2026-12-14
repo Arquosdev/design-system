@@ -56,6 +56,7 @@ toutes.
 | `activeKey`  | `string \| null`                      | —            | La ligne choisie : fond d'information, filet bleu à gauche |
 | `onAdd`      | `() => void`                           | —            | La ligne « + » en fin de tableau : voir « La ligne d'ajout » |
 | `addLabel`   | `string`                               | —            | Le geste, ÉCRIT dans la ligne (« Nouvel équipement ») : c'est le texte visible autant que le nom accessible. Sans lui ni `onAdd`, pas de ligne |
+| `link`       | `React.ElementType`                    | `'a'`        | Ce qui dessine le lien d'une cellule (`RecordColumn.href`) : le `Link` du routeur |
 
 **La ligne d'ajout, façon Airtable** (Louis, 13/11/2026). Après la dernière ligne
 (de la page courante, avant `TableFooter`), une ligne fine de 32 px
@@ -97,6 +98,16 @@ qui s'affiche — une pastille « Parc » se trie sur le texte, pas sur le nœud
 le dit pas (un taux moyen, un compte filtré) : une phrase, et l'en-tête reste un
 nom.
 
+**L'objet lié d'une cellule mène à sa fiche** (Louis, 09/12/2026, ticket 1246t8z8naf).
+`href: (row) => string | null` sur une colonne fait de sa cellule un **lien discret**
+(`QUIET_LINK`, exporté) : l'équipement d'un dépannage, l'immeuble d'un équipement, le client
+d'une affaire. **Pas de bleu** : le texte garde sa couleur, se souligne au survol, prend la
+main et l'anneau de focus au clavier — le dessin des étapes de `Trail`. Le bleu reste à
+l'identité, qui OUVRE la ligne. Le clic du lien ne remonte pas à la ligne (un écran qui ouvre
+la ligne au clic ne l'ouvre donc pas) ; clic du milieu et ⌘-clic ouvrent un onglet, c'est un
+vrai lien. Une cellule vide ou un `href` qui rend `null` reste du texte. Passer `link={Link}`
+au tableau pour une navigation sans rechargement.
+
 ## Exemples
 
 ```tsx
@@ -118,6 +129,27 @@ const [chosen, setChosen] = React.useState<Set<string>>(new Set());
   ]}
 />
 ```
+
+## Une cellule à deux lignes : `TwoLineCell`
+
+Un objet qui se nomme par DEUX champs, le principal et celui qui le précise :
+l'immeuble par son nom, puis son adresse (Louis, 09/12/2026, ticket 1246t8z8nad).
+
+```tsx
+{ id: 'immeuble', header: 'Immeuble', render: (r) => <TwoLineCell primary={r.nom} secondary={r.adresse} /> }
+```
+
+- La première ligne à l'encre de la ligne, la seconde en `text-caption` grise.
+  Chacune tient sur une ligne, tronquée, entière au survol.
+- **Un premier absent cède sa place au second** (`twoLines`, dans la logique) :
+  un immeuble sans nom montre son adresse en première ligne, et rien dessous.
+  Jamais de ligne vide, jamais « Sans nom » au-dessus de ce qui nomme déjà.
+- Les deux absents : la cellule ne rend rien, la colonne garde son vide.
+- Même cellule dans `SectionTable`.
+
+**Quand NE PAS la prendre** : pour une seconde ligne qui n'est pas un champ de
+l'objet (une remise sous un total, un critère sous un nom) ; elle ne dit que le
+couple principal + secondaire.
 
 ## Logique partagée
 
@@ -147,6 +179,12 @@ const [chosen, setChosen] = React.useState<Set<string>>(new Set());
   `sticky` s'y accroche. Le composant décale alors l'en-tête du défilement de
   l'ancêtre qui défile vraiment, sans jamais le sortir du tableau
   (`decalageEntete`). L'appelant n'a rien à faire.
+- En-tête : **un seul trait au-dessus, toujours** (Louis, 14/12/2026, ticket 1246t8z96yh :
+  « Normalement, on a ça partout »). Chaque cellule d'en-tête porte un trait haut de 1 px,
+  coloré en `colors.borderSoft` seulement si rien n'en tire déjà un sur son bord : ni le
+  filet que l'écran pose autour du tableau, ni la barre juste au-dessus (`traitSurLeBord`).
+  Il se rejuge au défilement : quand c'est la page qui défile, l'en-tête collé a quitté le
+  filet de l'enveloppe et tire le sien. La hauteur ne change pas d'un état à l'autre
 - Ligne : fond `colors.bg`, séparateur `colors.borderSoft`, survol `colors.bgMuted`
 - Ligne cochée : `colors.infoBg` — la même teinte que la barre d'actions qu'elle
   alimente, pour qu'on voie d'où vient le décompte

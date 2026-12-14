@@ -21,6 +21,7 @@ export { tagPalette, tagTone, TAG_TONES, type TagTone } from './src/colors';
 export {
   Card,
   CardHeader,
+  CardActions,
   CardTitle,
   CardDescription,
   CardContent,
@@ -29,6 +30,7 @@ export {
 } from './components/card/card.web';
 export { FlatSurfaces, useFlatSurfaces } from './components/_lib/flat-surfaces';
 export { IDENTIFIER } from './components/_lib/identifier';
+export { QUIET_LINK } from './components/_lib/quiet-link';
 export { PAGE_TITLE } from './components/_lib/page-title';
 export { FIELD_PAIR } from './components/_lib/field-pair';
 export { TABLE_HEAD } from './components/_lib/table-head';
@@ -41,6 +43,8 @@ export { Gauge, type GaugeProps } from './components/gauge/gauge.web';
 export { Meter, type MeterProps } from './components/meter/meter.web';
 export {
   RecordTable,
+  TwoLineCell,
+  type TwoLineCellProps,
   type RecordTableProps,
   type RecordTableDensity,
   type RecordColumn,
@@ -55,11 +59,19 @@ export {
   paginationLabel,
   selectionLabel,
   nextSort,
+  twoLines,
   type SortState,
   type SortDirection,
 } from './components/record-table/record-table.logic';
 export { StatTile, type StatTileProps } from './components/stat-tile/stat-tile.web';
 export { Metric, MetricRow, METRIC_ROW, type MetricProps } from './components/metric/metric.web';
+export {
+  ChartBars, ChartLine, ChartShare, ChartPivot, ChartRanking, ChartLegend, KeyFigure,
+  type ChartBarsProps, type ChartLineProps, type ChartShareProps, type ChartShareItem, type ChartPivotProps,
+  type ChartRankingProps, type ChartLegendProps, type KeyFigureProps, type ChartCategory, type ChartPoint,
+  type ChartSeries, type ChartComparison,
+} from './components/chart/chart.web';
+export { niceScale, toneOf, SERIES_TONES, type SeriesTone } from './components/chart/chart.logic';
 export { PhotoTile, type PhotoTileProps } from './components/photo-tile/photo-tile.web';
 export {
   PhotoViewer,
@@ -92,7 +104,9 @@ export { Icon, type IconProps } from './components/icon/icon.web';
 /* Le vocabulaire d'icônes, pour les apps qui doivent NOMMER un rôle — c'est le
    cas de `FieldRow.action`, dont l'appelant choisit l'icône. */
 export { type IconRole, type IconName } from './src/icons';
-export { FieldRow, type FieldRowProps } from './components/field-row/field-row.web';
+export { FieldRow, type FieldRowProps, type FieldRowInputProps } from './components/field-row/field-row.web';
+// L'aide d'un champ ou d'un titre, en bulle sombre sur une icône (ticket 1246t8z94wh).
+export { InfoTip, type InfoTipProps } from './components/info-tip/info-tip.web';
 // La logique métier de FieldRow est aussi servie par le point d'entrée racine —
 // c'est la même source, deux portes : le mobile la prendra par la racine.
 export {
@@ -102,6 +116,8 @@ export {
   isEmpty,
   emailValide,
   EMPTY,
+  ADD,
+  emptyText,
   STATUS_TEXT,
   SAVE_TEXT,
   type FieldKind,
@@ -255,10 +271,12 @@ export {
   ActiveFilters, type ActiveFilter, type ActiveFiltersProps,
 } from './components/active-filters/active-filters.web';
 export { TableFooter, type TableFooterProps } from './components/table-footer/table-footer.web';
-export { MenuItem, MenuSeparator, MENU_CONTENT, type MenuItemProps } from './components/menu/menu.web';
+export { MenuItem, MenuLabel, MenuSeparator, MenuSub, MENU_CONTENT, type MenuItemProps, type MenuSubProps } from './components/menu/menu.web';
 
-export { HEADER_ACTIONS, PAGE_HEAD, PageHeader, type PageHeaderProps } from './components/page-header/page-header.web';
+export { HEADER_ACTIONS, HeaderActions, PAGE_HEAD, PageHeader, readHeaderControls, type PageHeaderProps } from './components/page-header/page-header.web';
+export { buttonIconDefect, DESTRUCTIVE_LABEL, headerActionsDefects, headerControlKind, menuIconsDefect, TEXT_BUTTON_ICONS, type HeaderControl, type HeaderControlKind, type MenuEntry } from './components/page-header/header-actions.logic';
 export { Trail, type TrailProps, type TrailStep } from './components/trail/trail.web';
+export { Timeline, type TimelineItem, type TimelineProps, type TimelineStep, type TimelineState } from './components/timeline/timeline.web';
 export { PageBody, type PageBodyProps } from './components/page-body/page-body.web';
 
 export { cn } from './components/_lib/cn';
@@ -277,6 +295,11 @@ export {
 export {
   Surface, FieldSurface, SurfaceFooter, Group, GroupTitle, GroupLink, DetailGroup, DetailRow, DETAIL_FIELD_ROWS,
   SURFACE, FIELD_ROWS, FIELD_ROWS_NARROW, SURFACE_TABLE, GROUP_TITLE, GROUP_LINK,
-  RecordSection, FieldColumns, SECTION_RULE, FIELD_COLUMNS, FIELD_COLUMNS_NARROW,
+  RecordSection, FieldColumns, SECTION_RULE, FIELD_COLUMNS, FIELD_COLUMNS_NARROW, type RecordSectionFormat, type SectionProps,
 } from './components/surface/surface.web';
+export { IndicatorsSection, Indicator } from './components/indicators-section/indicators-section.web';
+export { FieldsSection } from './components/fields-section/fields-section.web';
+export { ListSection, ListRows, ListRow, type ListRowProps } from './components/list-section/list-section.web';
+export { GallerySection } from './components/gallery-section/gallery-section.web';
+export { SectionSkeleton, RecordSkeleton, type SectionSkeletonProps, type RecordSkeletonProps } from './components/section-skeleton/section-skeleton.web';
 export { AddRow, CreationButton, LIBELLE_DE_CREATION, useHeaderCreation } from './components/creation/creation.web';

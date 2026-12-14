@@ -158,9 +158,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           raison que `data-role` sur `Icon` et `data-colonne` sur `RecordTable`.
         */
         data-arq="button"
-        // La taille dans le DOM : un bouton d'icône seule (`icon`) garde son glyphe là où la
-        // règle des en-têtes retire les autres (`HEADER_ACTIONS`, Louis, 12/11/2026).
+        // La taille dans le DOM : un bouton d’icône seule (`icon`) est un outil, que la règle
+        // des en-têtes (`HeaderActions`) ne compte pas parmi les actions.
         data-size={size ?? 'default'}
+        // La variante dans le DOM : la règle de l'en-tête (`HeaderActions`) compte les bleus et les
+        // secondaires au rendu, sans relire des classes qui changent avec le dessin.
+        data-variant={variant ?? 'default'}
         {...availabilityAttributes(state, inactiveReason)}
         /*
           Un bouton inactif REÇOIT le clic — c'est le prix de son atteignabilité,

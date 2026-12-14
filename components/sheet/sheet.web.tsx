@@ -33,11 +33,14 @@ export interface SheetContentProps
    * l'explique — une planche cotée, un tableau à colonnes. En dessous de cette
    * largeur, les repères d'un dessin ne se lisent plus.
    *
-   * Deux valeurs, pas un nombre libre : une largeur choisie au cas par cas
+   * `double` (1400) quand il pose DEUX formulaires côte à côte, chacun avec
+   * ce qu'il regarde : porte cabine et porte palière, armoire et machine.
+   *
+   * Trois valeurs, pas un nombre libre : une largeur choisie au cas par cas
    * redevient une valeur de design en dur dans l'app, et c'est ce qui est
    * arrivé à la fiche équipement (`w-[860px]` posé à la main).
    */
-  size?: 'standard' | 'large';
+  size?: 'standard' | 'large' | 'double';
 }
 
 export const SheetContent = React.forwardRef<
@@ -75,13 +78,16 @@ export const SheetContent = React.forwardRef<
     />
     <SheetPrimitive.Content
       ref={relier}
+      data-slot="sheet-content"
       data-side={side}
       data-size={size}
       className={cn(
         'fixed inset-y-0 right-0 z-(--arq-layer-panneau) flex h-full max-w-[calc(100vw-32px)] flex-col',
-        size === 'large' ? 'w-panel-wide' : 'w-panel',
+        size === 'double' ? 'w-panel-double' : size === 'large' ? 'w-panel-wide' : 'w-panel',
         // Collé au bord : AUCUN arrondi (12/11/2026), seulement l'ombre des fenêtres.
         'border-l border-border-soft bg-bg shadow-card outline-none',
+        // Un tiers au libellé, deux tiers au champ, pour chaque `FieldRow` du panneau (voir sa grille).
+        '[--arq-field-cols:minmax(0,1fr)_minmax(0,2fr)]',
         'data-[state=open]:animate-tiroir-entree data-[state=closed]:animate-tiroir-sortie',
         className,
       )}
@@ -174,6 +180,7 @@ export function SheetBody({ className, ...props }: React.ComponentProps<'div'>) 
      posée par l'écran ne l'emporte pas : dans un panneau, la règle est la colonne. */
   return (
     <div
+      data-slot="sheet-body"
       className={cn(
         'min-h-0 flex-1 overflow-y-auto px-lg py-base',
         '[&_button[role=combobox]]:w-full',

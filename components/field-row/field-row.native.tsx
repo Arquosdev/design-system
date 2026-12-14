@@ -7,10 +7,12 @@ import { radius } from '../../src/radius';
 import { spacing } from '../../src/spacing';
 import { fontFamilyNative, typography } from '../../src/typography';
 import { Text } from '../text/text.native';
+import { InfoTipBubble, InfoTipButton, useInfoTip } from '../info-tip/info-tip.native';
 import {
   emailValide,
   isEmpty as estVideLogique,
   valueText,
+  emptyText,
   SAVE_TEXT,
   STATUS_TEXT,
   type FieldKind,
@@ -49,6 +51,11 @@ export interface FieldRowProps {
   onPress?: () => void;
   status?: FieldStatus;
   save?: FieldSave;
+  /**
+   * L'aide du champ : une icône à droite du libellé, qui ouvre au toucher une bulle sombre
+   * sous la ligne (ticket 1246t8z94wh). Jamais une phrase grise sous la valeur.
+   */
+  info?: string;
   readOnly?: boolean;
   /** Dernière ligne d'un groupe : pas de filet en bas. */
   last?: boolean;
@@ -93,6 +100,7 @@ export function FieldRow({
   onPress,
   status,
   save,
+  info,
   readOnly = false,
   last = false,
   style,
@@ -100,9 +108,11 @@ export function FieldRow({
   const editable = !!onSave && !onPress && !readOnly && kind !== 'multi';
   const [enSaisie, setEnSaisie] = React.useState(false);
   const [brouillon, setBrouillon] = React.useState('');
+  const aide = useInfoTip();
   const vide = estVideLogique(value);
   // Ce que la ligne montre et annonce ; l'éditeur, lui, part de la valeur brute.
-  const lu = display && !vide ? display : valueText(value);
+  // Vide et corrigible : « Ajouter », comme sur le web (1246t8z8h34).
+  const lu = vide ? emptyText(editable) : display ? display : valueText(value);
 
   const ouvrir = () => {
     if (!editable) return;
@@ -123,10 +133,14 @@ export function FieldRow({
   };
 
   return (
-    <View style={[styles.ligne, !last && styles.filet, style]}>
-      <Text variant="small" tone="muted" style={styles.libelle}>
-        {label}
-      </Text>
+    <View style={[!last && styles.filet, style]}>
+    <View style={styles.ligne}>
+      <View style={styles.libelle}>
+        <Text variant="small" tone="muted" style={styles.libelleTexte}>
+          {label}
+        </Text>
+        {info ? <InfoTipButton label={label} text={info} open={aide.ouverte} onToggle={aide.basculer} /> : null}
+      </View>
 
       <View style={styles.colonneValeur}>
         {enSaisie && kind !== 'choice' ? (
@@ -212,6 +226,8 @@ export function FieldRow({
         )}
       </View>
     </View>
+    {info ? <InfoTipBubble text={info} open={aide.ouverte} onClose={aide.fermer} style={styles.bulle} /> : null}
+    </View>
   );
 }
 
@@ -229,6 +245,16 @@ const styles = StyleSheet.create({
   libelle: {
     width: '40%',
     maxWidth: 150,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  libelleTexte: {
+    flexShrink: 1,
+  },
+  bulle: {
+    marginTop: 0,
+    marginBottom: spacing.sm,
   },
   colonneValeur: {
     flex: 1,

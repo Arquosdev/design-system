@@ -23,6 +23,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [Banner](banner/banner.spec.md) | Informer d'une condition qui dure, en haut d'une zone, sans interrompre. | 🖥️ 📱 | stable |
 | [Button](button/button.spec.md) | Déclencher une action. Le poids visuel dit l'importance de l'action, pas sa nature. | 🖥️ 📱 | stable |
 | [Card](card/card.spec.md) | Poser un groupe d'éléments dans une surface délimitée, avec un en-tête facultatif. | 🖥️ 📱 | stable |
+| [Chart](chart/chart.spec.md) | Dessiner un chiffre de tableau de bord en graphique — barres, courbe, répartition, tableau croisé, classement, chiffre clé — dont chaque marque ouvre ce qu'elle compte. | 🖥️ | beta |
 | [Checkbox](checkbox/checkbox.spec.md) | Cocher une option indépendante, ou plusieurs, dans un formulaire qui se valide. | 🖥️ | stable |
 | [ColorField](color-field/color-field.spec.md) | Choisir une couleur de marque dans une zone de couleur, par son code, ou parmi des couleurs proposées. | 🖥️ | beta |
 | [Combobox](combobox/combobox.spec.md) | Choisir dans une liste trop longue pour être parcourue, en la filtrant. | 🖥️ | beta |
@@ -31,12 +32,17 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [DateField](date-field/date-field.spec.md) | Saisir une date au clavier, ou la choisir dans un calendrier, et la rendre en ISO. | 🖥️ | beta |
 | [Drawer](drawer/drawer.spec.md) | Ouvrir un panneau latéral pour régler ce qu'on regarde, sans quitter l'écran. | 🖥️ | beta |
 | [EmptyState](empty-state/empty-state.spec.md) | Dire pourquoi une zone est vide, et ce qu'on peut y faire. | 🖥️ 📱 | stable |
+| [FieldsSection](fields-section/fields-section.spec.md) | Ranger les champs d'une rubrique de fiche (libellé / valeur) en colonnes selon la largeur, sous sa tête. | 🖥️ | beta |
 | [FileField](file-field/file-field.spec.md) | Joindre un ou plusieurs fichiers, en disant ce qui est permis et en refusant sur le champ ce qui ne l'est pas. | 🖥️ | beta |
 | [FilterChips](filter-chips/filter-chips.spec.md) | Restreindre une liste à une de ses parties, par une barre de puces. | 🖥️ | beta |
+| [GallerySection](gallery-section/gallery-section.spec.md) | Montrer des vignettes de photos dans une rubrique de fiche, sous la même tête que les autres rubriques. | 🖥️ | beta |
 | [Icon](icon/icon.spec.md) | Poser une icône du vocabulaire Arquos, désignée par son rôle et non par son dessin. | 🖥️ 📱 | stable |
 | [IconButton](icon-button/icon-button.spec.md) | Déclencher une action représentée par une icône seule, sans perdre son nom accessible. | 🖥️ 📱 | stable |
+| [IndicatorsSection](indicators-section/indicators-section.spec.md) | Montrer en tête d'un onglet de fiche une rangée de chiffres clés, titrée « Indicateurs ». | 🖥️ | beta |
+| [InfoTip](info-tip/info-tip.spec.md) | Expliquer un champ ou un titre dans une bulle sombre, ouverte depuis une petite icône à droite de son libellé. | 🖥️ 📱 | beta |
 | [Input](input/input.spec.md) | Recueillir une valeur courte tapée au clavier, dans un formulaire. | 🖥️ 📱 | stable |
 | [Label](label/label.spec.md) | Nommer un champ, et agrandir sa cible de clic à tout l'intitulé. | 🖥️ 📱 | stable |
+| [ListSection](list-section/list-section.spec.md) | Montrer dans une rubrique de fiche une ligne par élément, sur une seule colonne, chacune avec son badge, son lien ou son chevron. | 🖥️ | beta |
 | [Markdown](markdown/markdown.spec.md) | Mettre en forme un texte écrit en markdown, comme la réponse d'un assistant IA, pareil sur le web et le téléphone. | 🖥️ 📱 | beta |
 | [MenuItem](menu/menu.spec.md) | Poser les entrées d'un menu déroulant à la densité d'un menu, alignées, la destructive isolée en bas. | 🖥️ | beta |
 | [Meter](meter/meter.spec.md) | Montrer une proportion dans une série, quand plusieurs valeurs se comparent ligne à ligne. | 🖥️ | beta |
@@ -50,6 +56,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [RadioGroup](radio-group/radio-group.spec.md) | Choisir une seule option parmi quelques-unes, toutes visibles à la fois. | 🖥️ | stable |
 | [RecordTable](record-table/record-table.spec.md) | Parcourir une collection d'enregistrements, en comparer quelques attributs, en sélectionner plusieurs et en ouvrir un. | 🖥️ | beta |
 | [ScreenHeader](screen-header/screen-header.spec.md) | Poser l'en-tête d'un écran mobile, le même partout : la flèche de retour, des boutons d'icône, puis le titre dans le corps. | 📱 | beta |
+| [SectionSkeleton](section-skeleton/section-skeleton.spec.md) | Montrer une rubrique de fiche qui charge dans son format (Indicateurs, Champs, Liste, Tableau, Galerie), sans carte, et une fiche entière qui charge (RecordSkeleton). | 🖥️ | beta |
 | [SectionTable](section-table/section-table.spec.md) | Montrer la collection d'une rubrique de fiche, titrée et comptée, dans le tableau d'un bord à l'autre de la zone. | 🖥️ | beta |
 | [SegmentedTabs](segmented-tabs/segmented-tabs.spec.md) | Basculer entre deux ou trois vues d'un même écran, toutes également importantes. | 🖥️ 📱 | beta |
 | [Select](select/select.spec.md) | Choisir une valeur dans une liste fermée, sans quitter la ligne où on est. | 🖥️ | beta |
@@ -63,6 +70,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [Text](text/text.spec.md) | Écrire du texte avec un préréglage typographique et un ton de couleur, sans jamais recomposer une taille à la main. | 📱 | beta |
 | [Textarea](textarea/textarea.spec.md) | Recueillir un texte de plusieurs lignes — une observation, un commentaire. | 🖥️ | stable |
 | [ThinkingDots](thinking-dots/thinking-dots.spec.md) | Dire que l'assistant réfléchit, par la constellation de son icône animée en vague. | 🖥️ 📱 | beta |
+| [Timeline](timeline/timeline.spec.md) | Montrer une suite d'étapes dans l'ordre, ce qui est fait, où l'on en est et ce qui reste. | 🖥️ | beta |
 | [Toast](toast/toast.spec.md) | Annoncer sans quitter la page ce qui vient de réussir ou d'échouer. | 🖥️ | beta |
 | [Toolbar](toolbar/toolbar.spec.md) | Réunir au-dessus d'une liste ce qu'on peut lui faire — filtrer, composer, exporter, changer de vue. | 🖥️ | beta |
 | [Trail](trail/trail.spec.md) | Dire d'où l'on vient et ce qu'on regarde, en haut d'un écran ou d'une fiche. | 🖥️ | beta |

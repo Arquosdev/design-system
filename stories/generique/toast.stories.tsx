@@ -1,3 +1,4 @@
+import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { ToastProvider, useToast } from '../../components/toast/toast.web';
@@ -18,8 +19,17 @@ function Banc() {
   const { announce } = useToast();
   return (
     <div className="flex gap-md">
-      <Button onClick={() => announce('Document poussé vers le téléchargement.')}>
-        Une confirmation
+      <Button
+        onClick={() =>
+          announce('Absence enregistrée : 4 visites et 0 dépannage basculés sur Florian Mandin.', {
+            tone: 'success',
+          })
+        }
+      >
+        Un succès
+      </Button>
+      <Button variant="outline" onClick={() => announce('Document poussé vers le téléchargement.')}>
+        Une information
       </Button>
       <Button
         variant="destructive"
@@ -34,7 +44,7 @@ function Banc() {
 }
 
 /**
- * Deux durées : 2,2 s pour une confirmation, qu'on lit d'un œil ; 12 s pour un
+ * Trois tons : le succès en vert, l'échec en rouge, l'information neutre. Deux durées : 2,2 s pour une confirmation, qu'on lit d'un œil ; 12 s pour un
  * refus, qu'il faut avoir le temps de lire. Trois messages au plus s'empilent —
  * au-delà, la pile couvrirait ce qu'on vient de corriger.
  */
@@ -42,6 +52,29 @@ export const Defaut: Story = {
   render: () => (
     <ToastProvider>
       <Banc />
+    </ToastProvider>
+  ),
+};
+
+function TroisTons() {
+  const { announce } = useToast();
+  React.useEffect(() => {
+    announce('Lien copié.');
+    announce('Devis envoyé au client.', { tone: 'success' });
+    announce('Impossible de supprimer : la visite est déjà au carnet.', { tone: 'error' });
+  }, [announce]);
+  return null;
+}
+
+/**
+ * Les trois tons ensemble, tels qu'ils s'empilent en bas de l'écran. Les
+ * teintes sont celles du `Banner` du même ton : le vert d'un succès est le même
+ * dans la page et en bas de l'écran.
+ */
+export const TroisTonsEmpiles: Story = {
+  render: () => (
+    <ToastProvider>
+      <TroisTons />
     </ToastProvider>
   ),
 };

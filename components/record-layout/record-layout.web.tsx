@@ -7,6 +7,7 @@ import { IconButton } from '../icon-button/icon-button.web';
 import { NavDot, NavTarget, type NavItem } from '../nav-list/nav-list.web';
 import { SegmentedTabs, type Segment } from '../segmented-tabs/segmented-tabs.web';
 import { Skeleton } from '../skeleton/skeleton.web';
+import { RecordSkeleton } from '../section-skeleton/section-skeleton.web';
 import { cn } from '../_lib/cn';
 
 /*
@@ -184,8 +185,23 @@ export function RecordRail({
     indépendante P9) : sur une fiche Écart, « Constat » seul occupait une
     rangée. Sans recherche ni bascule, il se retire et le contenu prend la
     place. Deux rubriques et plus, il revient.
+
+    MAIS LE FILET RESTE (Louis, 13/12/2026, sur la fiche d'une astreinte : « il manque juste une
+    ligne de séparation entre le header et le reste ») : sans onglet, la rangée devient ce seul
+    filet, sur toute la largeur, comme celui d'une rangée d'onglets. Il garde au bout `fin` (le
+    bouton « Informations » qui rouvre la colonne : sans lui, une fiche d'un seul onglet ne
+    pouvait plus la rouvrir) et `subEnd` ; un bouton qui ne rend rien laisse le filet seul.
   */
-  if (items.length <= 1 && !recherche && !onglets) return null;
+  if (items.length <= 1 && !recherche && !onglets) {
+    return (
+      <div role="presentation" data-role="filet-de-fiche" className="shrink-0 border-b border-border-soft bg-bg">
+        <div className="flex items-center justify-end gap-sm px-base @min-[640px]/fiche:px-xl">
+          {subEnd ? <span className="flex shrink-0 items-center">{subEnd}</span> : null}
+          {fin ? <span className="flex shrink-0 items-center">{fin}</span> : null}
+        </div>
+      </div>
+    );
+  }
 
   const mere = mereDe(items, current);
   /* UN ENFANT QUI PORTE LA CLÉ DE SA MÈRE FAIT DE CELLE-CI UN CONTENEUR
@@ -315,6 +331,16 @@ export interface SubTabsProps {
   onChange: (id: string) => void;
   tabs: readonly SubTab[];
   className?: string;
+  /**
+   * Le menu d'un onglet (un `IconButton` « ⋯ » et son menu), posé contre son libellé.
+   * Toujours visible sur l'onglet choisi, au survol et au clavier sur les autres :
+   * il dit que l'onglet se règle sans encombrer la rangée.
+   */
+  menu?: (tab: SubTab, actif: boolean) => React.ReactNode;
+  /** L'ordre se change en faisant glisser un onglet : rend les identifiants dans leur nouvel ordre. */
+  onReorder?: (ids: string[]) => void;
+  /** Ce qui suit le dernier onglet, dans la rangée : le « + » qui en ajoute un. */
+  after?: React.ReactNode;
 }
 
 /**
@@ -325,7 +351,8 @@ export interface SubTabsProps {
  * hauteur, chevrons quand elle déborde. Posée sous la barre principale, d'un bord
  * à l'autre. Les pastilles à sélection MULTIPLE restent des `FilterChips`.
  */
-export function SubTabs({ ariaLabel, value, onChange, tabs, className }: SubTabsProps) {
+export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onReorder, after }: SubTabsProps) {
+  const [glisse, setGlisse] = React.useState<{ de: number; vers: number } | null>(null);
   const rangee = React.useRef<HTMLDivElement>(null);
   // L'onglet choisi est ramené dans la RANGÉE, à l'horizontale seulement (Ombeline, 17/11/2026) :
   // `scrollIntoView` fait aussi défiler la page, et un formulaire qui porte des onglets plus bas
@@ -353,7 +380,8 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className }: SubTabs
       <div ref={rangee} role="tablist" aria-label={ariaLabel} className={RANGEE}>
         {tabs.map((t, i) => {
           const actif = t.id === value;
-          return (
+          const leMenu = menu?.(t, actif) ?? null;
+          const onglet = (
             <button
               key={t.id}
               type="button"
@@ -362,12 +390,56 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className }: SubTabs
               tabIndex={actif ? 0 : -1}
               onClick={() => onChange(t.id)}
               onKeyDown={(e) => auClavier(e, i)}
-              className={classeDOnglet(actif)}
+              /* Avec son menu, l'onglet laisse au groupe le trait du courant : il passe sous le « ⋯ » (Louis, 01/12/2026). */
+              className={cn(classeDOnglet(actif), leMenu && 'pr-xxs after:hidden')}
             >
               <TexteDOnglet label={t.label} />
             </button>
           );
+          if (!menu && !onReorder) return onglet;
+          /* L'onglet et son menu côte à côte : deux contrôles, jamais un bouton dans un bouton. */
+          const marque = glisse && glisse.vers === i && glisse.de !== i ? (glisse.de < i ? 'droite' : 'gauche') : null;
+          return (
+            <div
+              key={t.id}
+              role="presentation"
+              data-onglet={t.id}
+              draggable={onReorder ? true : undefined}
+              onDragStart={onReorder ? (e) => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', t.id); setGlisse({ de: i, vers: i }); } : undefined}
+              onDragOver={onReorder ? (e) => { if (!glisse) return; e.preventDefault(); if (glisse.vers !== i) setGlisse({ ...glisse, vers: i }); } : undefined}
+              onDrop={onReorder ? (e) => {
+                e.preventDefault();
+                if (glisse && glisse.de !== glisse.vers) {
+                  const ids = tabs.map((x) => x.id);
+                  const [id] = ids.splice(glisse.de, 1);
+                  ids.splice(glisse.vers, 0, id);
+                  onReorder(ids);
+                }
+                setGlisse(null);
+              } : undefined}
+              onDragEnd={onReorder ? () => setGlisse(null) : undefined}
+              className={cn(
+                'group/onglet relative flex shrink-0 items-stretch',
+                leMenu && actif && 'after:pointer-events-none after:absolute after:inset-x-sm after:bottom-0 after:h-xxs after:bg-primary',
+                leMenu && 'pr-sm',
+                glisse?.de === i && 'opacity-50',
+                /* Où l'onglet tombera : un trait de 2 px du côté où il s'insère. */
+                marque && 'before:absolute before:inset-y-xs before:w-xxs before:rounded-full before:bg-primary',
+                marque === 'gauche' && 'before:left-0',
+                marque === 'droite' && 'before:right-0',
+              )}
+            >
+              {onglet}
+              {leMenu ? (
+                /* Le « ⋯ » collé au libellé, en petit : il appartient à l'onglet, pas à la rangée. */
+                <span className={cn('flex items-center [&_button]:size-5 [&_button]:rounded-sm [&_svg]:size-3', actif ? 'opacity-100' : 'opacity-0 group-hover/onglet:opacity-100 focus-within:opacity-100 has-[[data-state=open]]:opacity-100')}>
+                  {leMenu}
+                </span>
+              ) : null}
+            </div>
+          );
         })}
+        {after ? <div className="flex shrink-0 items-center pl-xxs">{after}</div> : null}
       </div>
       <Chevrons rangee={rangee} />
     </div>
@@ -504,10 +576,8 @@ function RecordZoneBody({ busy, zoneRef, children }: { busy: boolean; zoneRef?: 
     <div ref={c?.zone} aria-busy={busy || undefined} className="@container min-h-0 min-w-0 flex-1 overflow-y-auto">
       {busy ? (
         /* Les marges de la page chargée (24 px de côté et sous les onglets), pas un dessin à part. */
-        <div aria-hidden className="flex flex-col gap-xl px-base pt-xl sm:px-xl">
-          <Skeleton className="h-40 w-full rounded-block" />
-          <Skeleton className="h-24 w-full rounded-block" />
-        </div>
+        /* Les rubriques qui arrivent, dans leur format et sans carte (Louis, 09/12/2026). */
+        <RecordSkeleton className="px-base pt-xl sm:px-xl" />
       ) : null}
       {/* `contents` : l'enveloppe n'existe pas pour la mise en page tant qu'on ne charge pas. */}
       <div className={busy ? 'hidden' : 'contents'}>{children}</div>

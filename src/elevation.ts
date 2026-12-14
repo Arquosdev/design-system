@@ -8,15 +8,19 @@
 
 export const shadow = {
   card: '0 2px 8px rgba(0, 0, 0, 0.04)', // un contrôle en relief : curseur, onglet actif, déclencheur
-  // Une carte ou un bloc posé sur le fond, qui doit ressortir (Thomas, 13/10/2026).
-  // Teintée du marine de `pop`, à peine posée : la première, à deux couches, était
-  // « trop prononcée » (Louis, 13/10/2026).
+  // ANCIENNE ombre de carte, à côté d'une bordure douce (13/10/2026). Plus aucun composant ne la
+  // porte depuis le 02/12/2026 : une carte prend `surface`, sans bordure. Gardée pour les
+  // consommateurs qui n'ont pas encore migré.
   block: '0 1px 3px rgba(0, 41, 91, 0.04)',
   // Un bloc blanc sur fond blanc qui doit ressortir : un contour d'un pixel fait d'ombre, puis un halo diffus (Thomas, 04/11/2026, planche G « Anneau »).
   ring: '0 0 0 1px rgba(0, 41, 91, 0.08), 0 2px 8px rgba(0, 41, 91, 0.07)',
   pop: '0 0 0 1px rgba(16, 24, 40, 0.06), 0 2px 4px -1px rgba(16, 24, 40, 0.04), 0 8px 16px -4px rgba(16, 24, 40, 0.08), 0 20px 40px -8px rgba(16, 24, 40, 0.12)', // fenêtres : menus, popovers, boîtes de dialogue, panneaux (en couches douces, 12/11/2026)
-  // La carte d'une page blanche : son contour EST l'ombre, en couches très faibles (aucune bordure), 12/11/2026.
-  surface: '0 0 0 1px rgba(16, 24, 40, 0.06), 0 1px 1px 0 rgba(16, 24, 40, 0.02), 0 2px 4px 0 rgba(16, 24, 40, 0.02), 0 6px 16px -4px rgba(16, 24, 40, 0.04)',
+  // TOUTE carte, tout bloc, tout encart posé sur la page : son contour EST l'ombre, aucune bordure
+  // (12/11/2026, généralisé le 02/12/2026). Louis : « j'aime bien quand on a même pas l'impression
+  // qu'il y a des ombres ». Quatre couches teintées du marine, la lumière venant d'en haut : un
+  // anneau d'un pixel qui remplace la bordure, un contact serré, puis deux halos diffus qui
+  // décollent la carte d'un fond blanc sans le griser. Essayé en direct sur la recette, retenu tel quel.
+  surface: '0 0 0 1px rgba(16, 32, 56, 0.07), 0 1px 2px rgba(16, 32, 56, 0.05), 0 3px 6px -2px rgba(16, 32, 56, 0.04), 0 10px 24px -8px rgba(16, 32, 56, 0.07)',
   // Le contour d'un bouton secondaire, au repos et au survol, et la micro-ombre d'un bouton plein.
   control: '0 0 0 1px rgba(16, 24, 40, 0.12), 0 1px 2px 0 rgba(16, 24, 40, 0.06)',
   controlHover: '0 0 0 1px rgba(16, 24, 40, 0.18), 0 1px 2px 0 rgba(16, 24, 40, 0.06)',
