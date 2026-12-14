@@ -17,8 +17,9 @@ import { cn } from '../_lib/cn';
   - ce qui attend quelqu'un s'écrit SOUS la ligne, sans effacer l'état : en orange quand
     c'est à nous d'agir (`alert`), en gris sinon (« Au tour du client ») ;
   - trois pastilles : pleine grise (faite), anneau bleu (en cours), creuse (à venir) ;
-  - l'étape qu'on regarde est une bande bleu pâle, aérée (Louis : « les bordures sont trop
-    collées au contenu »), son libellé en gras et sans son nom : l'en-tête de la page le dit ;
+  - l'étape qu'on regarde a son libellé en gras, sans son nom : l'en-tête de la page le dit.
+    Elle a porté une bande bleu pâle, retirée le jour même (Louis : « j'aime pas le fond bleu
+    de l'étape en cours ») ;
   - ce qui vit dans une étape (les devis d'une affaire) suit, au même format, sans pastille.
 */
 
@@ -42,7 +43,7 @@ export interface TimelineStep {
   /** Ce qui la nomme : « 20551 », « Chantier du harnais ». Un lien si `href` est donné ; sans nom, la nature porte le lien. */
   name?: string;
   href?: string;
-  /** L'étape qu'on regarde : la bande bleu pâle, sans son nom ni lien ; `hereLabel` la dit au lecteur d'écran. */
+  /** L'étape qu'on regarde : en gras, sans son nom ni lien ; `hereLabel` la dit au lecteur d'écran. */
   here?: boolean;
   /** L'état, en un mot, à droite : « En préparation », « Gagnée ». Du texte, pas une pastille. */
   status?: React.ReactNode;
@@ -165,10 +166,10 @@ export function Timeline({
             <li
               key={e.key}
               aria-current={e.state === 'current' ? 'step' : undefined}
-              className={cn('flex min-w-0 max-w-72 flex-1 flex-col gap-sm rounded-control px-md py-md', e.here && 'bg-bg-selected')}
+              className="flex min-w-0 max-w-72 flex-1 flex-col gap-sm px-md"
             >
               {/* La gouttière court d'un bord à l'autre de la colonne, retrait compris : les traits de
-                  deux colonnes voisines se rejoignent, bande ou pas. */}
+                  deux colonnes voisines se rejoignent. */}
               <span className="-mx-md flex h-[var(--text-description--line-height)] items-center">
                 {/* bordure: frise — le trait relie deux étapes, il ne sépare pas deux contenants. */}
                 <span aria-hidden className={cn('w-md shrink-0', rang > 0 && 'border-t border-border')} />
@@ -210,18 +211,10 @@ export function Timeline({
           <li
             key={e.key}
             aria-current={e.state === 'current' ? 'step' : undefined}
-            className={cn(
-              '-mx-md grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-sm rounded-control px-md',
-              e.here && 'my-xs bg-bg-selected py-md',
-            )}
+            className="grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-sm"
           >
-            {/* La gouttière : la pastille sur la première ligne, puis le trait vers la suivante. Sur
-                la bande, la gouttière traverse le retrait pour que le trait reste continu. */}
-            <span className={cn('flex flex-col items-center', e.here && '-my-md')}>
-              {e.here ? (
-                // bordure: frise — le même trait que plus bas, prolongé dans le retrait de la bande.
-                <span aria-hidden className={cn('h-md w-0', rang > 0 && 'border-l border-border')} />
-              ) : null}
+            {/* La gouttière : la pastille sur la première ligne, puis le trait vers la suivante. */}
+            <span className="flex flex-col items-center">
               <span className="flex h-[var(--text-description--line-height)] shrink-0 items-center">
                 <Pastille state={e.state} />
               </span>
@@ -231,7 +224,7 @@ export function Timeline({
               ) : null}
             </span>
 
-            <span className={cn('flex min-w-0 flex-col gap-xxs', suivante && !e.here && 'pb-sm')}>
+            <span className={cn('flex min-w-0 flex-col gap-xxs', suivante && 'pb-sm')}>
               <span className="sr-only">{ETAT_DIT[e.state]}{e.here ? `, ${hereLabel}` : ''} : </span>
               <Ligne
                 label={e.label} name={e.name} href={e.href} here={e.here} status={e.status}

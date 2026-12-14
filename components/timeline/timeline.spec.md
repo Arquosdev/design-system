@@ -56,7 +56,7 @@ d'alerte.
 | `label` | `string` | La nature : « Devis » |
 | `name` | `string` | Ce qui la nomme : son numéro, sinon son nom (« 20551 », « Chantier du harnais »), jamais un type |
 | `href` | `string` | Où mène le nom ; sans nom, la nature porte le lien |
-| `here` | `boolean` | L'étape qu'on regarde : la bande bleu pâle, en gras, sans son nom (l'en-tête le dit) ni lien |
+| `here` | `boolean` | L'étape qu'on regarde : en gras, sans son nom (l'en-tête le dit) ni lien. Pas de fond : Louis a retiré la bande bleu pâle le 14/12/2026 |
 | `status` | `ReactNode` | L'état en UN MOT, à droite : « En préparation ». Du texte, jamais une pastille |
 | `detail` | `ReactNode` | Sous la ligne : ce qui attend quelqu'un (« À attribuer », « Au tour du client »), ou qui l'a faite |
 | `alert` | `boolean` | Le détail en orange : c'est à nous d'agir, ou c'est en retard. Seul usage de la couleur |
@@ -81,7 +81,7 @@ difficulté, c'est de le rendre lisible. »
 | `dropped` | creuse | pâle |
 | `end` | pleine, grise | encre |
 
-Le trait entre deux pastilles est uniforme. L'étape qu'on regarde se reconnaît à sa bande,
+Le trait entre deux pastilles est uniforme. L'étape qu'on regarde se reconnaît à son gras,
 pas à sa pastille : la pastille ne dit que l'état.
 
 Plusieurs étapes de même nature (deux dépannages sur une facture) sont simplement plusieurs
@@ -110,4 +110,4 @@ import Link from 'next/link';
 - L'étape en cours porte `aria-current="step"`.
 - La pastille ne se lit pas : chaque étape dit son état en texte masqué (« fait »,
   « en cours », « à venir », « abandonné », « fin »), suivi de `hereLabel` sur l'étape
-  qu'on regarde, puisque la bande ne se lit pas non plus.
+  qu'on regarde, puisque le gras ne se lit pas non plus.
