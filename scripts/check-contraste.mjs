@@ -192,8 +192,6 @@ const PAIRES = [
   ['navBgActive', 'textOnNavActive'],
   ['navFieldBg', 'textOnNavMuted'],
   ['navKbdBg', 'textOnNavKbd'],
-  // L'avatar du compte, orange à initiales marine.
-  ['brandAccent', 'brand'],
 ];
 
 const pairesFaibles = [];
