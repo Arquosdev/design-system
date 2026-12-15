@@ -42,6 +42,18 @@ centrés : son filet tombe au pixel de celui de l'en-tête d'une liste et du nom
 (Louis, 14/11/2026 : « l'en-tête des blocs de droite doit avoir la même hauteur que l'en-tête
 des pages »). Il tombait à 61. Une description le fait grandir.
 
+## Un panneau par-dessus un autre : l'intercalaire
+
+Un `Sheet` rendu DANS un `SheetContent` (créer un équipement depuis « Nouvelle demande ») s'ouvre
+par-dessus : celui du dessous recule de `2xl` (32 px) vers la gauche, son bord dépasse comme un
+intercalaire, et le voile du second l'assombrit (Louis, 15/12/2026, ticket 1246t8z9dy1 : « un
+effet de survol à 2 étages », « un peu plus discret » que les 168 px de la maquette). Rien à
+déclarer : le panneau du dessous le sait par le contexte React, portail traversé, et porte
+`data-covered="true"` tant qu'un autre est ouvert sur lui. Il recule d'un cran par étage posé
+dessus (un immeuble créé depuis l'équipement d'une demande : la demande recule de 64 px,
+l'équipement de 32), si bien que chaque bord se lit. Échap et la croix ne ferment que celui du
+dessus ; celui du dessous revient alors en place.
+
 ## Props
 
 Composition shadcn : `Sheet` (racine, `open` / `onOpenChange`), `SheetContent`,
