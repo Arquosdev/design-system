@@ -99,12 +99,20 @@ export interface Announcement {
   message: string;
   tone: ToastTone;
   action?: ToastAction;
+  persistent?: boolean;
 }
 
 export interface AnnounceOptions {
   tone?: ToastTone;
   /** Un geste dans le message (« Annuler ») ; il le garde cinq secondes. */
   action?: ToastAction;
+  /**
+   * Le message reste jusqu'à ce qu'on prenne son action ou qu'on le ferme.
+   * Pour ce qui ne se rattrape pas en relisant l'écran : la page d'une
+   * version périmée, dont l'enregistrement ne part plus avant « Recharger »
+   * (ticket 1246t8z9bxe). Une confirmation n'en a jamais besoin.
+   */
+  persistent?: boolean;
   /**
    * Appelé quand le message part SANS que son action ait été prise : délai
    * écoulé ou bandeau fermé. C'est là qu'un retrait différé s'exécute.
@@ -165,7 +173,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
       const tone = options?.tone ?? 'info';
       if (options?.onClose) fermetures.current.set(id, options.onClose);
       setAnnouncements((list) => {
-        const suivante = [...list, { id, message, tone, action: options?.action }];
+        const suivante = [...list, { id, message, tone, action: options?.action, persistent: options?.persistent }];
         /* Le plus ancien s'efface au-delà de trois : son retrait différé doit
            s'exécuter quand même, sinon il ne partirait jamais. */
         for (const vieux of suivante.slice(0, -MAX_VISIBLE)) {
@@ -198,7 +206,13 @@ export function ToastProvider({ children }: ToastProviderProps) {
         {announcements.map((a) => (
           <ToastPrimitive.Root
             key={a.id}
-            duration={a.action ? Math.max(DUREE_ANNULABLE, duree(a.message, a.tone)) : duree(a.message, a.tone)}
+            duration={
+              a.persistent
+                ? Infinity
+                : a.action
+                  ? Math.max(DUREE_ANNULABLE, duree(a.message, a.tone))
+                  : duree(a.message, a.tone)
+            }
             // `foreground` interrompt le lecteur d'écran, `background` attend
             // qu'il ait fini. Un refus ne peut pas attendre.
             type={a.tone === 'error' ? 'foreground' : 'background'}

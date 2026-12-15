@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## `announce` : un message qui reste (15/12/2026, ticket 1246t8z9bxe)
+
+**Nouveau** : l'option `persistent` d'`announce`. Le message reste jusqu'à ce qu'on prenne son
+action ou qu'on le ferme, sans délai. Pour ce qui ne se rattrape pas en relisant l'écran : la page
+restée ouverte pendant une mise en production, dont l'enregistrement ne part plus avant
+« Recharger ». Aucune cote ne change, rien à reprendre chez un consommateur.
+
 ## La barre de navigation passe en marine (14/12/2026, ticket 1246t8z9arb)
 
 **Change** : les jetons `nav*` décrivent désormais une barre MARINE, comme le bandeau de myArquos
