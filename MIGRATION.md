@@ -1,5 +1,13 @@
 # Monter une app vers la version courante
 
+## Un bouton dans des lignes de champs garde ses marges (15/12/2026, ticket 1246t8z9jeh)
+
+**Change** : `FIELD_COLUMNS`, `FIELD_COLUMNS_NARROW`, `DETAIL_FIELD_ROWS` et `FieldSurface flat`
+retiraient le retrait de côté de TOUS leurs enfants directs. Un `Button` posé à même ces lignes
+avait donc son texte collé aux bords. Ils ne visent plus un `Button` (`data-arq="button"`).
+**À reprendre chez un consommateur** : rien. Une classe à soi qui retire un retrait aux enfants
+(`[&>*]:px-0`) est à relire de même : elle vise ses lignes, jamais tout ce qu'on y posera.
+
 ## `GroupLink` aligne son « + » à gauche du texte (15/12/2026, ticket 1246t8z9gqu)
 
 **Change** : `GROUP_LINK` (donc `GroupLink`, et tout lien qui prend la classe) est en

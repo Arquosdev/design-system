@@ -67,7 +67,7 @@ export function Surface({ className, ...props }: Div) {
   ombre ni retrait de côté, entre deux filets : le libellé tombe sur la verticale
   du nom de la fiche et des onglets.
 */
-const FLAT = 'border-y border-border-soft [&>*]:px-0 @min-[60rem]:[&>*:nth-child(even)]:pl-xl';
+const FLAT = 'border-y border-border-soft [&>*:where(:not([data-arq=button]))]:px-0 @min-[60rem]:[&>*:nth-child(even)]:pl-xl';
 
 /** Une carte de champs (`FieldRow` en lignes, deux colonnes quand elle est large) ; `flat` quand elle est seule. */
 export function FieldSurface({ className, narrow = false, flat = false, ...props }: Div & { narrow?: boolean; flat?: boolean }) {
@@ -185,15 +185,19 @@ export function RecordSection({ title, actions, children, className, as = 'h2', 
 
   L'ÉCART DE 64 PX EST UNE COTE, PAS UN GOÛT : `n = (largeur + écart) / (340 + écart)`, et à
   48 px une zone de 2 560 px (1 932 px utiles) prenait CINQ colonnes. À 64, quatre.
+
+  UN BOUTON POSÉ À MÊME LES LIGNES GARDE SES MARGES (15/12/2026, ticket 1246t8z9jeh) : le retrait
+  de côté se retire aux lignes, jamais à un `Button` (`data-arq="button"`), dont le texte touchait
+  alors les bords. `:where` n'ajoute aucun poids : ce qui gagnait sur `px-0` gagne encore.
 */
 const COLONNES =
-  'columns-[340px] gap-x-5xl [&>*]:break-inside-avoid [&>*]:border-0 [&>*]:px-0 ' +
+  'columns-[340px] gap-x-5xl [&>*]:break-inside-avoid [&>*]:border-0 [&>*:where(:not([data-arq=button]))]:px-0 ' +
   '[&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)]';
 /* La colonne du libellé : 190 px, celle de `FieldRow`, pour toute ligne qui se dessine en grille. */
 export const FIELD_COLUMNS = `${COLONNES} sm:[&>*]:grid-cols-[190px_minmax(0,1fr)]`;
 /** Les mêmes lignes sur une seule colonne étroite (les cotes à côté d'un schéma). */
 export const FIELD_COLUMNS_NARROW =
-  '[&>*]:border-0 [&>*]:px-0 [&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)] sm:[&>*]:grid-cols-[minmax(0,1fr)_auto] [&>*>div]:whitespace-nowrap';
+  '[&>*]:border-0 [&>*:where(:not([data-arq=button]))]:px-0 [&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)] sm:[&>*]:grid-cols-[minmax(0,1fr)_auto] [&>*>div]:whitespace-nowrap';
 
 /** Les lignes d'une rubrique de champs : `FieldRow` ou lignes dessinées, en colonnes selon la largeur. */
 export function FieldColumns({ className, narrow = false, ...props }: Div & { narrow?: boolean }) {
@@ -249,7 +253,7 @@ export function DetailRow({ icon, label, children }: { icon?: React.ReactNode; l
  * filet. À poser sur leur conteneur ; elles restent corrigibles en place.
  */
 export const DETAIL_FIELD_ROWS =
-  'flex min-w-0 flex-col [&>*]:grid [&>*]:min-h-8 [&>*]:grid-cols-[120px_minmax(0,1fr)] [&>*]:items-baseline [&>*]:gap-sm [&>*]:border-0 [&>*]:px-0 [&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)] [&>*]:text-description';
+  'flex min-w-0 flex-col [&>*]:grid [&>*]:min-h-8 [&>*]:grid-cols-[120px_minmax(0,1fr)] [&>*]:items-baseline [&>*]:gap-sm [&>*]:border-0 [&>*:where(:not([data-arq=button]))]:px-0 [&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)] [&>*]:text-description';
 
 /** Les props communes des pièces de format (`IndicatorsSection`, `FieldsSection`, `ListSection`, `GallerySection`). */
 export type SectionProps = {
