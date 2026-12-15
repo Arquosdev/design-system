@@ -32,6 +32,13 @@ export interface TrailProps {
    * navigation côté client ; le design system, lui, n'en connaît aucun.
    */
   link?: React.ElementType;
+  /**
+   * Où mène « Retour », posé devant le fil (Louis, 15/12/2026, ticket 1246t8z9dz9 : des
+   * utilisateurs ne trouvaient pas comment revenir à la page précédente). Par défaut, le
+   * DERNIER cran : la page d'où l'on vient, filtres compris quand l'appelant les a gardés dans
+   * son adresse. Une adresse le remplace ; `false` le retire. Sans cran ni adresse, pas de retour.
+   */
+  back?: string | false;
   className?: string;
 }
 
@@ -53,9 +60,11 @@ export function Trail({
   current,
   label = 'Fil d’Ariane',
   link: Lien = 'a',
+  back,
   className,
 }: TrailProps) {
-  return (
+  const retour = back === false ? undefined : back ?? steps[steps.length - 1]?.href;
+  const fil = (
     <nav
       aria-label={label}
       /*
@@ -64,7 +73,7 @@ export function Trail({
         passant de l'une à l'autre — sans rogner le second rang le jour où il
         se replie sur un écran étroit.
       */
-      className={cn('flex min-h-5 flex-wrap items-center gap-xs text-caption text-text-muted', className)}
+      className={cn('flex min-h-5 min-w-0 flex-wrap items-center gap-xs text-caption text-text-muted', !retour && className)}
     >
       {/*
         Le RANG entre dans la clé : une même adresse peut revenir dans un fil
@@ -81,5 +90,26 @@ export function Trail({
       ))}
       <span className="truncate font-medium text-text" aria-current="page">{current}</span>
     </nav>
+  );
+  if (!retour) return fil;
+  /*
+    « Retour », un trait vertical, puis le fil, sur UNE ligne (Louis, 15/12/2026, ticket
+    1246t8z9dz9) : aucune ligne de plus au-dessus du titre. Son chevron est le MÊME dessin que
+    celui qui sépare les crans, tourné vers la gauche (`previous` répond à `next`), au même
+    échelon et au même gris : « il faut que ce soit le même design ». Le trait est un filet doux,
+    de la hauteur du chevron.
+
+    « Retour » vit À CÔTÉ du `nav` et non dedans : le fil reste la liste des crans parcourus
+    (un lecteur d'écran l'annonce ainsi, et ce qui compte ses liens n'en trouve pas un de plus).
+  */
+  return (
+    <div className={cn('flex min-h-5 items-center gap-md text-caption', className)} data-trail-back="">
+      <Lien href={retour} className="flex shrink-0 items-center gap-xs rounded-control font-medium text-text hover:underline focus-ring">
+        <Icon role="previous" size="sm" className="text-text-subtle" aria-hidden />
+        Retour
+      </Lien>
+      <span aria-hidden className="h-4 w-px shrink-0 bg-border-soft" />
+      {fil}
+    </div>
   );
 }
