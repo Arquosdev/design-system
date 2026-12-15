@@ -132,10 +132,10 @@ function Ligne({ label, name, href, here, status, detail, alert, pale, Lien, ser
   return (
     <span className="flex min-w-0 flex-col">
       <span className="flex min-w-0 items-baseline gap-sm">
-        <span className={cn('min-w-0 truncate', !serre && 'flex-1', pale ? 'text-text-subtle' : 'text-text', here && 'font-semibold')}>
+        <span className={cn('min-w-0 truncate', !serre && 'flex-1', pale ? 'text-text-muted' : 'text-text', here && 'font-semibold')}>
           {nature}{nom ? <> {nom}</> : null}
         </span>
-        {status ? <span className={cn('shrink-0', pale ? 'text-text-subtle' : 'text-text-muted')}>{status}</span> : null}
+        {status ? <span className={cn('shrink-0', 'text-text-muted')}>{status}</span> : null}
       </span>
       {detail ? <span className={cn(alert ? 'font-medium text-on-warning-bg' : 'text-text-muted')}>{detail}</span> : null}
     </span>
