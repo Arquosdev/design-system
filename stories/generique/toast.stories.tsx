@@ -78,3 +78,26 @@ export const TroisTonsEmpiles: Story = {
     </ToastProvider>
   ),
 };
+
+function MessagePersistant() {
+  const { announce } = useToast();
+  React.useEffect(() => {
+    announce('Arquos vient d’être mis à jour.', {
+      persistent: true,
+      action: { label: 'Recharger', onAction: () => undefined },
+    });
+  }, [announce]);
+  return null;
+}
+
+/**
+ * Un message qui reste jusqu'à son geste ou sa croix : la page d'une version
+ * périmée, dont l'enregistrement ne part plus avant « Recharger ».
+ */
+export const Persistant: Story = {
+  render: () => (
+    <ToastProvider>
+      <MessagePersistant />
+    </ToastProvider>
+  ),
+};
