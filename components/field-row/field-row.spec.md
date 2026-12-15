@@ -259,7 +259,11 @@ enfant du DOM n'est pas le dernier de chaque colonne.
 - **Rouverte de l'extérieur** (`requestOpen`) : la valeur dont ce champ
   dépend a changé. On ne peut pas la vider — le service refuse le vide — donc on
   rouvre le menu pour que le choix se fasse maintenant.
-- **Multi-sélection** : le résumé liste les libellés, pas leur nombre.
+- **Multi-sélection** (Louis, 15/12/2026, ticket 1246t8z9fa2) : en lecture, une valeur
+  par ligne, en texte, et UN pointillé sous le bloc, puisqu'un clic ouvre tout le champ.
+  Ni pastille ni couleur (« affreux »), ni virgule (illisible, 26/11/2026). En saisie, une
+  case par choix, posée PAR-DESSUS la valeur sans pousser la rubrique ; « Autre » coché
+  ouvre sa saisie libre. Rien de coché : « Enregistrer » reste inerte, la ligne dit pourquoi.
 - **Date** : la ligne affiche `JJ/MM/AAAA`, l'éditeur rend de l'ISO.
   « Enregistrer » reste inerte tant que la frappe ne fait pas une date — le
   champ dit déjà pourquoi juste en dessous, le bouton n'a pas à le répéter.

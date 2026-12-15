@@ -26,7 +26,7 @@ import {
   type FieldStatus,
 } from './field-row.logic';
 import { Button } from '../button/button.web';
-import { Tag } from '../tag/tag.web';
+import { Checkbox } from '../checkbox/checkbox.web';
 import { Combobox, SEARCH_THRESHOLD } from '../combobox/combobox.web';
 import { Input } from '../input/input.web';
 import {
@@ -372,6 +372,7 @@ function ReadRow({
     if (requestOpen !== undefined && editable) setEnSaisie(true);
   }
   const isEmpty = value === null || value === '' || (Array.isArray(value) && value.length === 0);
+  const plusieurs = !display && Array.isArray(value) && value.length > 0 && kind !== 'date';
 
   /*
     Amener la ligne sous les yeux — UNE fois. Sans ça, la recherche change
@@ -396,6 +397,18 @@ function ReadRow({
     onSave?.(value);
     setEnSaisie(false);
   };
+
+  const editeur = enSaisie ? (
+    <Editor
+      kind={kind}
+      label={label}
+      value={value}
+      options={options}
+      other={other}
+      onValider={valider}
+      onAnnuler={() => setEnSaisie(false)}
+    />
+  ) : null;
 
   return (
     <div
@@ -444,18 +457,11 @@ function ReadRow({
         {info ? <span className="flex h-[1lh] shrink-0 items-center"><InfoTip label={label}>{info}</InfoTip></span> : null}
       </span>
 
-      <div className="min-w-0">
-        {enSaisie ? (
-          <Editor
-            kind={kind}
-            label={label}
-            value={value}
-            options={options}
-            other={other}
-            onValider={valider}
-            onAnnuler={() => setEnSaisie(false)}
-          />
-        ) : (
+      {/* `relative` : l'éditeur d'un choix multiple se pose PAR-DESSUS la valeur, sans pousser
+          la rubrique (maquette retenue par Louis le 15/12/2026, ticket 1246t8z9fa2). */}
+      <div className="relative min-w-0">
+        {kind === 'multi' ? editeur : null}
+        {editeur && kind !== 'multi' ? editeur : (
           <div className="flex flex-wrap items-center gap-sm">
             {lien && !isEmpty ? (
               /* UN AUTRE OBJET : en bleu, un clic l'ouvre (Louis, 09/12/2026). Le pointillé dit
@@ -497,6 +503,9 @@ function ReadRow({
                 // Le pointillé ne grandit pas la ligne (`-mb-[2px]` rend son trait et son retrait) : une ligne corrigible
                 // fait 32 px comme une ligne figée, et comme celles de la colonne d'informations (14/11/2026).
                 editable && 'cursor-text border-b border-dashed pb-px -mb-[2px] outline-none focus-ring',
+                // Plusieurs valeurs : une sous l'autre, et UN pointillé sous le bloc, puisque le clic
+                // ouvre tout le champ et non une valeur.
+                plusieurs && 'inline-flex flex-col items-start',
                 isEmpty
                   ? 'text-text-muted border-border'
                   : 'text-text border-text-subtle',
@@ -505,11 +514,13 @@ function ReadRow({
               )}
             >
               {display && !isEmpty ? display
-                // Plusieurs valeurs : une pastille chacune, qui passent à la ligne (Louis, 26/11/2026 :
-                // « des éléments séparés par une virgule dans un seul texte, c'est illisible »). Un
-                // libellé qui porte lui-même une virgule ne se confond plus avec son voisin.
-                : Array.isArray(value) && value.length > 0 && kind !== 'date'
-                  ? <span className="inline-flex flex-wrap gap-xs py-xxs align-middle">{value.map((v) => <Tag key={v}>{v}</Tag>)}</span>
+                // Plusieurs valeurs : une par ligne, en texte, comme toute valeur (Louis, 15/12/2026,
+                // ticket 1246t8z9fa2 : les pastilles de couleur étaient « affreuses »). La virgule reste
+                // exclue (Louis, 26/11/2026 : « des éléments séparés par une virgule dans un seul texte,
+                // c'est illisible ») : un libellé qui porte lui-même une virgule ne se confond pas avec
+                // son voisin.
+                : plusieurs
+                  ? (value as string[]).map((v) => <span key={v}>{v}</span>)
                   : isEmpty ? emptyText(editable) : afficher(value, kind)}
             </span>
             )}
@@ -807,87 +818,65 @@ function MultiEditor({
     return initial.marked && inputOpen ? [...chosen, 'Autre'] : chosen;
   };
 
+  /* Une case par choix, posée PAR-DESSUS la valeur, sa première case sur la ligne du libellé
+     (maquette retenue par Louis le 15/12/2026, ticket 1246t8z9fa2). Les boutons bascule d'avant,
+     bleu plein ou gris, ne se lisaient pas comme un choix ; la case est le geste du formulaire
+     multiple, et celui du panneau « Modifier ». */
+  const caseClass = 'flex items-start gap-sm py-xxs text-description text-text cursor-pointer';
   return (
     <div
       role="group"
       aria-label={label}
       onKeyDown={(e) => e.key === 'Escape' && onAnnuler()}
-      className="rounded-control border-(length:--arq-border-epais) border-primary bg-bg p-sm"
+      className="absolute -top-sm -left-sm -right-sm z-10 rounded-control border-(length:--arq-border-epais) border-primary bg-bg p-sm shadow-pop"
     >
-      <div className="flex flex-wrap gap-xs">
-        {options.map((o) => {
-          const active = chosen.includes(o.value);
-          return (
-            <button
-              key={o.value}
-              type="button"
-              aria-pressed={active}
-              onClick={() => toggle(o.value)}
-              className={cn(
-                'rounded-control px-sm py-xxs text-caption font-semibold outline-none',
-                'focus-ring',
-                active
-                  ? 'bg-primary text-text-on-dark'
-                  : 'bg-bg-muted text-text-muted hover:bg-info-bg',
-              )}
-            >
-              {o.label}
-            </button>
-          );
-        })}
+      <div className="flex flex-col">
+        {options.map((o) => (
+          <label key={o.value} className={caseClass}>
+            <Checkbox
+              checked={chosen.includes(o.value)}
+              onCheckedChange={() => toggle(o.value)}
+              autoFocus={o === options[0]}
+            />
+            <span className="min-w-0 break-words">{o.label}</span>
+          </label>
+        ))}
         {other ? (
-          <button
-            type="button"
-            aria-pressed={inputOpen}
-            onClick={() => {
-              /* Refermer la saisie EFFACE la valeur libre : laisser un texte
-                 invisible partir à l'enregistrement serait pire que de le
-                 perdre sous les yeux. */
-              if (inputOpen) setOtherText('');
-              setInputOpen((o) => !o);
-            }}
-            className={cn(
-              'rounded-control px-sm py-xxs text-caption font-semibold outline-none',
-              'focus-ring',
-              inputOpen
-                ? 'bg-primary text-text-on-dark'
-                : 'bg-bg-muted text-text-muted hover:bg-info-bg',
-            )}
-          >
-            Autre
-          </button>
+          <label className={caseClass}>
+            <Checkbox
+              checked={inputOpen}
+              onCheckedChange={() => {
+                /* Décocher « Autre » EFFACE la valeur libre : laisser un texte invisible partir à
+                   l'enregistrement serait pire que de le perdre sous les yeux. */
+                if (inputOpen) setOtherText('');
+                setInputOpen((o) => !o);
+              }}
+            />
+            <span>Autre</span>
+          </label>
         ) : null}
       </div>
       {other && inputOpen ? (
-        <div className="mt-sm">
-          <Input
-            autoFocus
-            aria-label={`${label}, autre`}
-            value={otherText}
-            placeholder="Saisir une valeur"
-            onChange={(e) => setOtherText(e.target.value)}
-            className="h-(--arq-control-sm)"
-          />
-        </div>
+        <Input
+          autoFocus
+          aria-label={`${label}, autre`}
+          value={otherText}
+          onChange={(e) => setOtherText(e.target.value)}
+          className="mt-xxs h-(--arq-control-sm)"
+        />
       ) : null}
       <div className="mt-sm flex flex-wrap items-center gap-sm">
-        <Button size="sm" onClick={() => onValider(retained())}>
+        {/* Rien de coché : le service refuse une valeur vide (la consolidation la repeuplerait au
+            calcul suivant), donc on n'offre pas d'enregistrer. */}
+        <Button size="sm" disabled={retained().length === 0} onClick={() => onValider(retained())}>
           Enregistrer
         </Button>
         <Button variant="outline" size="sm" onClick={onAnnuler}>
           Annuler
         </Button>
-        {/* Les libellés retenus, pas leur nombre : on relit ce qu'on vient de
-            cocher sans reparcourir les pastilles. Et quand il n'en reste aucun,
-            on dit pourquoi ça ne partira pas — le service refuse une valeur
-            vide, la consolidation la repeuplerait au calcul suivant. */}
-        <span className="text-caption text-text-muted">
-          {retained().length === 0
-            ? 'Aucune valeur retenue : un champ ne peut pas être vidé depuis la fiche.'
-            : retained()
-                .map((v) => options.find((o) => o.value === v)?.label ?? v)
-                .join(' · ')}
-        </span>
+        {retained().length === 0 ? (
+          <span className="text-caption text-text-muted">Cochez au moins un choix.</span>
+        ) : null}
       </div>
     </div>
   );
