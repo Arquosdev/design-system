@@ -72,3 +72,37 @@ export const Defaut: Story = {
     );
   },
 };
+
+/**
+ * Un panneau ouvert par-dessus un autre : créer l'équipement d'une demande sans
+ * la quitter. Celui du dessous recule d'un cran, comme un intercalaire.
+ */
+export const ParDessus: Story = {
+  render: function Rendu() {
+    const [demande, setDemande] = React.useState(false);
+    const [equipement, setEquipement] = React.useState(false);
+    return (
+      <>
+        <Button onClick={() => setDemande(true)}>Nouvelle demande</Button>
+        <Sheet open={demande} onOpenChange={setDemande}>
+          <SheetContent>
+            <SheetHeader><SheetTitle>Nouvelle demande</SheetTitle></SheetHeader>
+            <SheetBody>
+              <Button variant="outline" onClick={() => setEquipement(true)}>+ Nouvel équipement</Button>
+              <Sheet open={equipement} onOpenChange={setEquipement}>
+                <SheetContent>
+                  <SheetHeader><SheetTitle>Nouvel équipement</SheetTitle></SheetHeader>
+                  <SheetBody />
+                  <SheetFooter>
+                    <Button variant="outline" onClick={() => setEquipement(false)}>Annuler</Button>
+                    <Button onClick={() => setEquipement(false)}>Créer l'équipement</Button>
+                  </SheetFooter>
+                </SheetContent>
+              </Sheet>
+            </SheetBody>
+          </SheetContent>
+        </Sheet>
+      </>
+    );
+  },
+};

@@ -1,5 +1,14 @@
 # Monter une app vers la version courante
 
+## `SheetContent` : un panneau ouvert par-dessus un autre le fait reculer (15/12/2026, ticket 1246t8z9dy1)
+
+**Nouveau** : un `Sheet` rendu dans un `SheetContent` s'ouvre par-dessus lui ; celui du dessous
+recule de 32 px vers la gauche (`2xl`) par étage posé sur lui, comme un intercalaire, et porte
+`data-covered="true"`. Le
+voile du second l'assombrit. **À reprendre chez un consommateur** : rien ; un panneau imbriqué
+existant prend l'effet tout seul. Un test qui mesure la position d'un panneau doit le faire quand
+rien n'est ouvert par-dessus.
+
 ## `Trail` porte « Retour » devant le fil (15/12/2026, ticket 1246t8z9dz9)
 
 **Change** : tout `Trail` qui a au moins un cran (donc tout `PageHeader` à `parent`) rend, sur la
