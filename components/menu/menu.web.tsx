@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 
-import type { IconRole } from '../../src/icons';
 import { Icon } from '../icon/icon.web';
 import { Popover, PopoverContent, PopoverTrigger } from '../popover/popover.web';
 import { cn } from '../_lib/cn';
@@ -10,13 +9,17 @@ import { cn } from '../_lib/cn';
 /*
   UN MENU À LA DENSITÉ D'UN MENU (Louis, 12/11/2026). Le contenant est un `PopoverContent`
   (arrondi 8, ombre de fenêtre, un seul contour) avec `MENU_CONTENT` (4 px de rembourrage) ;
-  chaque entrée fait 28 px en 13 px, son icône 14 px en gris, et une entrée sans icône
-  garde la gouttière pour rester alignée. Une entrée destructive est rouge, isolée en bas
-  après un séparateur.
+  chaque entrée fait 28 px en 13 px. Une entrée destructive est rouge, isolée en bas après un
+  séparateur.
 
-  LE MENU « ACTIONS » D'UNE FICHE EST EN TEXTE SEUL (Louis, 09/12/2026, ticket 1246t8z8mg4 : les
-  icônes « ça fait un peu jouet alors qu'on est sur un outil pro ») : ses entrées passent
-  `gutter={false}`, sans icône ni place gardée pour elle.
+  TOUT MENU EST EN TEXTE SEUL (Louis, 15/12/2026, ticket 1246t8z9gn1 : « il faut les enlever […]
+  une cohérence globale »). Le menu « Actions » d'une fiche l'était depuis le 09/12/2026 (ticket
+  1246t8z8mg4 : les icônes « ça fait un peu jouet alors qu'on est sur un outil pro »), mais par un
+  `gutter={false}` que chaque appelant devait penser à poser : les menus qui l'avaient oublié (un
+  onglet du tableau de bord, « Nouvelle intervention », l'export, le compte) gardaient leurs icônes.
+  La règle est donc ICI, et `MenuItem` n'a plus de prop `icon`. Deux signes seulement restent : la
+  coche au bout de l'entrée choisie d'un choix (`selected`, comme le menu de l'app Claude), et le
+  chevron d'un sous-menu.
 */
 
 /**
@@ -27,10 +30,12 @@ import { cn } from '../_lib/cn';
 export const MENU_CONTENT = 'w-max min-w-56 max-w-80 p-xs';
 
 export interface MenuItemProps extends Omit<React.ComponentPropsWithoutRef<'button'>, 'children'> {
-  /** L'icône de l'entrée ; absente, sa place est gardée (sauf `gutter={false}`). */
-  icon?: IconRole;
-  /** `false` : ni icône ni place gardée pour elle, pour un menu en texte seul (« Actions » d'une fiche). */
-  gutter?: boolean;
+  /**
+   * Une entrée d'un CHOIX (la largeur d'un widget, un type de contrat) : `true` pose la coche au
+   * bout de la ligne et `aria-checked`. Le seul signe qu'une entrée de menu porte : aucune icône
+   * devant un libellé (ticket 1246t8z9gn1).
+   */
+  selected?: boolean;
   /** Un geste qui détruit : rouge, et posé en bas après un `MenuSeparator`. */
   destructive?: boolean;
   /** Un lien plutôt qu'un bouton. */
@@ -43,29 +48,33 @@ const ENTREE =
   'outline-none hover:bg-bg-muted focus-visible:bg-bg-muted ' +
   'disabled:cursor-not-allowed disabled:text-text-subtle disabled:hover:bg-transparent';
 
-function Gouttiere({ icon, destructive }: { icon?: IconRole; destructive?: boolean }) {
-  if (!icon) return <span aria-hidden className="invisible shrink-0"><Icon role="moreActions" size="sm" className="size-3.5" /></span>;
-  return <Icon role={icon} size="sm" className={cn('size-3.5 shrink-0', destructive ? 'text-danger' : 'text-text-muted')} aria-hidden />;
+/** La coche de l'entrée choisie, au bout de la ligne. */
+function Coche() {
+  return <Icon role="check" size="sm" className="ml-auto size-3.5 shrink-0 text-primary" aria-hidden data-menu-coche="" />;
 }
 
-/** Une entrée de menu : 28 px, 13 px, icône de 14 px en gris. */
+/** Une entrée de menu : 28 px, 13 px, en texte seul. */
 export const MenuItem = React.forwardRef<HTMLButtonElement, MenuItemProps>(
-  ({ icon, gutter = true, destructive, href, className, children, type, ...props }, ref) => {
+  ({ selected, destructive, href, className, children, type, ...reste }, ref) => {
+    /* `icon` et `gutter` ne sont plus des props : un appelant d'avant qui les passe encore les
+       voit refusées par le typage, et elles ne tombent pas sur le DOM pour autant. */
+    const { icon: _icon, gutter: _gutter, ...props } = reste as typeof reste & { icon?: unknown; gutter?: unknown };
+    void _icon; void _gutter;
     const classes = cn(ENTREE, destructive && 'text-danger', className);
-    const gouttiere = gutter ? <Gouttiere icon={icon} destructive={destructive} /> : null;
+    const choix = selected === undefined ? {} : { role: 'menuitemradio', 'aria-checked': selected };
     if (href) {
       return (
         // Les autres attributs suivent l'entrée, lien compris (un `data-*` qu'un test cherche).
-        <a href={href} className={classes} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>
-          {gouttiere}
+        <a href={href} className={classes} {...choix} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>
           <span className="min-w-0 truncate">{children}</span>
+          {selected ? <Coche /> : null}
         </a>
       );
     }
     return (
-      <button ref={ref} type={type ?? 'button'} className={classes} {...props}>
-        {gouttiere}
+      <button ref={ref} type={type ?? 'button'} className={classes} {...choix} {...props}>
         <span className="min-w-0 truncate">{children}</span>
+        {selected ? <Coche /> : null}
       </button>
     );
   },
@@ -79,8 +88,8 @@ export function MenuSeparator({ className }: { className?: string }) {
 
 /**
  * Le titre d'un groupe d'entrées (ticket 1246t8z8pza) : « Exporter » sur les Visites range
- * « Visites » et « Registre de sécurité », chacun avec ses trois formats. En légende, gris, à la
- * gouttière des entrées : il nomme le groupe, il ne se clique pas.
+ * « Visites » et « Registre de sécurité », chacun avec ses trois formats. En légende, gris, au
+ * retrait des entrées : il nomme le groupe, il ne se clique pas.
  */
 export function MenuLabel({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
@@ -97,9 +106,6 @@ export interface MenuSubProps {
   children: React.ReactNode;
   /** Le côté où le sous-menu s'ouvre ; à gauche par défaut, un menu d'en-tête étant au bord droit. */
   side?: 'left' | 'right';
-  /** Comme `MenuItem` : `false` pour un menu en texte seul. */
-  gutter?: boolean;
-  icon?: IconRole;
   /** Ouvert ou fermé, quand le menu parent tient l'état (un seul sous-menu ouvert à la fois). */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -112,7 +118,7 @@ export interface MenuSubProps {
  * au survol, au clic, ou par les flèches gauche et droite ; l'entrée reste grisée tant qu'il est
  * ouvert, et le chevron au bout dit qu'il y a une suite.
  */
-export function MenuSub({ label, children, side = 'left', gutter = true, icon, open, onOpenChange }: MenuSubProps) {
+export function MenuSub({ label, children, side = 'left', open, onOpenChange }: MenuSubProps) {
   const [interne, setInterne] = React.useState(false);
   const ouvert = open ?? interne;
   const changer = (v: boolean) => {
@@ -123,8 +129,6 @@ export function MenuSub({ label, children, side = 'left', gutter = true, icon, o
     <Popover open={ouvert} onOpenChange={changer}>
       <PopoverTrigger asChild>
         <MenuItem
-          icon={icon}
-          gutter={gutter}
           aria-haspopup="menu"
           aria-expanded={ouvert}
           // Le libellé prend la ligne, le chevron se pose au bout.
@@ -136,7 +140,7 @@ export function MenuSub({ label, children, side = 'left', gutter = true, icon, o
         >
           <span className="flex items-center justify-between gap-base">
             {label}
-            <Icon role="next" size="sm" className="size-3.5 shrink-0 text-text-muted" aria-hidden />
+            <Icon role="next" size="sm" className="size-3.5 shrink-0 text-text-muted" aria-hidden data-menu-chevron="" />
           </span>
         </MenuItem>
       </PopoverTrigger>

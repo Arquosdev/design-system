@@ -994,7 +994,7 @@
       "name": "MenuItem",
       "status": "beta",
       "layer": "generique",
-      "role": "Poser les entrées d'un menu déroulant à la densité d'un menu, alignées, la destructive isolée en bas.",
+      "role": "Poser les entrées d'un menu déroulant à la densité d'un menu, en texte seul, la destructive isolée en bas.",
       "keywords": [
         "menu",
         "actions",
