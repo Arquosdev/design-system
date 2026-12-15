@@ -1,5 +1,15 @@
 # Monter une app vers la version courante
 
+## `MenuItem` : tout menu est en texte seul (15/12/2026, ticket 1246t8z9gn1)
+
+**Change** : `MenuItem` et `MenuSub` perdent leurs props `icon` et `gutter`. Aucune entrée de menu
+ne porte d'icône, ni de place gardée pour elle : le texte part du bord de l'entrée, comme dans le
+menu « Actions » d'une fiche depuis le 09/12/2026. **Nouveau** : `selected` sur une entrée d'un
+choix pose une coche au bout de la ligne, `role="menuitemradio"` et `aria-checked`.
+**À reprendre chez un consommateur** : retirer `icon=` et `gutter={false}` de chaque `MenuItem`
+(le typage les refuse ; passés quand même, ils ne tombent pas sur le DOM) ; une coche posée en
+icône sur l'entrée choisie devient `selected`. Un menu dessiné à la main suit la même règle.
+
 ## Les champs disent au navigateur quoi remplir (15/12/2026, ticket 1246t8z9ef9)
 
 **Change** : `Input`, `Textarea`, `PasswordInput`, `DateField`, l'éditeur en ligne de `FieldRow`

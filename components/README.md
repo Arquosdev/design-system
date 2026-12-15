@@ -44,7 +44,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [Label](label/label.spec.md) | Nommer un champ, et agrandir sa cible de clic à tout l'intitulé. | 🖥️ 📱 | stable |
 | [ListSection](list-section/list-section.spec.md) | Montrer dans une rubrique de fiche une ligne par élément, sur une seule colonne, chacune avec son badge, son lien ou son chevron. | 🖥️ | beta |
 | [Markdown](markdown/markdown.spec.md) | Mettre en forme un texte écrit en markdown, comme la réponse d'un assistant IA, pareil sur le web et le téléphone. | 🖥️ 📱 | beta |
-| [MenuItem](menu/menu.spec.md) | Poser les entrées d'un menu déroulant à la densité d'un menu, alignées, la destructive isolée en bas. | 🖥️ | beta |
+| [MenuItem](menu/menu.spec.md) | Poser les entrées d'un menu déroulant à la densité d'un menu, en texte seul, la destructive isolée en bas. | 🖥️ | beta |
 | [Meter](meter/meter.spec.md) | Montrer une proportion dans une série, quand plusieurs valeurs se comparent ligne à ligne. | 🖥️ | beta |
 | [Metric](metric/metric.spec.md) | Dire un chiffre de tableau de bord en tête de la carte qu'il résume, en rangée avec ses voisins. | 🖥️ | beta |
 | [MultiFilter](multi-filter/multi-filter.spec.md) | Restreindre une liste à plusieurs valeurs d'un critère, cochées dans un menu. | 🖥️ | beta |
