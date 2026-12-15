@@ -78,6 +78,16 @@ Jusqu'au 02/12/2026 le pied écartait ses boutons aux deux bords : « Annuler »
 `SheetBody` est le seul à défiler : l'en-tête et le pied restent en place, pour
 que le bouton « Enregistrer » ne parte pas hors de l'écran sur une longue liste.
 
+**Deux lignes de champ se suivent à 16 px, dans tous les panneaux** (Louis, 15/12/2026, ticket
+1246t8z9by2 : « quand c'est resserré, c'est pas forcément très lisible »). `SheetBody` écarte de
+`base` (`row-gap`) toute boîte qui empile des `FieldRow mode="input"` (deux qui se suivent), le
+corps lui-même ou une section de l'écran : 16 px d'une ligne à l'autre, 24 px d'une case à la
+suivante avec le retrait `xs` de la ligne, l'écart du panneau du barème d'une configuration de
+contrat, que Louis a choisi. Un écart posé par l'écran sur cette boîte ne l'emporte pas :
+« Nouvel équipement » collait ses lignes, le formulaire déclaré les serrait à 4 px. Une boîte
+qui ne porte qu'un champ entre d'autres blocs garde son écart : celui d'un champ à un groupe
+(« Nouveau rôle ») reste à l'écran.
+
 ## Exemples
 
 ```tsx

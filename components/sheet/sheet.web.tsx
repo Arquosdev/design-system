@@ -177,7 +177,20 @@ export function SheetBody({ className, ...props }: React.ComponentProps<'div'>) 
   /* Dans un formulaire de panneau, une liste déroulante prend la largeur de
      sa colonne, comme le champ voisin (design-eu, 26/09/2026) : dix panneaux
      la gardaient à la largeur de son texte, « Divers », « 20 % ». Une largeur
-     posée par l'écran ne l'emporte pas : dans un panneau, la règle est la colonne. */
+     posée par l'écran ne l'emporte pas : dans un panneau, la règle est la colonne.
+
+     LE MÊME ÉCART ENTRE DEUX CHAMPS, DANS TOUS LES PANNEAUX (Louis, 15/12/2026, ticket
+     1246t8z9by2 : « je préfère la première, là où l'écart est un petit peu plus important.
+     Quand c'est resserré, c'est pas forcément très lisible »). La boîte qui EMPILE des lignes de
+     champ ouvertes (`FieldRow mode="input"`, deux qui se suivent) les écarte de `base` : 16 px
+     d'une ligne à l'autre, 24 px d'une case à la suivante avec le retrait `xs` de la ligne,
+     l'écart du panneau du barème. Le corps lui-même ou une section dessinée par l'écran, et quel
+     que soit l'écart qu'il y pose : « Nouvel équipement » collait ses lignes (0 px), le
+     formulaire déclaré les serrait (4 px). Comme la largeur d'une liste déroulante, un écart posé
+     par l'écran ne l'emporte pas. Une boîte qui ne porte qu'UN champ entre d'autres blocs garde
+     le sien : c'est l'écart d'un champ à un groupe (« Nouveau rôle », « Nouvel onglet »), que la
+     règle ne règle pas. `row-gap` seulement : des champs côte à côte gardent leur écart de
+     colonne. */
   return (
     <div
       data-slot="sheet-body"
@@ -185,6 +198,8 @@ export function SheetBody({ className, ...props }: React.ComponentProps<'div'>) 
         'min-h-0 flex-1 overflow-y-auto px-lg py-base',
         '[&_button[role=combobox]]:w-full',
         className,
+        '[&:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-base',
+        '[&_:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-base',
       )}
       {...props}
     />
