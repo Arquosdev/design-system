@@ -249,6 +249,8 @@ export { Avatar, type AvatarProps } from './components/avatar/avatar.web';
 // Les primitives de saisie. `Select` et `Combobox` sont plus haut : ils
 // choisissent dans une liste, ils ne recueillent pas une frappe.
 export { Input } from './components/input/input.web';
+// Ce que le navigateur remplit : un champ qui pose son propre `<input>` prend `NO_AUTOFILL`, sinon Chrome y devine une carte bancaire.
+export { NO_AUTOFILL, defaultAutoComplete } from './components/_lib/autofill';
 export { SearchField, searchFrameClass, type SearchFieldProps, type SearchFieldTone } from './components/search-field/search-field.web';
 export { searchKeyAction, type SearchKeyAction } from './components/search-field/search-field.logic';
 export {

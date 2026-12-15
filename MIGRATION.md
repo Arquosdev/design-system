@@ -1,5 +1,18 @@
 # Monter une app vers la version courante
 
+## Les champs disent au navigateur quoi remplir (15/12/2026, ticket 1246t8z9ef9)
+
+**Change** : `Input`, `Textarea`, `PasswordInput`, `DateField`, l'éditeur en ligne de `FieldRow`
+et `Combobox` posent toujours un `autocomplete`. Sans lui, Chrome devinait une carte bancaire sur
+« Numéro d'équipement », « Numéro de série », « Numéro de contrat » et deux dates (lues comme
+l'expiration). Par défaut : `email`, `tel`, `current-password` selon le type, `off` pour une
+recherche, et `NO_AUTOFILL` (`transaction-amount`) pour tout le reste. **`off` ne suffit pas** :
+Chrome l'ignore pour une carte, mesuré avec `--show-autofill-type-predictions`.
+**À reprendre chez un consommateur** : retirer un `autoComplete="off"` posé sur un champ de
+saisie (il annule le défaut et laisse revenir la carte) ; un `<input>` nu prend
+`autoComplete={NO_AUTOFILL}`, exporté avec `defaultAutoComplete`. Une valeur explicite (`name`,
+`new-password`, `one-time-code`) gagne toujours.
+
 ## `Trail` porte « Retour » devant le fil (15/12/2026, ticket 1246t8z9dz9)
 
 **Change** : tout `Trail` qui a au moins un cran (donc tout `PageHeader` à `parent`) rend, sur la

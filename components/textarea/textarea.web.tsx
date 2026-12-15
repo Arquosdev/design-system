@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { NO_AUTOFILL } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
 
 /**
@@ -9,9 +10,11 @@ import { cn } from '../_lib/cn';
  * commentaire de trois lignes, une barre de défilement interne cache ce qu'on
  * vient d'écrire.
  */
-export function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
+export function Textarea({ className, autoComplete, ...props }: React.ComponentProps<'textarea'>) {
   return (
     <textarea
+      // Chrome remplit aussi une adresse dans un texte long : rien par défaut (`NO_AUTOFILL`).
+      autoComplete={autoComplete ?? NO_AUTOFILL}
       data-slot="textarea"
       className={cn(
         'flex field-sizing-content min-h-16 w-full rounded-control border border-border bg-bg px-sm py-xs',

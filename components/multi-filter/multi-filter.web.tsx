@@ -85,6 +85,7 @@ export function MultiFilter({
           <div className="border-b border-border-soft p-xs">
             <input
               autoFocus
+              autoComplete="off"
               value={frappe}
               onChange={(e) => setFrappe(e.target.value)}
               placeholder="Rechercher…"

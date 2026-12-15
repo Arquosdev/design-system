@@ -33,7 +33,7 @@ export interface PasswordInputProps
  * passe de quelqu'un sur un poste partagé, la fois suivante, sans qu'il l'ait
  * demandé. C'est la bascule qui doit être facile, pas son souvenir.
  */
-export function PasswordInput({ className, disabled, ...props }: PasswordInputProps) {
+export function PasswordInput({ className, disabled, autoComplete, ...props }: PasswordInputProps) {
   const [revealed, setRevealed] = React.useState(false);
 
   return (
@@ -59,6 +59,9 @@ export function PasswordInput({ className, disabled, ...props }: PasswordInputPr
     >
       <input
         type={revealed ? 'text' : 'password'}
+        // `current-password` si l'écran n'en dit rien : le gestionnaire de mots de passe
+        // reconnaît ainsi le champ même affiché en clair (`type="text"`).
+        autoComplete={autoComplete ?? 'current-password'}
         disabled={disabled}
         className={cn(
           'h-full min-w-0 flex-1 bg-transparent px-sm text-caption text-text',

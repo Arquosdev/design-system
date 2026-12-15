@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { defaultAutoComplete } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
 
 /**
@@ -15,11 +16,15 @@ import { cn } from '../_lib/cn';
  * - **Le focus suit la convention du dépôt** — anneau de 2 px en `primary` —
  *   plutôt que l'anneau translucide de shadcn. Un seul motif de focus dans tout
  *   le produit vaut mieux que deux corrects.
+ *
+ * Et un `autocomplete` toujours posé (`defaultAutoComplete`, 15/12/2026) : sans lui,
+ * Chrome prenait « Numéro de série » pour un numéro de carte bancaire.
  */
-export function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
+export function Input({ className, type, autoComplete, ...props }: React.ComponentProps<'input'>) {
   return (
     <input
       type={type}
+      autoComplete={autoComplete ?? defaultAutoComplete(type)}
       data-slot="input"
       className={cn(
         'h-(--arq-control-sm) w-full min-w-0 rounded-control border border-border bg-bg px-sm text-caption text-text',

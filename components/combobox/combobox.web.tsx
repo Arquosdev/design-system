@@ -11,6 +11,7 @@ import {
 import * as React from 'react';
 import { Command as CommandPrimitive } from 'cmdk';
 
+import { NO_AUTOFILL } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
 import { Icon } from '../icon/icon.web';
 import {
@@ -70,6 +71,13 @@ export function Combobox({
   const [frappe, setFrappe] = React.useState('');
   const champ = React.useRef<HTMLInputElement>(null);
   const ancre = React.useRef<HTMLDivElement>(null);
+
+  /* `cmdk` impose `autocomplete="off"` APRÈS les props, donc rien ne le change par elles.
+     Or Chrome ignore `off` pour une carte bancaire, et un choix posé parmi d'autres champs
+     compte dans sa devinette : la consigne se pose sur le nœud, une fois monté. */
+  React.useLayoutEffect(() => {
+    champ.current?.setAttribute('autocomplete', NO_AUTOFILL);
+  });
 
   /* Les deux règles vivent dans `combobox.logic.ts`, où elles sont éprouvées :
      ce qui compte comme choix, et ce que le champ montre. */

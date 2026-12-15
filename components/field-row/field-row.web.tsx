@@ -5,6 +5,7 @@ import * as React from 'react';
 import { Icon } from '../icon/icon.web';
 import { InfoTip } from '../info-tip/info-tip.web';
 import type { IconRole } from '../../src/icons';
+import { NO_AUTOFILL } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
 import { FIELD_PAIR } from '../_lib/field-pair';
 import { DateField } from '../date-field/date-field.web';
@@ -687,6 +688,8 @@ function Editor({ kind, label, value, options, other, onValider, onAnnuler }: Ed
       autoFocus
       aria-label={label}
       type={kind === 'number' ? 'number' : 'text'}
+      // Sans consigne, Chrome devinait une carte bancaire sur « Numéro de série ».
+      autoComplete={NO_AUTOFILL}
       defaultValue={typeof value === 'string' ? value : ''}
       onKeyDown={(e) => {
         if (e.key === 'Enter') onValider(e.currentTarget.value);

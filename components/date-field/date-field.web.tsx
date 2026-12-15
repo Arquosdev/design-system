@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 
+import { NO_AUTOFILL } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
 import { Icon } from '../icon/icon.web';
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '../popover/popover.web';
@@ -259,7 +260,9 @@ export function DateField({
                 date en faisant défiler la page.
               */
               inputMode="numeric"
-              autoComplete="off"
+              // Pas `off`, que Chrome ignore : avec lui, deux dates d'un panneau
+              // étaient lues comme le mois et l'année d'expiration d'une carte.
+              autoComplete={NO_AUTOFILL}
               value={frappe}
               disabled={disabled}
               autoFocus={autoFocus}

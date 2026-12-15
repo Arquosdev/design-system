@@ -130,6 +130,7 @@ export function ToolbarSearch({ value, onChange, placeholder = 'Rechercher', lab
       <input
         ref={ref}
         type="search"
+        autoComplete="off"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onFocus={() => setFocus(true)}
