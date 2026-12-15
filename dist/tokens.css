@@ -186,6 +186,8 @@
   --arq-duration-normal: 200ms;
   --arq-duration-lent: 300ms;
   --arq-easing: cubic-bezier(0.2, 0, 0, 1);
+  --arq-duration-glissement: 280ms;
+  --arq-easing-glissement: cubic-bezier(0.33, 1, 0.68, 1);
 
   /* Bordures */
   --arq-border-fin: 1px;

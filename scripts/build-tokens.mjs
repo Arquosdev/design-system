@@ -26,7 +26,7 @@ import { spacing } from '../src/spacing.ts';
 import { radius } from '../src/radius.ts';
 import { shadow } from '../src/elevation.ts';
 import { iconSize, iconWeight, icons } from '../src/icons.ts';
-import { duration, easing } from '../src/motion.ts';
+import { duration, easing, glide } from '../src/motion.ts';
 import { layers } from '../src/layers.ts';
 import { borderWidth } from '../src/border.ts';
 import { width } from '../src/sizes.ts';
@@ -248,6 +248,8 @@ function buildCss() {
     lines.push(`  --${NS}-duration-${kebab(key)}: ${value}ms;`);
   }
   lines.push(`  --${NS}-easing: ${easing};`);
+  lines.push(`  --${NS}-duration-glissement: ${glide.duration}ms;`);
+  lines.push(`  --${NS}-easing-glissement: ${glide.easing};`);
 
   section('Bordures');
   for (const [key, value] of Object.entries(borderWidth)) {
@@ -377,6 +379,12 @@ function buildJson() {
       $type: 'cubicBezier',
       $value: easing,
       $description: 'La courbe par défaut — sortie douce.',
+    },
+    glide: {
+      $description:
+        "Le glissement d'un sélecteur (15/12/2026) : la marque du choix courant glisse du choix quitté au choix pris, au rythme de la barre du bas de myArquos. S'écrit `duration-(--arq-duration-glissement) ease-glissement` ; sur le téléphone `glide.duration` et `Easing.bezier(...glide.bezier)`. Coupé quand l'appareil demande moins d'animations.",
+      duration: { $type: 'duration', $value: `${glide.duration}ms` },
+      easing: { $type: 'cubicBezier', $value: glide.easing },
     },
     bandeau: {
       $description:
@@ -539,6 +547,8 @@ function buildTailwind() {
     push(`--${NS}-duration-${kebab(key)}`, `${value}ms`);
   }
   push('--ease-arquos', easing);
+  push(`--${NS}-duration-glissement`, `${glide.duration}ms`);
+  push('--ease-glissement', glide.easing);
   for (const [key, value] of Object.entries(controlHeight)) {
     push(`--${NS}-control-${kebab(key)}`, `${value}px`);
   }

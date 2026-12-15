@@ -88,6 +88,20 @@ import { SegmentedTabs } from '@arquos/design-system/web';
   comprimer ses onglets. C'est à l'appelant de la faire passer à la ligne
   (`flex-wrap` sur la rangée, `shrink-0` sur la piste).
 
+## Le segment blanc glisse
+
+Louis, 15/12/2026 (ticket 1246t8z9byf), d'après la barre du bas de myArquos : le fond blanc du
+segment courant est dessiné UNE fois, sous les segments, et glisse du segment quitté au segment
+pris (jeton `glide` : 280 ms, sortie cubique). Il s'étire en glissant quand les segments n'ont pas
+la même largeur (`fit="content"`), et suit une piste passée à la ligne.
+
+- La première pose ne glisse pas ; un changement de taille (police chargée, fenêtre élargie) non
+  plus : seul un changement de choix glisse.
+- Moins d'animations demandées (`prefers-reduced-motion`, « Réduire les animations » du
+  téléphone) : il saute, comme avant.
+- Tant qu'il n'est pas mesuré (rendu du serveur, premier rendu du téléphone), le segment courant
+  porte lui-même son fond.
+
 ## Accessibilité
 
 - `role="tablist"` sur la piste, `role="tab"` et `aria-selected` sur chaque
