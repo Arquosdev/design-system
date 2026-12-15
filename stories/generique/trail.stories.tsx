@@ -45,3 +45,10 @@ export const UnNomLong: Story = {
     current: 'RÉSIDENCE LES TILLEULS — BÂTIMENT C, 12 BIS AVENUE DU GÉNÉRAL LECLERC',
   },
 };
+
+/**
+ * Sans « Retour » : un fil qui n'est pas en tête d'écran, ou un écran qui a déjà son retour.
+ */
+export const SansRetour: Story = {
+  args: { back: false },
+};

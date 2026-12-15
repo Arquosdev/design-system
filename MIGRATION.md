@@ -1,5 +1,13 @@
 # Monter une app vers la version courante
 
+## `Trail` porte « Retour » devant le fil (15/12/2026, ticket 1246t8z9dz9)
+
+**Change** : tout `Trail` qui a au moins un cran (donc tout `PageHeader` à `parent`) rend, sur la
+même ligne, « ‹ Retour », un trait vertical doux, puis le fil. Le lien mène au DERNIER cran ; la
+prop `back` donne une autre adresse, `back={false}` le retire. La ligne garde sa hauteur (20 px).
+**À reprendre chez un consommateur** : retirer un bouton de retour posé à côté d'un fil, devenu
+un doublon ; un test qui compte les liens d'un fil en trouve un de plus.
+
 ## `SheetBody` : deux lignes de champ se suivent à 12 px dans tous les panneaux (15/12/2026, ticket 1246t8z9by2)
 
 **Change** : toute boîte d'un `SheetBody` (lui compris) qui empile des `FieldRow mode="input"`

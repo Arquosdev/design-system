@@ -25,7 +25,8 @@ en-tête n'a rien à faire de plus.
 ## Quand NE PAS l'utiliser
 
 - **Pour un retour simple** vers l'écran précédent sans notion de structure :
-  un `Button variant="ghost"` avec l'icône `previous`.
+  un `Button variant="ghost"` avec l'icône `previous`. Un écran qui porte déjà un fil
+  n'en ajoute pas : le fil a son « Retour ».
 - **Dans un panneau, un tiroir ou une boîte de dialogue** : ils ont leur propre
   en-tête, et un chemin n'y veut rien dire.
 - **Pour des étapes d'un assistant** (« Fichier › Correspondance › Import ») :
@@ -42,6 +43,7 @@ en-tête n'a rien à faire de plus.
 | `current` | `string` | — | Ce qu'on regarde, au bout du fil. Jamais un lien |
 | `label` | `string` | `'Fil d’Ariane'` | Ce que le fil dit à un lecteur d'écran |
 | `link` | `React.ElementType` | `'a'` | Comment un cran se rend ; une app à routeur passe le sien |
+| `back` | `string \| false` | le dernier cran | Où mène « Retour », devant le fil. `false` le retire |
 | `className` | `string` | — | Les marges, qui appartiennent à l'en-tête qui l'accueille |
 
 ## Exemples
@@ -69,6 +71,10 @@ import Link from 'next/link';
 - Cran : `colors.text`, graisse 500, souligné au survol, anneau de focus au clavier
 - Séparateur : icône `next`, échelon `sm` (16 px), `colors.textSubtle`
 - Courant : `colors.text`, graisse 500, tronqué, `aria-current="page"`
+- Retour (Louis, 15/12/2026, ticket 1246t8z9dz9) : icône `previous`, même échelon et même
+  gris que le séparateur, puis « Retour » comme un cran ; `spacing.md` de chaque côté d'un
+  trait vertical de 16 px en `colors.borderSoft`. Sur la MÊME ligne que le fil : jamais une
+  ligne de plus au-dessus du titre. Il mène au dernier cran, la page d'où l'on vient
 - **Aucune marge propre** : c'est l'en-tête qui l'accueille qui les porte
 
 **Pas de bleu.** Le parent était en `colors.primary` dans `PageHeader` jusqu'au
@@ -79,7 +85,7 @@ d'un lien : un fil d'Ariane se lit quand on le cherche, il ne s'annonce pas.
 
 ## États
 
-- **Aucun cran** (`steps` vide) : seul le courant paraît. L'appelant qui n'a
+- **Aucun cran** (`steps` vide) : seul le courant paraît, sans « Retour » (sauf `back` donné). L'appelant qui n'a
   rien à montrer ne rend pas le fil du tout.
 - **Nom long** : le courant se tronque ; les crans, eux, passent à la ligne.
 - **Second rang** : la hauteur est un plancher, donc rien n'est rogné.
@@ -90,4 +96,5 @@ d'un lien : un fil d'Ariane se lit quand on le cherche, il ne s'annonce pas.
   navigation ».
 - Le dernier cran porte `aria-current="page"` et n'est pas un lien — il mène
   à la page où l'on est.
-- Le chevron est `aria-hidden` : il ne se lit pas, il sépare.
+- Le chevron est `aria-hidden` : il ne se lit pas, il sépare. Le trait après « Retour » aussi.
+- « Retour » est un lien posé juste AVANT le `nav`, hors de lui : premier arrêt du clavier, et le fil reste la liste des crans.
