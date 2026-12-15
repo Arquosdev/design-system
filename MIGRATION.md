@@ -63,7 +63,8 @@ sur le choix courant. La rangée la dessine une fois (le segment blanc, le trait
 glisser du choix quitté au choix pris, au rythme de la barre du bas de myArquos. Coupé par
 `prefers-reduced-motion` sur le web, par « Réduire les animations » sur le téléphone. **Nouveau** :
 le jeton `glide` (280 ms, sortie cubique) : `duration-(--arq-duration-glissement) ease-glissement`
-sur le web, `glide.duration` et `Easing.bezier(...glide.bezier)` sur le téléphone. **À reprendre chez
+sur le web, `glide.duration` et `Easing.bezier(...glide.bezier)` sur le téléphone ; `SegmentedTabs
+tone="marine"` (mobile), pour le bandeau marine de myArquos, et son jeton `brandBandVeil`. **À reprendre chez
 un consommateur** : un sélecteur exclusif dessiné à la main (une rangée de boutons dont un seul est
 « actif ») passe à `SegmentedTabs` ou `SubTabs` ; un test qui cherchait le fond blanc ou le trait SUR
 l'onglet courant le trouve désormais sur `[data-role="segment-glissant"]` ou

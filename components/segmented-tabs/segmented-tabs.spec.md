@@ -131,6 +131,13 @@ Mêmes props (`segments`, `valeur`, `onChanger`, `ariaLabel` → `accessibilityL
 et même dessin : piste `bgMuted`, actif en blanc détaché par `shadowNative.card`.
 Remplace le sélecteur bleu plein de myArquos.
 
+**Sur le bandeau marine, `tone="marine"`** (15/12/2026, ticket 1246t8z9byf) : sous le titre
+d'un onglet ou d'une fiche de myArquos. Piste `brandBandVeil` de 44 points (la hauteur de la
+recherche marine qu'il suit), libellés blancs en 13 / 600, segment choisi blanc à l'encre
+`brandBand`, sans ombre, et le point d'`alerte` orange (`warning`). Il remplace les
+`SegmentsMarine` dessinés à la main. Seule exception à la règle qui suit : quatre ou cinq onglets
+devant tenir sur un téléphone, le libellé y rétrécit d'au plus 15 %.
+
 **Le libellé ne rétrécit pas, il se coupe.** `adjustsFontSizeToFit` a été retiré
 le 22/09/2026 : il réduisait bien en deçà des 85 % annoncés quand la piste était
 étroite — « Équipements » devenait illisible à côté de « Relevés ». Un libellé

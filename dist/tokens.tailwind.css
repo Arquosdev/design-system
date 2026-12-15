@@ -12,6 +12,7 @@
   --color-primary-dark: #073B6F;
   --color-brand: #00295B;
   --color-brand-band: #00234F;
+  --color-brand-band-veil: rgba(255,255,255,0.12);
   --color-success: #0C7C59;
   --color-success-bg: #DFF7F3;
   --color-on-success-bg: #0C7C59;

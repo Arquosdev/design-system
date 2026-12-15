@@ -57,6 +57,7 @@ const DESCRIPTIONS = {
     primaryDark: 'Variante foncée de primary — état pressé, survol.',
     brand: 'Surface de marque dominante — en-têtes, blocs héros.',
     brandBand: 'Bandeau marine de myArquos (en-tête, barre repliée, barre d’état) : plus foncé que brand, #00234F (Louis, 14/12/2026). Pendant web : navBg.',
+    brandBandVeil: 'Voile blanc à 12 % sur le bandeau marine de myArquos : piste des onglets segmentés (`SegmentedTabs tone="marine"`), fond de la recherche.',
     highlight: "Mise en avant — à réserver aux éléments qui doivent capter l'œil. Distinct de `warning`, qui alerte.",
     success: 'État de réussite — validation, conformité, synchronisation terminée.',
     successBg: 'Fond des éléments en état de réussite (pastilles, bandeaux).',

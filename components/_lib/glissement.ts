@@ -117,7 +117,9 @@ export function useGlissement(
  * `motion-reduce:transition-none` la retire quand l'appareil demande moins d'animations.
  */
 export function marqueGlissante(place: Place | null, axes: 'x' | 'xy' = 'x'): { style: React.CSSProperties; className: string } {
-  const base = 'pointer-events-none absolute left-0 top-0 duration-(--arq-duration-glissement) ease-glissement';
+  /* La durée n'est posée QU'AVEC la propriété à faire glisser : `transition-property` vaut `all`
+     par défaut, et une durée seule faisait glisser la première pose depuis le coin. */
+  const base = 'pointer-events-none absolute left-0 top-0';
   if (!place) return { style: { opacity: 0 }, className: base };
   return {
     style: {
@@ -127,6 +129,7 @@ export function marqueGlissante(place: Place | null, axes: 'x' | 'xy' = 'x'): { 
     },
     className: cn(
       base,
+      place.anime && 'duration-(--arq-duration-glissement) ease-glissement',
       place.anime && (axes === 'xy' ? 'transition-[transform,width,height]' : 'transition-[transform,width]'),
       'motion-reduce:transition-none',
     ),

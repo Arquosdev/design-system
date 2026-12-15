@@ -43,6 +43,14 @@ export interface SegmentedTabsProps {
    */
   fit?: 'equal' | 'content';
   style?: StyleProp<ViewStyle>;
+  /**
+   * `marine` : posé sur le bandeau marine de myArquos (`brandBand`), sous le titre d'un onglet ou
+   * d'une fiche. Piste voilée de blanc (`brandBandVeil`), 44 points comme la recherche qu'il suit,
+   * libellés blancs en 13 / 600, le segment choisi blanc à l'encre du bandeau, sans ombre ; le
+   * point d'`alerte` y est orange (`warning`), le rouge se perdant sur le marine. Remplace les
+   * `SegmentsMarine` dessinés à la main dans myArquos (15/12/2026, ticket 1246t8z9byf).
+   */
+  tone?: 'default' | 'marine';
 }
 
 /*
@@ -80,7 +88,8 @@ function useMoinsDAnimations() {
   - Le réglage « Réduire les animations » du téléphone coupe le mouvement.
   - Tant qu'il n'est pas mesuré, le segment courant porte son fond, comme avant.
 */
-export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equal', style }: SegmentedTabsProps) {
+export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equal', style, tone = 'default' }: SegmentedTabsProps) {
+  const marine = tone === 'marine';
   const moins = useMoinsDAnimations();
   const [mesures, setMesures] = React.useState<Record<string, LayoutRectangle>>({});
   const x = React.useRef(new Animated.Value(0)).current;
@@ -121,11 +130,11 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
   };
 
   return (
-    <View accessibilityRole="tablist" accessibilityLabel={ariaLabel} style={[styles.piste, style]}>
+    <View accessibilityRole="tablist" accessibilityLabel={ariaLabel} style={[styles.piste, marine && marineStyles.piste, style]}>
       {pose && ici ? (
         <Animated.View
           pointerEvents="none"
-          style={[styles.segmentActif, styles.glissant, { left: x, top: y, width: largeur, height: hauteur }]}
+          style={[styles.segmentActif, styles.glissant, marine && marineStyles.actif, { left: x, top: y, width: largeur, height: hauteur }]}
         />
       ) : null}
       {segments.map((segment) => {
@@ -145,13 +154,19 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
             style={[
               styles.segment,
               fit === 'content' ? styles.segmentAuContenu : styles.segmentEgal,
+              marine && marineStyles.segment,
               actif && !(pose && ici) && styles.segmentActif,
+              actif && !(pose && ici) && marine && marineStyles.actif,
             ]}
           >
             <Text
-              variant="small"
-              tone={actif ? 'text' : 'muted'}
+              variant={marine ? 'description' : 'small'}
+              tone={actif ? 'text' : marine ? 'onDark' : 'muted'}
               numberOfLines={1}
+              /* Sur le marine, quatre ou cinq onglets tiennent sur un téléphone : le libellé y
+                 rétrécit d'au plus 15 %, comme le faisaient les `SegmentsMarine` d'avant. */
+              adjustsFontSizeToFit={marine}
+              minimumFontScale={marine ? 0.85 : undefined}
               /*
                 **Plus d'`adjustsFontSizeToFit`.** Il réduisait le libellé
                 bien en deçà des 85 % annoncés quand la piste était étroite —
@@ -160,7 +175,9 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
                 tient pas se coupe : c'est visible, donc corrigeable. Un
                 libellé qui rétrécit en silence ne l'est pas.
               */
-              style={[styles.libelle, { fontWeight: actif ? '600' : '500' }]}
+              style={marine
+                ? [marineStyles.libelle, actif && marineStyles.libelleActif]
+                : [styles.libelle, { fontWeight: actif ? '600' : '500' }]}
             >
               {segment.label}
             </Text>
@@ -173,7 +190,7 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
                 {segment.count}
               </Text>
             ) : null}
-            {segment.alerte ? <View style={styles.alerte} /> : null}
+            {segment.alerte ? <View style={[styles.alerte, marine && marineStyles.alerte]} /> : null}
           </Pressable>
         );
       })}
@@ -254,5 +271,42 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.danger,
     marginLeft: -spacing.xs,
+  },
+});
+
+// Sur le bandeau marine de myArquos (`tone="marine"`), les cotes des `SegmentsMarine` du 13/12/2026.
+const marineStyles = StyleSheet.create({
+  piste: {
+    backgroundColor: colors.brandBandVeil,
+    // 44 points avec sa marge : la hauteur de la recherche marine qu'il suit (un doigt).
+    minHeight: spacing['3xl'] + spacing.xs,
+    padding: spacing.xxs,
+    gap: 0,
+  },
+  segment: {
+    minHeight: 0,
+    paddingVertical: 0,
+    gap: spacing.xs,
+  },
+  // Le segment choisi est blanc, sans ombre : découpé dans le bandeau.
+  actif: {
+    backgroundColor: colors.textOnDark,
+    shadowOpacity: 0,
+    elevation: 0,
+  },
+  libelle: {
+    flexShrink: 1,
+    // `Text` en tire la famille DM Sans 600.
+    fontWeight: '600',
+    color: colors.textOnDark,
+  },
+  libelleActif: {
+    color: colors.brandBand,
+  },
+  alerte: {
+    width: spacing.xs + spacing.xxs,
+    height: spacing.xs + spacing.xxs,
+    backgroundColor: colors.warning,
+    marginLeft: 0,
   },
 });

@@ -36,22 +36,30 @@ export function SegmentedTabs({
   fit = 'equal',
   className,
 }: SegmentedTabsProps) {
+  /* LE CHOIX SE VOIT AU CLIC (15/12/2026) : quand l'appelant change de vue par l'adresse
+     (« Liste / Carte / Photos » des listes), la nouvelle valeur n'arrivait qu'à la réponse du
+     routeur, une seconde plus tard en développement, et le segment glissait après coup. Le
+     segment visé s'allume tout de suite, le temps que l'appelant suive ; s'il refuse le choix,
+     le segment revient au sien. */
+  const [courant, viser] = React.useOptimistic(value);
+  const choisir = (id: string) => React.startTransition(() => { viser(id); onChange(id); });
+
   // Les flèches déplacent la sélection : c'est ce qu'un lecteur d'écran attend
   // d'un groupe d'onglets, et ce qui évite de tabuler à travers chaque segment.
   const auClavier = (e: React.KeyboardEvent) => {
     const pas = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!pas) return;
     e.preventDefault();
-    const i = segments.findIndex((s) => s.id === value);
+    const i = segments.findIndex((s) => s.id === courant);
     const next = segments[(i + pas + segments.length) % segments.length];
-    onChange(next.id);
+    choisir(next.id);
   };
 
   /* LE SEGMENT BLANC GLISSE (Louis, 15/12/2026, ticket 1246t8z9byf) : il est dessiné une seule fois
      sous les segments et passe du choix quitté au choix pris, au rythme de la barre du bas de
      myArquos. Tant qu'il n'est pas mesuré (rendu du serveur), le segment courant porte son fond. */
   const piste = React.useRef<HTMLDivElement>(null);
-  const place = useGlissement(piste, value);
+  const place = useGlissement(piste, courant);
   const marque = marqueGlissante(place, 'xy');
 
   return (
@@ -68,7 +76,7 @@ export function SegmentedTabs({
     >
       <span aria-hidden="true" data-role="segment-glissant" style={marque.style} className={cn(marque.className, 'rounded-control bg-bg shadow-card')} />
       {segments.map((segment) => {
-        const active = segment.id === value;
+        const active = segment.id === courant;
         return (
           <button
             key={segment.id}
@@ -77,7 +85,7 @@ export function SegmentedTabs({
             aria-selected={active}
             // Un seul segment est atteignable au Tab ; les flèches font le reste.
             tabIndex={active ? 0 : -1}
-            onClick={() => onChange(segment.id)}
+            onClick={() => choisir(segment.id)}
             className={cn(
               // `flex-1` et non la largeur du texte : sinon la piste tressaute
               // d'un onglet à l'autre quand les libellés sont inégaux.
