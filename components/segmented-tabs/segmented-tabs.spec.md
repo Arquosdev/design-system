@@ -88,6 +88,20 @@ import { SegmentedTabs } from '@arquos/design-system/web';
   comprimer ses onglets. C'est à l'appelant de la faire passer à la ligne
   (`flex-wrap` sur la rangée, `shrink-0` sur la piste).
 
+## Le segment blanc glisse
+
+Louis, 15/12/2026 (ticket 1246t8z9byf), d'après la barre du bas de myArquos : le fond blanc du
+segment courant est dessiné UNE fois, sous les segments, et glisse du segment quitté au segment
+pris (jeton `glide` : 280 ms, sortie cubique). Il s'étire en glissant quand les segments n'ont pas
+la même largeur (`fit="content"`), et suit une piste passée à la ligne.
+
+- La première pose ne glisse pas ; un changement de taille (police chargée, fenêtre élargie) non
+  plus : seul un changement de choix glisse.
+- Moins d'animations demandées (`prefers-reduced-motion`, « Réduire les animations » du
+  téléphone) : il saute, comme avant.
+- Tant qu'il n'est pas mesuré (rendu du serveur, premier rendu du téléphone), le segment courant
+  porte lui-même son fond.
+
 ## Accessibilité
 
 - `role="tablist"` sur la piste, `role="tab"` et `aria-selected` sur chaque
@@ -116,6 +130,13 @@ du dépôt : on ne déclare que ce qui a un écran.
 Mêmes props (`segments`, `valeur`, `onChanger`, `ariaLabel` → `accessibilityLabel`)
 et même dessin : piste `bgMuted`, actif en blanc détaché par `shadowNative.card`.
 Remplace le sélecteur bleu plein de myArquos.
+
+**Sur le bandeau marine, `tone="marine"`** (15/12/2026, ticket 1246t8z9byf) : sous le titre
+d'un onglet ou d'une fiche de myArquos. Piste `brandBandVeil` de 44 points (la hauteur de la
+recherche marine qu'il suit), libellés blancs en 13 / 600, segment choisi blanc à l'encre
+`brandBand`, sans ombre, et le point d'`alerte` orange (`warning`). Il remplace les
+`SegmentsMarine` dessinés à la main. Seule exception à la règle qui suit : quatre ou cinq onglets
+devant tenir sur un téléphone, le libellé y rétrécit d'au plus 15 %.
 
 **Le libellé ne rétrécit pas, il se coupe.** `adjustsFontSizeToFit` a été retiré
 le 22/09/2026 : il réduisait bien en deçà des 85 % annoncés quand la piste était

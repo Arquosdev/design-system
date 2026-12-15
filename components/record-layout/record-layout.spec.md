@@ -119,6 +119,15 @@ contenu (A1-03, A1-B-02 : un clic ne changeait rien à l'écran pendant une
 demi-seconde, et la rubrique suivante s'ouvrait au défilement de la
 précédente). La rubrique choisie s'allume dans le rail au clic, sans attendre.
 
+## Le trait glisse
+
+Louis, 15/12/2026 (ticket 1246t8z9byf) : dans chaque rangée (`RecordRail`, sa seconde rangée,
+`SubTabs`), le trait de 2 px de l'onglet courant est dessiné une fois et glisse de l'onglet quitté
+à l'onglet pris, au rythme de la barre du bas de myArquos (jeton `glide`). Changer de rubrique
+mère remplace la seconde rangée sans faire glisser son trait ; un changement de taille le replace
+sans mouvement ; `prefers-reduced-motion` le fait sauter. Un onglet de `SubTabs` qui porte son
+menu « ⋯ » garde le trait sous l'onglet ET son menu.
+
 ## `SubTabs`, la barre d'onglets secondaire
 
 Une rangée qui fait choisir UNE vue d'un contenu parmi plusieurs (le fil d'un

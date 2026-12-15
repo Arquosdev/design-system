@@ -107,6 +107,12 @@ export const colors = {
    * sombres (rouge, sur son voile) 7,49.
    */
   brandBand: '#00234F',
+  /**
+   * Le voile posé sur le bandeau marine : la piste des onglets segmentés et le fond de la
+   * recherche de myArquos (blanc à 12 %, Louis, 13/12/2026). Sur `brandBand` il se lit #1F3C63 ;
+   * l'encre qui y vit est `textOnDark`, le segment choisi est blanc à l'encre `brandBand`.
+   */
+  brandBandVeil: 'rgba(255,255,255,0.12)',
   /*
     PAS DE JETON `accent` ICI, ET C'EST DÉLIBÉRÉ.
 

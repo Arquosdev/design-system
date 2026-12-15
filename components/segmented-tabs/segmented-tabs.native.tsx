@@ -1,8 +1,19 @@
 import * as React from 'react';
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  AccessibilityInfo,
+  Animated,
+  Easing,
+  Pressable,
+  StyleSheet,
+  View,
+  type LayoutRectangle,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 
 import { colors } from '../../src/colors';
 import { shadowNative } from '../../src/elevation';
+import { glide } from '../../src/motion';
 import { radius } from '../../src/radius';
 import { spacing } from '../../src/spacing';
 import { Text } from '../text/text.native';
@@ -32,6 +43,14 @@ export interface SegmentedTabsProps {
    */
   fit?: 'equal' | 'content';
   style?: StyleProp<ViewStyle>;
+  /**
+   * `marine` : posé sur le bandeau marine de myArquos (`brandBand`), sous le titre d'un onglet ou
+   * d'une fiche. Piste voilée de blanc (`brandBandVeil`), 44 points comme la recherche qu'il suit,
+   * libellés blancs en 13 / 600, le segment choisi blanc à l'encre du bandeau, sans ombre ; le
+   * point d'`alerte` y est orange (`warning`), le rouge se perdant sur le marine. Remplace les
+   * `SegmentsMarine` dessinés à la main dans myArquos (15/12/2026, ticket 1246t8z9byf).
+   */
+  tone?: 'default' | 'marine';
 }
 
 /*
@@ -45,9 +64,79 @@ export interface SegmentedTabsProps {
   longueur de son libellé : sinon la piste tressaute d'un onglet à l'autre.
   Le libellé ne se coupe pas en deux lignes ; il rétrécit d'abord.
 */
-export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equal', style }: SegmentedTabsProps) {
+/** Vrai quand le téléphone demande moins d'animations (Accessibilité › Mouvement › Réduire). */
+function useMoinsDAnimations() {
+  const [moins, setMoins] = React.useState(false);
+  React.useEffect(() => {
+    let vivant = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((v) => vivant && setMoins(v)).catch(() => {});
+    const abonnement = AccessibilityInfo.addEventListener('reduceMotionChanged', setMoins);
+    return () => { vivant = false; abonnement.remove(); };
+  }, []);
+  return moins;
+}
+
+/*
+  LE SEGMENT BLANC GLISSE (Louis, 15/12/2026, ticket 1246t8z9byf : « j'adore l'effet […] sur la
+  barre de navigation en bas »). Il est dessiné une seule fois, sous les segments, et passe du
+  segment quitté au segment pris au rythme de la barre du bas de myArquos (`glide` : 280 ms, sortie
+  cubique). Sa place et sa largeur viennent de la mesure de chaque segment (`onLayout`) : en
+  `fit="content"` les segments n'ont pas la même largeur, il s'étire en glissant.
+
+  - La première mesure le pose sans mouvement, une nouvelle taille aussi : seul un changement de
+    CHOIX glisse.
+  - Le réglage « Réduire les animations » du téléphone coupe le mouvement.
+  - Tant qu'il n'est pas mesuré, le segment courant porte son fond, comme avant.
+*/
+export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equal', style, tone = 'default' }: SegmentedTabsProps) {
+  const marine = tone === 'marine';
+  const moins = useMoinsDAnimations();
+  const [mesures, setMesures] = React.useState<Record<string, LayoutRectangle>>({});
+  const x = React.useRef(new Animated.Value(0)).current;
+  const y = React.useRef(new Animated.Value(0)).current;
+  const largeur = React.useRef(new Animated.Value(0)).current;
+  const hauteur = React.useRef(new Animated.Value(0)).current;
+  const [pose, setPose] = React.useState(false);
+  const dernierChoix = React.useRef<string | null>(null);
+
+  const ici = mesures[value];
+  React.useEffect(() => {
+    if (!ici) return;
+    const change = dernierChoix.current !== null && dernierChoix.current !== value;
+    dernierChoix.current = value;
+    const cible: [Animated.Value, number][] = [[x, ici.x], [y, ici.y], [largeur, ici.width], [hauteur, ici.height]];
+    if (!pose || !change || moins) {
+      for (const [v, a] of cible) { v.stopAnimation(); v.setValue(a); }
+      if (!pose) setPose(true);
+      return;
+    }
+    // La largeur ne passe pas par le moteur natif : tout glisse donc côté JavaScript, ensemble.
+    Animated.parallel(
+      cible.map(([v, a]) => Animated.timing(v, {
+        toValue: a,
+        duration: glide.duration,
+        easing: Easing.bezier(...glide.bezier),
+        useNativeDriver: false,
+      })),
+    ).start();
+  }, [value, ici, pose, moins, x, y, largeur, hauteur]);
+
+  const mesurer = (id: string, l: LayoutRectangle) => {
+    setMesures((m) => {
+      const a = m[id];
+      if (a && a.x === l.x && a.y === l.y && a.width === l.width && a.height === l.height) return m;
+      return { ...m, [id]: l };
+    });
+  };
+
   return (
-    <View accessibilityRole="tablist" accessibilityLabel={ariaLabel} style={[styles.piste, style]}>
+    <View accessibilityRole="tablist" accessibilityLabel={ariaLabel} style={[styles.piste, marine && marineStyles.piste, style]}>
+      {pose && ici ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[styles.segmentActif, styles.glissant, marine && marineStyles.actif, { left: x, top: y, width: largeur, height: hauteur }]}
+        />
+      ) : null}
       {segments.map((segment) => {
         const actif = segment.id === value;
         return (
@@ -61,12 +150,23 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
                 : segment.label) + (segment.alerte ? ', à regarder' : '')
             }
             onPress={() => onChange(segment.id)}
-            style={[styles.segment, fit === 'content' ? styles.segmentAuContenu : styles.segmentEgal, actif && styles.segmentActif]}
+            onLayout={(e) => mesurer(segment.id, e.nativeEvent.layout)}
+            style={[
+              styles.segment,
+              fit === 'content' ? styles.segmentAuContenu : styles.segmentEgal,
+              marine && marineStyles.segment,
+              actif && !(pose && ici) && styles.segmentActif,
+              actif && !(pose && ici) && marine && marineStyles.actif,
+            ]}
           >
             <Text
-              variant="small"
-              tone={actif ? 'text' : 'muted'}
+              variant={marine ? 'description' : 'small'}
+              tone={actif ? 'text' : marine ? 'onDark' : 'muted'}
               numberOfLines={1}
+              /* Sur le marine, quatre ou cinq onglets tiennent sur un téléphone : le libellé y
+                 rétrécit d'au plus 15 %, comme le faisaient les `SegmentsMarine` d'avant. */
+              adjustsFontSizeToFit={marine}
+              minimumFontScale={marine ? 0.85 : undefined}
               /*
                 **Plus d'`adjustsFontSizeToFit`.** Il réduisait le libellé
                 bien en deçà des 85 % annoncés quand la piste était étroite —
@@ -75,7 +175,9 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
                 tient pas se coupe : c'est visible, donc corrigeable. Un
                 libellé qui rétrécit en silence ne l'est pas.
               */
-              style={[styles.libelle, { fontWeight: actif ? '600' : '500' }]}
+              style={marine
+                ? [marineStyles.libelle, actif && marineStyles.libelleActif]
+                : [styles.libelle, { fontWeight: actif ? '600' : '500' }]}
             >
               {segment.label}
             </Text>
@@ -88,7 +190,7 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
                 {segment.count}
               </Text>
             ) : null}
-            {segment.alerte ? <View style={styles.alerte} /> : null}
+            {segment.alerte ? <View style={[styles.alerte, marine && marineStyles.alerte]} /> : null}
           </Pressable>
         );
       })}
@@ -123,6 +225,9 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     // 38 points de haut : la piste fait 46 avec sa marge, un bouton du pied en fait 52.
     minHeight: spacing['3xl'] - spacing.xxs,
+    // Au-dessus du segment blanc qui glisse : sur Android, l'élévation décide de l'ordre, pas la
+    // place dans l'arbre. Sans fond, un segment ne dessine aucune ombre.
+    elevation: 2,
   },
   segmentEgal: {
     flex: 1,
@@ -145,6 +250,11 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
     elevation: 2,
   },
+  // Le segment blanc qui glisse : posé en absolu, à la place et à la taille du segment courant.
+  glissant: {
+    position: 'absolute',
+    borderRadius: radius.lg - spacing.xxs,
+  },
   libelle: {
     flexShrink: 1,
     // Un cran au-dessus du texte courant : 15 points, mesurés sur la maquette du 09/12/2026.
@@ -161,5 +271,42 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.danger,
     marginLeft: -spacing.xs,
+  },
+});
+
+// Sur le bandeau marine de myArquos (`tone="marine"`), les cotes des `SegmentsMarine` du 13/12/2026.
+const marineStyles = StyleSheet.create({
+  piste: {
+    backgroundColor: colors.brandBandVeil,
+    // 44 points avec sa marge : la hauteur de la recherche marine qu'il suit (un doigt).
+    minHeight: spacing['3xl'] + spacing.xs,
+    padding: spacing.xxs,
+    gap: 0,
+  },
+  segment: {
+    minHeight: 0,
+    paddingVertical: 0,
+    gap: spacing.xs,
+  },
+  // Le segment choisi est blanc, sans ombre : découpé dans le bandeau.
+  actif: {
+    backgroundColor: colors.textOnDark,
+    shadowOpacity: 0,
+    elevation: 0,
+  },
+  libelle: {
+    flexShrink: 1,
+    // `Text` en tire la famille DM Sans 600.
+    fontWeight: '600',
+    color: colors.textOnDark,
+  },
+  libelleActif: {
+    color: colors.brandBand,
+  },
+  alerte: {
+    width: spacing.xs + spacing.xxs,
+    height: spacing.xs + spacing.xxs,
+    backgroundColor: colors.warning,
+    marginLeft: 0,
   },
 });
