@@ -1,12 +1,11 @@
 # Monter une app vers la version courante
 
-## `SheetBody` : deux lignes de champ se suivent à 16 px dans tous les panneaux (15/12/2026, ticket 1246t8z9by2)
+## `SheetBody` : deux lignes de champ se suivent à 12 px dans tous les panneaux (15/12/2026, ticket 1246t8z9by2)
 
 **Change** : toute boîte d'un `SheetBody` (lui compris) qui empile des `FieldRow mode="input"`
-(deux qui se suivent) prend `row-gap: base`, quel que soit l'écart posé par l'écran : 16 px d'une ligne à l'autre,
-24 px d'une case à la suivante avec le retrait `xs` de la ligne, l'écart du panneau du barème
-que Louis a choisi. Un panneau qui collait ses lignes (aucun écart) ou les serrait (`gap-xs`) s'aère ; un panneau qui
-les écartait davantage (`gap-lg`, `gap-2xl`) se resserre à la même mesure. **À reprendre chez un
+(deux qui se suivent) prend `row-gap: md`, quel que soit l'écart posé par l'écran : 12 px d'une ligne à l'autre,
+20 px d'une case à la suivante avec le retrait `xs` de la ligne, l'écart que Louis a choisi. Un panneau qui collait ses lignes (aucun écart) ou les serrait (`gap-xs`) s'aère ; un panneau qui
+les écartait davantage (`gap-base`, `gap-lg`) se resserre à la même mesure. **À reprendre chez un
 consommateur** : rien d'obligatoire ; un écart posé sur une boîte de champs ne sert plus à rien
 et peut s'effacer. Une boîte de champs en `display: block` n'a pas d'écart de rangée : la passer
 en `flex flex-col`.

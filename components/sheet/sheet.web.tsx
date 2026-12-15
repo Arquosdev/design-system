@@ -182,9 +182,10 @@ export function SheetBody({ className, ...props }: React.ComponentProps<'div'>) 
      LE MÊME ÉCART ENTRE DEUX CHAMPS, DANS TOUS LES PANNEAUX (Louis, 15/12/2026, ticket
      1246t8z9by2 : « je préfère la première, là où l'écart est un petit peu plus important.
      Quand c'est resserré, c'est pas forcément très lisible »). La boîte qui EMPILE des lignes de
-     champ ouvertes (`FieldRow mode="input"`, deux qui se suivent) les écarte de `base` : 16 px
-     d'une ligne à l'autre, 24 px d'une case à la suivante avec le retrait `xs` de la ligne,
-     l'écart du panneau du barème. Le corps lui-même ou une section dessinée par l'écran, et quel
+     champ ouvertes (`FieldRow mode="input"`, deux qui se suivent) les écarte de `md` : 12 px
+     d'une ligne à l'autre, 20 px d'une case à la suivante avec le retrait `xs` de la ligne.
+     Louis a d'abord pris l'écart du barème (24 px d'une case à l'autre), puis l'a trouvé « un peu
+     trop » sur trois essais côte à côte : « B. Donc il faut que ce soit aligné partout ». Le corps lui-même ou une section dessinée par l'écran, et quel
      que soit l'écart qu'il y pose : « Nouvel équipement » collait ses lignes (0 px), le
      formulaire déclaré les serrait (4 px). Comme la largeur d'une liste déroulante, un écart posé
      par l'écran ne l'emporte pas. Une boîte qui ne porte qu'UN champ entre d'autres blocs garde
@@ -198,8 +199,8 @@ export function SheetBody({ className, ...props }: React.ComponentProps<'div'>) 
         'min-h-0 flex-1 overflow-y-auto px-lg py-base',
         '[&_button[role=combobox]]:w-full',
         className,
-        '[&:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-base',
-        '[&_:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-base',
+        '[&:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-md',
+        '[&_:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-md',
       )}
       {...props}
     />
