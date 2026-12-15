@@ -42,8 +42,17 @@ export const SURFACE_TABLE = `${SURFACE} overflow-clip [&_tbody>tr:last-child>*]
  */
 export const GROUP_TITLE = 'text-small-bold text-text';
 
-/** Le geste à droite d'un titre de groupe : un seul dessin, un petit lien bleu souligné au survol. */
-export const GROUP_LINK = 'rounded-control text-description font-medium text-primary hover:underline focus-ring';
+/*
+  LE LIEN D'UN TITRE DE RUBRIQUE (« + Ajouter un indice », « Tout voir ») : bleu, sans fond ni
+  bordure, son « + » À GAUCHE du texte et sur la même ligne (Louis, 15/12/2026, ticket
+  1246t8z9gqu : « Le plus doit être à côté, à gauche »). Une icône du design system est un `svg`,
+  que le socle de Tailwind pose en `display: block` : sans `inline-flex`, elle passait au-dessus
+  du texte. Le texte d'un lien qui doit se tronquer va dans un `span` `truncate`. Jamais de
+  bouton à contour dans un titre de rubrique : c'est ce lien, ou rien.
+*/
+export const GROUP_LINK =
+  'inline-flex items-center gap-xs whitespace-nowrap rounded-control text-description font-medium text-primary hover:underline focus-ring ' +
+  'disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0';
 
 type Div = React.ComponentPropsWithoutRef<'div'>;
 

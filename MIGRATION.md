@@ -1,5 +1,14 @@
 # Monter une app vers la version courante
 
+## `GroupLink` aligne son « + » à gauche du texte (15/12/2026, ticket 1246t8z9gqu)
+
+**Change** : `GROUP_LINK` (donc `GroupLink`, et tout lien qui prend la classe) est en
+`inline-flex items-center gap-xs whitespace-nowrap`, grisé quand il est désactivé. Une icône posée
+devant le texte (« + Ajouter un indice ») passait AU-DESSUS : le socle de Tailwind pose un `svg` en
+bloc. **À reprendre chez un consommateur** : un lien `GROUP_LINK` qui se tronquait (`truncate` sur
+le lien) met son texte dans un `span` `truncate`, l'ellipse ne s'applique pas au texte nu d'une
+boîte flexible. Le geste d'un titre de rubrique est ce lien, jamais un `Button` en contour.
+
 ## Les champs disent au navigateur quoi remplir (15/12/2026, ticket 1246t8z9ef9)
 
 **Change** : `Input`, `Textarea`, `PasswordInput`, `DateField`, l'éditeur en ligne de `FieldRow`
