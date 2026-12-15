@@ -17,6 +17,18 @@ import { ConteneurFlottant } from '../_lib/conteneur-flottant';
   sur `tw-animate-css`, une dépendance de plus pour quatre keyframes.
 */
 
+/*
+  UN PANNEAU QUI S'OUVRE PAR-DESSUS UN AUTRE (Louis, 15/12/2026, ticket 1246t8z9dy1 : « un effet de
+  survol à 2 étages […] le panneau d'en dessous qui est légèrement plus à gauche […] sous forme
+  d'intercalaire », « un peu plus discret »). Un `SheetContent` monté dans un autre se signale à lui
+  tant qu'il est ouvert : celui du dessous recule de `2xl` (32 px) vers la gauche PAR ÉTAGE ouvert
+  au-dessus de lui, son bord dépasse comme un intercalaire, et le voile du second l'assombrit.
+  Fermer celui du dessus le remet en place. Le contexte traverse le portail : c'est l'arbre React
+  qui compte, pas le DOM.
+*/
+type Signal = { (cle: string, etages: number): void };
+const PanneauDuDessous = React.createContext(null as Signal | null);
+
 export const Sheet = SheetPrimitive.Root;
 export const SheetTrigger = SheetPrimitive.Trigger;
 export const SheetClose = SheetPrimitive.Close;
@@ -59,6 +71,29 @@ export const SheetContent = React.forwardRef<
   const [noeud, setNoeud] = React.useState<HTMLDivElement | null>(null);
   // Le même nœud, lisible dès le montage (l'état n'est relu qu'au rendu suivant).
   const element = React.useRef<HTMLDivElement | null>(null);
+  /* Le panneau du dessous, s'il y en a un, et les étages ouverts par-dessus celui-ci, par panneau. */
+  const signalerAuDessous = React.useContext(PanneauDuDessous);
+  const cle = React.useId();
+  const [dessus, setDessus] = React.useState<Record<string, number>>({});
+  const signaler = React.useCallback<Signal>((de, etages) => setDessus((x) => {
+    if ((x[de] ?? 0) === etages) return x;
+    const y = { ...x };
+    if (etages > 0) y[de] = etages; else delete y[de];
+    return y;
+  }), []);
+  const etages = Math.max(0, ...Object.values(dessus));
+  /* Ouvert, il dit combien d'étages il porte (lui, plus ceux posés sur lui) ; il se retire dès
+     qu'il commence à se fermer (son `data-state` passe à `closed`, l'animation de sortie suit),
+     pour que celui du dessous revienne EN MÊME TEMPS. */
+  React.useEffect(() => {
+    const el = element.current;
+    if (!signalerAuDessous || !el) return;
+    const lire = () => signalerAuDessous(cle, el.getAttribute('data-state') === 'open' ? etages + 1 : 0);
+    lire();
+    const obs = new MutationObserver(lire);
+    obs.observe(el, { attributes: true, attributeFilter: ['data-state'] });
+    return () => { obs.disconnect(); signalerAuDessous(cle, 0); };
+  }, [signalerAuDessous, noeud, cle, etages]);
   const relier = React.useCallback(
     (el: HTMLDivElement | null) => {
       element.current = el;
@@ -81,6 +116,7 @@ export const SheetContent = React.forwardRef<
       data-slot="sheet-content"
       data-side={side}
       data-size={size}
+      data-covered={etages > 0 ? 'true' : undefined}
       className={cn(
         'fixed inset-y-0 right-0 z-(--arq-layer-panneau) flex h-full max-w-[calc(100vw-32px)] flex-col',
         size === 'double' ? 'w-panel-double' : size === 'large' ? 'w-panel-wide' : 'w-panel',
@@ -89,9 +125,13 @@ export const SheetContent = React.forwardRef<
         // Un tiers au libellé, deux tiers au champ, pour chaque `FieldRow` du panneau (voir sa grille).
         '[--arq-field-cols:minmax(0,1fr)_minmax(0,2fr)]',
         'data-[state=open]:animate-tiroir-entree data-[state=closed]:animate-tiroir-sortie',
+        // Recouvert par un autre panneau : il recule d'un cran, comme un intercalaire.
+        'transition-[translate] duration-(--arq-duration-glissement) ease-glissement motion-reduce:transition-none',
+        'data-[covered=true]:translate-x-[calc(var(--spacing-2xl)*-1*var(--arq-etages,1))]',
         className,
       )}
       {...props}
+      style={etages > 0 ? { ...props.style, ['--arq-etages' as string]: etages } : props.style}
       /* OUVERT À LA SOURIS, le focus va au panneau lui-même et non à son premier bouton, la
          croix : elle portait un anneau bleu sans qu'on ait touché au clavier (Louis, 12/11/2026,
          panneau « Astreintes »). Au clavier, Radix pose le focus sur le premier élément, comme il
@@ -113,7 +153,9 @@ export const SheetContent = React.forwardRef<
         }
       }}
     >
-      <ConteneurFlottant.Provider value={noeud}>{children}</ConteneurFlottant.Provider>
+      <PanneauDuDessous.Provider value={signaler}>
+        <ConteneurFlottant.Provider value={noeud}>{children}</ConteneurFlottant.Provider>
+      </PanneauDuDessous.Provider>
     </SheetPrimitive.Content>
   </SheetPrimitive.Portal>
   );
@@ -182,9 +224,10 @@ export function SheetBody({ className, ...props }: React.ComponentProps<'div'>) 
      LE MÊME ÉCART ENTRE DEUX CHAMPS, DANS TOUS LES PANNEAUX (Louis, 15/12/2026, ticket
      1246t8z9by2 : « je préfère la première, là où l'écart est un petit peu plus important.
      Quand c'est resserré, c'est pas forcément très lisible »). La boîte qui EMPILE des lignes de
-     champ ouvertes (`FieldRow mode="input"`, deux qui se suivent) les écarte de `base` : 16 px
-     d'une ligne à l'autre, 24 px d'une case à la suivante avec le retrait `xs` de la ligne,
-     l'écart du panneau du barème. Le corps lui-même ou une section dessinée par l'écran, et quel
+     champ ouvertes (`FieldRow mode="input"`, deux qui se suivent) les écarte de `md` : 12 px
+     d'une ligne à l'autre, 20 px d'une case à la suivante avec le retrait `xs` de la ligne.
+     Louis a d'abord pris l'écart du barème (24 px d'une case à l'autre), puis l'a trouvé « un peu
+     trop » sur trois essais côte à côte : « B. Donc il faut que ce soit aligné partout ». Le corps lui-même ou une section dessinée par l'écran, et quel
      que soit l'écart qu'il y pose : « Nouvel équipement » collait ses lignes (0 px), le
      formulaire déclaré les serrait (4 px). Comme la largeur d'une liste déroulante, un écart posé
      par l'écran ne l'emporte pas. Une boîte qui ne porte qu'UN champ entre d'autres blocs garde
@@ -198,8 +241,8 @@ export function SheetBody({ className, ...props }: React.ComponentProps<'div'>) 
         'min-h-0 flex-1 overflow-y-auto px-lg py-base',
         '[&_button[role=combobox]]:w-full',
         className,
-        '[&:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-base',
-        '[&_:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-base',
+        '[&:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-md',
+        '[&_:has(>[data-slot=field-row][data-mode=input]+[data-slot=field-row][data-mode=input])]:gap-y-md',
       )}
       {...props}
     />

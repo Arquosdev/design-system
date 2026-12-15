@@ -42,6 +42,18 @@ centrés : son filet tombe au pixel de celui de l'en-tête d'une liste et du nom
 (Louis, 14/11/2026 : « l'en-tête des blocs de droite doit avoir la même hauteur que l'en-tête
 des pages »). Il tombait à 61. Une description le fait grandir.
 
+## Un panneau par-dessus un autre : l'intercalaire
+
+Un `Sheet` rendu DANS un `SheetContent` (créer un équipement depuis « Nouvelle demande ») s'ouvre
+par-dessus : celui du dessous recule de `2xl` (32 px) vers la gauche, son bord dépasse comme un
+intercalaire, et le voile du second l'assombrit (Louis, 15/12/2026, ticket 1246t8z9dy1 : « un
+effet de survol à 2 étages », « un peu plus discret » que les 168 px de la maquette). Rien à
+déclarer : le panneau du dessous le sait par le contexte React, portail traversé, et porte
+`data-covered="true"` tant qu'un autre est ouvert sur lui. Il recule d'un cran par étage posé
+dessus (un immeuble créé depuis l'équipement d'une demande : la demande recule de 64 px,
+l'équipement de 32), si bien que chaque bord se lit. Échap et la croix ne ferment que celui du
+dessus ; celui du dessous revient alors en place.
+
 ## Props
 
 Composition shadcn : `Sheet` (racine, `open` / `onOpenChange`), `SheetContent`,
@@ -78,12 +90,12 @@ Jusqu'au 02/12/2026 le pied écartait ses boutons aux deux bords : « Annuler »
 `SheetBody` est le seul à défiler : l'en-tête et le pied restent en place, pour
 que le bouton « Enregistrer » ne parte pas hors de l'écran sur une longue liste.
 
-**Deux lignes de champ se suivent à 16 px, dans tous les panneaux** (Louis, 15/12/2026, ticket
+**Deux lignes de champ se suivent à 12 px, dans tous les panneaux** (Louis, 15/12/2026, ticket
 1246t8z9by2 : « quand c'est resserré, c'est pas forcément très lisible »). `SheetBody` écarte de
-`base` (`row-gap`) toute boîte qui empile des `FieldRow mode="input"` (deux qui se suivent), le
-corps lui-même ou une section de l'écran : 16 px d'une ligne à l'autre, 24 px d'une case à la
-suivante avec le retrait `xs` de la ligne, l'écart du panneau du barème d'une configuration de
-contrat, que Louis a choisi. Un écart posé par l'écran sur cette boîte ne l'emporte pas :
+`md` (`row-gap`) toute boîte qui empile des `FieldRow mode="input"` (deux qui se suivent), le
+corps lui-même ou une section de l'écran : 12 px d'une ligne à l'autre, 20 px d'une case à la
+suivante avec le retrait `xs` de la ligne. Louis a choisi cet écart sur trois essais côte à côte,
+celui du barème (24 px d'une case à l'autre) lui paraissant « un peu trop ». Un écart posé par l'écran sur cette boîte ne l'emporte pas :
 « Nouvel équipement » collait ses lignes, le formulaire déclaré les serrait à 4 px. Une boîte
 qui ne porte qu'un champ entre d'autres blocs garde son écart : celui d'un champ à un groupe
 (« Nouveau rôle ») reste à l'écran.

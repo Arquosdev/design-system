@@ -13,6 +13,15 @@ saisie (il annule le défaut et laisse revenir la carte) ; un `<input>` nu prend
 `autoComplete={NO_AUTOFILL}`, exporté avec `defaultAutoComplete`. Une valeur explicite (`name`,
 `new-password`, `one-time-code`) gagne toujours.
 
+## `SheetContent` : un panneau ouvert par-dessus un autre le fait reculer (15/12/2026, ticket 1246t8z9dy1)
+
+**Nouveau** : un `Sheet` rendu dans un `SheetContent` s'ouvre par-dessus lui ; celui du dessous
+recule de 32 px vers la gauche (`2xl`) par étage posé sur lui, comme un intercalaire, et porte
+`data-covered="true"`. Le
+voile du second l'assombrit. **À reprendre chez un consommateur** : rien ; un panneau imbriqué
+existant prend l'effet tout seul. Un test qui mesure la position d'un panneau doit le faire quand
+rien n'est ouvert par-dessus.
+
 ## `Trail` porte « Retour » devant le fil (15/12/2026, ticket 1246t8z9dz9)
 
 **Change** : tout `Trail` qui a au moins un cran (donc tout `PageHeader` à `parent`) rend, sur la
@@ -21,13 +30,12 @@ prop `back` donne une autre adresse, `back={false}` le retire. La ligne garde sa
 **À reprendre chez un consommateur** : retirer un bouton de retour posé à côté d'un fil, devenu
 un doublon ; un test qui compte les liens d'un fil en trouve un de plus.
 
-## `SheetBody` : deux lignes de champ se suivent à 16 px dans tous les panneaux (15/12/2026, ticket 1246t8z9by2)
+## `SheetBody` : deux lignes de champ se suivent à 12 px dans tous les panneaux (15/12/2026, ticket 1246t8z9by2)
 
 **Change** : toute boîte d'un `SheetBody` (lui compris) qui empile des `FieldRow mode="input"`
-(deux qui se suivent) prend `row-gap: base`, quel que soit l'écart posé par l'écran : 16 px d'une ligne à l'autre,
-24 px d'une case à la suivante avec le retrait `xs` de la ligne, l'écart du panneau du barème
-que Louis a choisi. Un panneau qui collait ses lignes (aucun écart) ou les serrait (`gap-xs`) s'aère ; un panneau qui
-les écartait davantage (`gap-lg`, `gap-2xl`) se resserre à la même mesure. **À reprendre chez un
+(deux qui se suivent) prend `row-gap: md`, quel que soit l'écart posé par l'écran : 12 px d'une ligne à l'autre,
+20 px d'une case à la suivante avec le retrait `xs` de la ligne, l'écart que Louis a choisi. Un panneau qui collait ses lignes (aucun écart) ou les serrait (`gap-xs`) s'aère ; un panneau qui
+les écartait davantage (`gap-base`, `gap-lg`) se resserre à la même mesure. **À reprendre chez un
 consommateur** : rien d'obligatoire ; un écart posé sur une boîte de champs ne sert plus à rien
 et peut s'effacer. Une boîte de champs en `display: block` n'a pas d'écart de rangée : la passer
 en `flex flex-col`.
