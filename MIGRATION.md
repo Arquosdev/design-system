@@ -67,6 +67,20 @@ tableau, une barre au-dessus). Rien à reprendre chez un consommateur : un écra
 filet le garde, un écran qui n'en posait pas en reçoit un, et un en-tête collé en haut de la page
 qui défile (la Facturation) garde le sien quand le filet de l'enveloppe est parti.
 
+## Non publié · Les sélecteurs à onglets glissent (15/12/2026, ticket 1246t8z9byf)
+
+**Change** : `SegmentedTabs` (web et mobile), `RecordRail` et `SubTabs` ne dessinent plus leur marque
+sur le choix courant. La rangée la dessine une fois (le segment blanc, le trait de 2 px) et la fait
+glisser du choix quitté au choix pris, au rythme de la barre du bas de myArquos. Coupé par
+`prefers-reduced-motion` sur le web, par « Réduire les animations » sur le téléphone. **Nouveau** :
+le jeton `glide` (280 ms, sortie cubique) : `duration-(--arq-duration-glissement) ease-glissement`
+sur le web, `glide.duration` et `Easing.bezier(...glide.bezier)` sur le téléphone ; `SegmentedTabs
+tone="marine"` (mobile), pour le bandeau marine de myArquos, et son jeton `brandBandVeil`. **À reprendre chez
+un consommateur** : un sélecteur exclusif dessiné à la main (une rangée de boutons dont un seul est
+« actif ») passe à `SegmentedTabs` ou `SubTabs` ; un test qui cherchait le fond blanc ou le trait SUR
+l'onglet courant le trouve désormais sur `[data-role="segment-glissant"]` ou
+`[data-role="trait-glissant"]`.
+
 ## Non publié · Dépannage : « En attente d'acceptation », et « Accepté » au lieu de « En route »
 
 Louis, 14/12/2026 (ticket 1246t8z97z2, demandé par Sachot). **Nouveau** : le statut

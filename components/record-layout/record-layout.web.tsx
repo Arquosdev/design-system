@@ -9,6 +9,7 @@ import { SegmentedTabs, type Segment } from '../segmented-tabs/segmented-tabs.we
 import { Skeleton } from '../skeleton/skeleton.web';
 import { RecordSkeleton } from '../section-skeleton/section-skeleton.web';
 import { cn } from '../_lib/cn';
+import { marqueGlissante, useGlissement, type Place } from '../_lib/glissement';
 
 /*
   LE CHARGEMENT D'UNE RUBRIQUE SE VOIT (audit design du 11/10/2026, A1-03,
@@ -131,7 +132,7 @@ export interface RecordRailProps {
   l'en-tête et du contenu, au lieu de huit pixels plus loin. Elle défile de
   côté quand la largeur manque, sans barre : l'onglet courant est ramené en vue.
 */
-const RANGEE = '-mx-sm flex h-[calc(var(--arq-control-md)+var(--spacing-xs))] min-w-0 flex-1 items-stretch gap-xxs overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+const RANGEE = 'relative -mx-sm flex h-[calc(var(--arq-control-md)+var(--spacing-xs))] min-w-0 flex-1 items-stretch gap-xxs overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 /** La rubrique mère de `current` : celle dont les enfants le portent, ou qui le porte elle-même. */
 function mereDe(items: readonly NavItem[], current?: string): NavItem | undefined {
@@ -159,6 +160,20 @@ export function RecordRail({
   const rangee = React.useRef<HTMLDivElement>(null);
   const sousRangee = React.useRef<HTMLDivElement>(null);
   const zoneDeRangee = React.useContext(ContexteDeZone)?.sousRangee ?? null;
+
+  const mere = mereDe(items, current);
+  /* UN ENFANT QUI PORTE LA CLÉ DE SA MÈRE FAIT DE CELLE-CI UN CONTENEUR
+     (« Toutes » sous Photos, « Synthèse » sous Maintenance, « Générales » sous
+     Données techniques) : l'onglet de la mère s'allume dès qu'on est chez elle
+     ou chez l'un des siens, et c'est la pastille du dessous qui dit lequel. */
+  const ongletCourant = mere ? mere.id : current;
+  /* LE TRAIT GLISSE (Louis, 15/12/2026, ticket 1246t8z9byf) : d'un onglet à l'autre, le trait du
+     courant passe de l'onglet quitté à l'onglet pris, au rythme de la barre du bas de myArquos ;
+     chaque rangée a le sien. Changer de rubrique mère ne fait pas glisser celui de la seconde. */
+  const traitPrincipal = useGlissement(rangee, ongletCourant, { groupe: items.map((i) => i.id).join(' ') });
+  const traitSecond = useGlissement(sousRangee, current, {
+    groupe: mere ? `${mere.id}:${mere.children?.map((e) => e.id).join(' ') ?? ''}` : '',
+  });
 
   // L'onglet courant se montre : une rubrique du bout de la rangée s'ouvrait coupée au bord.
   React.useEffect(() => {
@@ -203,13 +218,6 @@ export function RecordRail({
     );
   }
 
-  const mere = mereDe(items, current);
-  /* UN ENFANT QUI PORTE LA CLÉ DE SA MÈRE FAIT DE CELLE-CI UN CONTENEUR
-     (« Toutes » sous Photos, « Synthèse » sous Maintenance, « Générales » sous
-     Données techniques) : l'onglet de la mère s'allume dès qu'on est chez elle
-     ou chez l'un des siens, et c'est la pastille du dessous qui dit lequel. */
-  const ongletCourant = mere ? mere.id : current;
-
   /*
     LES ONGLETS, PRINCIPAUX ET SECONDAIRES, D'UN SEUL DESSIN (Louis, 12/11/2026) :
     texte, trait de 2 px sous l'onglet choisi, collé au filet de la rangée, droit ;
@@ -218,14 +226,14 @@ export function RecordRail({
     pastilles pour les sous-rubriques. Fond blanc : le gris est réservé à la barre
     latérale. Une rangée qui déborde montre ses chevrons.
   */
-  const onglet = (i: NavItem, actif: boolean) => (
+  const onglet = (i: NavItem, actif: boolean, trait: Place | null) => (
     <NavTarget
       key={i.id}
       href={i.href}
       disabled={i.disabled}
       aria-current={actif ? 'page' : undefined}
       onActivate={() => onChoose(i.id)}
-      className={classeDOnglet(actif, i.empty)}
+      className={classeDOnglet(actif, i.empty, trait !== null)}
     >
       <TexteDOnglet label={i.label} />
       {i.dot ? <NavDot /> : null}
@@ -243,7 +251,8 @@ export function RecordRail({
         data-role="defilement-du-rail"
         className={RANGEE}
       >
-        {mere.children.map((e) => onglet(e, e.id === current))}
+        <TraitGlissant place={traitSecond} />
+        {mere.children.map((e) => onglet(e, e.id === current, traitSecond))}
       </div>
       <Chevrons rangee={sousRangee} />
       {subEnd ? <span className="ml-sm flex shrink-0 items-center">{subEnd}</span> : null}
@@ -255,7 +264,8 @@ export function RecordRail({
     <nav aria-label={ariaLabel} className="shrink-0 border-b border-border-soft bg-bg">
       <div className="relative flex items-center gap-sm px-base @min-[640px]/fiche:px-xl">
         <div ref={rangee} role="presentation" onKeyDown={auClavier} data-role="defilement-du-rail" className={RANGEE}>
-          {items.map((i) => onglet(i, i.id === ongletCourant))}
+          <TraitGlissant place={traitPrincipal} />
+          {items.map((i) => onglet(i, i.id === ongletCourant, traitPrincipal))}
         </div>
         <Chevrons rangee={rangee} />
 
@@ -291,8 +301,26 @@ export function RecordRail({
   );
 }
 
-/** Le dessin d'un onglet, principal ou secondaire : un seul, partagé par `RecordRail` et `SubTabs`. */
-function classeDOnglet(actif: boolean, vide?: boolean) {
+/**
+ * Le trait de l'onglet courant, dessiné une fois par rangée et posé sous l'onglet courant : il
+ * glisse d'un onglet à l'autre. Il couvre l'onglet entier et dessine son trait de 2 px en retrait
+ * de `sm` de chaque côté, au ras du filet, comme le faisait l'onglet lui-même.
+ */
+function TraitGlissant({ place }: { place: Place | null }) {
+  const marque = marqueGlissante(place);
+  return (
+    <span aria-hidden="true" data-role="trait-glissant" style={marque.style} className={cn(marque.className, 'bottom-0')}>
+      <span className="absolute inset-x-sm bottom-0 h-xxs bg-primary" />
+    </span>
+  );
+}
+
+/**
+ * Le dessin d'un onglet, principal ou secondaire : un seul, partagé par `RecordRail` et `SubTabs`.
+ * `trait` : la rangée porte le trait qui glisse ; sinon (avant la première mesure, au rendu du
+ * serveur) l'onglet courant dessine le sien.
+ */
+function classeDOnglet(actif: boolean, vide?: boolean, trait?: boolean) {
   return cn(
     /* Le trait du courant (2 px) se pose au ras du filet de la rangée. Il le recouvrait par un
        `-mb-px`, mais la rangée défile de côté, donc rogne aussi en hauteur : le pixel débordant
@@ -304,7 +332,7 @@ function classeDOnglet(actif: boolean, vide?: boolean) {
     'focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-primary)] [:root[data-modalite=pointeur]_&]:focus-visible:shadow-none',
     'disabled:pointer-events-none disabled:opacity-50',
     actif
-      ? 'font-semibold text-primary after:absolute after:inset-x-sm after:bottom-0 after:h-xxs after:bg-primary'
+      ? cn('font-semibold text-primary', !trait && 'after:absolute after:inset-x-sm after:bottom-0 after:h-xxs after:bg-primary')
       : vide
         /* Atténuée, jamais éteinte : une rubrique vide se prend, c'est en y allant qu'on la remplit. */
         ? 'text-text-subtle hover:text-text'
@@ -354,6 +382,15 @@ export interface SubTabsProps {
 export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onReorder, after }: SubTabsProps) {
   const [glisse, setGlisse] = React.useState<{ de: number; vers: number } | null>(null);
   const rangee = React.useRef<HTMLDivElement>(null);
+  /* Le trait glisse (15/12/2026) ; un onglet qui a son menu le porte sur son groupe, menu compris. */
+  const trait = useGlissement(rangee, value, {
+    groupe: tabs.map((t) => t.id).join(' '),
+    trouver: (r) => {
+      const t = r.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      const groupe = t?.closest<HTMLElement>('[data-onglet]');
+      return groupe && r.contains(groupe) ? groupe : t;
+    },
+  });
   // L'onglet choisi est ramené dans la RANGÉE, à l'horizontale seulement (Ombeline, 17/11/2026) :
   // `scrollIntoView` fait aussi défiler la page, et un formulaire qui porte des onglets plus bas
   // (« Ce qu'on remettra » de Nouvelle affaire) s'ouvrait au milieu.
@@ -378,6 +415,7 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
   return (
     <div className={cn('relative flex shrink-0 items-center border-b border-border-soft bg-bg px-base @min-[640px]/fiche:px-xl', className)}>
       <div ref={rangee} role="tablist" aria-label={ariaLabel} className={RANGEE}>
+        <TraitGlissant place={trait} />
         {tabs.map((t, i) => {
           const actif = t.id === value;
           const leMenu = menu?.(t, actif) ?? null;
@@ -391,7 +429,7 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
               onClick={() => onChange(t.id)}
               onKeyDown={(e) => auClavier(e, i)}
               /* Avec son menu, l'onglet laisse au groupe le trait du courant : il passe sous le « ⋯ » (Louis, 01/12/2026). */
-              className={cn(classeDOnglet(actif), leMenu && 'pr-xxs after:hidden')}
+              className={cn(classeDOnglet(actif, false, trait !== null), leMenu && 'pr-xxs after:hidden')}
             >
               <TexteDOnglet label={t.label} />
             </button>
@@ -420,7 +458,7 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
               onDragEnd={onReorder ? () => setGlisse(null) : undefined}
               className={cn(
                 'group/onglet relative flex shrink-0 items-stretch',
-                leMenu && actif && 'after:pointer-events-none after:absolute after:inset-x-sm after:bottom-0 after:h-xxs after:bg-primary',
+                leMenu && actif && !trait && 'after:pointer-events-none after:absolute after:inset-x-sm after:bottom-0 after:h-xxs after:bg-primary',
                 leMenu && 'pr-sm',
                 glisse?.de === i && 'opacity-50',
                 /* Où l'onglet tombera : un trait de 2 px du côté où il s'insère. */

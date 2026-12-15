@@ -24,7 +24,7 @@ export {
 export { spacing, type SpacingToken } from './spacing';
 export { radius, type RadiusToken } from './radius';
 export { shadow, shadowNative, type ShadowToken } from './elevation';
-export { duration, easing, type DurationToken } from './motion';
+export { duration, easing, glide, type DurationToken } from './motion';
 export { layers, type LayerToken } from './layers';
 export { borderWidth, type BorderWidthToken } from './border';
 export { controlHeight, touchHeight, type ControlHeightToken, type TouchHeightToken } from './control';
@@ -103,7 +103,7 @@ import {
 import { spacing } from './spacing';
 import { radius } from './radius';
 import { shadow, shadowNative } from './elevation';
-import { duration, easing } from './motion';
+import { duration, easing, glide } from './motion';
 import { layers } from './layers';
 import { borderWidth } from './border';
 import { controlHeight, touchHeight } from './control';
@@ -127,6 +127,7 @@ export const tokens = {
   shadowNative,
   duration,
   easing,
+  glide,
   layers,
   borderWidth,
   controlHeight,

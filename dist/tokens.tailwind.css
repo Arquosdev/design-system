@@ -12,6 +12,7 @@
   --color-primary-dark: #073B6F;
   --color-brand: #00295B;
   --color-brand-band: #00234F;
+  --color-brand-band-veil: rgba(255,255,255,0.12);
   --color-success: #0C7C59;
   --color-success-bg: #DFF7F3;
   --color-on-success-bg: #0C7C59;
@@ -228,6 +229,8 @@
   --arq-duration-normal: 200ms;
   --arq-duration-lent: 300ms;
   --ease-arquos: cubic-bezier(0.2, 0, 0, 1);
+  --arq-duration-glissement: 280ms;
+  --ease-glissement: cubic-bezier(0.33, 1, 0.68, 1);
   --arq-control-sm: 28px;
   --arq-control-md: 32px;
   --arq-control-lg: 40px;

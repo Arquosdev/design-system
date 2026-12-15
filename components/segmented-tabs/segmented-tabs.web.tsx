@@ -6,6 +6,7 @@ import * as React from 'react';
 import { Icon } from '../icon/icon.web';
 import { type IconRole } from '../../src/icons';
 import { cn } from '../_lib/cn';
+import { marqueGlissante, useGlissement } from '../_lib/glissement';
 
 export interface Segment {
   id: string;
@@ -35,19 +36,35 @@ export function SegmentedTabs({
   fit = 'equal',
   className,
 }: SegmentedTabsProps) {
+  /* LE CHOIX SE VOIT AU CLIC (15/12/2026) : quand l'appelant change de vue par l'adresse
+     (« Liste / Carte / Photos » des listes), la nouvelle valeur n'arrivait qu'à la réponse du
+     routeur, une seconde plus tard en développement, et le segment glissait après coup. Le
+     segment visé s'allume tout de suite, le temps que l'appelant suive ; s'il refuse le choix,
+     le segment revient au sien. */
+  const [courant, viser] = React.useOptimistic(value);
+  const choisir = (id: string) => React.startTransition(() => { viser(id); onChange(id); });
+
   // Les flèches déplacent la sélection : c'est ce qu'un lecteur d'écran attend
   // d'un groupe d'onglets, et ce qui évite de tabuler à travers chaque segment.
   const auClavier = (e: React.KeyboardEvent) => {
     const pas = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!pas) return;
     e.preventDefault();
-    const i = segments.findIndex((s) => s.id === value);
+    const i = segments.findIndex((s) => s.id === courant);
     const next = segments[(i + pas + segments.length) % segments.length];
-    onChange(next.id);
+    choisir(next.id);
   };
+
+  /* LE SEGMENT BLANC GLISSE (Louis, 15/12/2026, ticket 1246t8z9byf) : il est dessiné une seule fois
+     sous les segments et passe du choix quitté au choix pris, au rythme de la barre du bas de
+     myArquos. Tant qu'il n'est pas mesuré (rendu du serveur), le segment courant porte son fond. */
+  const piste = React.useRef<HTMLDivElement>(null);
+  const place = useGlissement(piste, courant);
+  const marque = marqueGlissante(place, 'xy');
 
   return (
     <div
+      ref={piste}
       role="tablist"
       aria-label={ariaLabel}
       onKeyDown={auClavier}
@@ -55,10 +72,11 @@ export function SegmentedTabs({
          que de sortir de son conteneur. « Qui s'en charge » (« Moi, maintenant » / « Quelqu'un
          d'autre ») sortait de 5 px du panneau « Nouvelle demande », dans la colonne d'un
          `FieldRow` (ticket 1246t8z8ppv, 09/12/2026). Avec la place, rien ne change. */
-      className={cn('flex min-w-0 max-w-full flex-wrap gap-xxs rounded-control bg-bg-muted p-xxs', className)}
+      className={cn('relative flex min-w-0 max-w-full flex-wrap gap-xxs rounded-control bg-bg-muted p-xxs', className)}
     >
+      <span aria-hidden="true" data-role="segment-glissant" style={marque.style} className={cn(marque.className, 'rounded-control bg-bg shadow-card')} />
       {segments.map((segment) => {
-        const active = segment.id === value;
+        const active = segment.id === courant;
         return (
           <button
             key={segment.id}
@@ -67,11 +85,12 @@ export function SegmentedTabs({
             aria-selected={active}
             // Un seul segment est atteignable au Tab ; les flèches font le reste.
             tabIndex={active ? 0 : -1}
-            onClick={() => onChange(segment.id)}
+            onClick={() => choisir(segment.id)}
             className={cn(
               // `flex-1` et non la largeur du texte : sinon la piste tressaute
               // d'un onglet à l'autre quand les libellés sont inégaux.
-              'flex h-[calc(var(--arq-control-sm)-var(--spacing-xs))] flex-1 items-center justify-center gap-xs rounded-control px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption outline-none [&_svg]:size-3.5',
+              // `relative` : le segment se peint au-dessus du fond blanc qui glisse dessous.
+              'relative flex h-[calc(var(--arq-control-sm)-var(--spacing-xs))] flex-1 items-center justify-center gap-xs rounded-control px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption outline-none [&_svg]:size-3.5',
               // Un libellé ne se coupe jamais en deux lignes : « Tous les
               // champs » rendait « Tous les / champs », et la piste doublait de
               // hauteur. C'est le SEGMENT entier qui passe à la ligne quand la
@@ -92,7 +111,7 @@ export function SegmentedTabs({
               // touchent en haut du rail, un écart de graisse entre eux se
               // verrait tout de suite.
               active
-                ? 'bg-bg font-semibold text-text shadow-card'
+                ? cn('font-semibold text-text', !place && 'bg-bg shadow-card')
                 : 'font-medium text-text-muted',
             )}
           >
