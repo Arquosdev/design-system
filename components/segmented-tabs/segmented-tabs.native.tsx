@@ -80,9 +80,13 @@ function useMoinsDAnimations() {
   LE SEGMENT BLANC GLISSE (Louis, 15/12/2026, ticket 1246t8z9byf : « j'adore l'effet […] sur la
   barre de navigation en bas »). Il est dessiné une seule fois, sous les segments, et passe du
   segment quitté au segment pris au rythme de la barre du bas de myArquos (`glide` : 280 ms, sortie
-  cubique). Sa place et sa largeur viennent de la mesure de chaque segment (`onLayout`) : en
-  `fit="content"` les segments n'ont pas la même largeur, il s'étire en glissant.
+  cubique). Sa place vient de la mesure de chaque segment (`onLayout`).
 
+  - IL GLISSE SUR LE MOTEUR NATIF, ET DÈS LE TOUCHER. Mené côté JavaScript, le glissement était
+    interrompu par le rendu que le choix déclenche (la liste filtrée de « Tous / Secteur / Parc »
+    se redessine) et sautait à la fin : mesuré le 15/12/2026, aucune image intermédiaire. Il part
+    donc avant que l'appelant ne reçoive le choix, et seule la translation est animée. La largeur
+    se pose d'un coup : égale en `fit="equal"`, elle ne change pas.
   - La première mesure le pose sans mouvement, une nouvelle taille aussi : seul un changement de
     CHOIX glisse.
   - Le réglage « Réduire les animations » du téléphone coupe le mouvement.
@@ -93,33 +97,45 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
   const moins = useMoinsDAnimations();
   const [mesures, setMesures] = React.useState<Record<string, LayoutRectangle>>({});
   const x = React.useRef(new Animated.Value(0)).current;
-  const y = React.useRef(new Animated.Value(0)).current;
-  const largeur = React.useRef(new Animated.Value(0)).current;
-  const hauteur = React.useRef(new Animated.Value(0)).current;
-  const [pose, setPose] = React.useState(false);
+  /** La place du segment courant, hors la translation : hauteur, largeur, haut. */
+  const [cadre, setCadre] = React.useState<{ y: number; width: number; height: number } | null>(null);
+  /** Le segment vers lequel le glissement est parti au toucher, avant que `value` ne suive. */
+  const vise = React.useRef<string | null>(null);
   const dernierChoix = React.useRef<string | null>(null);
+
+  const glisserVers = React.useCallback((m: LayoutRectangle, anime: boolean) => {
+    setCadre((c) => (c && c.y === m.y && c.width === m.width && c.height === m.height ? c : { y: m.y, width: m.width, height: m.height }));
+    x.stopAnimation();
+    if (!anime || moins) { x.setValue(m.x); return; }
+    Animated.timing(x, {
+      toValue: m.x,
+      duration: glide.duration,
+      easing: Easing.bezier(...glide.bezier),
+      useNativeDriver: true,
+    }).start();
+  }, [moins, x]);
 
   const ici = mesures[value];
   React.useEffect(() => {
     if (!ici) return;
     const change = dernierChoix.current !== null && dernierChoix.current !== value;
     dernierChoix.current = value;
-    const cible: [Animated.Value, number][] = [[x, ici.x], [y, ici.y], [largeur, ici.width], [hauteur, ici.height]];
-    if (!pose || !change || moins) {
-      for (const [v, a] of cible) { v.stopAnimation(); v.setValue(a); }
-      if (!pose) setPose(true);
+    // Déjà parti au toucher (vers ce segment, ou vers un autre touché juste après) : ne pas le relancer.
+    if (change && vise.current !== null) { if (vise.current === value) vise.current = null; return; }
+    glisserVers(ici, change);
+  }, [value, ici, glisserVers]);
+
+  const choisir = (id: string) => {
+    const m = mesures[id];
+    if (id !== value && m && cadre) {
+      vise.current = id;
+      glisserVers(m, true);
+      // Le choix part à l'image suivante : le glissement est lancé avant le rendu qu'il déclenche.
+      requestAnimationFrame(() => onChange(id));
       return;
     }
-    // La largeur ne passe pas par le moteur natif : tout glisse donc côté JavaScript, ensemble.
-    Animated.parallel(
-      cible.map(([v, a]) => Animated.timing(v, {
-        toValue: a,
-        duration: glide.duration,
-        easing: Easing.bezier(...glide.bezier),
-        useNativeDriver: false,
-      })),
-    ).start();
-  }, [value, ici, pose, moins, x, y, largeur, hauteur]);
+    onChange(id);
+  };
 
   const mesurer = (id: string, l: LayoutRectangle) => {
     setMesures((m) => {
@@ -131,10 +147,15 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
 
   return (
     <View accessibilityRole="tablist" accessibilityLabel={ariaLabel} style={[styles.piste, marine && marineStyles.piste, style]}>
-      {pose && ici ? (
+      {cadre ? (
         <Animated.View
           pointerEvents="none"
-          style={[styles.segmentActif, styles.glissant, marine && marineStyles.actif, { left: x, top: y, width: largeur, height: hauteur }]}
+          style={[
+            styles.segmentActif,
+            styles.glissant,
+            marine && marineStyles.actif,
+            { left: 0, top: cadre.y, width: cadre.width, height: cadre.height, transform: [{ translateX: x }] },
+          ]}
         />
       ) : null}
       {segments.map((segment) => {
@@ -149,14 +170,14 @@ export function SegmentedTabs({ segments, value, onChange, ariaLabel, fit = 'equ
                 ? `${segment.label}, ${segment.count}`
                 : segment.label) + (segment.alerte ? ', à regarder' : '')
             }
-            onPress={() => onChange(segment.id)}
+            onPress={() => choisir(segment.id)}
             onLayout={(e) => mesurer(segment.id, e.nativeEvent.layout)}
             style={[
               styles.segment,
               fit === 'content' ? styles.segmentAuContenu : styles.segmentEgal,
               marine && marineStyles.segment,
-              actif && !(pose && ici) && styles.segmentActif,
-              actif && !(pose && ici) && marine && marineStyles.actif,
+              actif && !cadre && styles.segmentActif,
+              actif && !cadre && marine && marineStyles.actif,
             ]}
           >
             <Text
