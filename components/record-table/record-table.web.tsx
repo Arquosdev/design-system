@@ -881,7 +881,9 @@ export function RecordTable<T>({
                       aria-expanded={deplie}
                       aria-label={`${deplie ? 'Replier' : 'Déplier'} : ${identity.label?.(row) ?? identity.value?.(row) ?? id}`}
                       onClick={() => deplier(id)}
-                      className="mr-xs inline-grid size-6 place-items-center rounded-control align-middle text-text-muted hover:bg-bg-muted focus-ring sm:float-left sm:-ml-xs"
+                      /* Centrée sur la PREMIÈRE ligne du nom : flottante et plus haute que la ligne, elle
+                         pendait sous lui (Louis, 16/12/2026). Ses marges la ramènent à une hauteur de ligne. */
+                      className="mr-xs inline-grid size-6 place-items-center rounded-control align-middle text-text-muted hover:bg-bg-muted focus-ring sm:float-left sm:-ml-xs sm:my-[calc((1lh-1.5rem)/2)]"
                     >
                       <Icon role={deplie ? 'collapse' : 'expand'} size="sm" aria-hidden />
                     </button>

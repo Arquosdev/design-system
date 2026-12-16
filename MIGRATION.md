@@ -1,5 +1,11 @@
 # Monter une app vers la version courante
 
+## La flèche d'une ligne qui se déplie est à la hauteur de son nom (16/12/2026, ticket 1246t8z9jt8)
+
+**Change** : dans `RecordTable` (donc `SectionTable`), le bouton de `detail` mesurait 24 px sur une
+ligne de texte plus basse, et pendait 3,5 px sous le nom. Il se centre sur la première ligne du nom.
+Une ligne qui se déplie n'est plus haute que les autres. **À reprendre chez un consommateur** : rien.
+
 ## Un bouton dans des lignes de champs garde ses marges (15/12/2026, ticket 1246t8z9jeh)
 
 **Change** : `FIELD_COLUMNS`, `FIELD_COLUMNS_NARROW`, `DETAIL_FIELD_ROWS` et `FieldSurface flat`
