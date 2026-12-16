@@ -1527,7 +1527,7 @@
       "name": "SegmentedTabs",
       "status": "beta",
       "layer": "generique",
-      "role": "Basculer entre deux ou trois vues d'un même écran, toutes également importantes.",
+      "role": "Basculer entre deux ou trois vues d'un même écran, ou choisir entre deux ou trois réponses courtes d'un formulaire.",
       "keywords": [
         "onglets",
         "segments",

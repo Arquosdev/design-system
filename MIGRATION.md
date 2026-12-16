@@ -1,5 +1,13 @@
 # Monter une app vers la version courante
 
+## `SegmentedTabs` sert aussi à répondre dans un formulaire (16/12/2026, ticket 1246t8z9pq3)
+
+**Nouveau** (web) : `kind="choice"`, le même dessin annoncé en boutons radio (`radiogroup`, `radio`,
+`aria-checked`), et `value` accepte le vide : rien n'est choisi, la question attend sa réponse.
+**Change** : les flèches emmènent le focus avec la sélection, et un groupe sans choix s'atteint au
+clavier (son premier segment). **À reprendre chez un consommateur** : deux boutons dessinés à la main
+côte à côte (`role="radiogroup"` et une grille de deux colonnes) deviennent ce composant.
+
 ## La flèche d'une ligne qui se déplie est à la hauteur de son nom (16/12/2026, ticket 1246t8z9jt8)
 
 **Change** : dans `RecordTable` (donc `SectionTable`), le bouton de `detail` mesurait 24 px sur une

@@ -2,7 +2,7 @@
 name: SegmentedTabs
 status: beta
 layer: generique
-role: Basculer entre deux ou trois vues d'un même écran, toutes également importantes.
+role: Basculer entre deux ou trois vues d'un même écran, ou choisir entre deux ou trois réponses courtes d'un formulaire.
 keywords: [onglets, segments, bascule, tabs, vues, selecteur]
 platforms: [web, mobile]
 replaces:
@@ -19,6 +19,10 @@ replaces:
 - Quand on veut que les deux vues restent visibles à l'esprit, l'une comme
   l'autre atteignable d'un clic.
 
+- Choisir entre deux ou trois réponses courtes dans un formulaire, quand la réponse change ce qu'on
+  saisit ensuite ou se lit d'un coup d'œil : « Produit du catalogue » / « Nom libre », « Remis en
+  service » / « Laissé à l'arrêt ». Avec `kind="choice"`, le groupe s'annonce en boutons radio.
+
 ## Quand NE PAS l'utiliser
 
 - **Au-delà de trois segments.** Ils rétrécissent jusqu'à l'illisible ; passer à
@@ -26,17 +30,19 @@ replaces:
 - **Pour une hiérarchie.** Les segments se valent. Si l'un est le cas courant et
   l'autre l'exception, un filtre ou un bouton dit mieux les choses.
 - **Pour naviguer entre des pages** → des liens.
-- **Pour un choix qui se soumet** (un formulaire) → `ChoicePills` ou un groupe de
-  boutons radio. Ici le changement est immédiat, rien ne se valide.
+- **Pour des réponses qui ont besoin d'une explication** → un groupe de boutons radio
+  (`RadioGroup`), une ligne par réponse et son détail dessous.
+- **Pour une liste de valeurs qui peut grandir** → `Select` ou `Combobox`.
 
 ## Props
 
 | Prop        | Type                      | Défaut | Rôle                                    |
 | ----------- | ------------------------- | ------ | --------------------------------------- |
 | `segments`  | `Segment[]`               | —      | Deux ou trois entrées                    |
-| `value`    | `string`                  | —      | La clé du segment actif                  |
+| `value`    | `string \| null`          | —      | La clé du segment actif ; vide, rien n'est choisi |
 | `onChange` | `(id: string) => void`   | —      | Appelé au changement                     |
 | `ariaLabel` | `string`                  | —      | Ce que le groupe sépare, pour l'annoncer |
+| `kind`      | `'view' \| 'choice'`      | `view` | Une vue qu'on change, ou une réponse de formulaire (web) |
 | `fit`       | `'equal' \| 'content'`    | `equal` | Parts égales, ou chaque segment part de sa largeur de texte |
 
 `Segment` : `{ id, label, count? }`. Le compteur suit le libellé, en retrait.
@@ -59,6 +65,19 @@ import { SegmentedTabs } from '@arquos/design-system/web';
 />
 ```
 
+```tsx
+<SegmentedTabs
+  kind="choice"
+  ariaLabel="Ce qui est commandé"
+  value={mode}
+  onChange={setMode}
+  segments={[
+    { id: 'catalogue', label: 'Produit du catalogue' },
+    { id: 'libre', label: 'Nom libre' },
+  ]}
+/>
+```
+
 ## Anatomie
 
 - Segment inactif : transparent, texte `colors.textMuted` en `fontWeight.medium` — même règle que `NavList`, les deux se touchent en haut du rail et un écart de graisse entre eux se verrait
@@ -74,6 +93,9 @@ import { SegmentedTabs } from '@arquos/design-system/web';
   se coupaient pendant que « Lots 6 » gardait du vide. Chaque segment part de sa
   largeur de texte, le reste se partage. Le prix : la piste bouge d'un ou deux
   points quand le segment actif passe en gras.
+- **Rien de choisi** (`value` vide) : aucun segment n'est blanc. C'est l'état d'une question qui
+  attend sa réponse (« Le panneau peut-il être retiré ? ») : un choix par défaut répondrait à la
+  place de la personne. Le premier segment reste atteignable au clavier.
 - **Compteur inconnu** : l'omettre. Un `0` affirmerait qu'il n'y a rien.
 - **Libellé long** : il ne se coupe jamais en deux lignes. La largeur d'un
   segment est celle de son libellé **en gras**, réservée d'avance par un
@@ -106,8 +128,10 @@ la même largeur (`fit="content"`), et suit une piste passée à la ligne.
 
 - `role="tablist"` sur la piste, `role="tab"` et `aria-selected` sur chaque
   segment : c'est ce qui fait annoncer « onglet 1 sur 2, sélectionné ».
-- Les flèches gauche et droite déplacent la sélection, comme l'attend un lecteur
-  d'écran sur un groupe d'onglets.
+- Avec `kind="choice"` : `role="radiogroup"` sur la piste, `role="radio"` et `aria-checked` sur
+  chaque segment. Un formulaire n'a pas d'onglets, et « onglet, sélectionné » ne dit pas une réponse.
+- Les flèches gauche et droite (et haut, bas pour un choix) déplacent la sélection et le focus
+  ensemble, à partir du segment qui a le focus.
 
 ## Pas d'icône dans un segment, et c'est une décision
 

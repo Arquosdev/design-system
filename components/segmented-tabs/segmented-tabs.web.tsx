@@ -19,10 +19,17 @@ export interface Segment {
 
 export interface SegmentedTabsProps {
   segments: readonly Segment[];
-  value: string;
+  /** Le segment courant. Vide (`''` ou `null`) : rien n'est choisi, la question attend sa réponse. */
+  value: string | null;
   onChange: (id: string) => void;
   /** Ce que ce groupe sépare, pour l'annoncer aux lecteurs d'écran. */
   ariaLabel: string;
+  /**
+   * `view` (défaut) : on change de vue, le groupe s'annonce en onglets. `choice` : on répond à une
+   * question d'un formulaire (« Produit du catalogue / Nom libre »), le groupe s'annonce en boutons
+   * radio. Le dessin est le même.
+   */
+  kind?: 'view' | 'choice';
   /** `equal` (défaut) : des parts égales. `content` : chaque segment part de sa largeur de texte. */
   fit?: 'equal' | 'content';
   className?: string;
@@ -33,6 +40,7 @@ export function SegmentedTabs({
   value,
   onChange,
   ariaLabel,
+  kind = 'view',
   fit = 'equal',
   className,
 }: SegmentedTabsProps) {
@@ -42,30 +50,39 @@ export function SegmentedTabs({
      segment visé s'allume tout de suite, le temps que l'appelant suive ; s'il refuse le choix,
      le segment revient au sien. */
   const [courant, viser] = React.useOptimistic(value);
+  const choix = kind === 'choice';
+  const piste = React.useRef<HTMLDivElement>(null);
   const choisir = (id: string) => React.startTransition(() => { viser(id); onChange(id); });
 
-  // Les flèches déplacent la sélection : c'est ce qu'un lecteur d'écran attend
-  // d'un groupe d'onglets, et ce qui évite de tabuler à travers chaque segment.
+  // Les flèches déplacent la sélection ET le focus : c'est ce qu'un lecteur d'écran attend d'un
+  // groupe d'onglets comme d'un groupe radio. On part du segment qui a le focus, pas du segment
+  // courant : tant que rien n'est choisi, il n'y en a pas.
   const auClavier = (e: React.KeyboardEvent) => {
-    const pas = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    const pas = e.key === 'ArrowRight' || (choix && e.key === 'ArrowDown') ? 1
+      : e.key === 'ArrowLeft' || (choix && e.key === 'ArrowUp') ? -1 : 0;
     if (!pas) return;
     e.preventDefault();
-    const i = segments.findIndex((s) => s.id === courant);
-    const next = segments[(i + pas + segments.length) % segments.length];
-    choisir(next.id);
+    const boutons = Array.from(piste.current?.querySelectorAll<HTMLElement>('[data-segment]') ?? []);
+    const i = boutons.findIndex((b) => b === document.activeElement);
+    if (i < 0) return;
+    const j = (i + pas + segments.length) % segments.length;
+    boutons[j]?.focus();
+    choisir(segments[j].id);
   };
+  const rienDeChoisi = !segments.some((s) => s.id === courant);
 
   /* LE SEGMENT BLANC GLISSE (Louis, 15/12/2026, ticket 1246t8z9byf) : il est dessiné une seule fois
      sous les segments et passe du choix quitté au choix pris, au rythme de la barre du bas de
      myArquos. Tant qu'il n'est pas mesuré (rendu du serveur), le segment courant porte son fond. */
-  const piste = React.useRef<HTMLDivElement>(null);
-  const place = useGlissement(piste, courant);
+  const place = useGlissement(piste, courant, {
+    trouver: choix ? (r) => r.querySelector<HTMLElement>('[aria-checked="true"]') : undefined,
+  });
   const marque = marqueGlissante(place, 'xy');
 
   return (
     <div
       ref={piste}
-      role="tablist"
+      role={choix ? 'radiogroup' : 'tablist'}
       aria-label={ariaLabel}
       onKeyDown={auClavier}
       /* `flex-wrap` : quand la place manque, un segment passe à la ligne SOUS les autres plutôt
@@ -75,16 +92,17 @@ export function SegmentedTabs({
       className={cn('relative flex min-w-0 max-w-full flex-wrap gap-xxs rounded-control bg-bg-muted p-xxs', className)}
     >
       <span aria-hidden="true" data-role="segment-glissant" style={marque.style} className={cn(marque.className, 'rounded-control bg-bg shadow-card')} />
-      {segments.map((segment) => {
+      {segments.map((segment, rang) => {
         const active = segment.id === courant;
         return (
           <button
             key={segment.id}
             type="button"
-            role="tab"
-            aria-selected={active}
-            // Un seul segment est atteignable au Tab ; les flèches font le reste.
-            tabIndex={active ? 0 : -1}
+            data-segment=""
+            {...(choix ? { role: 'radio', 'aria-checked': active } : { role: 'tab', 'aria-selected': active })}
+            // Un seul segment est atteignable au Tab ; les flèches font le reste. Tant que rien
+            // n'est choisi, c'est le premier : sinon le groupe ne s'atteindrait pas au clavier.
+            tabIndex={active || (rienDeChoisi && rang === 0) ? 0 : -1}
             onClick={() => choisir(segment.id)}
             className={cn(
               // `flex-1` et non la largeur du texte : sinon la piste tressaute
