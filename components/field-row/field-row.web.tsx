@@ -3,6 +3,7 @@
 import * as React from 'react';
 
 import { Icon } from '../icon/icon.web';
+import { badgeVariants } from '../badge/badge.web';
 import { InfoTip } from '../info-tip/info-tip.web';
 import type { IconRole } from '../../src/icons';
 import { NO_AUTOFILL } from '../_lib/autofill';
@@ -289,11 +290,9 @@ function RowButton({
 
 // Les mots viennent de la logique partagée, les classes restent ici : le
 // vocabulaire converge entre web et mobile, l'habillage non.
-const TONE_CLASS = {
-  success: 'bg-success-bg text-on-success-bg',
-  warning: 'bg-warning-bg text-on-warning-bg',
-  danger: 'bg-danger-bg text-on-danger-bg',
-} as const;
+// La pastille d'un état est le `Badge`, et rien d'autre (« une seule forme de pastille », Louis,
+// 12/11/2026) : la valeur en dessinait une à elle, sans bordure et en gras (Louis, 17/12/2026).
+const TONE_BADGE = { success: 'success', warning: 'warning', danger: 'destructive' } as const;
 
 const STATUS_CLASS: Record<FieldStatus, string> = {
   filled: 'bg-success-bg text-on-success-bg',
@@ -510,7 +509,7 @@ function ReadRow({
                   ? 'text-text-muted border-border'
                   : 'text-text border-text-subtle',
                 // Une valeur d'état en pastille : la pastille dit le clic, le pointillé s'efface.
-                tone && !isEmpty && cn('rounded-control border-0 px-sm py-xxs text-caption font-semibold', TONE_CLASS[tone]),
+                tone && !isEmpty && cn(badgeVariants({ variant: TONE_BADGE[tone] }), 'mb-0 border-solid pb-0'),
               )}
             >
               {display && !isEmpty ? display

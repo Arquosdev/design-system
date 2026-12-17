@@ -1,5 +1,10 @@
 # Monter une app vers la version courante
 
+## La valeur d'état d'un `FieldRow` est un `Badge` (17/12/2026, ticket 1246t8z9y0j)
+
+**Change** (web) : `tone` dessinait sa propre pastille, sans bordure et en gras ; elle prend la forme
+du `Badge` (22 px, fine bordure de la teinte, graisse moyenne). **À reprendre chez un consommateur** : rien.
+
 ## « Retour » mène à la page précédente : `TrailBackProvider` (17/12/2026, ticket 1246t8z9ung)
 
 **Nouveau** : `TrailBackProvider value={{ href, onClick } | null}`, posé UNE fois par l'application
