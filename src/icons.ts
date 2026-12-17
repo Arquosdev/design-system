@@ -256,8 +256,9 @@ export const icons = {
   /** Les deux stores où s'installe l'application mobile (page myArquos, 12/11/2026). */
   appStore: 'AppleLogo',
   playStore: 'GooglePlayLogo',
-  // La facture (0155 du POC GMAO) : un document chiffré, distinct du devis.
-  invoice: 'Invoice',
+  // La facture (0155 du POC GMAO) : un papier au bas dentelé, distinct du devis. `Receipt` et non `Invoice`,
+  // dont le glyphe porte un dollar et une grille illisibles à 18 px (Louis, 17/12/2026, ticket 1246t8z9pvy).
+  invoice: 'Receipt',
   // Trois entrées de navigation qui ne sont pas des objets : une campagne de
   // relevés, un import de données, une sollicitation envoyée à un fournisseur.
   campaign: 'Crosshair',
