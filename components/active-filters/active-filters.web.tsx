@@ -35,7 +35,7 @@ export interface ActiveFiltersProps {
 export function ActiveFilters({ filters, onRemove, onRemoveAll, className }: ActiveFiltersProps) {
   if (filters.length === 0) return null;
   return (
-    <div className={cn('flex flex-wrap items-center gap-sm px-xl pb-md', className)}>
+    <div className={cn('flex flex-wrap items-center gap-sm px-base pb-md sm:px-xl', className)}>
       {filters.map((f) => (
         <button
           key={f.id}

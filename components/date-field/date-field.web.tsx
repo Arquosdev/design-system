@@ -345,7 +345,7 @@ export function DateField({
  * **Exportée seule sous le nom `DateCalendar`** (Arquos web, 17/12/2026) : le
  * planning d'une semaine saute à une autre semaine d'un clic sur son libellé,
  * sans champ à taper. `week` retient alors la SEMAINE du jour choisi (du lundi
- * au dimanche), et `todayLabel` renomme le raccourci (« Cette semaine »).
+ * au dimanche), et `todayLabel` renomme le raccourci, ou le retire (`null`).
  *
  * Le motif de la grille de dates suit les recommandations ARIA : un `grid`, un
  * `tabindex` roulant, et les flèches qui déplacent le focus de jour en jour.
@@ -368,7 +368,7 @@ function Calendar({
   max?: string | null;
   onChoose: (iso: string) => void;
   week?: boolean;
-  todayLabel?: string;
+  todayLabel?: string | null;
 }) {
   // La semaine retenue, du lundi au dimanche : le lundi se lit à rebours depuis le jour choisi.
   const lundiRetenu = week && selected ? shiftDay(selected, -((new Date(selected + 'T12:00:00Z').getUTCDay() + 6) % 7)) : null;
@@ -447,13 +447,16 @@ function Calendar({
         onKeyDown={auClavier}
         className="flex flex-col gap-xxs"
       >
-        <div role="row" className="flex gap-xxs">
+        <div role="row" className={cn('flex', !week && 'gap-xxs')}>
           {WEEKDAYS.map((jour, i) => (
             <span
               key={jour}
               role="columnheader"
               aria-label={WEEKDAYS_LONG[i]}
-              className="flex w-(--arq-control-sm) justify-center text-caption font-semibold text-text-muted"
+              className={cn(
+                'flex w-(--arq-control-sm) justify-center text-caption font-semibold text-text-muted',
+                week && 'w-[calc(var(--arq-control-sm)+var(--spacing-xxs))]',
+              )}
             >
               {jour}
             </span>
@@ -461,7 +464,7 @@ function Calendar({
         </div>
 
         {grille.map((semaine) => (
-          <div role="row" key={semaine[0].iso} className="flex gap-xxs">
+          <div role="row" key={semaine[0].iso} className={cn('flex', !week && 'gap-xxs')}>
             {semaine.map((jour) => {
               const retenu = lundiRetenu && dimancheRetenu
                 ? jour.iso >= lundiRetenu && jour.iso <= dimancheRetenu
@@ -487,7 +490,16 @@ function Calendar({
                     'text-small outline-none transition-colors',
                     'focus-ring',
                     'disabled:pointer-events-none',
-                    retenu
+                    week && 'w-[calc(var(--arq-control-sm)+var(--spacing-xxs))]',
+                    retenu && week
+                      /* UNE bande pour la semaine, arrondie à ses deux bouts : sept pavés pleins se
+                         lisaient comme sept choix. */
+                      ? cn(
+                          'rounded-none bg-info-bg font-semibold text-on-info-bg',
+                          jour.iso === lundiRetenu && 'rounded-l-control',
+                          jour.iso === dimancheRetenu && 'rounded-r-control',
+                        )
+                      : retenu
                       ? 'bg-primary font-semibold text-text-on-dark'
                       : !permis
                       /*
@@ -542,7 +554,7 @@ function Calendar({
 
       {/* Le raccourci du cas le plus fréquent : la date qu'on saisit est
           souvent celle du jour, et la chercher dans la grille est absurde. */}
-      <button
+      {todayLabel === null ? null : <button
         type="button"
         disabled={!inRange(today, min, max)}
         onClick={() => onChoose(today)}
@@ -555,7 +567,7 @@ function Calendar({
         )}
       >
         {todayLabel}
-      </button>
+      </button>}
     </div>
   );
 }
@@ -596,8 +608,8 @@ export interface DateCalendarProps {
   max?: string | null;
   /** Retient toute la semaine du jour choisi, du lundi au dimanche. */
   week?: boolean;
-  /** Le libellé du raccourci vers aujourd'hui. « Aujourd'hui » par défaut. */
-  todayLabel?: string;
+  /** Le libellé du raccourci vers aujourd'hui. « Aujourd'hui » par défaut ; `null` quand l'écran a déjà ce bouton. */
+  todayLabel?: string | null;
 }
 
 /**
