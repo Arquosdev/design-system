@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## « Retour » mène à la page précédente : `TrailBackProvider` (17/12/2026, ticket 1246t8z9ung)
+
+**Nouveau** : `TrailBackProvider value={{ href, onClick } | null}`, posé UNE fois par l'application
+autour de ses pages. Tous les `Trail` qu'il contient, ceux de `PageHeader` compris, y lisent où mène
+« Retour ». **Sans lui, rien ne change** : « Retour » mène au dernier cran, comme avant. `back` sur
+un `Trail` l'emporte toujours. **À reprendre chez un consommateur** : rien d'obligatoire.
+
 ## La flèche d'une ligne qui se déplie est à la hauteur de son nom (16/12/2026, ticket 1246t8z9jt8)
 
 **Change** : dans `RecordTable` (donc `SectionTable`), le bouton de `detail` mesurait 24 px sur une

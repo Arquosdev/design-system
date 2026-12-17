@@ -43,7 +43,7 @@ en-tête n'a rien à faire de plus.
 | `current` | `string` | — | Ce qu'on regarde, au bout du fil. Jamais un lien |
 | `label` | `string` | `'Fil d’Ariane'` | Ce que le fil dit à un lecteur d'écran |
 | `link` | `React.ElementType` | `'a'` | Comment un cran se rend ; une app à routeur passe le sien |
-| `back` | `string \| false` | le dernier cran | Où mène « Retour », devant le fil. `false` le retire |
+| `back` | `string \| false` | la page précédente, sinon le dernier cran | Où mène « Retour », devant le fil. `false` le retire |
 | `className` | `string` | — | Les marges, qui appartiennent à l'en-tête qui l'accueille |
 
 ## Exemples
@@ -65,6 +65,11 @@ import Link from 'next/link';
 />
 ```
 
+```tsx
+// web — l'application dit la page précédente, une fois, autour de ses pages
+<TrailBackProvider value={precedente /* { href, onClick } ou null */}>{children}</TrailBackProvider>
+```
+
 ## Anatomie
 
 - Rang : `typography.caption` (12 px), hauteur plancher 20 px, `spacing.xs` entre les crans
@@ -74,7 +79,8 @@ import Link from 'next/link';
 - Retour (Louis, 15/12/2026, ticket 1246t8z9dz9) : icône `previous`, même échelon et même
   gris que le séparateur, puis « Retour » comme un cran ; `spacing.md` de chaque côté d'un
   trait vertical de 16 px en `colors.borderSoft`. Sur la MÊME ligne que le fil : jamais une
-  ligne de plus au-dessus du titre. Il mène au dernier cran, la page d'où l'on vient
+  ligne de plus au-dessus du titre. Il mène à la page PRÉCÉDENTE que dit `TrailBackProvider`
+  (`{ href, onClick }`, posé une fois par l'application, ticket 1246t8z9ung), sinon au dernier cran
 - **Aucune marge propre** : c'est l'en-tête qui l'accueille qui les porte
 
 **Pas de bleu.** Le parent était en `colors.primary` dans `PageHeader` jusqu'au
