@@ -342,6 +342,11 @@ export function DateField({
 /**
  * La grille d'un mois, et les deux flèches qui la font défiler.
  *
+ * **Exportée seule sous le nom `DateCalendar`** (Arquos web, 17/12/2026) : le
+ * planning d'une semaine saute à une autre semaine d'un clic sur son libellé,
+ * sans champ à taper. `week` retient alors la SEMAINE du jour choisi (du lundi
+ * au dimanche), et `todayLabel` renomme le raccourci (« Cette semaine »).
+ *
  * Le motif de la grille de dates suit les recommandations ARIA : un `grid`, un
  * `tabindex` roulant, et les flèches qui déplacent le focus de jour en jour.
  * **Le `tabindex` roulant n'est pas un raffinement** : quarante-deux boutons
@@ -354,13 +359,20 @@ function Calendar({
   min,
   max,
   onChoose,
+  week = false,
+  todayLabel = TODAY_LABEL,
 }: {
   selected: string | null;
   today: string;
   min?: string | null;
   max?: string | null;
   onChoose: (iso: string) => void;
+  week?: boolean;
+  todayLabel?: string;
 }) {
+  // La semaine retenue, du lundi au dimanche : le lundi se lit à rebours depuis le jour choisi.
+  const lundiRetenu = week && selected ? shiftDay(selected, -((new Date(selected + 'T12:00:00Z').getUTCDay() + 6) % 7)) : null;
+  const dimancheRetenu = lundiRetenu ? shiftDay(lundiRetenu, 6) : null;
   const [curseur, setCurseur] = React.useState<MonthCursor>(() => cursorFor(selected, today));
   /* Le jour qui porte le focus — la valeur retenue, ou aujourd'hui à défaut.
      Il n'est pas « choisi » : le parcourir aux flèches n'écrit rien. */
@@ -451,7 +463,9 @@ function Calendar({
         {grille.map((semaine) => (
           <div role="row" key={semaine[0].iso} className="flex gap-xxs">
             {semaine.map((jour) => {
-              const retenu = jour.iso === selected;
+              const retenu = lundiRetenu && dimancheRetenu
+                ? jour.iso >= lundiRetenu && jour.iso <= dimancheRetenu
+                : jour.iso === selected;
               const cejour = jour.iso === today;
               const permis = inRange(jour.iso, min, max);
               return (
@@ -540,7 +554,7 @@ function Calendar({
           'disabled:pointer-events-none disabled:bg-inactive-bg disabled:text-on-inactive-bg',
         )}
       >
-        {TODAY_LABEL}
+        {todayLabel}
       </button>
     </div>
   );
@@ -570,5 +584,29 @@ function Fleche({
     >
       <Icon role={role} size="sm" />
     </button>
+  );
+}
+
+export interface DateCalendarProps {
+  /** Le jour retenu, en ISO `AAAA-MM-JJ`, ou `null`. */
+  value: string | null;
+  /** Appelé avec le jour cliqué, en ISO. Avec `week`, c'est à l'appelant d'en tirer le lundi. */
+  onChoose: (iso: string) => void;
+  min?: string | null;
+  max?: string | null;
+  /** Retient toute la semaine du jour choisi, du lundi au dimanche. */
+  week?: boolean;
+  /** Le libellé du raccourci vers aujourd'hui. « Aujourd'hui » par défaut. */
+  todayLabel?: string;
+}
+
+/**
+ * Le calendrier de `DateField`, sans le champ : à poser dans un `Popover`
+ * ouvert par un bouton qui dit la période (le libellé d'une semaine).
+ */
+export function DateCalendar({ value, onChoose, min, max, week, todayLabel }: DateCalendarProps) {
+  return (
+    <Calendar selected={isISO(value) ? value : null} today={todayISO()} min={min} max={max}
+      onChoose={onChoose} week={week} todayLabel={todayLabel} />
   );
 }

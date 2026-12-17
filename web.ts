@@ -132,7 +132,7 @@ export {
   type FieldOption,
 } from './components/field-row/field-row.logic';
 
-export { DateField, type DateFieldProps } from './components/date-field/date-field.web';
+export { DateField, DateCalendar, type DateFieldProps, type DateCalendarProps } from './components/date-field/date-field.web';
 export { Markdown, type MarkdownProps } from './components/markdown/markdown.web';
 export { analyser as analyserMarkdown, texteBrut as texteBrutDuMarkdown, hrefSur as lienSur } from './components/markdown/markdown.logic';
 export { FileField, type FileFieldProps } from './components/file-field/file-field.web';
