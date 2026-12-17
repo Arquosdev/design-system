@@ -49,3 +49,18 @@ export const Trois: Story = {
     ],
   },
 };
+
+/** Une réponse de formulaire, annoncée en boutons radio. Vide : la question attend sa réponse. */
+export const Choix: Story = {
+  ...Defaut,
+  args: {
+    kind: 'choice',
+    ariaLabel: 'Le panneau peut-il être retiré ?',
+    value: '',
+    onChange: () => {},
+    segments: [
+      { id: 'oui', label: 'Oui' },
+      { id: 'non', label: 'Non, toujours condamnée' },
+    ],
+  },
+};
