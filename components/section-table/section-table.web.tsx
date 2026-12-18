@@ -7,6 +7,7 @@ import { cn } from '../_lib/cn';
 import { GROUP_TITLE } from '../surface/surface.web';
 import {
   RecordTable,
+  TERTIARY_TABLE_INSET,
   type RecordColumn,
   type RecordTableProps,
 } from '../record-table/record-table.web';
@@ -64,12 +65,19 @@ export interface SectionTableProps<T> {
   onAdd?: () => void;
   /** Son nom, en info-bulle et pour le lecteur d'écran : « Nouvelle note ». */
   addLabel?: string;
+  /**
+   * Secondaire ou tertiaire (voir `TableFormat`, Louis, 18/12/2026). `secondary` : le tableau seul
+   * de son onglet, d'un bord à l'autre, sa barre d'outils dans `toolbar`. `tertiary`, le défaut : un
+   * tableau parmi d'autres blocs ; le titre et son filet, puis le tableau en retrait de chaque côté.
+   */
+  format?: 'secondary' | 'tertiary';
   className?: string;
 }
 
 /**
- * Le tableau d'une rubrique de fiche : le titre (sans compte), puis le tableau
- * d'un bord à l'autre de la zone, un filet au-dessus.
+ * Le tableau d'une rubrique de fiche, SECONDAIRE ou TERTIAIRE (voir `TableFormat`).
+ * Secondaire : le titre (sans compte), puis le tableau d'un bord à l'autre de la
+ * zone, un filet au-dessus. Tertiaire : voir plus bas.
  *
  * Le modèle est la rubrique Contrats d'une fiche client (Thomas, 09/11/2026 :
  * « on utilise toujours ce tableau »). Il tient en un composant pour que rien
@@ -104,6 +112,7 @@ export function SectionTable<T>({
   headingLevel = 2,
   onAdd,
   addLabel,
+  format = 'tertiary',
   className,
 }: SectionTableProps<T>) {
   const Titre = headingLevel === 2 ? 'h2' : 'h3';
@@ -111,12 +120,52 @@ export function SectionTable<T>({
      un tableau de rubrique n'est pas une liste de premier niveau. `count` et `description` sont
      acceptés et ignorés. */
   void count; void description;
+  if (format === 'tertiary') {
+    /*
+      LE TABLEAU TERTIAIRE (Louis, 18/12/2026, ticket 1246t8za4ey) : « un titre, une ligne sous le
+      titre et puis le tableau en dessous qui ne prend pas toute la largeur ». Le bloc se pose dans
+      la marge de la zone ; le filet passe toujours sous le titre ; le tableau, son état vide, ses
+      puces et son pied sont en retrait de chaque côté (`TERTIARY_TABLE_INSET`).
+    */
+    return (
+      <section data-slot="record-section" data-format="table" data-table-format="tertiary" aria-label={typeof title === 'string' ? title : undefined} className={cn('@container flex w-full flex-col px-base pt-xl pb-lg sm:px-xl', className)}>
+        <div className="flex flex-wrap items-end justify-between gap-x-md gap-y-xs border-b border-border-soft pb-sm">
+          <Titre className={cn('min-w-0', GROUP_TITLE)}>{title}</Titre>
+          {actions ? <div className="flex shrink-0 flex-wrap items-center gap-sm">{actions}</div> : null}
+        </div>
+        <div className={cn('flex flex-col', TERTIARY_TABLE_INSET)}>
+          {toolbar ? <div className="pt-md">{toolbar}</div> : null}
+          {rows.length === 0 && empty ? (
+            <div className="pt-md">{empty}</div>
+          ) : (
+            <RecordTable<T>
+              format="tertiary"
+              className="mt-sm"
+              rows={rows}
+              rowKey={rowKey}
+              identity={identity}
+              columns={columns.map((c) => (c.header ? c : { ...c, icon: undefined }))}
+              onOpen={onOpen}
+              sort={sort}
+              selection={selection}
+              detail={detail}
+              group={group}
+              activeKey={activeKey}
+              onAdd={onAdd}
+              addLabel={addLabel}
+            />
+          )}
+          {footer ? <div className="pt-md text-small text-text-muted">{footer}</div> : null}
+        </div>
+      </section>
+    );
+  }
   return (
     /* LE TITRE D'UNE RUBRIQUE SANS CARTE (Louis, 09/12/2026, ticket 1246t8z8h9z, Att_10) : le
        même que celui d'une rubrique de champs (`RecordSection`) : titre au niveau de la colonne,
        geste tout à droite, un filet doux dessous. Ce filet est le haut du tableau, d'un bord à
        l'autre ; sans tableau (l'état vide, une barre d'outils), il passe sous le titre. */
-    <section data-slot="record-section" data-format="table" aria-label={typeof title === 'string' ? title : undefined} className={cn('@container flex w-full flex-col pt-xl pb-lg', className)}>
+    <section data-slot="record-section" data-format="table" data-table-format="secondary" aria-label={typeof title === 'string' ? title : undefined} className={cn('@container flex w-full flex-col pt-xl pb-lg', className)}>
       <div className={cn(
         'flex flex-wrap items-end justify-between gap-x-md gap-y-xs px-base pb-sm sm:px-xl',
         (toolbar || (rows.length === 0 && empty)) && 'border-b border-border-soft',
@@ -131,6 +180,7 @@ export function SectionTable<T>({
         <div className="px-base pt-md sm:px-xl">{empty}</div>
       ) : (
         <RecordTable<T>
+          format="secondary"
           className={cn('border-t border-border-soft', toolbar && 'mt-md')}
           rows={rows}
           rowKey={rowKey}

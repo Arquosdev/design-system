@@ -38,6 +38,14 @@ toutes.
 - **Pour trois lignes sans colonnes** → une liste de liens. Un tableau à trois
   lignes promet une comparaison qui n'a pas lieu.
 
+## Le format
+
+`format` (`primary`, `secondary`, `tertiary`) dit lequel des trois formats de tableau celui-ci
+est (Louis, 18/12/2026, voir la fiche de `SectionTable`) : posé en `data-table-format`, relu par
+le contrôle du produit. Un écran de liste pose `primary` ; `SectionTable` pose les deux autres.
+`TERTIARY_TABLE_INSET` est le retrait d'un tableau tertiaire, pour qui pose un `RecordTable` à la
+main dans un panneau.
+
 ## Props
 
 | Prop        | Type                                   | Défaut | Rôle                                                     |

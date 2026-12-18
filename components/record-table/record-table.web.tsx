@@ -224,8 +224,36 @@ export interface RecordTableProps<T> {
   addLabel?: string;
   /** Ce qui dessine le lien d'une cellule (`RecordColumn.href`) : le `Link` du routeur. Un `<a>` à défaut. */
   link?: React.ElementType;
+  /**
+   * LE FORMAT DU TABLEAU, l'un des trois (Louis, 18/12/2026, voir `TableFormat`). Posé en
+   * `data-table-format` sur le tableau : c'est ce que le contrôle du produit relit au rendu.
+   * `SectionTable` le pose seul ; un écran de liste pose `primary`.
+   */
+  format?: TableFormat;
   className?: string;
 }
+
+/**
+ * LES TROIS FORMATS DE TABLEAU, et rien d'autre (Louis, 18/12/2026, ticket 1246t8za4ey) :
+ *
+ * - `primary`, le tableau PRINCIPAL : la liste d'une page de liste (les Équipements), avec sa
+ *   barre d'outils, sa pagination et sa sélection. `RecordTable` dans l'écran de liste ;
+ * - `secondary`, le tableau SECONDAIRE : un onglet de fiche qui n'a que lui (le volet à droite
+ *   peut rester). Il prend toute la largeur du bloc central, d'un bord à l'autre, avec sa barre
+ *   (Filtres, Colonnes, recherche, Exporter) : les Relevés d'un équipement, les Besoins d'une
+ *   affaire. `SectionTable format="secondary"` ;
+ * - `tertiary`, le tableau TERTIAIRE : un tableau parmi d'autres blocs d'une page, d'une fiche
+ *   ou d'un panneau. Un titre, un filet sous le titre, puis le tableau EN RETRAIT à gauche et à
+ *   droite (`TERTIARY_TABLE_INSET`), sans barre d'outils. `SectionTable` (le défaut).
+ */
+export type TableFormat = 'primary' | 'secondary' | 'tertiary';
+
+/**
+ * Le retrait d'un tableau tertiaire, de chaque côté, sous le filet de son titre : il ne prend pas
+ * toute la largeur (Louis, 18/12/2026 : « il doit pas prendre toute la largeur […] tu dois avoir un
+ * espace à droite et à gauche »). Le jeton de la marge de page, 16 px sur un téléphone, 24 au-delà.
+ */
+export const TERTIARY_TABLE_INSET = 'mx-base sm:mx-xl';
 
 export type RecordTableDensity = 'standard' | 'compact';
 
@@ -272,6 +300,7 @@ export function RecordTable<T>({
   onAdd,
   addLabel,
   link: Lien = 'a',
+  format,
   className,
 }: RecordTableProps<T>) {
   const retrait = RETRAIT[density] ?? RETRAIT.standard;
@@ -664,7 +693,7 @@ export function RecordTable<T>({
       reste des colonnes à droite (et au bord gauche dès qu'on a défilé),
       comme chez Linear et Attio.
     */
-    <div className={cn('relative flex min-h-0 flex-1 flex-col', className)}>
+    <div data-table-format={format} className={cn('relative flex min-h-0 flex-1 flex-col', className)}>
     <div ref={boite} onScroll={mesurerLesBords} className="min-h-0 flex-1 overflow-auto">
       <table
         /* `min-width: 100%` : rétrécir une colonne ne raccourcit pas le tableau (Louis,

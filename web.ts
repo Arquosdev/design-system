@@ -43,7 +43,9 @@ export { Gauge, type GaugeProps } from './components/gauge/gauge.web';
 export { Meter, type MeterProps } from './components/meter/meter.web';
 export {
   RecordTable,
+  TERTIARY_TABLE_INSET,
   TwoLineCell,
+  type TableFormat,
   type TwoLineCellProps,
   type RecordTableProps,
   type RecordTableDensity,

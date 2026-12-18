@@ -15,6 +15,20 @@ replaces:
 **Le format Tableau** des quatre formats d'une fiche (Louis, 09/12/2026, voir
 `ListSection`) : des données en colonnes. Sa rubrique déclare `data-format="table"`.
 
+## Trois formats de tableau, et rien d'autre
+
+Louis, 18/12/2026 (ticket 1246t8za4ey). Chaque tableau du produit est l'un des trois, et le
+dit au rendu (`data-table-format`, type `TableFormat` de `RecordTable`) :
+
+| Format | Où | Dessin | Pièce |
+| --- | --- | --- | --- |
+| **Principal** (`primary`) | la liste d'une page de liste (les Équipements) | toute la page, barre d'outils, pagination, sélection | `RecordTable format="primary"` dans l'écran de liste |
+| **Secondaire** (`secondary`) | un onglet qui n'a QUE ce tableau (le volet à droite peut rester) | toute la largeur du bloc central, d'un bord à l'autre, sa barre (Filtres, Colonnes, recherche, Exporter) au-dessus | `SectionTable format="secondary"`, la barre dans `toolbar` |
+| **Tertiaire** (`tertiary`, le défaut) | un tableau parmi d'autres blocs, d'une fiche, d'une page ou d'un panneau | un titre, un filet sous le titre, puis le tableau **en retrait de chaque côté** (`TERTIARY_TABLE_INSET`), sans barre | `SectionTable` |
+
+Le format se déduit de la page, pas du goût : un onglet qui n'a qu'un tableau le montre en
+secondaire ; dès qu'il empile des blocs, chaque tableau est tertiaire.
+
 ## Quand l'utiliser
 
 - **Toute rubrique de fiche qui montre des lignes** : les Contrats d'un client,
@@ -31,8 +45,9 @@ finissait par différer :
 | Règle | Ce que le composant fait |
 | --- | --- |
 | Le titre, sans compte | `title` au niveau des titres de la colonne (`GROUP_TITLE`), geste à droite, filet dessous ; aucun décompte (Louis, 09/12/2026) |
-| Le tableau touche les bords | retrait de côté sur le titre et le pied, pas sur le tableau |
-| Un seul filet | au-dessus du tableau ; pas en dessous |
+| Secondaire : le tableau touche les bords | retrait de côté sur le titre et le pied, pas sur le tableau |
+| Tertiaire : le tableau en retrait | le filet sous le titre, le tableau, ses puces et son pied en retrait de chaque côté |
+| Un seul filet | au-dessus du tableau (secondaire), sous le titre (tertiaire) ; pas en dessous |
 | Densité des listes | jamais `compact` : la prop n'existe pas ici |
 | Une icône par en-tête | `icon` **obligatoire** sur `identity` et sur chaque colonne |
 
@@ -70,6 +85,7 @@ finissait par différer :
 | `headingLevel` | `2 \| 3` | `2` | `3` sous une sous-rubrique déjà titrée |
 | `onAdd` | `() => void` | — | La ligne « + » discrète en fin de tableau, façon Airtable : le geste de création de l'en-tête de la fiche (voir `RecordTable`) |
 | `addLabel` | `string` | — | Son nom : `aria-label` et info-bulle (« Nouvelle note », « Ajouter un relevé ») |
+| `format` | `'secondary' \| 'tertiary'` | `'tertiary'` | Le format du tableau (voir plus haut) |
 
 Les icônes de nature viennent du vocabulaire : `fieldText` (texte),
 `fieldNumber` (nombre, montant, année), `fieldDate`, `fieldChoice` (une valeur
