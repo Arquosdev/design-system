@@ -64,6 +64,8 @@ export interface SectionTableProps<T> {
   onAdd?: () => void;
   /** Son nom, en info-bulle et pour le lecteur d'écran : « Nouvelle note ». */
   addLabel?: string;
+  /** Les gestes d'une ligne, dans la dernière colonne « Actions » (voir `RecordTable`). */
+  rowActions?: RecordTableProps<T>['rowActions'];
   className?: string;
 }
 
@@ -104,6 +106,7 @@ export function SectionTable<T>({
   headingLevel = 2,
   onAdd,
   addLabel,
+  rowActions,
   className,
 }: SectionTableProps<T>) {
   const Titre = headingLevel === 2 ? 'h2' : 'h3';
@@ -146,6 +149,7 @@ export function SectionTable<T>({
           /* La ligne « + » discrète en fin de tableau, façon Airtable (Louis, 13/11/2026). */
           onAdd={onAdd}
           addLabel={addLabel}
+          rowActions={rowActions}
         />
       )}
 

@@ -9,6 +9,7 @@ import { cn } from '../_lib/cn';
 import { TABLE_HEAD } from '../_lib/table-head';
 import { IDENTIFIER } from '../_lib/identifier';
 import { QUIET_LINK } from '../_lib/quiet-link';
+import { RowActions, type RowAction } from './row-actions.web';
 import {
   compare,
   decalageEntete,
@@ -224,6 +225,13 @@ export interface RecordTableProps<T> {
   addLabel?: string;
   /** Ce qui dessine le lien d'une cellule (`RecordColumn.href`) : le `Link` du routeur. Un `<a>` à défaut. */
   link?: React.ElementType;
+  /**
+   * LES GESTES D'UNE LIGNE (Louis, 18/12/2026, ticket 1246t8za4dt) : le tableau les pose dans une
+   * DERNIÈRE colonne titrée « Actions », et en décide le dessin (`RowActions`) : un geste est un
+   * bouton en contour à son libellé, plusieurs un menu « ⋮ » en texte seul. Une ligne sans geste
+   * rend une liste vide. Aucun écran ne dessine plus un geste dans une colonne à lui.
+   */
+  rowActions?: (row: T) => readonly RowAction[];
   className?: string;
 }
 
@@ -256,7 +264,7 @@ const RETRAIT: Record<RecordTableDensity, string> = { standard: 'py-sm', compact
 
 export function RecordTable<T>({
   rows,
-  columns,
+  columns: colonnesDeLAppelant,
   rowKey,
   identity,
   onOpen,
@@ -272,8 +280,24 @@ export function RecordTable<T>({
   onAdd,
   addLabel,
   link: Lien = 'a',
+  rowActions,
   className,
 }: RecordTableProps<T>) {
+  /* La colonne « Actions », la dernière, quand l'écran déclare des gestes de ligne. */
+  const columns: readonly RecordColumn<T>[] = React.useMemo(() => (rowActions ? [
+    ...colonnesDeLAppelant,
+    {
+      id: '__actions',
+      header: 'Actions',
+      icon: 'moreActions' as const,
+      sortable: false,
+      value: () => '',
+      render: (row: T) => {
+        const nom = identity.label?.(row) ?? identity.value?.(row);
+        return <RowActions actions={rowActions(row)} name={nom === undefined || nom === '' ? 'cette ligne' : String(nom)} />;
+      },
+    },
+  ] : colonnesDeLAppelant), [colonnesDeLAppelant, rowActions, identity]);
   const retrait = RETRAIT[density] ?? RETRAIT.standard;
   const [deplies, setDeplies] = React.useState<ReadonlySet<string>>(() => new Set());
   const deplier = (id: string) =>
