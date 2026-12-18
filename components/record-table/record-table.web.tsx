@@ -667,7 +667,9 @@ export function RecordTable<T>({
   // Les colonnes d'une carte de téléphone : celles marquées `phone`, ou les
   // deux premières ; deux au plus.
   const marquees = columns.some((c) => c.phone);
-  const surCarte = new Set(columns.filter((c, i) => (marquees ? c.phone : i < 2)).slice(0, 2).map((c) => c.id));
+  const surCarte = new Set(columns.filter((c, i) => c.id !== '__actions' && (marquees ? c.phone : i < 2)).slice(0, 2).map((c) => c.id));
+  // Les gestes d'une ligne restent atteignables sur la carte d'un téléphone, sans « Actions : ».
+  if (rowActions) surCarte.add('__actions');
   /*
     Une valeur absente ne prend pas de ligne sur la carte d'un téléphone :
     « Type : — » se lisait sous chaque appel sans type (renotation du
@@ -961,7 +963,7 @@ export function RecordTable<T>({
                     )}
                   >
                     {/* Une colonne sans en-tête (les gestes d'une ligne) n'écrit pas « : » sur la carte. */}
-                    {surCarte.has(c.id) && c.header && !vide(contenu) ? <span className="shrink-0 sm:hidden">{c.header} :</span> : null}
+                    {surCarte.has(c.id) && c.header && c.id !== '__actions' && !vide(contenu) ? <span className="shrink-0 sm:hidden">{c.header} :</span> : null}
                     {regle ? (
                       /*
                         `[&>*]:max-w-full` : quand une largeur est réglée, c'est

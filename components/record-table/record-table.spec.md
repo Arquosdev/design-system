@@ -151,6 +151,33 @@ l'immeuble par son nom, puis son adresse (Louis, 09/12/2026, ticket 1246t8z8nad)
 l'objet (une remise sous un total, un critère sous un nom) ; elle ne dit que le
 couple principal + secondaire.
 
+## Les gestes d'une ligne : `rowActions`
+
+Louis, 18/12/2026 (ticket 1246t8za4dt) : « on a deux design de boutons dans les tableaux […] il
+faudrait que tous les boutons soient dans une colonne action ». Un écran ne dessine plus de geste
+dans une colonne à lui : il passe `rowActions`, une liste de `RowAction` par ligne, et le tableau
+pose une DERNIÈRE colonne titrée « Actions » (icône ⋮, non triable) :
+
+- **un geste** : un bouton en contour (`outline`, `sm`) à son libellé (« Modifier ») ;
+- **plusieurs gestes** : un menu « ⋮ » en texte seul, ceux qui détruisent en bas, en rouge, après un filet ;
+- **aucun** : la cellule reste vide (`[]`). Sans `rowActions`, pas de colonne.
+
+Jamais un lien bleu ni un bouton nu pour un geste : le bleu OUVRE un objet (l'identité, `href`
+d'une cellule). Une entrée grisée porte sa raison (`reason`), au survol et au clic. Le clic ne
+remonte pas à la ligne. Nom accessible : « Modifier : <nom de la ligne> », « Actions sur <nom de
+la ligne> », le nom étant `identity.label`, sinon `identity.value`. Sur un téléphone, la carte
+d'une ligne garde ses gestes. `SectionTable` transmet la prop ; `RowActions` s'exporte seul pour
+une liste qui n'est pas un tableau.
+
+```tsx
+<SectionTable
+  /* … */
+  rowActions={(l) => (l.envoye ? [] : [
+    { id: 'modifier', label: 'Modifier', disabled: enCours, onSelect: () => ouvrir(l) },
+  ])}
+/>
+```
+
 ## Logique partagée
 
 `record-table.logic.ts` porte les mots et les règles :
