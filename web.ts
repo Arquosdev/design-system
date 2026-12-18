@@ -51,6 +51,7 @@ export {
   type RecordTableDensity,
   type RecordColumn,
 } from './components/record-table/record-table.web';
+export { RowActions, type RowAction, type RowActionsProps } from './components/record-table/row-actions.web';
 export {
   SectionTable,
   type SectionTableProps,

@@ -71,6 +71,8 @@ export interface SectionTableProps<T> {
    * tableau parmi d'autres blocs ; le titre et son filet, puis le tableau en retrait de chaque côté.
    */
   format?: 'secondary' | 'tertiary';
+  /** Les gestes d'une ligne, dans la dernière colonne « Actions » (voir `RecordTable`). */
+  rowActions?: RecordTableProps<T>['rowActions'];
   className?: string;
 }
 
@@ -113,6 +115,7 @@ export function SectionTable<T>({
   onAdd,
   addLabel,
   format = 'tertiary',
+  rowActions,
   className,
 }: SectionTableProps<T>) {
   const Titre = headingLevel === 2 ? 'h2' : 'h3';
@@ -153,6 +156,7 @@ export function SectionTable<T>({
               activeKey={activeKey}
               onAdd={onAdd}
               addLabel={addLabel}
+              rowActions={rowActions}
             />
           )}
           {footer ? <div className="pt-md text-small text-text-muted">{footer}</div> : null}
@@ -196,6 +200,7 @@ export function SectionTable<T>({
           /* La ligne « + » discrète en fin de tableau, façon Airtable (Louis, 13/11/2026). */
           onAdd={onAdd}
           addLabel={addLabel}
+          rowActions={rowActions}
         />
       )}
 
