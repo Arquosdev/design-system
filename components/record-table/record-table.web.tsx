@@ -234,7 +234,7 @@ export interface RecordTableProps<T> {
   /**
    * LES GESTES D'UNE LIGNE (Louis, 18/12/2026, ticket 1246t8za4dt) : le tableau les pose dans une
    * DERNIÈRE colonne titrée « Actions », et en décide le dessin (`RowActions`) : un geste est un
-   * bouton en contour à son libellé, plusieurs un menu « ⋮ » en texte seul. Une ligne sans geste
+   * texte bleu cliquable à son libellé (variante `link`), plusieurs un menu « ⋮ » en texte seul. Une ligne sans geste
    * rend une liste vide. Aucun écran ne dessine plus un geste dans une colonne à lui.
    */
   rowActions?: (row: T) => readonly RowAction[];

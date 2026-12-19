@@ -42,13 +42,20 @@ export interface RowActionsProps {
 const enOrdre = (l: readonly RowAction[]) => [...l.filter((a) => !a.destructive), ...l.filter((a) => a.destructive)];
 
 /**
- * Les gestes d'une ligne, dans la colonne « Actions » : UN geste est un bouton en contour à son
- * libellé, PLUSIEURS un menu « ⋮ » en texte seul. Jamais un lien bleu (le bleu ouvre un objet),
- * jamais un bouton nu : un seul dessin dans tout le produit.
+ * Les gestes d'une ligne, dans la colonne « Actions » : UN geste est un TEXTE BLEU CLIQUABLE à son
+ * libellé (`Button variant="link"`), PLUSIEURS un menu « ⋮ » en texte seul. Un seul dessin dans
+ * tout le produit (Louis, 19/12/2026, ticket 1246t8za6ne : « changer les boutons internes aux
+ * lignes de tableau qui sont aujourd'hui des boutons secondaires en bouton bleu. Bouton bleu,
+ * c'est du texte bleu cliquable »). Plus jamais un bouton en contour dans une ligne.
  *
- * Le clic ne remonte pas à la ligne, qui ne s'ouvre donc pas ; la commande déborde de 4 px sur le
- * retrait de la cellule pour que la ligne garde la hauteur d'une ligne sans geste.
+ * Le texte n'a ni hauteur de commande ni retrait (`h-auto px-0`) : il part du bord de la colonne,
+ * comme le titre « Actions », et la ligne garde la hauteur d'une ligne sans geste. Le clic ne
+ * remonte pas à la ligne, qui ne s'ouvre donc pas ; le menu « ⋮ » déborde de 4 px sur le retrait
+ * de la cellule pour la même raison.
  */
+/** Le texte bleu d'un geste seul : la variante `link` du bouton, sans hauteur ni retrait. */
+const TEXTE_BLEU = 'h-auto px-0';
+
 export function RowActions({ actions, name }: RowActionsProps) {
   const [ouvert, setOuvert] = React.useState(false);
   const { announce } = useToast();
@@ -58,15 +65,16 @@ export function RowActions({ actions, name }: RowActionsProps) {
   if (actions.length === 1) {
     const a = actions[0];
     return (
-      <span data-slot="row-actions" className="-my-xs inline-flex items-center" onClick={arret} onKeyDown={arret}>
+      <span data-slot="row-actions" className="inline-flex items-center" onClick={arret} onKeyDown={arret}>
         {a.href && !a.reason && !a.disabled ? (
-          <Button asChild variant="outline" size="sm" data-geste={a.id}>
+          <Button asChild variant="link" size="sm" className={TEXTE_BLEU} data-geste={a.id}>
             <a href={a.href} aria-label={`${a.label} : ${name}`} {...(a.newTab ? { target: '_blank', rel: 'noreferrer' } : {})}>{a.label}</a>
           </Button>
         ) : (
           <Button
-            variant="outline"
+            variant="link"
             size="sm"
+            className={TEXTE_BLEU}
             data-geste={a.id}
             aria-label={`${a.label} : ${name}`}
             disabled={a.disabled || (!a.reason && !a.href && a.onSelect === undefined)}

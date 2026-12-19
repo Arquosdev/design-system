@@ -87,6 +87,14 @@ export const INACTIVE_SURFACE =
   'cursor-not-allowed border border-border bg-inactive-bg text-on-inactive-bg shadow-none ' +
   'hover:border-border hover:bg-inactive-bg hover:text-on-inactive-bg hover:no-underline';
 
+/**
+ * L'habillage d'un LIEN non cliquable (`variant="link"`) : un texte gris, sans plaque ni
+ * soulignement au survol. La plaque grise d'`INACTIVE_SURFACE` ferait d'un texte un bouton, ce
+ * qu'il n'est pas : c'est la couleur qui dit l'état, le bleu promettant le geste et le gris non.
+ * Le geste seul d'une ligne de tableau (`RowActions`, ticket 1246t8za6ne) en est le premier usage.
+ */
+export const INACTIVE_LINK = 'cursor-not-allowed text-text-muted hover:no-underline';
+
 export interface ButtonProps
   extends React.ComponentPropsWithoutRef<'button'>,
     VariantProps<typeof buttonVariants> {
@@ -182,7 +190,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               }
             : onClick
         }
-        className={cn(buttonVariants({ variant, size }), inactive && !disabled && !loading && INACTIVE_SURFACE, className)}
+        className={cn(buttonVariants({ variant, size }), inactive && !disabled && !loading && (variant === 'link' ? INACTIVE_LINK : INACTIVE_SURFACE), className)}
         aria-busy={loading || undefined}
         {...props}
       >
