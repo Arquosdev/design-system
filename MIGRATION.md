@@ -1,5 +1,13 @@
 # Monter une app vers la version courante
 
+## Le geste seul d'une ligne est un texte bleu cliquable (19/12/2026, ticket 1246t8za6ne)
+
+**Change** (web) : dans la colonne « Actions » de `RecordTable` (donc `SectionTable`), un geste seul
+n'est plus un bouton en contour mais la variante `link` du bouton, sans hauteur ni retrait : une ligne
+à geste n'est plus plus haute qu'une ligne sans geste. Grisé, il reste un texte, gris (`INACTIVE_LINK`,
+nouveau, que `Button` pose pour `variant="link"` inactif). Le menu « ⋮ » ne change pas.
+**À reprendre chez un consommateur** : un geste posé à la main dans une cellule prend le même dessin.
+
 ## La valeur d'état d'un `FieldRow` est un `Badge` (17/12/2026, ticket 1246t8z9y0j)
 
 **Change** (web) : `tone` dessinait sa propre pastille, sans bordure et en gras ; elle prend la forme
