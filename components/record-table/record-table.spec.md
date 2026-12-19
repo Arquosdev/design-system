@@ -166,12 +166,15 @@ faudrait que tous les boutons soient dans une colonne action ». Un écran ne de
 dans une colonne à lui : il passe `rowActions`, une liste de `RowAction` par ligne, et le tableau
 pose une DERNIÈRE colonne titrée « Actions » (icône ⋮, non triable) :
 
-- **un geste** : un bouton en contour (`outline`, `sm`) à son libellé (« Modifier ») ;
+- **un geste** : un texte bleu cliquable à son libellé (« Modifier »), la variante `link` du bouton,
+  sans hauteur ni retrait (Louis, 19/12/2026, ticket 1246t8za6ne : « Bouton bleu, c'est du texte bleu
+  cliquable ») ; grisé, il reste un texte, gris (`INACTIVE_LINK`) ; jamais un bouton en contour ;
 - **plusieurs gestes** : un menu « ⋮ » en texte seul, ceux qui détruisent en bas, en rouge, après un filet ;
 - **aucun** : la cellule reste vide (`[]`). Sans `rowActions`, pas de colonne.
 
-Jamais un lien bleu ni un bouton nu pour un geste : le bleu OUVRE un objet (l'identité, `href`
-d'une cellule). Une entrée grisée porte sa raison (`reason`), au survol et au clic. Le clic ne
+Un geste ne se dessine jamais dans une colonne à lui : c'est la colonne « Actions » qui dit qu'un
+texte bleu est un GESTE, là où le bleu d'une autre colonne OUVRE un objet (l'identité, `href` d'une
+cellule). Une entrée grisée porte sa raison (`reason`), au survol et au clic. Le clic ne
 remonte pas à la ligne. Nom accessible : « Modifier : <nom de la ligne> », « Actions sur <nom de
 la ligne> », le nom étant `identity.label`, sinon `identity.value`. Sur un téléphone, la carte
 d'une ligne garde ses gestes. `SectionTable` transmet la prop ; `RowActions` s'exporte seul pour
