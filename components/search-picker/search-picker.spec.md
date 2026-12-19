@@ -49,5 +49,10 @@ entières ; le pied (`footer`) reste visible sous la liste qui défile.
 - Le composant ne filtre rien : l'appelant cherche, après une pause de frappe, et rend ses
   `CommandItem`. `loading` met un squelette ; `empty` dit pourquoi rien ne répond, quand rien ne
   peut se créer.
-- Flèches et Entrée choisissent dans la liste (et le pied) ; Entrée sans ligne en surbrillance
-  appelle `onEnterWithoutRow` (créer ce qui est tapé) ; Échap ferme et oublie la frappe.
+- La liste s'ouvre au clic, à la frappe et à la flèche bas, jamais au seul focus : un panneau
+  empilé qui rend le focus au champ ne la rouvre pas par-dessus.
+- Flèches et Entrée choisissent dans la liste ; Tab mène au pied (« + Nouveau … ») ; Entrée sans
+  ligne en surbrillance appelle `onEnterWithoutRow` (créer ce qui est tapé, quand rien ne répond) ;
+  Échap ferme et oublie la frappe.
+- Rouvert sans rien taper, l'appelant met la valeur retenue en tête : c'est elle qu'une Entrée
+  réflexe garde, jamais un retrait ni une autre valeur.

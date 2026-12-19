@@ -80,9 +80,20 @@ export function SearchPicker({
   const champ = React.useRef<HTMLInputElement>(null);
   const ancre = React.useRef<HTMLDivElement>(null);
   const liste = React.useRef<HTMLDivElement>(null);
+  const pied = React.useRef<HTMLDivElement>(null);
 
+  /* `cmdk` pose APRÈS les props son propre `id` (celui de son libellé) et `aria-expanded="true"`
+     en permanence : le libellé d'un formulaire (`htmlFor`) ne s'accrochait plus au champ, et un
+     lecteur d'écran l'annonçait toujours ouvert. Les trois se posent donc sur le nœud, une fois
+     monté, comme `autocomplete` pour `Combobox`. */
   React.useLayoutEffect(() => {
-    champ.current?.setAttribute('autocomplete', NO_AUTOFILL);
+    const n = champ.current;
+    if (!n) return;
+    n.setAttribute('autocomplete', NO_AUTOFILL);
+    n.setAttribute('aria-expanded', String(ouvert && !disabled));
+    if (id) n.id = id;
+    // Son `aria-labelledby` vise un libellé caché et vide, qui l'emporterait sur `aria-label` et `htmlFor`.
+    n.removeAttribute('aria-labelledby');
   });
 
   const changer = (o: boolean) => {
@@ -100,6 +111,13 @@ export function SearchPicker({
       className="w-full"
       onKeyDown={(e) => {
         if (e.key === 'Escape') { changer(false); return; }
+        // Les flèches ouvrent la liste ; Tab mène au pied (« + Nouveau … »), que cmdk ne parcourt pas.
+        if (!ouvert && e.key === 'ArrowDown') { changer(true); return; }
+        if (ouvert && e.key === 'Tab' && !e.shiftKey) {
+          const bouton = pied.current?.querySelector<HTMLElement>('button:not(:disabled)');
+          if (bouton) { e.preventDefault(); bouton.focus(); }
+          return;
+        }
         if (e.key === 'Enter' && onEnterWithoutRow && !liste.current?.querySelector('[cmdk-item][data-selected="true"]')) {
           e.preventDefault();
           onEnterWithoutRow();
@@ -122,7 +140,6 @@ export function SearchPicker({
           >
             <CommandPrimitive.Input
               ref={champ}
-              id={id}
               autoFocus={autoFocus}
               disabled={disabled}
               value={pickerInputText(valueText, ouvert, query)}
@@ -130,7 +147,6 @@ export function SearchPicker({
                 onQuery(v);
                 if (!ouvert) changer(true);
               }}
-              onFocus={() => { if (!ouvert) changer(true); }}
               onMouseDown={() => { if (!ouvert) changer(true); }}
               placeholder={pickerPlaceholder(valueText, ouvert, placeholder)}
               aria-label={ariaLabel}
@@ -170,7 +186,7 @@ export function SearchPicker({
                 )}
               </CommandList>
             ) : null}
-            {footer ? <div className={cn((loading || aDesLignes || empty) && 'border-t border-border-soft')}>{footer}</div> : null}
+            {footer ? <div ref={pied} onKeyDown={(e) => { if (e.key === 'Escape') { changer(false); champ.current?.focus(); } }} className={cn((loading || aDesLignes || empty) && 'border-t border-border-soft')}>{footer}</div> : null}
           </CommandSizeProvider>
         </PopoverContent>
       </Popover>
