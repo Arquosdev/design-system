@@ -1468,6 +1468,35 @@
       }
     },
     {
+      "name": "SearchPicker",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Choisir un objet dans un référentiel qu'on ne déroule pas, en tapant dans le champ lui-même.",
+      "keywords": [
+        "recherche",
+        "choisir",
+        "selecteur",
+        "referentiel",
+        "client",
+        "immeuble",
+        "equipement",
+        "nouveau"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/search-picker",
+      "specFile": "components/search-picker/search-picker.spec.md",
+      "fichiers": {
+        "web": "components/search-picker/search-picker.web.tsx",
+        "logique": "components/search-picker/search-picker.logic.ts"
+      }
+    },
+    {
       "name": "SectionSkeleton",
       "status": "beta",
       "layer": "generique",

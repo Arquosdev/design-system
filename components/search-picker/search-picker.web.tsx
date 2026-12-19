@@ -1,0 +1,179 @@
+'use client';
+
+import * as React from 'react';
+import { Command as CommandPrimitive } from 'cmdk';
+
+import { NO_AUTOFILL } from '../_lib/autofill';
+import { cn } from '../_lib/cn';
+import { Icon } from '../icon/icon.web';
+import { CommandList, CommandSizeProvider } from '../command/command.web';
+import { Popover, PopoverAnchor, PopoverContent } from '../popover/popover.web';
+import { SkeletonRows } from '../skeleton/skeleton.web';
+import { pickerInputText, pickerPlaceholder } from './search-picker.logic';
+
+export interface SearchPickerProps {
+  /** Ce qui est tapé. Le composant ne filtre rien : l'appelant cherche (souvent en base) et rend ses lignes. */
+  query: string;
+  onQuery: (query: string) => void;
+  /** Le libellé de la valeur retenue, montré champ fermé ; vide si rien n'est retenu. */
+  valueText?: string;
+  /** Une précision grise après la valeur retenue (l'adresse d'un immeuble), champ fermé. */
+  valueDetail?: string;
+  /** Ce que dit le champ vide : sur quoi l'on cherche (« Numéro, immeuble, adresse ou client »). */
+  placeholder: string;
+  /** Pour un formulaire qui accroche son libellé au champ (`htmlFor`) ; sinon `ariaLabel`. */
+  id?: string;
+  ariaLabel?: string;
+  /** Ouvert ou fermé, si l'appelant le tient (un choix multiple garde la liste ouverte). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** La recherche est en cours : un squelette remplace les lignes. */
+  loading?: boolean;
+  /** Ce qui s'affiche quand rien ne répond, quand rien ne peut se créer. */
+  empty?: React.ReactNode;
+  /**
+   * La dernière ligne, toujours visible sous la liste qui défile : « + Nouveau … », qui reprend
+   * ce qu'on a tapé (Louis, 15/12 et 19/12/2026 : « toujours le bouton qui permet de créer un
+   * nouveau truc »).
+   */
+  footer?: React.ReactNode;
+  /** Entrée quand aucune ligne n'est en surbrillance (rien ne répond) : créer ce qui est tapé. */
+  onEnterWithoutRow?: () => void;
+  disabled?: boolean;
+  autoFocus?: boolean;
+  className?: string;
+  /** Les lignes : `CommandItem`, `CommandGroup`. */
+  children?: React.ReactNode;
+}
+
+/**
+ * Choisir un objet dans un référentiel qu'on ne déroule pas : on tape DANS le champ, la liste
+ * s'ouvre dessous, à sa largeur, et « + Nouveau … » reste en bas.
+ *
+ * Le frère de `Combobox`, qui filtre une liste connue ; ici, c'est l'appelant qui cherche. Les
+ * deux ont la même tête au pixel, si bien qu'un formulaire ne montre qu'une façon de choisir
+ * (Louis, 19/12/2026, ticket 1246t8za6y8 : le client et les équipements d'une affaire ne se
+ * choisissaient pas pareil, ni l'équipement d'un devis). Il remplace la gâchette qui ouvrait une
+ * seconde case de recherche plus étroite que le champ : deux boîtes pour un geste.
+ */
+export function SearchPicker({
+  query,
+  onQuery,
+  valueText = '',
+  valueDetail,
+  placeholder,
+  id,
+  ariaLabel,
+  open: ouvertTenu,
+  onOpenChange,
+  loading = false,
+  empty,
+  footer,
+  onEnterWithoutRow,
+  disabled = false,
+  autoFocus = false,
+  className,
+  children,
+}: SearchPickerProps) {
+  const [ouvertLibre, setOuvertLibre] = React.useState(false);
+  const ouvert = ouvertTenu ?? ouvertLibre;
+  const champ = React.useRef<HTMLInputElement>(null);
+  const ancre = React.useRef<HTMLDivElement>(null);
+  const liste = React.useRef<HTMLDivElement>(null);
+
+  React.useLayoutEffect(() => {
+    champ.current?.setAttribute('autocomplete', NO_AUTOFILL);
+  });
+
+  const changer = (o: boolean) => {
+    if (ouvertTenu === undefined) setOuvertLibre(o);
+    onOpenChange?.(o);
+    if (!o) onQuery('');
+  };
+
+  const aDesLignes = React.Children.toArray(children).some(Boolean);
+
+  return (
+    <CommandPrimitive
+      shouldFilter={false}
+      loop
+      className="w-full"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') { changer(false); return; }
+        if (e.key === 'Enter' && onEnterWithoutRow && !liste.current?.querySelector('[cmdk-item][data-selected="true"]')) {
+          e.preventDefault();
+          onEnterWithoutRow();
+        }
+      }}
+    >
+      <Popover open={ouvert && !disabled} onOpenChange={(o) => { if (!o) changer(false); }}>
+        <PopoverAnchor asChild>
+          <div
+            ref={ancre}
+            data-search-picker=""
+            className={cn(
+              'flex h-(--arq-control-sm) w-full items-center gap-sm rounded-control',
+              // La tête de `Combobox` et de `Select`, au pixel : choisir a une seule forme.
+              'border border-border bg-bg px-md shadow-card',
+              'focus-within:ring-2 focus-within:ring-primary',
+              disabled && 'pointer-events-none opacity-50',
+              className,
+            )}
+          >
+            <CommandPrimitive.Input
+              ref={champ}
+              id={id}
+              autoFocus={autoFocus}
+              disabled={disabled}
+              value={pickerInputText(valueText, ouvert, query)}
+              onValueChange={(v) => {
+                onQuery(v);
+                if (!ouvert) changer(true);
+              }}
+              onFocus={() => { if (!ouvert) changer(true); }}
+              onMouseDown={() => { if (!ouvert) changer(true); }}
+              placeholder={pickerPlaceholder(valueText, ouvert, placeholder)}
+              aria-label={ariaLabel}
+              className={cn(
+                'min-w-0 flex-1 truncate bg-transparent text-caption text-text outline-none',
+                'placeholder:font-normal placeholder:text-text-muted',
+              )}
+            />
+            {!ouvert && valueText && valueDetail ? (
+              <span className="min-w-0 max-w-[50%] shrink truncate text-caption text-text-muted">{valueDetail}</span>
+            ) : null}
+            <Icon
+              role="expand"
+              size="sm"
+              className={cn('shrink-0 text-text-subtle transition-transform', ouvert && 'rotate-180')}
+            />
+          </div>
+        </PopoverAnchor>
+
+        <PopoverContent
+          className="flex w-[var(--radix-popover-trigger-width)] min-w-80 flex-col overflow-hidden p-0"
+          onOpenAutoFocus={(e) => e.preventDefault()}
+          onCloseAutoFocus={(e) => e.preventDefault()}
+          // Le clic qui ouvre le champ tombe « hors » de la liste : il ne doit pas la refermer.
+          onInteractOutside={(e) => {
+            if (ancre.current?.contains(e.target as Node)) e.preventDefault();
+          }}
+          collisionPadding={8}
+        >
+          <CommandSizeProvider size="sm">
+            {loading || aDesLignes || empty ? (
+              <CommandList ref={liste} className="max-h-[316px] min-h-0 flex-1">
+                {loading ? (
+                  <div className="px-sm py-xs"><SkeletonRows label="Recherche" /></div>
+                ) : aDesLignes ? children : (
+                  <p className="px-sm py-xs text-caption text-text-muted">{empty}</p>
+                )}
+              </CommandList>
+            ) : null}
+            {footer ? <div className={cn((loading || aDesLignes || empty) && 'border-t border-border-soft')}>{footer}</div> : null}
+          </CommandSizeProvider>
+        </PopoverContent>
+      </Popover>
+    </CommandPrimitive>
+  );
+}
