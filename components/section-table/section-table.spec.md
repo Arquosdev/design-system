@@ -24,7 +24,7 @@ dit au rendu (`data-table-format`, type `TableFormat` de `RecordTable`) :
 | --- | --- | --- | --- |
 | **Principal** (`primary`) | la liste d'une page de liste (les Équipements) | toute la page, barre d'outils, pagination, sélection | `RecordTable format="primary"` dans l'écran de liste |
 | **Secondaire** (`secondary`) | un onglet qui n'a QUE ce tableau (le volet à droite peut rester) | toute la largeur du bloc central, d'un bord à l'autre, sa barre (Filtres, Colonnes, recherche, Exporter) au-dessus | `SectionTable format="secondary"`, la barre dans `toolbar` |
-| **Tertiaire** (`tertiary`, le défaut) | un tableau parmi d'autres blocs, d'une fiche, d'une page ou d'un panneau | un titre, un filet sous le titre, puis le tableau **en retrait de chaque côté** (`TERTIARY_TABLE_INSET`), sans barre | `SectionTable` |
+| **Tertiaire** (`tertiary`, le défaut) | un tableau parmi d'autres blocs, d'une fiche, d'une page ou d'un panneau | un titre, un filet sous le titre, puis le tableau **de la largeur du titre et de son filet** (19/12/2026 : le retrait du 18/12 est retiré), sans barre | `SectionTable` |
 
 Le format se déduit de la page, pas du goût : un onglet qui n'a qu'un tableau le montre en
 secondaire ; dès qu'il empile des blocs, chaque tableau est tertiaire.
@@ -46,7 +46,7 @@ finissait par différer :
 | --- | --- |
 | Le titre, sans compte | `title` au niveau des titres de la colonne (`GROUP_TITLE`), geste à droite, filet dessous ; aucun décompte (Louis, 09/12/2026) |
 | Secondaire : le tableau touche les bords | retrait de côté sur le titre et le pied, pas sur le tableau |
-| Tertiaire : le tableau en retrait | le filet sous le titre, le tableau, ses puces et son pied en retrait de chaque côté |
+| Tertiaire : le tableau sous son titre | le filet sous le titre, le tableau, ses puces et son pied de la largeur du titre, dans la marge de la rubrique |
 | Un seul filet | au-dessus du tableau (secondaire), sous le titre (tertiaire) ; pas en dessous |
 | Densité des listes | jamais `compact` : la prop n'existe pas ici |
 | Une icône par en-tête | `icon` **obligatoire** sur `identity` et sur chaque colonne |

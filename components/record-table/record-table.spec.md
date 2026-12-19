@@ -43,8 +43,8 @@ toutes.
 `format` (`primary`, `secondary`, `tertiary`) dit lequel des trois formats de tableau celui-ci
 est (Louis, 18/12/2026, voir la fiche de `SectionTable`) : posé en `data-table-format`, relu par
 le contrôle du produit. Un écran de liste pose `primary` ; `SectionTable` pose les deux autres.
-`TERTIARY_TABLE_INSET` est le retrait d'un tableau tertiaire, pour qui pose un `RecordTable` à la
-main dans un panneau.
+`TERTIARY_TABLE_INSET` est vide depuis le 19/12/2026 : un tableau tertiaire a la largeur de son
+titre, sans retrait de plus.
 
 ## Props
 
