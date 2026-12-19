@@ -58,6 +58,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [RecordTable](record-table/record-table.spec.md) | Parcourir une collection d'enregistrements, en comparer quelques attributs, en sélectionner plusieurs et en ouvrir un. | 🖥️ | beta |
 | [ScreenHeader](screen-header/screen-header.spec.md) | Poser l'en-tête d'un écran mobile, le même partout : la flèche de retour, des boutons d'icône, puis le titre dans le corps. | 📱 | beta |
 | [SearchField](search-field/search-field.spec.md) | Filtrer en tapant ce qui est à côté ou dessous — une colonne de gauche, une rubrique, la liste d'un panneau. | 🖥️ | beta |
+| [SearchPicker](search-picker/search-picker.spec.md) | Choisir un objet dans un référentiel qu'on ne déroule pas, en tapant dans le champ lui-même. | 🖥️ | beta |
 | [SectionSkeleton](section-skeleton/section-skeleton.spec.md) | Montrer une rubrique de fiche qui charge dans son format (Indicateurs, Champs, Liste, Tableau, Galerie), sans carte, et une fiche entière qui charge (RecordSkeleton). | 🖥️ | beta |
 | [SectionTable](section-table/section-table.spec.md) | Montrer la collection d'une rubrique de fiche, titrée et comptée, dans le tableau d'un bord à l'autre de la zone. | 🖥️ | beta |
 | [SegmentedTabs](segmented-tabs/segmented-tabs.spec.md) | Basculer entre deux ou trois vues d'un même écran, ou choisir entre deux ou trois réponses courtes d'un formulaire. | 🖥️ 📱 | beta |

@@ -215,6 +215,8 @@ export type { CommandSize } from './components/command/command.web';
 
 export { Combobox, SEARCH_THRESHOLD } from './components/combobox/combobox.web';
 export type { ComboboxOption, ComboboxProps } from './components/combobox/combobox.web';
+export { SearchPicker, type SearchPickerProps } from './components/search-picker/search-picker.web';
+export { pickerInputText, pickerPlaceholder } from './components/search-picker/search-picker.logic';
 
 export {
   Popover,

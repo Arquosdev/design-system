@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## `SearchPicker` : choisir dans un référentiel en tapant dans le champ (19/12/2026, ticket 1246t8za6y8)
+
+**Nouveau** (web) : `SearchPicker`, le champ où l'on tape pour choisir un objet que l'appelant cherche
+(souvent en base), liste dessous à sa largeur, pied toujours visible pour « + Nouveau … ». Même tête
+que `Combobox`. **À reprendre chez un consommateur** : une gâchette qui ouvre un popover contenant un
+second champ de recherche (`Command` + `CommandInput` dans un `Popover`) devient ce composant.
+
 ## Le geste seul d'une ligne est un texte bleu cliquable (19/12/2026, ticket 1246t8za6ne)
 
 **Change** (web) : dans la colonne « Actions » de `RecordTable` (donc `SectionTable`), un geste seul
