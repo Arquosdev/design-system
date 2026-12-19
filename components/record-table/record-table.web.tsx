@@ -251,17 +251,19 @@ export interface RecordTableProps<T> {
  *   (Filtres, Colonnes, recherche, Exporter) : les Relevés d'un équipement, les Besoins d'une
  *   affaire. `SectionTable format="secondary"` ;
  * - `tertiary`, le tableau TERTIAIRE : un tableau parmi d'autres blocs d'une page, d'une fiche
- *   ou d'un panneau. Un titre, un filet sous le titre, puis le tableau EN RETRAIT à gauche et à
- *   droite (`TERTIARY_TABLE_INSET`), sans barre d'outils. `SectionTable` (le défaut).
+ *   ou d'un panneau. Un titre, un filet sous le titre, puis le tableau DE LA LARGEUR DU TITRE
+ *   (`TERTIARY_TABLE_INSET`, sans retrait), sans barre d'outils. `SectionTable` (le défaut).
  */
 export type TableFormat = 'primary' | 'secondary' | 'tertiary';
 
 /**
- * Le retrait d'un tableau tertiaire, de chaque côté, sous le filet de son titre : il ne prend pas
- * toute la largeur (Louis, 18/12/2026 : « il doit pas prendre toute la largeur […] tu dois avoir un
- * espace à droite et à gauche »). Le jeton de la marge de page, 16 px sur un téléphone, 24 au-delà.
+ * Le tableau tertiaire a la largeur de son titre et de son filet, ni plus ni moins (Louis,
+ * 19/12/2026 : « je voulais juste que ça n'aille pas jusqu'à la bordure à droite et gauche mais je
+ * voulais bien que ça prenne la pleine largeur comme le titre au dessus »). L'espace à droite et à
+ * gauche est la marge de la rubrique, que le titre a aussi ; le retrait du 18/12 en ajoutait un
+ * second sous le filet, et il est retiré. La constante reste (vide) pour ses appelants.
  */
-export const TERTIARY_TABLE_INSET = 'mx-base sm:mx-xl';
+export const TERTIARY_TABLE_INSET = '';
 
 export type RecordTableDensity = 'standard' | 'compact';
 

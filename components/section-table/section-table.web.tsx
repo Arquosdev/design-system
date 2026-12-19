@@ -68,7 +68,7 @@ export interface SectionTableProps<T> {
   /**
    * Secondaire ou tertiaire (voir `TableFormat`, Louis, 18/12/2026). `secondary` : le tableau seul
    * de son onglet, d'un bord à l'autre, sa barre d'outils dans `toolbar`. `tertiary`, le défaut : un
-   * tableau parmi d'autres blocs ; le titre et son filet, puis le tableau en retrait de chaque côté.
+   * tableau parmi d'autres blocs ; le titre et son filet, puis le tableau de la largeur du titre.
    */
   format?: 'secondary' | 'tertiary';
   /** Les gestes d'une ligne, dans la dernière colonne « Actions » (voir `RecordTable`). */
@@ -127,8 +127,8 @@ export function SectionTable<T>({
     /*
       LE TABLEAU TERTIAIRE (Louis, 18/12/2026, ticket 1246t8za4ey) : « un titre, une ligne sous le
       titre et puis le tableau en dessous qui ne prend pas toute la largeur ». Le bloc se pose dans
-      la marge de la zone ; le filet passe toujours sous le titre ; le tableau, son état vide, ses
-      puces et son pied sont en retrait de chaque côté (`TERTIARY_TABLE_INSET`).
+      la marge de la zone, et le tableau prend la largeur du titre et de son filet (Louis,
+      19/12/2026 : « pleine largeur comme le titre au dessus »), sans retrait de plus.
     */
     return (
       <section data-slot="record-section" data-format="table" data-table-format="tertiary" aria-label={typeof title === 'string' ? title : undefined} className={cn('@container flex w-full flex-col px-base pt-xl pb-lg sm:px-xl', className)}>
