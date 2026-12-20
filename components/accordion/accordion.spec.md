@@ -44,22 +44,27 @@ replaces:
 | `value`        | `string \| string[]`      | —       | Groupes ouverts (contrôlé)                   |
 | `onValueChange`| `(v) => void`             | —       | Appelé à chaque ouverture ou fermeture       |
 
-`AccordionItem` : `value: string` (identifiant du groupe, obligatoire et unique).
+`AccordionItem` : `value: string` (identifiant du groupe, obligatoire et unique),
+plus les props de `Accordion.Item` de Radix.
 
-`AccordionTrigger` : `titre: string`, `meta?: string` (compteur à droite du
-titre), `action?: { libelle, onClick, ariaLabel? }`.
+`AccordionTrigger` :
+
+| Prop | Type | Rôle |
+| --- | --- | --- |
+| `title` | `string` | Le titre du groupe |
+| `meta` | `string` | Un compte ou une précision, à droite du titre (« 4 champs renseignés ») |
+| `action` | `{ label: string; onClick: () => void; ariaLabel?: string }` | Un raccourci au bout de la barre |
+
+Il ne prend pas d'enfants : le titre passe par `title`.
 
 **`action` pose un raccourci au bout de la barre** — « 5 à renseigner », qui
 ouvre le formulaire sur ce bloc. C'est un BOUTON À PART, pas une zone cliquable
 dans celui qui déplie : il fait autre chose, et la tabulation doit l'atteindre.
 Un bouton dans un bouton n'existe pas en HTML, donc la barre devient une rangée
 qui porte les deux, et celui qui déplie n'occupe plus que la place qui reste.
-Née le 22/09/2026 pour la fiche équipement, où le compte des champs vides d'un
-bloc mène au panneau « Modifier », onglet « À renseigner ».
 
-`AccordionTrigger` : `title: string`, `meta?: string` (compteur à droite du titre).
-
-`AccordionContent` : le contenu du groupe.
+`AccordionContent` : le contenu du groupe ; son `className` s'applique au
+retrait intérieur.
 
 ## Exemples
 
@@ -75,9 +80,24 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
 </Accordion>
 ```
 
+## Anatomie (web)
+
+- Groupe (`AccordionItem`) : une carte — fond `colors.bg`, `radius.block`,
+  `shadow-surface`, `spacing.md` sous elle. **Dans une zone à plat**
+  (`FlatSurfaces`), il perd cadre, fond et ombre, et un filet en tête le sépare
+  du suivant.
+- En-tête : retrait `spacing.base` × `spacing.md`, chevron `xs` en `textMuted`,
+  titre `small` en graisse 600, méta `caption` en `textMuted` ; un filet
+  `borderSoft` dessous, sauf à plat.
+- Raccourci `action` : `caption` en graisse 600, `primary`, souligné au survol.
+- Contenu : retrait `spacing.base` de côté, `spacing.md` en haut, `spacing.sm`
+  en bas.
+
 ## États
 
-- **Ouvert / fermé** : le chevron pivote d'un quart de tour, le contenu s'anime en hauteur.
+- **Ouvert / fermé** : le chevron, tourné vers le côté quand le groupe est
+  replié, pointe vers le bas quand il est ouvert (un quart de tour) ; le contenu
+  s'anime en hauteur.
 - **Groupe vide** : afficher quand même l'en-tête, avec une méta qui le dit —
   un groupe absent laisse croire que la rubrique n'existe pas.
 - **Focus clavier** : l'en-tête est atteignable au Tab, Entrée et Espace l'activent.
@@ -99,47 +119,34 @@ pastille tantôt en texte.
 web les sépare parce que Radix gère l'exclusivité entre groupes, alors que les
 écrans de myArquos décident déjà quelle section est ouverte — la première qui
 manque de champs, celle qu'une recherche a désignée. Le composant prend donc
-`ouvert` et `onBasculer`.
+`open` et `onToggle`.
 
-| Prop | Rôle |
-| --- | --- |
-| `icone` | Un **rôle** du vocabulaire, à gauche du titre |
-| `titre`, `description` | Le titre et, dessous, ce que la section contient |
-| `meta`, `metaAtteinte` | Un compte ou une progression ; vert quand elle est atteinte |
-| `ouvert`, `onBasculer` | L'état, tenu par l'appelant |
-| `lien` | La section **ouvre une page** au lieu de se déplier |
+| Prop | Type | Rôle |
+| --- | --- | --- |
+| `icon` | `IconRole` | Un **rôle** du vocabulaire, dans une tuile bleu pâle à gauche du titre |
+| `title`, `description` | `string` | Le titre et, dessous (deux lignes au plus), ce que la section contient |
+| `meta`, `metaReached` | `string \| number`, `boolean` | Un compte ou une progression, en pastille bleu pâle ; verte quand `metaReached` |
+| `open`, `onToggle` | `boolean`, `() => void` | L'état, tenu par l'appelant |
+| `link` | `boolean` | La section **ouvre une page** au lieu de se déplier |
+| `children`, `style` | | Le corps, et le style de l'enveloppe |
+
+L'en-tête est un bouton (`accessibilityRole="button"`) qui porte
+`accessibilityState.expanded` (sauf avec `link`) et se nomme « titre, méta ».
 
 **`lien` vient du support, pas d'un caprice** : sur un téléphone, une rubrique
 de trente champs dépliée sur place enterre tout ce qui la suit. Le formulaire
 rapide ouvre donc une page, là où la tablette déplie dans un volet. Le chevron
-cède la place à une flèche. Le web n'a pas ce cas — il a la place.
+cède la place à une flèche (`go`). Le web n'a pas ce cas — il a la place.
 
-**Ouverte, la section se signale par sa bordure `primary`**, pas par une ombre.
-Les sept copies en posaient une de 12 de flou ; sur une page qui empile six
-sections, cela faisait un escalier de gris.
+La section est une carte blanche à grand arrondi (`radius.xl`) et ombre légère.
+**Ouverte, elle se signale par sa bordure `primary`**, pas par une ombre plus
+forte : sur une page qui empile six sections, cela faisait un escalier de gris.
 
-## Ce qui manque à côté : la rubrique qui NE se replie PAS
+## La rubrique qui NE se replie PAS n'est pas un Accordion
 
-**Mesuré le 22/09/2026, sur myArquos.** L'`Accordion` couvre la section qui se
-déplie. Les FICHES, elles, emploient une rubrique qui ne se replie jamais —
-une carte, un titre gris en `subhead`, un filet qui va d'un bord à l'autre,
-puis le corps. Elle n'existe pas ici, et myArquos en portait donc **trois
-copies** : la fiche Relevé, la fiche Équipement et le bloc des données
-techniques, chacune avec sa propre paire de styles.
-
-**Ce n'est pas le même composant avec `ouvert` figé à vrai.** Une rubrique qui
-ne se replie pas n'a ni chevron, ni cible tactile sur son en-tête, ni état
-d'ouverture à porter — son en-tête est un titre, pas un bouton, et l'annoncer
-comme tel à un lecteur d'écran serait faux. Ce qu'elles partagent est leur
-CHROME : la carte, la cote du titre, le filet pleine largeur.
-
-**Ce que la duplication a coûté, et c'est ce qui rend la lacune chiffrable.**
-Deux des trois copies annulaient le retrait de la carte par
-`marginHorizontal: -15` en commentant « cancel the Card's 15 px padding ».
-La carte pose `spacing.base`, qui vaut **16** : le filet s'arrêtait à un point
-de chaque bord, sur toutes les rubriques de deux fiches, depuis toujours. Une
-cote recopiée dans un calcul d'appelant ne vieillit pas seulement — elle peut
-n'avoir jamais été juste, et aucun garde des deux dépôts ne sait voir ça.
-
-En attendant, myArquos porte `components/SectionCard.tsx`, qui lit le retrait
-du même jeton que la carte applique.
+Une rubrique de fiche qui ne se replie jamais n'a ni chevron, ni cible tactile
+sur son en-tête, ni état d'ouverture : son en-tête est un titre, pas un bouton,
+et l'annoncer comme tel à un lecteur d'écran serait faux. Ne pas la faire avec
+un `Accordion` figé ouvert. Sur le web, prendre les rubriques de fiche
+(`FieldsSection`, `ListSection`, `SectionTable`, voir « Des fiches sans
+cartes ») ; myArquos porte la sienne, `components/SectionCard.tsx`.

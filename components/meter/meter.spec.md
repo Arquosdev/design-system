@@ -21,11 +21,11 @@ replaces:
 
 ## Quand NE PAS l'utiliser
 
-- **Pour une proportion seule, mise en avant** → `Gauge`. Un anneau attire l'œil
-  là où une barre se fond dans la ligne, et c'est ce qu'on veut d'une valeur
-  d'identité.
-- **Pour un nombre qui n'est pas une proportion** (57 photos) → `StatTile`.
-  Une barre suppose un tout, et 57 ne se rapporte à rien.
+- **Pour une proportion seule, mise en avant dans une carte** → `ProgressBar`
+  (fiche `Progress`) sous le chiffre qui la dit. (`Gauge`, l'anneau, est déprécié.)
+- **Pour un nombre qui n'est pas une proportion** (57 photos) → `Metric`, ou
+  `IndicatorsSection` dans une fiche. Une barre suppose un tout, et 57 ne se
+  rapporte à rien.
 - **Pour une progression en cours** (un envoi, un calcul) → une barre de
   progression, qui dit qu'on attend. Celle-ci décrit un état, pas une attente.
 
@@ -35,9 +35,11 @@ replaces:
 | --------- | ---------------------------------------- | ------ | ----------------------------------------------------------- |
 | `value`  | `number`                                 | —      | De 0 à 100, borné                                            |
 | `label`   | `string`                                 | —      | Ce que la proportion mesure ; lu avec la valeur              |
-| `tone`     | `'success' \| 'warning' \| 'danger'`     | auto   | Sans lui, la couleur suit la valeur                          |
+| `tone`     | `'success' \| 'warning' \| 'danger' \| 'info'` | auto | Sans lui, la couleur suit la valeur. `info` peint la barre en `primary`, sans jugement |
 | `width` | `number`                                 | `64`   | Largeur de la barre, en pixels                               |
 | `figure` | `boolean`                                | `true` | Le pourcentage écrit à côté                                  |
+
+Plus les attributs d'un `<span>` (sauf `role`), posés sur l'enveloppe.
 
 ## Exemples
 
@@ -56,8 +58,9 @@ rend la série comparable.
 
 ## Logique partagée
 
-Les seuils et la règle de couleur vivent dans `_lib/proportion.ts`, avec
-`Gauge`. Deux composants qui montrent la même chose ne doivent pas la colorer
+Les seuils et la règle de couleur vivent dans `_lib/proportion.ts`
+(`PROPORTION_THRESHOLDS`, `proportionTone`, `borner`), lus par `ProgressBar`
+qui dessine la barre. Deux composants qui montrent la même chose ne doivent pas la colorer
 différemment : un taux de 40 % est « à compléter » dans un anneau comme dans une
 barre.
 
@@ -66,10 +69,12 @@ Sous 34 % `danger`, sous 67 % `warning`, au-dessus `success`.
 ## Anatomie
 
 - Piste : `colors.borderSoft`, hauteur 4 px, `radius.full`
-- Remplissage : `colors.success`, `colors.accent` ou `colors.danger` selon le ton
+- La barre est `ProgressBar`, à la largeur `width`
+- Remplissage : `colors.success`, `colors.warning` ou `colors.danger` selon le ton ; `colors.primary` pour `info`
 - Écart barre-chiffre : `spacing.sm`
-- Chiffre : `typography.caption`, `colors.textMuted`, chiffres à chasse fixe —
-  sans quoi les pourcentages dansent d'une ligne à l'autre
+- Chiffre : « 41 % », `typography.caption`, `colors.textMuted`, chiffres à
+  chasse fixe — sans quoi les pourcentages dansent d'une ligne à l'autre. La
+  valeur est arrondie à l'entier
 
 ## États
 
@@ -81,7 +86,7 @@ Sous 34 % `danger`, sous 67 % `warning`, au-dessus `success`.
 
 ## Accessibilité
 
-La barre est `ProgressBar` (`role="progressbar"`, `aria-label` = le label, `aria-valuenow`) : une seule barre de progression dans le design system, coins entièrement arrondis, 4 px (Louis, 12/11/2026).
+La barre est `ProgressBar` (`role="progressbar"`, `aria-label` = le label, `aria-valuemin` 0, `aria-valuemax` 100, `aria-valuenow`) : une seule barre de progression dans le design system (Louis, 12/11/2026). Le chiffre écrit à côté est `aria-hidden` : le lecteur d'écran lit la valeur sur la barre, une seule fois.
 
 La couleur ne dit jamais l'état à elle seule : le chiffre est écrit à côté. Le
 masquer avec `figure={false}` ne se justifie que dans une cellule où la valeur

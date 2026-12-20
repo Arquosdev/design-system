@@ -26,7 +26,7 @@ export function Avatar({ initials, photo, label, className, ...props }: AvatarPr
       role="img"
       aria-label={label ?? initials ?? 'Utilisateur'}
       className={cn(
-        'relative inline-flex size-[44px] shrink-0 items-center justify-center overflow-hidden',
+        'relative inline-flex size-[calc(var(--spacing-3xl)+var(--spacing-xs))] shrink-0 items-center justify-center overflow-hidden',
         'rounded-full bg-info-bg text-body font-semibold text-primary',
         className,
       )}

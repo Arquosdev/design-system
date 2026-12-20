@@ -228,7 +228,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
           >
             {/* Le glyphe se centre sur la PREMIÈRE ligne du message : sur un
                 message de deux lignes, il reste en face du début de la phrase. */}
-            <span aria-hidden className="flex h-[22px] shrink-0 items-center">
+            <span aria-hidden className="flex h-[calc(var(--spacing-lg)+var(--spacing-xxs))] shrink-0 items-center">
               <Icon role={ICONES[a.tone]} size="sm" className="size-3.5" />
             </span>
             <ToastPrimitive.Title className="self-center text-pretty">{a.message}</ToastPrimitive.Title>
@@ -249,7 +249,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
               aria-label="Masquer ce message"
               title="Masquer ce message"
               className={cn(
-                'size-[22px] shrink-0 rounded-control text-caption leading-none',
+                'size-[calc(var(--spacing-lg)+var(--spacing-xxs))] shrink-0 rounded-control text-caption leading-none',
                 'outline-none focus-visible:ring-2',
                 SUR_FOND[a.tone].fermer,
               )}

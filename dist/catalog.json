@@ -723,9 +723,9 @@
     },
     {
       "name": "Gauge",
-      "status": "beta",
+      "status": "déprécié",
       "layer": "metier",
-      "role": "Montrer une proportion d'un coup d'œil, avec son chiffre écrit à côté.",
+      "role": "Déprécié — montrait une proportion en anneau ; prendre `ProgressBar` (ou `Meter` dans une liste).",
       "keywords": [
         "jauge",
         "anneau",
@@ -1306,10 +1306,11 @@
         "progression",
         "barre",
         "taux",
-        "cases",
+        "jauge",
         "photos",
         "manquantes",
-        "proportion"
+        "proportion",
+        "stock"
       ],
       "platforms": [
         "web"
@@ -1700,9 +1701,9 @@
     },
     {
       "name": "StatTile",
-      "status": "beta",
+      "status": "déprécié",
       "layer": "metier",
-      "role": "Mettre en avant une mesure d'identité, celle qu'on veut lire sans chercher.",
+      "role": "Déprécié — tuile isolée d'une mesure ; prendre `Metric` dans une `Surface` (tableau de bord) ou `IndicatorsSection` (fiche).",
       "keywords": [
         "tuile",
         "chiffre",

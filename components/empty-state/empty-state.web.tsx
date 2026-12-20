@@ -79,21 +79,26 @@ export function EmptyState({
  */
 export function EmptyStateError({
   error,
+  onRetry,
   onReessayer,
   className,
 }: {
   error: unknown;
+  /** Relance le chargement : pose le bouton « Réessayer ». Le même nom que sur le mobile. */
+  onRetry?: () => void;
+  /** @deprecated Ancien nom de `onRetry`, accepté le temps que les apps suivent. */
   onReessayer?: () => void;
   className?: string;
 }) {
+  const relancer = onRetry ?? onReessayer;
   const { icon, title, hint } = FAILURES[failureKind(error)];
   return (
     <EmptyState
       icon={icon}
       title={title}
       hint={hint}
-      actionLabel={onReessayer ? RETRY : undefined}
-      onAction={onReessayer}
+      actionLabel={relancer ? RETRY : undefined}
+      onAction={relancer}
       className={className}
     />
   );

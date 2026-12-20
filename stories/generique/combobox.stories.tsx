@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
 import { Combobox } from '../../components/combobox/combobox.web';
+import { Label } from '../../components/label/label.web';
 import specification from '../../components/combobox/combobox.spec.md?raw';
 import { docsDe } from '../fiche';
 
@@ -104,6 +105,19 @@ export const ListeQuiDeborde: Story = {
           ariaLabel="Marque machine"
           placeholder="Rechercher une marque"
         />
+      </div>
+    );
+  },
+};
+
+/** Avec son libellé visible : `id` sur le champ, `htmlFor` sur le libellé. */
+export const AvecSonLibelle: Story = {
+  render: function Rendu() {
+    const [value, setValue] = React.useState('');
+    return (
+      <div className="flex w-panel flex-col gap-xs">
+        <Label htmlFor="marque-machine">Marque de la machine</Label>
+        <Combobox id="marque-machine" options={MARQUES} value={value} onValue={setValue} placeholder="Rechercher une marque" />
       </div>
     );
   },

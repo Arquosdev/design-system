@@ -99,13 +99,15 @@ export function CommandDialog({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
+        {/* valeur-en-dur-ok: le flou du voile de la palette */}
         <Dialog.Overlay className="fixed inset-0 z-(--arq-layer-plein-ecran) bg-brand/15 backdrop-blur-[2px]" />
         <Dialog.Content
           aria-describedby={undefined}
           // Refermée à la souris, le focus ne revient pas sur la recherche : pas d'anneau qui reste.
           onCloseAutoFocus={sansAnneauALaSouris()}
           className={cn(
-            'fixed top-[96px] left-1/2 z-(--arq-layer-plein-ecran) w-[660px] max-w-[calc(100vw-32px)] -translate-x-1/2',
+            // valeur-en-dur-ok: largeur de la palette ⌘K
+            'fixed top-[calc(var(--spacing-5xl)+var(--spacing-2xl))] left-1/2 z-(--arq-layer-plein-ecran) w-[660px] max-w-[calc(100vw-32px)] -translate-x-1/2',
             'overflow-hidden rounded-lg bg-bg shadow-pop outline-none',
             className,
           )}
@@ -181,6 +183,7 @@ export function CommandList({
           et en bas = 272.
         */
         /* Entrées de 28 px depuis le 12/11/2026 : 9 × 28 + 4 + 4 = 260, toujours entières. */
+        // valeur-en-dur-ok: hauteurs de la liste de la palette, en entrées entières
         taille === 'sm' ? 'max-h-[260px]' : 'max-h-[400px]',
         className,
       )}

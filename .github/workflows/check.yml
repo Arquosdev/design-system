@@ -1,8 +1,9 @@
 name: check
 
+# Sur les deux lignes : `main` (la production) et `refonte` (la V2), dont les apps V2 lisent le code.
 on:
   push:
-    branches: [main]
+    branches: [main, refonte]
   pull_request:
 
 jobs:
@@ -35,3 +36,5 @@ jobs:
       # Chrome est déjà présent sur le runner : le script le prend plutôt que de
       # télécharger 150 Mo de chromium à chaque exécution.
       - run: npm run contraste-rendu
+      # Au clavier et au lecteur d'écran : focus, rôles, flèches, mesurés au rendu sur la vitrine.
+      - run: npm run clavier

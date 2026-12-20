@@ -98,7 +98,7 @@ function useBulle() {
     <div
       role="presentation"
       className={cn(
-        'pointer-events-none fixed z-(--arq-layer-flottant) -translate-x-1/2 rounded-control bg-text px-sm py-[6px] text-bg shadow-pop',
+        'pointer-events-none fixed z-(--arq-layer-flottant) -translate-x-1/2 rounded-control bg-text px-sm py-[calc(var(--spacing-xs)+var(--spacing-xxs))] text-bg shadow-pop',
         !bulle.dessous && '-translate-y-full',
       )}
       style={{ left: bulle.x, top: bulle.y }}

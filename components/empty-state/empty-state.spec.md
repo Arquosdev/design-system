@@ -44,7 +44,7 @@ replaces:
 | `density` | `'page' \| 'section'` | Un écran entier (défaut), ou une rubrique et un bloc de fiche, serré et aligné à gauche (web) |
 | `actionLabel` + `onAction` | `string` + `() => void` | Les deux ou aucun |
 
-`EmptyStateError` prend `error` et `onReessayer`, et se débrouille du reste.
+`EmptyStateError` prend `error` et `onRetry`, et se débrouille du reste. Le même nom sur le web et le mobile ; l'ancien nom web, `onReessayer`, reste accepté le temps que les apps suivent.
 
 ## Exemples
 
@@ -58,7 +58,7 @@ import { EmptyState, EmptyStateError } from '@arquos/design-system/web';
 />
 
 // l'error choisit ses propres mots
-<EmptyStateError error={error} onReessayer={recharger} />
+<EmptyStateError error={error} onRetry={recharger} />
 ```
 
 ## Logique partagée

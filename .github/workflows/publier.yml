@@ -62,6 +62,10 @@ jobs:
           echo "Ligne « $etiquette », version $version."
       - run: npm ci
       - run: npm run check
+      # Rien ne part sans que la vitrine se construise et que le rendu passe ses deux contrôles.
+      - run: npm run vitrine
+      - run: npm run contraste-rendu
+      - run: npm run clavier
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

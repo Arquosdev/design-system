@@ -387,16 +387,17 @@
  * éléments en contour décalé, vingt-six en anneau collé, trois en bordure).
  * Un contour de 2 px, décalé de 2 px, à la couleur d’action, comme Geist.
  * `focus-ring` sur un élément qui reçoit le focus, `focus-ring-within` sur
- * l’étiquette qui enveloppe son champ. */
+ * l’étiquette qui enveloppe son champ. Pas d’anneau sur un focus rendu après un
+ * clic (`data-focus-rendu`, posé par `_lib/modalite`). */
 @utility focus-ring {
   outline: none;
-  &:focus-visible {
+  &:focus-visible:not([data-focus-rendu]) {
     outline: 1.5px solid var(--arq-focus-ring, #0D5AB7);
     outline-offset: 2px;
   }
 }
 @utility focus-ring-within {
-  &:has(:focus-visible) {
+  &:has(:focus-visible:not([data-focus-rendu])) {
     outline: 1.5px solid var(--arq-focus-ring, #0D5AB7);
     outline-offset: 2px;
   }

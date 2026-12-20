@@ -9,3 +9,4 @@ node_modules/
 # Vitrine Storybook, régénérée à chaque publication
 dist-vitrine/
 storybook-static/
+dist-vitrine-*/

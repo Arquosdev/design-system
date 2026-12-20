@@ -57,6 +57,8 @@ export interface DateFieldProps {
   maxMessage?: string;
   /** Nomme le champ quand aucun libellé visible ne le fait. */
   ariaLabel?: string;
+  /** L'identifiant du champ, pour qu'un `<Label htmlFor>` s'y accroche. */
+  id?: string;
   /** Ce que le champ dit quand il est vide. Le format, par défaut. */
   placeholder?: string;
   disabled?: boolean;
@@ -135,6 +137,7 @@ export function DateField({
   minMessage,
   maxMessage,
   ariaLabel,
+  id,
   placeholder = DISPLAY_FORMAT,
   disabled = false,
   autoFocus = false,
@@ -189,6 +192,8 @@ export function DateField({
   const refusDeLaFrappe = refusal(frappe, min, max, { min: minMessage, max: maxMessage });
   const refus = touche ? refusDeLaFrappe : null;
   const enFaute = invalid || refus !== null;
+  // Le refus affiché sous le champ lui est relié : un lecteur d'écran le lit avec lui.
+  const refusId = React.useId();
 
   /*
     Le refus remonte au formulaire DÈS la frappe, sans attendre la sortie du
@@ -266,8 +271,10 @@ export function DateField({
               value={frappe}
               disabled={disabled}
               autoFocus={autoFocus}
+              id={id}
               aria-label={ariaLabel}
               aria-invalid={enFaute || undefined}
+              aria-describedby={refus ? refusId : undefined}
               // La marque de réserve porte le format, et elle le porte pour les
               // deux publics : elle se lit tant que le champ est vide, et un
               // lecteur d'écran l'annonce avec le nom du champ.
@@ -329,7 +336,7 @@ export function DateField({
         une date fautive sans rien entendre.
       */}
       {refus ? (
-        <p role="alert" className="mt-xxs text-caption font-semibold text-danger">
+        <p id={refusId} role="alert" className="mt-xxs text-caption font-semibold text-danger">
           {refus}
         </p>
       ) : null}

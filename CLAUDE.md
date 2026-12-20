@@ -28,11 +28,9 @@ Si le token ou le composant manque : ne pas l'inventer dans l'app, l'ajouter ici
 | Espacement | base 4 ; `base` (16) par défaut, `sm` (8) entre proches |
 | Arrondi | `md` (8) ; `full` seulement sur un carré |
 | Typographie | les préréglages (`typography.body`), jamais recombiner. Un titre de section DANS un formulaire : `overline`, en capitales |
-| Icône | un **rôle** (`<Icon role="supprimer" />`), jamais un dessin |
-
-| Typographie | les préréglages (`typography.body`), jamais recombiner |
 | Icône | un **rôle** (`<Icon role="delete" />`), jamais un dessin |
-| Hauteur de contrôle | `h-(--arq-control-md)` (36, la référence), jamais `h-[36px]` |
+
+| Hauteur de contrôle | `h-(--arq-control-sm)` (28, la hauteur des boutons et des champs), jamais `h-[28px]` |
 | Empilement | `z-(--arq-layer-flottant)`, jamais `z-50` |
 | Durée | `duration-(--arq-duration-normal)`, jamais `duration-200` |
 | Bordure | `border-(length:--arq-border-epais)`, jamais `border-[1.5px]` |
@@ -89,11 +87,16 @@ la publication ET la montée de son numéro épinglé.
 | se tape, courte | `Input` |
 | se rédige, longue | `Textarea` |
 | se choisit parmi 2 à 6 visibles | `RadioGroup` |
-| parmi 7 à 20 | `Select` |
-| au-delà de 20 | `Combobox` |
+| parmi 7 à 12 | `Select` |
+| au-delà de 12 | `Combobox` |
 | vraie/fausse, validée plus tard | `Checkbox` |
 | vraie/fausse, **appliquée aussitôt** | `Switch` |
 | **déjà affichée dans une fiche** | `FieldRow` |
+
+Le seuil de 12 vit à un seul endroit : `SEARCH_THRESHOLD`, dans
+`components/combobox/combobox.logic.ts`. `FieldRow` passe de `Select` à `Combobox`
+au-delà, `MultiFilter` y ajoute sa recherche ; les fiches y renvoient sans recopier
+d'autre chiffre.
 
 **Le libellé est toujours À GAUCHE** (190 px), jamais au-dessus du champ sur un écran
 large : dans un panneau, chaque ligne est un `FieldRow mode="input"` qui porte le

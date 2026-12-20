@@ -99,7 +99,7 @@ export const SelectTrigger = React.forwardRef<
         aucune taille de `Button` ni d'`IconButton` ne tombait dessus, donc trois
         contrôles posés sur une même barre ne pouvaient pas s'aligner sans qu'un
         écran écrive une hauteur à la main. La pagination le faisait depuis le
-        30/08/2026, avec un `size-[32px]` signé et un renvoi au lot 27.
+        30/08/2026, avec un `size-(--arq-control-md)` signé et un renvoi au lot 27.
 
         La hauteur vient de l'échelle (`src/control.ts`) et non d'un nombre :
         changer l'une change les autres, ce qui est le seul moyen qu'elles
@@ -148,6 +148,7 @@ export const SelectContent = React.forwardRef<
       ref={ref}
       position={position}
       className={cn(
+        // valeur-en-dur-ok: hauteur de liste mesurée sur des entrées entières
         'relative z-(--arq-layer-flottant) max-h-[320px] min-w-[8rem] overflow-hidden rounded-block',
         /* JAMAIS PLUS HAUT QUE LA PLACE QUI RESTE (Louis, 09/12/2026 : sur l'écran de Céline,
            « Panne » était au-dessus du bord et ne se cliquait pas). Le positionneur donne la

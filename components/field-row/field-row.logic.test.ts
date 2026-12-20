@@ -11,6 +11,7 @@ import {
   EMPTY,
   ADD,
   emptyText,
+  editLabel,
 } from './field-row.logic.ts';
 
 const STATES = [
@@ -235,5 +236,14 @@ describe('emptyText', () => {
     strictEqual(emptyText(true), ADD);
     strictEqual(emptyText(true), 'Ajouter');
     strictEqual(emptyText(false), EMPTY);
+  });
+});
+
+describe('editLabel', () => {
+  it('nomme le champ, sa valeur et le geste', () => {
+    strictEqual(editLabel('Numéro de série', '4521-B'), 'Numéro de série : 4521-B, modifier');
+    strictEqual(editLabel('Numéro de série', ''), 'Numéro de série : non renseigné, ajouter');
+    strictEqual(editLabel('Numéro de série', 'Non renseigné'), 'Numéro de série : non renseigné, ajouter');
+    strictEqual(editLabel('Mise en service', null), 'Mise en service : non renseigné, ajouter');
   });
 });

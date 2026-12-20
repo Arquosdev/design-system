@@ -20,6 +20,7 @@ import {
   SAVE_TEXT,
   STATUS_TEXT,
   EMPTY,
+  editLabel,
   emptyText,
   type FieldKind,
   type FieldOption,
@@ -275,11 +276,11 @@ function RowButton({
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex h-[24px] shrink-0 items-center justify-center rounded-control',
+        'inline-flex h-xl shrink-0 items-center justify-center rounded-control',
         'outline-none focus-ring',
         word
           ? 'gap-xxs border border-border bg-bg px-xs text-caption font-semibold text-primary hover:bg-bg-muted'
-          : 'w-[24px] text-text-subtle hover:bg-bg-muted hover:text-text-muted',
+          : 'w-xl text-text-subtle hover:bg-bg-muted hover:text-text-muted',
       )}
     >
       <Icon role={role} size="xs" />
@@ -397,6 +398,18 @@ function ReadRow({
     setEnSaisie(false);
   };
 
+  /* L'éditeur refermé (Entrée, Échap, un choix), le focus revient sur la valeur : sans quoi il
+     tombait sur la page avec l'éditeur démonté. Un clic ailleurs, qui a déjà posé le focus, le garde. */
+  const valeur = React.useRef<HTMLElement>(null);
+  const etaitEnSaisie = React.useRef(false);
+  React.useEffect(() => {
+    if (enSaisie) { etaitEnSaisie.current = true; return; }
+    if (!etaitEnSaisie.current) return;
+    etaitEnSaisie.current = false;
+    const actif = document.activeElement;
+    if (!actif || actif === document.body) valeur.current?.focus();
+  }, [enSaisie]);
+
   const editeur = enSaisie ? (
     <Editor
       kind={kind}
@@ -482,8 +495,11 @@ function ReadRow({
               </a>
             ) : (
             <span
+              ref={valeur}
               role={editable ? 'button' : undefined}
               tabIndex={editable ? 0 : undefined}
+              // Le champ, sa valeur et le geste : « Numéro de série : 4521-B, modifier ».
+              aria-label={editable ? editLabel(label, display && typeof display === 'string' ? display : isEmpty ? '' : afficher(value, kind)) : undefined}
               title={origin}
               onClick={ouvrir}
               onKeyDown={(e) => {
@@ -499,9 +515,9 @@ function ReadRow({
                 // corrige d'un clic ». Sans lui, rien ne distingue une donnée
                 // modifiable d'une donnée figée. Il pâlit avec la valeur quand
                 // le champ est vide, pour ne pas attirer l'œil sur un manque.
-                // Le pointillé ne grandit pas la ligne (`-mb-[2px]` rend son trait et son retrait) : une ligne corrigible
+                // Le pointillé ne grandit pas la ligne (`-mb-xxs` rend son trait et son retrait) : une ligne corrigible
                 // fait 32 px comme une ligne figée, et comme celles de la colonne d'informations (14/11/2026).
-                editable && 'cursor-text border-b border-dashed pb-px -mb-[2px] outline-none focus-ring',
+                editable && 'cursor-text border-b border-dashed pb-px -mb-xxs outline-none focus-ring',
                 // Plusieurs valeurs : une sous l'autre, et UN pointillé sous le bloc, puisque le clic
                 // ouvre tout le champ et non une valeur.
                 plusieurs && 'inline-flex flex-col items-start',
@@ -827,6 +843,7 @@ function MultiEditor({
       role="group"
       aria-label={label}
       onKeyDown={(e) => e.key === 'Escape' && onAnnuler()}
+      // valeur-en-dur-ok: empilement local, au-dessus de la ligne qu'il recouvre
       className="absolute -top-sm -left-sm -right-sm z-10 rounded-control border-(length:--arq-border-epais) border-primary bg-bg p-sm shadow-pop"
     >
       <div className="flex flex-col">

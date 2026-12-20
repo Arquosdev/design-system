@@ -1,9 +1,12 @@
 'use client';
 
 import * as React from 'react';
+import { Dialog as DialogPrimitive } from 'radix-ui';
 
 import { Icon } from '../icon/icon.web';
 import { cn } from '../_lib/cn';
+import { rendreLeFocus } from '../_lib/modalite';
+import { ConteneurFlottant } from '../_lib/conteneur-flottant';
 
 export interface DrawerProps {
   /** Ce que le tiroir règle : « Filtres », « Colonnes ». */
@@ -23,15 +26,16 @@ export interface DrawerProps {
  * Un panneau qui s'ouvre sur le côté pour régler ce qu'on regarde.
  *
  * **Il ne se pose pas sur la page mais sur la zone de contenu**, dont il prend
- * toute la hauteur : la navigation reste visible, et on n'a pas l'impression
- * d'avoir quitté l'écran. Son parent doit donc être `relative`.
+ * toute la hauteur : la navigation reste visible. Son parent doit donc être `relative`.
  *
- * **Le voile ferme, il ne valide pas.** On l'emploie là où l'on manipule
- * beaucoup — des filtres, des colonnes — et où un clic à côté ne doit jamais
- * écrire quoi que ce soit.
+ * **Une boîte de dialogue modale** (le `Dialog` de Radix, comme `Sheet`) : le focus y entre à
+ * l'ouverture, y reste au Tab, revient à ce qui l'a ouvert à la fermeture ; Échap et un clic
+ * dehors ferment, sans rien appliquer. Il n'a pas de voile : on voit la liste qu'on règle.
  *
  * **Le pied est toujours là**, même quand le corps défile : ce qui applique le
  * réglage ne doit pas se chercher.
+ *
+ * Monté, il est ouvert : l'appelant le monte et le démonte, et `onClose` dit qu'il faut le démonter.
  */
 export function Drawer({
   title,
@@ -42,63 +46,54 @@ export function Drawer({
   primary,
   className,
 }: DrawerProps) {
-  /* Pas de voile (design-eu) : la critique indépendante a relevé que le gris
-     cachait la liste qu'on est en train de filtrer. Le clic dehors ferme
-     toujours ; on voit simplement ce qu'on règle.
-
-     Échap ferme, comme le `Sheet` : les deux panneaux latéraux du produit se
-     manipulent pareil (design-eu, 26/09/2026). Le Drawer ne l'écoutait pas, et
-     Filtres et Colonnes restaient ouverts sous le clavier. */
-  React.useEffect(() => {
-    const auClavier = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || e.defaultPrevented) return;
-      // Un menu ouvert DANS le panneau se ferme d'abord : on le laisse faire.
-      if (document.querySelector('[data-radix-popper-content-wrapper]')) return;
-      onClose();
-    };
-    window.addEventListener('keydown', auClavier);
-    return () => window.removeEventListener('keydown', auClavier);
-  }, [onClose]);
+  const [noeud, setNoeud] = React.useState<HTMLDivElement | null>(null);
+  /* Ce qui l'a ouvert : monté à l'ouverture, il le lit au premier rendu. Sans `Trigger`, le
+     `Dialog` de Radix ne sait pas où rendre le focus, et il tombait sur la page. */
+  const [origine] = React.useState<HTMLElement | null>(() =>
+    typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null));
 
   return (
-    <>
-      <button
-        type="button"
-        aria-label={`Fermer ${title.toLowerCase()}`}
-        onClick={onClose}
-        className="absolute inset-0 z-(--arq-layer-flottant) cursor-default bg-transparent"
-      />
-      <div
-        role="dialog"
-        aria-label={title}
+    <DialogPrimitive.Root open onOpenChange={(ouvert) => { if (!ouvert) onClose(); }}>
+      {/* Sans portail : il reste dans la zone de contenu, son parent `relative`. */}
+      <DialogPrimitive.Content
+        ref={setNoeud}
+        aria-modal="true"
+        data-slot="drawer"
+        {...(detail ? {} : { 'aria-describedby': undefined })}
+        onCloseAutoFocus={(e) => {
+          if (!origine || !origine.isConnected || origine === document.body) return;
+          e.preventDefault();
+          rendreLeFocus(origine);
+        }}
         className={cn(
-          // Bornée à son conteneur : sur un téléphone (375 px), 460 px la poussaient hors
-          // de l'écran par la gauche, et l'opérateur d'un filtre ne se lisait plus.
-          'absolute inset-y-0 right-0 z-(--arq-layer-flottant) flex w-[460px] max-w-full flex-col',
-          // Collé au bord : un filet de 1 px à gauche et une ombre légère, jamais l'anneau d'une fenêtre
-          // en plus du filet, qui faisait un trait grossier (Louis, 12/11/2026).
-          'border-l border-border-soft bg-bg shadow-card',
+          // Au rang des panneaux, sous ce qui flotte : un menu ouvert dedans passe au-dessus. Bornée à son
+          // conteneur : sur un téléphone, sa largeur le poussait hors de l'écran.
+          'absolute inset-y-0 right-0 z-(--arq-layer-panneau) flex w-panel max-w-full flex-col',
+          // Collé au bord : un filet de 1 px à gauche et une ombre légère, jamais l'anneau d'une fenêtre.
+          'border-l border-border-soft bg-bg shadow-card outline-none',
           className,
         )}
       >
-        {/* La hauteur du bandeau de tête, comme `SheetHeader` (Louis, 14/11/2026) : le filet tombe sur celui de la liste derrière. */}
+        {/* La hauteur du bandeau de tête, comme `SheetHeader` : le filet tombe sur celui de la liste derrière. */}
         <div className="flex min-h-(--arq-bandeau-tete) shrink-0 items-center gap-md border-b border-border-soft px-lg py-sm">
           <div className="min-w-0 flex-1">
-            <div className="text-subhead font-semibold text-text">{title}</div>
-            {detail && <div className="mt-[2px] truncate text-small text-text-muted">{detail}</div>}
+            <DialogPrimitive.Title className="text-subhead font-semibold text-text">{title}</DialogPrimitive.Title>
+            {detail ? (
+              <DialogPrimitive.Description className="mt-xxs truncate text-small text-text-muted">
+                {detail}
+              </DialogPrimitive.Description>
+            ) : null}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
+          <DialogPrimitive.Close
             aria-label="Fermer"
             className="grid size-(--arq-control-sm) shrink-0 place-items-center rounded-control text-text-muted outline-none hover:bg-bg-hover hover:text-text focus-ring"
           >
             <Icon role="close" className="size-3.5" aria-hidden />
-          </button>
+          </DialogPrimitive.Close>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col gap-lg overflow-y-auto px-lg py-base">
-          {children}
+          <ConteneurFlottant.Provider value={noeud}>{children}</ConteneurFlottant.Provider>
         </div>
 
         {(secondary || primary) && (
@@ -107,8 +102,8 @@ export function Drawer({
             <span>{primary}</span>
           </div>
         )}
-      </div>
-    </>
+      </DialogPrimitive.Content>
+    </DialogPrimitive.Root>
   );
 }
 
@@ -128,12 +123,12 @@ export function DrawerSection({
   return (
     <div
       className={cn(
-        'flex flex-col gap-[10px]',
+        'flex flex-col gap-[calc(var(--spacing-sm)+var(--spacing-xxs))]',
         separated && 'border-t border-border-soft pt-base',
       )}
     >
       <div className="flex items-baseline gap-sm">
-        <span className="text-caption font-bold tracking-[.5px] uppercase text-text-muted">
+        <span className="text-overline uppercase text-text-muted">
           {title}
         </span>
         {detail && <span className="text-caption text-text-muted">{detail}</span>}

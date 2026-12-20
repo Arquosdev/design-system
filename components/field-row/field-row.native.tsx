@@ -8,10 +8,12 @@ import { spacing } from '../../src/spacing';
 import { fontFamilyNative, typography } from '../../src/typography';
 import { Text } from '../text/text.native';
 import { InfoTipBubble, InfoTipButton, useInfoTip } from '../info-tip/info-tip.native';
+import { debordTactile } from '../button/button.logic';
 import {
   emailValide,
   isEmpty as estVideLogique,
   valueText,
+  editLabel,
   emptyText,
   SAVE_TEXT,
   STATUS_TEXT,
@@ -174,7 +176,9 @@ export function FieldRow({
               <Pressable
                 key={o.value}
                 onPress={() => valider(o.value)}
-                accessibilityRole="button"
+                // Un choix parmi d'autres : le lecteur d'écran dit lequel est retenu.
+                accessibilityRole="radio"
+                accessibilityState={{ checked: Array.isArray(value) ? value.includes(o.value) : o.value === value }}
                 style={({ pressed }) => [styles.option, pressed && styles.optionPressee]}
               >
                 <Text variant="small">{o.label}</Text>
@@ -191,9 +195,11 @@ export function FieldRow({
                 onPress
                   ? `${label} : ${lu}, ouvrir`
                   : editable
-                    ? `${label} : ${lu}, modifier`
+                    ? editLabel(label, vide ? '' : lu)
                     : undefined
               }
+              // Une ligne de texte se touche sur 44 points, sans grandir la ligne.
+              hitSlop={{ top: DEBORD_VALEUR, bottom: DEBORD_VALEUR }}
               style={styles.zoneValeur}
             >
               <Text
@@ -230,6 +236,8 @@ export function FieldRow({
     </View>
   );
 }
+
+const DEBORD_VALEUR = debordTactile(typography.small.lineHeight);
 
 const styles = StyleSheet.create({
   ligne: {
@@ -303,6 +311,9 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   option: {
+    // 44 points : la cible tactile d'un choix.
+    minHeight: touchHeight.md,
+    justifyContent: 'center',
     borderRadius: radius.control,
     borderWidth: 1,
     borderColor: colors.border,

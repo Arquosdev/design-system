@@ -108,3 +108,15 @@ export function matchScore(
   if (keywords.some((k) => mots.every((m) => plain(k).includes(m)))) return 0.1;
   return 0;
 }
+
+/**
+ * LE SEUIL DES CHOIX, écrit ici et nulle part ailleurs : de 2 à 6 choix visibles, `RadioGroup` ;
+ * de 7 à 12, `Select` ; au-delà de 12, `Combobox`, où l'on tape. Mesuré sur la fiche équipement :
+ * deux cent six champs à menu en ont douze ou moins, les sept autres montent à cinquante, cent
+ * quatorze, trois cent soixante-seize ; entre les deux il n'y a personne. `FieldRow` et
+ * `MultiFilter` le lisent.
+ */
+export const SEARCH_THRESHOLD = 12;
+
+/** Le plus grand nombre de choix qu'un `RadioGroup` montre tous à la fois. */
+export const RADIO_MAX = 6;

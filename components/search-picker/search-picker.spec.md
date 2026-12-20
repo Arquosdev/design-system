@@ -32,7 +32,7 @@ toujours le bouton qui permet de créer un nouveau truc »).
 
 - **Une liste connue, même longue** (heures, modèles, types) → `Combobox`, qui filtre lui-même.
   Les deux ont la même tête au pixel.
-- **Douze choix ou moins** → `Select`.
+- **Douze choix ou moins** (`SEARCH_THRESHOLD`, `combobox.logic.ts`) → `Select`, ou `RadioGroup` de deux à six.
 - **Filtrer ce qu'on voit** → `ToolbarSearch` (liste) ou `SearchField` (colonne, rubrique).
 - **Aller quelque part** → la palette (`CommandDialog`).
 - **Ajouter plusieurs lignes depuis un catalogue** → une palette d'ajout ou un panneau.

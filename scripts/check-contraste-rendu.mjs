@@ -19,7 +19,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const VITRINE = join(ROOT, 'dist-vitrine');
+// `VITRINE=<dossier>` pour mesurer une vitrine construite ailleurs.
+const VITRINE = process.env.VITRINE ? join(ROOT, process.env.VITRINE) : join(ROOT, 'dist-vitrine');
 const AXE = join(ROOT, 'node_modules/axe-core/axe.min.js');
 
 if (!existsSync(join(VITRINE, 'index.json'))) {

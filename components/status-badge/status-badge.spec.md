@@ -44,15 +44,24 @@ Le rouge ne dit jamais un refus : un devis refusé est clos, pas en danger. Un t
 | Prop | Type | Défaut | Rôle |
 | --- | --- | --- | --- |
 | `object` | `StatusObject` | — | L'objet, donc sa table |
-| `status` | `string \| null` | — | Clé, code de la base ou mot de Bubble : `statusKey` le ramène à une clé |
+| `status` | `string \| null \| undefined` | — | Clé, code de la base ou mot de Bubble : `statusKey` le ramène à une clé |
 | `audience` | `'agency' \| 'client'` | `'agency'` | Web seulement : le portail lit les mots du client (« À valider »), et sa couleur quand le statut attend un geste de lui (ambre) |
 | `fallback` | `string` | — | Le mot d'un statut inconnu, rendu en gris |
+| `className` | `string` | — | Web seulement, passé au `Badge` |
+| `style` | `StyleProp<ViewStyle>` | — | Mobile seulement |
 
-Un statut inconnu garde son mot, en gris : on ne colore pas ce qu'on ne connaît pas.
+Un statut inconnu garde son mot (`fallback`, sinon l'écriture reçue), en gris
+(`Badge variant="muted"`) : on ne colore pas ce qu'on ne connaît pas. **Sans
+statut ni `fallback`** (`null`, `undefined`, chaîne vide), le composant ne rend
+rien.
+
+Le rendu est un `Badge` : sa forme (22 px, arrondi 6 sur le web ; pilule sur le
+mobile) et ses paires de couleurs sont celles de sa fiche. Le mobile n'a pas
+`audience` : il lit toujours les mots de l'agence.
 
 ## La logique
 
-`status-badge.logic.ts` exporte `STATUSES` (la table), `statusKey` (une écriture reçue vers une clé), `statusEntry` et `statusLabel`. Un serveur ou un PDF qui écrit un statut le prend là aussi.
+`status-badge.logic.ts` exporte `STATUSES` (la table, avec `clientLabel` et `clientTone` quand le portail diffère), `statusKey` (une écriture reçue — clé, code de la base, mot — vers une clé ; un code ou un mot se lit aussi en minuscules et sans espaces autour), `statusEntry` et `statusLabel` (avec `audience`), et les types `StatusObject`, `StatusKey`, `StatusTone`, `StatusEntry`. Un serveur ou un PDF qui écrit un statut le prend là aussi.
 
 ## Accessibilité
 
