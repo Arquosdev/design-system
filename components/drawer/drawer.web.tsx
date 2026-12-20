@@ -28,9 +28,15 @@ export interface DrawerProps {
  * **Il ne se pose pas sur la page mais sur la zone de contenu**, dont il prend
  * toute la hauteur : la navigation reste visible. Son parent doit donc être `relative`.
  *
- * **Une boîte de dialogue modale** (le `Dialog` de Radix, comme `Sheet`) : le focus y entre à
- * l'ouverture, y reste au Tab, revient à ce qui l'a ouvert à la fermeture ; Échap et un clic
- * dehors ferment, sans rien appliquer. Il n'a pas de voile : on voit la liste qu'on règle.
+ * **Une boîte de dialogue NON modale** (le `Dialog` de Radix, `modal={false}`) : le focus y entre
+ * à l'ouverture et revient à ce qui l'a ouvert à la fermeture ; Échap et un clic dehors ferment,
+ * sans rien appliquer. Il n'a pas de voile gris : on voit la liste qu'on règle.
+ *
+ * **Un clic dehors ferme ET agit, sauf sur la zone qu'il couvre** (Louis, 20/12/2026 : le
+ * panneau doit « se fermer d'un clic ailleurs, comme avant »). Modal, il bloquait toute la page,
+ * et il fallait un premier clic pour le fermer avant de pouvoir cliquer le rail. Sur la zone de
+ * contenu, un calque transparent avale le clic : un clic à côté d'un réglage ne doit jamais
+ * ouvrir une ligne de la liste qu'on est en train de filtrer.
  *
  * **Le pied est toujours là**, même quand le corps défile : ce qui applique le
  * réglage ne doit pas se chercher.
@@ -53,11 +59,13 @@ export function Drawer({
     typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null));
 
   return (
-    <DialogPrimitive.Root open onOpenChange={(ouvert) => { if (!ouvert) onClose(); }}>
+    <DialogPrimitive.Root open modal={false} onOpenChange={(ouvert) => { if (!ouvert) onClose(); }}>
+      {/* Le calque de la zone : transparent, il reçoit le clic qui ferme (par Radix, au clic dehors)
+          pour que ce clic n'atteigne pas la liste derrière. Le rail, hors de la zone, reste cliquable. */}
+      <div aria-hidden data-slot="drawer-calque" className="absolute inset-0 z-(--arq-layer-panneau) cursor-default" />
       {/* Sans portail : il reste dans la zone de contenu, son parent `relative`. */}
       <DialogPrimitive.Content
         ref={setNoeud}
-        aria-modal="true"
         data-slot="drawer"
         {...(detail ? {} : { 'aria-describedby': undefined })}
         onCloseAutoFocus={(e) => {
