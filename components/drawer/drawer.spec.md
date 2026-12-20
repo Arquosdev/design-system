@@ -75,9 +75,14 @@ Pas de prop `open` : l'appelant monte le tiroir pour l'ouvrir et le démonte pou
 
 ## Accessibilité
 
-Bâti sur le `Dialog` de Radix, sans portail : `role="dialog"`, `aria-modal="true"`, nommé par
-son titre et décrit par son détail. À l'ouverture, le focus entre dans le panneau ; le Tab y
-reste enfermé ; Échap ferme (un menu ouvert dedans se ferme d'abord) ; à la fermeture, le
+Bâti sur le `Dialog` de Radix, sans portail et NON modal (`modal={false}`) : `role="dialog"`,
+nommé par son titre et décrit par son détail. À l'ouverture, le focus entre dans le panneau ;
+le Tab peut en sortir, comme d'un panneau qui ne bloque pas la page ; Échap ferme (un menu ouvert dedans se ferme d'abord) ; à la fermeture, le
 focus revient à ce qui l'a ouvert, sans anneau si on a fermé à la souris (`_lib/modalite`).
 Un menu ou une liste ouverts dedans se posent dans le panneau (`ConteneurFlottant`), où la
 molette les fait défiler.
+
+**Non modal, et c'est voulu** (Louis, 20/12/2026). Modal, il bloquait toute la page : un clic
+sur le rail ne faisait que fermer le panneau, il fallait cliquer une seconde fois. Un clic
+dehors ferme désormais ET agit sur le rail ; sur la zone de contenu, un calque transparent
+avale le clic, pour qu'un clic à côté d'un réglage n'ouvre jamais une ligne de la liste.

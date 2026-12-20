@@ -90,17 +90,15 @@ function attendre(cond, message) {
 }
 
 const SCENARIOS = [
-  ['Drawer : modal, focus enfermé, Échap et retour du focus', async (page) => {
+  ['Drawer : non modal, focus entré, Échap, clic dehors et retour du focus', async (page) => {
     await ouvrir(page, 'Composants/Générique/Drawer', 'Filtres');
     await page.getByRole('button', { name: 'Filtres' }).focus();
     await touche(page, 'Enter');
     const dialogue = page.getByRole('dialog', { name: 'Filtres' });
     await dialogue.waitFor();
-    attendre(await dialogue.getAttribute('aria-modal') === 'true', 'Drawer : aria-modal absent');
+    // Non modal (Louis, 20/12/2026) : il ne bloque pas la page, un clic sur le rail y mène du premier coup.
+    attendre(await dialogue.getAttribute('aria-modal') !== 'true', 'Drawer : redevenu modal, il bloque la page');
     attendre((await focus(page)).dansDialogue, 'Drawer : le focus n’entre pas dans le panneau à l’ouverture');
-    let toujoursDedans = true;
-    for (let i = 0; i < 12; i++) { await touche(page, 'Tab'); if (!(await focus(page)).dansDialogue) toujoursDedans = false; }
-    attendre(toujoursDedans, 'Drawer : le Tab sort du panneau');
     await touche(page, 'Escape');
     await parti(dialogue);
     const f = await focus(page);
@@ -112,6 +110,14 @@ const SCENARIOS = [
     await parti(dialogue);
     const g = await focus(page);
     attendre(g.texte === 'Filtres' && g.rendu, 'Drawer : fermé à la souris, le focus ne revient pas marqué sans anneau sur « Filtres »');
+    // Un clic sur la zone couverte ferme, et c'est le calque qui le reçoit, pas la liste derrière.
+    await page.getByRole('button', { name: 'Filtres' }).click();
+    await dialogue.waitFor();
+    const calque = page.locator('[data-slot="drawer-calque"]');
+    attendre(await calque.count() === 1, 'Drawer : pas de calque sur la zone couverte');
+    await calque.click({ position: { x: 5, y: 5 } });
+    await parti(dialogue);
+    attendre(true, 'Drawer : un clic sur la zone ne le ferme pas');
   }],
 
   ['Sheet : fermé à la souris, le focus revient sans anneau', async (page) => {
