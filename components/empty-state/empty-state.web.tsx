@@ -23,6 +23,12 @@ export interface EmptyStateProps {
   actionLabel?: string;
   onAction?: () => void;
   /**
+   * PLUSIEURS GESTES qui remplissent la zone, à la place de `actionLabel` : « Nouvel immeuble » et
+   * « Rattacher un immeuble » sur l'onglet vide d'une fiche client (Louis, 20/12/2026, ticket
+   * 1246t8zawyh). Des `Button variant="outline" size="sm"`, posés côte à côte sous le conseil.
+   */
+  actions?: React.ReactNode;
+  /**
    * `page` (défaut) : une liste ou un écran entier qui n'a rien. `section` :
    * une rubrique ou un bloc d'une fiche, plus serré, aligné à gauche — le même
    * état vide partout au lieu d'une ligne grise ici et d'une illustration là
@@ -44,6 +50,7 @@ export function EmptyState({
   hint,
   actionLabel,
   onAction,
+  actions,
   density = 'page',
   className,
 }: EmptyStateProps) {
@@ -64,7 +71,9 @@ export function EmptyState({
       {hint ? <p className="mt-xxs max-w-[44ch] text-pretty text-description text-text-muted">{hint}</p> : null}
       {/* Son geste à lui s'il en a un ; sinon le bouton de création de l'en-tête, doublé ici
           (Louis, 12/11/2026 : « je rajouterai toujours un bouton d'action »). */}
-      {actionLabel && onAction ? (
+      {actions ? (
+        <div data-slot="empty-state-actions" className="mt-base flex flex-wrap items-center justify-center gap-sm">{actions}</div>
+      ) : actionLabel && onAction ? (
         <Button variant="outline" size="sm" className="mt-base" onClick={onAction}>{actionLabel}</Button>
       ) : <CreationButton />}
     </div>
