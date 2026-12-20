@@ -1,3 +1,4 @@
+import { SEARCH_THRESHOLD } from '../combobox/combobox.logic.ts';
 /*
   Le métier du filtre à choix multiples, sans React.
 
@@ -80,5 +81,5 @@ export function matchesFilter(
   return rowValue.some((v) => values.includes(v));
 }
 
-/** Au-delà de ce nombre de choix, la liste a son champ de recherche (comme `Combobox`). */
-export const MULTI_FILTER_SEARCH_THRESHOLD = 12;
+/** Au-delà de ce nombre de choix, la liste a son champ de recherche : le seuil de `Combobox`. */
+export const MULTI_FILTER_SEARCH_THRESHOLD = SEARCH_THRESHOLD;

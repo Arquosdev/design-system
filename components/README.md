@@ -86,11 +86,11 @@ Elle porte l'ascenseur : son vocabulaire, ses états, ses règles. shadcn n'a ri
 | --- | --- | --- | --- |
 | [DataTable](data-table/data-table.spec.md) | Présenter des mesures en lignes et colonnes, quand la comparaison colonne par colonne est le sujet. | 🖥️ | beta |
 | [FieldRow](field-row/field-row.spec.md) | Afficher un champ en lecture, et le passer en saisie d'un clic sans quitter la page. | 🖥️ 📱 | beta |
-| [Gauge](gauge/gauge.spec.md) | Montrer une proportion d'un coup d'œil, avec son chiffre écrit à côté. | 🖥️ | beta |
+| [Gauge](gauge/gauge.spec.md) | Déprécié — montrait une proportion en anneau ; prendre `ProgressBar` (ou `Meter` dans une liste). | 🖥️ | déprécié |
 | [NavList](nav-list/nav-list.spec.md) | Lister les rubriques d'un écran, avec ce que chacune contient, et dire laquelle est ouverte. | 🖥️ | beta |
 | [PhotoTile](photo-tile/photo-tile.spec.md) | Montrer une photo attendue — prise ou non — avec ce qu'elle est censée montrer. | 🖥️ | beta |
 | [RecordLayout](record-layout/record-layout.spec.md) | Poser la fiche d'un objet — ses rubriques en rangée sous l'en-tête, la zone dessous avec son propre défilement. | 🖥️ | beta |
-| [StatTile](stat-tile/stat-tile.spec.md) | Mettre en avant une mesure d'identité, celle qu'on veut lire sans chercher. | 🖥️ | beta |
+| [StatTile](stat-tile/stat-tile.spec.md) | Déprécié — tuile isolée d'une mesure ; prendre `Metric` dans une `Surface` (tableau de bord) ou `IndicatorsSection` (fiche). | 🖥️ | déprécié |
 | [StatusBadge](status-badge/status-badge.spec.md) | Dire où en est un objet (relevé, écart, devis, facture, contrat, appel, visite, demande de pièce, équipement), du même mot et de la même couleur dans toutes les applications. | 🖥️ 📱 | beta |
 
 ## Ajouter un composant

@@ -85,13 +85,16 @@ entrée que rien ne valide, et la carte fausse est pire que la carte absente.
 | `onValue` | `(v: string \| null) => void` | — | **Rend de l'ISO valide, ou `null`.** Jamais autre chose |
 | `min` | `string \| null` | — | Première date acceptée, en ISO. Le calendrier grise ce qui précède |
 | `max` | `string \| null` | — | Dernière date acceptée, en ISO |
+| `minMessage` | `string` | — | Ce qu'une date avant `min` veut dire ici (« La date de l'assemblée générale est passée. ») ; à défaut, le message générique qui nomme la borne |
+| `maxMessage` | `string` | — | Ce qu'une date après `max` veut dire ici |
+| `id` | `string` | — | L'identifiant posé sur le champ, pour qu'un `<Label htmlFor>` s'y accroche |
 | `ariaLabel` | `string` | — | Nomme le champ quand aucun libellé visible ne le fait |
 | `placeholder` | `string` | `'JJ/MM/AAAA'` | Ce que le champ dit quand il est vide |
 | `disabled` | `boolean` | `false` | Désactive la saisie et le calendrier |
 | `autoFocus` | `boolean` | `false` | Le champ prend le focus dès qu'il paraît |
 | `invalid` | `boolean` | `false` | L'appelant sait la valeur fautive pour une raison que le champ ne voit pas — le service l'a refusée |
 | `onRefus` | `(refus: string \| null) => void` | — | Le champ dit au formulaire qu'il refuse sa frappe (la raison), ou `null`. Un formulaire qui enregistre une date FACULTATIVE s'en sert pour refuser d'enregistrer : sans lui, une date impossible s'enregistrait comme « rien » |
-| `size` | `'md' \| 'sm'` | `'md'` | **Sans effet depuis le 14/11/2026** : tout champ de date fait 28 px en 12 px, la taille du bouton par défaut. Avant : `md` (32 px) dans un formulaire ; `sm` (28 px, texte de 12 px, bouton du calendrier de 28 × 28) sur une barre d'outils ou dans l'en-tête d'une page, à la taille des boutons voisins (« Commandes de l'en-tête », 12/11/2026). Remplace les surcharges `[&_[data-slot=date-field]]:h-…` des écrans |
+| `size` | `'md' \| 'sm'` | `'md'` | **Sans effet** : tout champ de date fait 28 px en 12 px, la taille du bouton par défaut. Gardé pour compatibilité |
 | `className` | `string` | — | — |
 
 `onValue` reçoit `null` dans trois cas qui n'ont pas à se distinguer pour
@@ -204,7 +207,7 @@ seulement à travers `Date.UTC`, qui ne dépend d'aucun fuseau.
 
 ## Anatomie
 
-- Hauteur : `--arq-control-sm` (28, texte de 12 px, depuis le 14/11/2026) — la référence, pour s'aligner sur un
+- Hauteur : `--arq-control-sm` (28, texte de 12 px) — la référence, pour s'aligner sur un
   `Button` ou un `Select` posé à côté
 - Enveloppe : `colors.border`, `radius.control`, fond `colors.bg`
 - Mise au point : anneau de 2 px en `colors.primary`, **posé sur l'enveloppe** —
@@ -212,7 +215,7 @@ seulement à travers `Date.UTC`, qui ne dépend d'aucun fuseau.
   le `overflow-hidden`
 - Erreur : bordure `colors.danger`, message en `text-caption` `colors.danger`
 - Bouton de calendrier : `Icon role="fieldDate"`, séparé par un filet
-- Case du calendrier : `--arq-control-sm` (30) ; retenue en `colors.primary` /
+- Case du calendrier : `--arq-control-sm` (28) ; retenue en `colors.primary` /
   `colors.textOnDark`
 - Jours hors du mois : `colors.textMuted` (5,34) et **non** `textSubtle`
   (3,14 sur blanc), qui n'est pas une couleur de texte
@@ -289,8 +292,12 @@ fausse, donc rien ne casse et personne ne le voit avant de compter les lundis.
 
 ## Accessibilité
 
-- Le champ porte `ariaLabel` quand aucun libellé visible ne le nomme, et
-  `aria-invalid` dès qu'il refuse la frappe.
+- Le champ se nomme par un `<Label htmlFor>` qui vise son `id`, ou par
+  `ariaLabel` quand aucun libellé visible ne le nomme.
+- Il porte `aria-invalid` quand il est en erreur : frappe refusée (date
+  impossible, hors `min` / `max`) ou `invalid` posé par l'appelant.
+- Le message d'erreur est relié au champ par `aria-describedby` : le lecteur
+  d'écran le lit avec le champ, pas seulement à son apparition.
 - Le refus est un `role="alert"` : il paraît après coup, à la sortie du champ.
   Sans lui, quelqu'un qui navigue au clavier quitte une date fautive sans rien
   entendre.
@@ -306,6 +313,6 @@ fausse, donc rien ne casse et personne ne le voit avant de compter les lundis.
   or c'est le jour de la semaine qu'on vient chercher dans un calendrier.
 - Les deux flèches de mois portent leur nom (« Mois précédent »), l'intitulé du
   mois est en `aria-live="polite"` pour que le changement s'annonce.
-- Les cases font 30 px, **sous la cible tactile de 44 pt** : c'est un contrôle
+- Les cases font 28 px, **sous la cible tactile de 44 pt** : c'est un contrôle
   au pointeur. Sur mobile, la frappe reste le geste, et le pavé numérique
   s'ouvre grâce à `inputMode="numeric"`.

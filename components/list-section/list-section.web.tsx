@@ -59,6 +59,7 @@ export function ListRow({ title, caption, end, as: Element, className, ...props 
       <Inner
         className={cn(
           'relative isolate grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-md py-sm text-left',
+          // valeur-en-dur-ok: empilement local, le fond de survol sous la ligne
           interactive && 'outline-none focus-ring before:absolute before:inset-y-0 before:-inset-x-sm before:-z-10 before:rounded-control hover:before:bg-bg-muted',
           className as string | undefined,
         )}

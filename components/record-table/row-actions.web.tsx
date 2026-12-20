@@ -4,8 +4,7 @@ import * as React from 'react';
 
 import { Button } from '../button/button.web';
 import { Icon } from '../icon/icon.web';
-import { MENU_CONTENT, MenuItem, MenuSeparator } from '../menu/menu.web';
-import { Popover, PopoverContent, PopoverTrigger } from '../popover/popover.web';
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '../menu/menu.web';
 import { useToast } from '../toast/toast.web';
 
 /**
@@ -92,13 +91,13 @@ export function RowActions({ actions, name }: RowActionsProps) {
   const ordre = enOrdre(actions);
   return (
     <span data-slot="row-actions" className="-my-xs inline-flex items-center" onClick={arret} onKeyDown={arret}>
-      <Popover open={ouvert} onOpenChange={setOuvert}>
-        <PopoverTrigger asChild>
+      <Menu open={ouvert} onOpenChange={setOuvert}>
+        <MenuTrigger asChild>
           <Button variant="ghost" size="icon" aria-label={`Actions sur ${name}`} data-geste="menu">
             <Icon role="moreActions" size="sm" />
           </Button>
-        </PopoverTrigger>
-        <PopoverContent align="end" className={MENU_CONTENT}>
+        </MenuTrigger>
+        <MenuContent align="end">
           {ordre.map((a, i) => (
             <React.Fragment key={a.id}>
               {a.destructive && i > 0 && !ordre[i - 1].destructive ? <MenuSeparator /> : null}
@@ -121,8 +120,8 @@ export function RowActions({ actions, name }: RowActionsProps) {
               </MenuItem>
             </React.Fragment>
           ))}
-        </PopoverContent>
-      </Popover>
+        </MenuContent>
+      </Menu>
     </span>
   );
 }

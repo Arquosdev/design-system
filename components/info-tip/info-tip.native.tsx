@@ -3,9 +3,11 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 
 import { colors } from '../../src/colors';
 import { radius } from '../../src/radius';
+import { iconSize } from '../../src/icons';
 import { spacing } from '../../src/spacing';
 import { Icon } from '../icon/icon.native';
 import { Text } from '../text/text.native';
+import { debordTactile } from '../button/button.logic';
 
 /*
   L'aide d'un champ ou d'un titre, en bulle (Louis, 13/12/2026, ticket 1246t8z94wh).
@@ -38,7 +40,8 @@ export function InfoTipButton({ label, text, open, onToggle }: InfoTipButtonProp
   return (
     <Pressable
       onPress={onToggle}
-      hitSlop={spacing.sm}
+      // L'icône fait 14 points : elle se touche sur 44.
+      hitSlop={debordTactile(iconSize.xs)}
       accessibilityRole="button"
       accessibilityLabel={`Aide : ${label}`}
       accessibilityHint={text}

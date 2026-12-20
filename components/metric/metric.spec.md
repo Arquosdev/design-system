@@ -25,19 +25,23 @@ replaces:
 - Une bande de grands chiffres seuls, sans rien dessous (Louis, 12/11/2026) : les chiffres
   d'état vont dans la colonne de droite, en lignes (`DetailGroup`, `DetailRow`).
 - Un chiffre dans une fiche → `FieldRow` ; une proportion mise en avant → `ProgressBar`.
-- `StatTile` est l'ancienne tuile isolée, à bordure et arête marine : ne plus l'employer
-  sur une page en cartes.
+- Un chiffre clé en tête d'un onglet de FICHE → `IndicatorsSection` (une fiche n'a pas de
+  carte). `StatTile`, l'ancienne tuile isolée à arête marine, est déprécié au profit de
+  `Metric` (tableau de bord) ou d'`IndicatorsSection` (fiche).
 
 ## Props
 
 | Prop       | Type                                | Défaut      | Rôle |
 | ---------- | ----------------------------------- | ----------- | ---- |
-| `label`    | `ReactNode`                         | —           | Ce que le chiffre mesure, 12 px gris |
-| `value`    | `ReactNode`                         | —           | Le chiffre mis en forme, 20 px |
+| `label`    | `ReactNode`                         | —           | Ce que le chiffre mesure, 12 px gris en graisse 500 |
+| `value`    | `ReactNode`                         | —           | Le chiffre déjà mis en forme, 20 px gras ; « — » quand il n'y a rien à mesurer |
 | `caption`  | `ReactNode`                         | —           | Une précision, 12 px gris |
-| `tone`     | `'default' \| 'danger' \| 'success'` | `'default'` | La couleur, réservée à l'alerte |
-| `selected` | `boolean`                           | —           | Souligné comme un onglet actif |
+| `tone`     | `'default' \| 'danger' \| 'success'` | `'default'` | La couleur de la valeur (`danger` : hors de son objectif) ; seule la valeur se colore |
+| `selected` | `boolean`                           | —           | Souligné comme un onglet actif (trait de 2 px `primary` en bas) |
 | `as`       | `ElementType`                       | `'div'`     | `Link` ou `button` pour un indicateur qui s'ouvre ou se choisit |
+| `href`, `scroll` | `string`, `boolean`           | —           | Passés à l'élément de `as` (le `Link` de l'app) |
+
+Plus les attributs HTML, sauf `children`.
 
 `MetricRow` (ou la classe `METRIC_ROW`) pose les indicateurs en rangée : un filet entre
 eux, un retour à la ligne quand la carte rétrécit, sans filet orphelin au bord.
@@ -58,7 +62,9 @@ eux, un retour à la ligne quand la carte rétrécit, sans filet orphelin au bor
 ## Anatomie
 
 - Retrait : `spacing.base` de côté, `spacing.md` en hauteur
-- Libellé : `caption` en graisse 500, `text-muted` ; valeur : `title-large`, chiffres tabulaires
+- Libellé : `caption` en graisse 500, `text-muted` ; valeur : `title-large` (20 px, graisse 700), chiffres tabulaires ; précision : `caption`, `text-muted` ; `spacing.xxs` entre les trois
+- Cliquable (`as` autre que `div`) : fond `bgSubtle` au survol, `focus-ring`
+- `MetricRow` : chaque indicateur a 10 rem de base et grandit, filets `border-soft` en haut et à gauche
 - Filets : `border-soft`
 
 ## États

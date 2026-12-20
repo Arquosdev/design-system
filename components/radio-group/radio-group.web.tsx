@@ -33,7 +33,7 @@ export function RadioGroupItem({
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={cn(
-        'aspect-square size-[18px] shrink-0 rounded-full border border-border bg-bg text-primary',
+        'aspect-square size-[calc(var(--spacing-base)+var(--spacing-xxs))] shrink-0 rounded-full border border-border bg-bg text-primary',
         'outline-none transition-colors',
         'focus-visible:border-primary focus-ring',
         'disabled:pointer-events-none disabled:opacity-50',

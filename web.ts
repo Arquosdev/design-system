@@ -286,7 +286,7 @@ export {
   ActiveFilters, type ActiveFilter, type ActiveFiltersProps,
 } from './components/active-filters/active-filters.web';
 export { TableFooter, type TableFooterProps } from './components/table-footer/table-footer.web';
-export { MenuItem, MenuLabel, MenuSeparator, MenuSub, MENU_CONTENT, type MenuItemProps, type MenuSubProps } from './components/menu/menu.web';
+export { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuSub, MenuTrigger, MENU_CONTENT, type MenuContentProps, type MenuItemProps, type MenuSubProps } from './components/menu/menu.web';
 
 export { HEADER_ACTIONS, HeaderActions, PAGE_HEAD, PageHeader, readHeaderControls, type PageHeaderProps } from './components/page-header/page-header.web';
 export { buttonIconDefect, DESTRUCTIVE_LABEL, headerActionsDefects, headerControlKind, menuIconsDefect, TEXT_BUTTON_ICONS, type HeaderControl, type HeaderControlKind, type MenuEntry } from './components/page-header/header-actions.logic';

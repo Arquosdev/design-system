@@ -5,6 +5,7 @@ import {
   displayedText,
   displayedPlaceholder,
   matchScore,
+  SEARCH_THRESHOLD,
   type ComboboxOption,
 } from './combobox.logic.ts';
 
@@ -23,6 +24,7 @@ import {
 import { Popover, PopoverAnchor, PopoverContent } from '../popover/popover.web';
 
 export type { ComboboxOption };
+export { SEARCH_THRESHOLD };
 
 export interface ComboboxProps {
   options: readonly ComboboxOption[];
@@ -33,6 +35,8 @@ export interface ComboboxProps {
   placeholder?: string;
   /** Nomme le champ quand aucun libellé visible ne le fait. */
   ariaLabel?: string;
+  /** L'identifiant du champ, pour qu'un `<Label htmlFor>` s'y accroche. */
+  id?: string;
   disabled?: boolean;
   /** Le champ prend le focus dès qu'il paraît — il remplace une valeur. */
   autoFocus?: boolean;
@@ -49,8 +53,8 @@ export interface ComboboxProps {
  * C'est la forme que shadcn a fini par retenir aussi : `ComboboxInput` EST le
  * champ.
  *
- * **C'est le menu des listes longues.** `Select` s'arrête vers la douzaine de
- * choix ; au-delà, faire défiler n'est plus choisir. Le modèle de machine en
+ * **C'est le menu des listes longues.** `Select` s'arrête à `SEARCH_THRESHOLD`
+ * choix (12) ; au-delà, faire défiler n'est plus choisir. Le modèle de machine en
  * compte trois cent soixante-seize : sans frappe, la bonne valeur est
  * introuvable autrement qu'en la sachant déjà.
  *
@@ -63,11 +67,13 @@ export function Combobox({
   onValue,
   placeholder = 'Rechercher',
   ariaLabel,
+  id,
   disabled = false,
   autoFocus = false,
   className,
 }: ComboboxProps) {
-  const [ouvert, setOuvert] = React.useState(false);
+  // Un champ qui prend le focus en paraissant remplace une valeur : sa liste s'ouvre avec lui.
+  const [ouvert, setOuvert] = React.useState(autoFocus && !disabled);
   const [frappe, setFrappe] = React.useState('');
   const champ = React.useRef<HTMLInputElement>(null);
   const ancre = React.useRef<HTMLDivElement>(null);
@@ -75,8 +81,18 @@ export function Combobox({
   /* `cmdk` impose `autocomplete="off"` APRÈS les props, donc rien ne le change par elles.
      Or Chrome ignore `off` pour une carte bancaire, et un choix posé parmi d'autres champs
      compte dans sa devinette : la consigne se pose sur le nœud, une fois monté. */
+  /* `cmdk` pose aussi APRÈS les props son propre `id` (celui de son libellé) et
+     `aria-expanded="true"` en permanence : le libellé d'un formulaire ne s'accrochait pas au
+     champ, et un lecteur d'écran l'annonçait toujours ouvert. Les trois se posent donc sur le
+     nœud, comme dans `SearchPicker`, et son `aria-labelledby` (un libellé caché et vide, qui
+     l'emporterait sur `aria-label`) est retiré. */
   React.useLayoutEffect(() => {
-    champ.current?.setAttribute('autocomplete', NO_AUTOFILL);
+    const n = champ.current;
+    if (!n) return;
+    n.setAttribute('autocomplete', NO_AUTOFILL);
+    n.setAttribute('aria-expanded', String(ouvert && !disabled));
+    if (id) n.id = id;
+    n.removeAttribute('aria-labelledby');
   });
 
   /* Les deux règles vivent dans `combobox.logic.ts`, où elles sont éprouvées :
@@ -98,7 +114,10 @@ export function Combobox({
       loop
       className="w-full"
       onKeyDown={(e) => {
-        if (e.key === 'Escape') close();
+        if (e.key === 'Escape') { close(); return; }
+        // La flèche bas ouvre la liste ; le focus seul ne l'ouvre pas (un panneau qui rend le
+        // focus au champ la rouvrait par-dessus).
+        if (!ouvert && e.key === 'ArrowDown') setOuvert(true);
       }}
     >
       <Popover open={ouvert && !disabled} onOpenChange={(o) => !o && close()}>
@@ -124,7 +143,6 @@ export function Combobox({
                 setFrappe(v);
                 setOuvert(true);
               }}
-              onFocus={() => setOuvert(true)}
               onMouseDown={() => setOuvert(true)}
               placeholder={invite}
               aria-label={ariaLabel}
@@ -146,6 +164,7 @@ export function Combobox({
         </PopoverAnchor>
 
         <PopoverContent
+          // valeur-en-dur-ok: largeur plancher de la liste, mesurée sur les libellés
           className="w-[var(--radix-popover-trigger-width)] min-w-[220px] p-0"
           /* Le focus ne quitte jamais le champ : on tape pendant que la liste
              se resserre. Sans ça, la première frappe partirait dans le vide. */
@@ -190,6 +209,7 @@ export function Combobox({
               = 320, la hauteur que `main` avait retenue, tombe juste.
             */}
             {/* Entrées de 28 px depuis le 12/11/2026 : 11 × 28 + 4 + 4 = 316, toujours entières. */}
+            {/* valeur-en-dur-ok: onze entrées entières de 28 px et le rembourrage */}
             <CommandList className="max-h-[316px]">
               <CommandEmpty>Aucun choix ne correspond.</CommandEmpty>
               {choices.map((o) => (
@@ -215,13 +235,3 @@ export function Combobox({
     </CommandPrimitive>
   );
 }
-
-/**
- * Au-delà de combien de choix un menu déroulant cesse-t-il de servir ?
- *
- * Douze, mesuré sur la fiche équipement : deux cent six champs à menu en ont
- * douze ou moins et se choisissent d'un coup d'œil ; les sept autres montent à
- * cinquante, cent quatorze, trois cent soixante-seize. Entre les deux il n'y a
- * personne, et la frontière peut donc être franche.
- */
-export const SEARCH_THRESHOLD = 12;

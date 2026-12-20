@@ -47,6 +47,17 @@ export function emptyText(editable: boolean): string {
   return editable ? ADD : EMPTY;
 }
 
+/**
+ * Ce qu'un lecteur d'écran entend sur une valeur qui se corrige : le champ, sa valeur, le geste.
+ * « Numéro de série : 4521-B, modifier » ; vide, « Numéro de série : non renseigné, ajouter ».
+ * Le web la pose en `aria-label` sur la valeur, le mobile en `accessibilityLabel`.
+ */
+export function editLabel(label: string, shown: string | null | undefined): string {
+  const t = (shown ?? '').trim();
+  if (t === '' || t === EMPTY) return `${label} : ${EMPTY.toLowerCase()}, ${ADD.toLowerCase()}`;
+  return `${label} : ${t}, modifier`;
+}
+
 /** Ce que chaque statut de champ s'appelle. Les mots, pas la couleur. */
 export const STATUS_TEXT: Record<FieldStatus, string> = {
   filled: 'Renseigné',

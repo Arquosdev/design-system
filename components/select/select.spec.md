@@ -20,14 +20,17 @@ Les noms exportés et la composition sont ceux de shadcn ; la primitive est Radi
 
 ## Quand l'utiliser
 
-- Une **liste fermée** de deux à une douzaine de valeurs : l'action d'un écart,
-  l'état d'un composant, une décision de remplacement.
+- Une **liste fermée de sept à douze valeurs** : l'action d'un écart, l'état
+  d'un composant, une décision de remplacement. Le plafond est `SEARCH_THRESHOLD`
+  (`combobox.logic.ts`), le même chiffre que `FieldRow` applique.
 - Quand la valeur retenue doit rester lisible sans ouvrir le menu.
 
 ## Quand NE PAS l'utiliser
 
-- **Au-delà d'une douzaine de choix** → `Command` (⌘K). Un menu qu'on fait
+- **Au-delà de `SEARCH_THRESHOLD` (12) choix** → `Combobox`. Un menu qu'on fait
   défiler n'est plus un choix, c'est une recherche mal outillée.
+- **De deux à six choix qu'on peut montrer tous** (un formulaire) → `RadioGroup`.
+  Le menu reste pour une barre d'outils ou une ligne où la place manque.
 - **Pour deux valeurs qui s'opposent** (oui/non, actif/inactif) → un bouton
   bascule ou une case. Ouvrir un menu pour dire « oui » est un geste de trop.
 - **Pour déclencher une action** → un bouton ou un menu d'actions. Ce composant

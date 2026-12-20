@@ -18,20 +18,16 @@ replaces:
   décider : le type d'entraînement, la nature d'un accès.
 - Quand la comparaison des options fait partie du choix.
 
-> **Pourquoi six et non cinq.** La limite était à cinq jusqu'en v1.38.0. Les
-> listes fermées du relevé en comptent très souvent six — « Type ouverture porte
-> cabine » en est l'exemple : cinq dans la maquette, six dans le jeu d'options
-> réel, parce que l'articulée s'y décline en manuelle et automatique. La limite
-> à cinq faisait donc basculer en menu déroulant, sur un écran de saisie, le
-> champ même que la maquette montrait en radios. Un jeu de six tient encore
-> sous les yeux ; c'est au-delà que la colonne pousse le champ suivant hors de
-> l'écran.
+> **Pourquoi six.** Les listes fermées du relevé en comptent souvent six (« Type
+> ouverture porte cabine ») ; un jeu de six tient encore sous les yeux, c'est
+> au-delà que la colonne pousse le champ suivant hors de l'écran.
 
 ## Quand NE PAS l'utiliser
 
-- **Au-delà de six options** → `Select`. Une liste de dix boutons radio occupe
+- **De sept à douze options** → `Select`. Une liste de dix boutons radio occupe
   un écran entier pour une seule valeur.
-- **Au-delà de vingt** → `Combobox`. Il faut pouvoir taper.
+- **Au-delà de douze** → `Combobox`. Il faut pouvoir taper. Le seuil est
+  `SEARCH_THRESHOLD`, dans `combobox.logic.ts`.
 - **Pour un choix qui peut être vide.** Un groupe radio ne se dévalide pas au
   clic : une fois une option prise, l'utilisateur ne peut plus revenir à
   « aucune ». Si « aucune » est une réponse valable, l'ajouter comme option

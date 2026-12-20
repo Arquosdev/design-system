@@ -165,7 +165,7 @@ export const PopoverContent = React.forwardRef<
         className,
       )}
       {...props}
-      // Refermé à la souris, le focus ne revient pas sur la gâchette : pas d'anneau qui reste.
+      // Le focus revient à la gâchette, sans anneau après un clic (`_lib/modalite`).
       onCloseAutoFocus={sansAnneauALaSouris(onCloseAutoFocus)}
       onPointerDownCapture={(e) => {
         marquerDedans();

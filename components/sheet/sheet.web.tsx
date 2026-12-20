@@ -5,7 +5,7 @@ import { Dialog as SheetPrimitive } from 'radix-ui';
 
 import { Icon } from '../icon/icon.web';
 import { cn } from '../_lib/cn';
-import { aLaSouris } from '../_lib/modalite';
+import { aLaSouris, marquerLeFocusRendu, rendreLeFocus } from '../_lib/modalite';
 import { ConteneurFlottant } from '../_lib/conteneur-flottant';
 
 /*
@@ -59,11 +59,10 @@ export const SheetContent = React.forwardRef<
   React.ComponentRef<typeof SheetPrimitive.Content>,
   SheetContentProps
 >(({ className, children, side = 'right', size = 'standard', onCloseAutoFocus, onOpenAutoFocus, ...props }, ref) => {
-  /* Ce qui avait le focus à l'ouverture, lu au premier rendu, avant que le
-     panneau ne le prenne. Radix rend le focus au `SheetTrigger` en se fermant ;
-     un panneau ouvert par son état n'en a pas, et le focus tombait sur la page
-     (exploratoire du 14/10/2026 : « Nouvel immeuble », puis Échap). */
-  const [avant] = React.useState<HTMLElement | null>(() =>
+  /* Ce qui avait le focus à l'ouverture. Radix rend le focus au `SheetTrigger` en se fermant ;
+     un panneau ouvert par son état n'en a pas, et le focus tombait sur la page. Lu au premier
+     rendu (un panneau monté ouvert), puis à chaque ouverture, avant que le panneau ne le prenne. */
+  const avant = React.useRef<HTMLElement | null>(
     typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null));
   /* Le panneau prête son propre nœud à ce qui flotte dedans : une liste posée
      hors de lui ne défilait plus, il bloque le défilement de tout le reste.
@@ -137,19 +136,24 @@ export const SheetContent = React.forwardRef<
          panneau « Astreintes »). Au clavier, Radix pose le focus sur le premier élément, comme il
          se doit. Un champ `autoFocus` garde la main : le focus est déjà dans le panneau. */
       onOpenAutoFocus={(e) => {
+        const actif = document.activeElement as HTMLElement | null;
+        if (actif && !element.current?.contains(actif)) avant.current = actif;
         onOpenAutoFocus?.(e);
         if (e.defaultPrevented || !aLaSouris()) return;
         e.preventDefault();
         element.current?.focus({ preventScroll: true });
       }}
+      /* Le focus revient à ce qui l'avait à l'ouverture, souris comprise ; l'anneau, lui, ne se
+         dessine pas après un clic (voir `_lib/modalite`). */
       onCloseAutoFocus={(e) => {
         onCloseAutoFocus?.(e);
         if (e.defaultPrevented) return;
-        // Refermé à la souris : pas de focus rendu, donc pas d'anneau qui reste (voir `modalite`).
-        if (aLaSouris()) { e.preventDefault(); return; }
-        if (avant && avant.isConnected && avant !== document.body) {
+        const origine = avant.current;
+        if (origine && origine.isConnected && origine !== document.body) {
           e.preventDefault();
-          avant.focus();
+          rendreLeFocus(origine);
+        } else {
+          marquerLeFocusRendu();
         }
       }}
     >

@@ -548,6 +548,7 @@ export function RecordTable<T>({
     Toutes deux restent au-dessus des colonnes qui défilent, dont le plan est
     automatique.
   */
+  // valeur-en-dur-ok: empilement local des colonnes et de l'en-tête collants
   const stickyBox = 'sticky left-0 z-20';
   const stickyIdentity = 'sticky z-10';
   /*
@@ -655,6 +656,7 @@ export function RecordTable<T>({
           setEnCours(reste);
           onWidths(reste);
         }}
+        // valeur-en-dur-ok: la poignée de redimensionnement, au pixel
         className="absolute inset-y-0 right-0 w-[5px] cursor-col-resize hover:bg-primary/40"
       />
     );
@@ -753,6 +755,7 @@ export function RecordTable<T>({
         {/* L'effacement du trait du haut se pose ICI et non sur la cellule : `cn` fusionne les
             classes, et le `border-border-soft` qu'une cellule repose après (son trait de droite)
             effaçait un `border-t-transparent` posé avant. Depuis le `thead`, la règle l'emporte. */}
+        {/* valeur-en-dur-ok: empilement local des colonnes et de l'en-tête collants */}
         <thead ref={entete} className={cn('relative z-30 max-sm:hidden', !traitPropre && '[&>tr>th]:border-t-transparent')}>
           <tr>
             {selection && (
@@ -895,7 +898,7 @@ export function RecordTable<T>({
                       fond,
                       !check && 'transition-colors duration-(--arq-duration-rapide) group-hover:bg-bg-muted',
                       'border-b border-border-soft py-0 pr-0 pl-xl',
-                      'max-sm:static max-sm:row-span-3 max-sm:block max-sm:border-0 max-sm:p-0 max-sm:pt-[2px]',
+                      'max-sm:static max-sm:row-span-3 max-sm:block max-sm:border-0 max-sm:p-0 max-sm:pt-xxs',
                     )}
                   >
                     {/* `block` : voir la case de l'en-tête, même raison. */}
@@ -1063,7 +1066,7 @@ export function RecordTable<T>({
                   /* L'anneau au clavier seulement, et posé en DEDANS : `focus-ring` le dessine
                      deux pixels en dehors, donc hors du tableau, où l'enveloppe qui défile en
                      largeur le rogne. Même règle (`:focus-visible`), autre décalage. */
-                  className="flex h-(--arq-control-md) w-full items-center text-description text-text-muted transition-colors duration-(--arq-duration-rapide) outline-none hover:bg-bg-hover hover:text-text focus-visible:outline-[1.5px] focus-visible:-outline-offset-2 focus-visible:outline-primary"
+                  className="flex h-(--arq-control-md) w-full items-center text-description text-text-muted transition-colors duration-(--arq-duration-rapide) outline-none hover:bg-bg-hover hover:text-text focus-visible:outline-(length:--arq-border-epais) focus-visible:-outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="sticky left-0 flex items-center gap-xs pl-xl whitespace-nowrap max-sm:pl-base">
                     <Icon role="add" size="xs" aria-hidden />
@@ -1083,11 +1086,12 @@ export function RecordTable<T>({
       )}
       {/* De l'air sous la dernière ligne quand la barre de sélection flotte :
           elle la recouvrait. */}
-      {selection && checkedCount > 0 ? <div aria-hidden className="h-[72px]" /> : null}
+      {selection && checkedCount > 0 ? <div aria-hidden className="h-[calc(var(--spacing-5xl)+var(--spacing-sm))]" /> : null}
     </div>
     <span
       aria-hidden
       className={cn(
+        // valeur-en-dur-ok: empilement local des colonnes et de l'en-tête collants
         'pointer-events-none absolute inset-y-0 right-0 z-30 w-8 max-sm:hidden bg-gradient-to-l from-text/[0.06] to-transparent transition-opacity duration-(--arq-duration-normal)',
         bords.droite ? 'opacity-100' : 'opacity-0',
       )}

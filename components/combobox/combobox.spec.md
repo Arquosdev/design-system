@@ -25,41 +25,43 @@ qui habille la palette plein écran et porte sa hauteur.
 
 ## Quand l'utiliser
 
-- **Au-delà de douze choix.** `Select` s'arrête là ; plus loin, faire défiler
-  n'est plus choisir.
+- **Au-delà de douze choix** (`SEARCH_THRESHOLD`, exporté par
+  `combobox.logic.ts`). `Select` s'arrête là ; plus loin, faire défiler n'est
+  plus choisir. Mesuré sur la fiche équipement : deux cent six champs à menu ont
+  douze choix ou moins, les sept autres en ont de cinquante à trois cent
+  soixante-seize ; la frontière peut donc être franche. `FieldRow` bascule de
+  `Select` à `Combobox` sur ce chiffre.
 - Quand la valeur est connue de celui qui la cherche : il tape « OTIS » et la
   liste se referme sur ce qu'il veut.
 
 ## Quand NE PAS l'utiliser
 
-- **En deçà de douze choix** → `Select`. Un champ de recherche devant quatre
-  entrées est un obstacle de plus, pas un service.
+- **Douze choix ou moins** → `Select` (de deux à six visibles : `RadioGroup`).
+  Un champ de recherche devant quatre entrées est un obstacle de plus, pas un
+  service.
 - **Pour chercher dans toute la fiche** → `Command` en plein écran (⌘K). Ce
   composant choisit une valeur dans UN champ.
 - **Quand la valeur peut être hors liste** — une marque qu'aucun catalogue ne
   connaît : il faut alors doubler d'une saisie libre, comme le fait `FieldRow`
-  avec son entrée « Autre ».Entre les deux il n'y a personne — la frontière peut donc être franche.
+  avec son entrée « Autre ».
 
 ## Props
 
 | Prop          | Type                          | Défaut          | Rôle |
 | ------------- | ----------------------------- | --------------- | ---- |
-| `options`     | `{valeur, libelle}[]`         | —               | La liste |
-| `valeur`      | `string`                      | —               | Ce qui est retenu ; hors catalogue, s'affiche tel quel |
-| `onValeur`    | `(valeur: string) => void`    | —               | |
-| `placeholder` | `string`                      | `Rechercher`   | Quand rien n'est retenu ; sinon le filigrane montre la valeur en cours |
-
 | `options`     | `{value, label}[]`         | —               | La liste |
 | `value`      | `string`                      | —               | Ce qui est retenu ; hors catalogue, s'affiche tel quel |
 | `onValue`    | `(value: string) => void`    | —               | |
-| `placeholder` | `string`                      | `Rechercher`   | Quand rien n'est retenu |
+| `placeholder` | `string`                      | `Rechercher`   | Quand rien n'est retenu ; sinon le filigrane montre la valeur en cours |
+| `id`          | `string`                      | —               | L'identifiant posé sur le champ, pour qu'un `<Label htmlFor>` s'y accroche |
 | `autoFocus`   | `boolean`                     | `false`         | Le champ prend le focus dès qu'il paraît |
 | `ariaLabel`   | `string`                      | —               | Quand aucun libellé visible ne nomme la gâchette |
 | `disabled`   | `boolean`                     | `false`         | |
+| `className`   | `string`                      | —               | Sur le champ |
 
 ## Anatomie
 
-- Champ : mêmes traits que la gâchette de `Select`, au pixel — 28 px et texte de 12 px, la taille du bouton par défaut (Louis, 14/11/2026), arrondi `radius.control`, contour `colors.border`, ombre `shadow.card`, retrait `spacing.md` — pour qu'un champ à menu ait la même tête, court ou long
+- Champ : mêmes traits que la gâchette de `Select`, au pixel — 28 px et texte de 12 px, la taille du bouton par défaut, arrondi `radius.control`, contour `colors.border`, ombre `shadow.card`, retrait `spacing.md` — pour qu'un champ à menu ait la même tête, court ou long
 - Liste : à la largeur du champ, 220 px au moins, **320 px de haut au plus, et jamais plus de 45 % de la hauteur visible** — à 240 px elle montrait sept marques sur trois cents, et chercher redevenait faire défiler
 - Liste : **la molette s'arrête au bout** (`overscroll-contain`). Sans ça elle poursuit sur la surface du dessous ; dans un panneau qui défile, celle-ci emmène l'ancre et la liste paraît sauter
 

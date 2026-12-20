@@ -210,6 +210,7 @@ export function RecordRail({
   if (items.length <= 1 && !recherche && !onglets) {
     return (
       <div role="presentation" data-role="filet-de-fiche" className="shrink-0 border-b border-border-soft bg-bg">
+        {/* valeur-en-dur-ok: requête de conteneur à 640 px, la largeur où la fiche quitte le téléphone */}
         <div className="flex items-center justify-end gap-sm px-base @min-[640px]/fiche:px-xl">
           {subEnd ? <span className="flex shrink-0 items-center">{subEnd}</span> : null}
           {fin ? <span className="flex shrink-0 items-center">{fin}</span> : null}
@@ -243,6 +244,7 @@ export function RecordRail({
   /* La seconde rangée, sous son propre filet, au-dessus de la zone : dans un cadre, elle
      ne couvre que la zone de gauche (la colonne d'informations commence sous la barre). */
   const seconde = mere?.children?.length ? (
+    // valeur-en-dur-ok: requête de conteneur à 640 px, la largeur où la fiche quitte le téléphone
     <nav aria-label={mere.label} className="relative flex shrink-0 items-center border-b border-border-soft bg-bg px-base @min-[640px]/fiche:px-xl">
       <div
         ref={sousRangee}
@@ -262,6 +264,7 @@ export function RecordRail({
   return (
     <>
     <nav aria-label={ariaLabel} className="shrink-0 border-b border-border-soft bg-bg">
+      {/* valeur-en-dur-ok: requête de conteneur à 640 px, la largeur où la fiche quitte le téléphone */}
       <div className="relative flex items-center gap-sm px-base @min-[640px]/fiche:px-xl">
         <div ref={rangee} role="presentation" onKeyDown={auClavier} data-role="defilement-du-rail" className={RANGEE}>
           <TraitGlissant place={traitPrincipal} />
@@ -334,8 +337,9 @@ function classeDOnglet(actif: boolean, vide?: boolean, trait?: boolean) {
     actif
       ? cn('font-semibold text-primary', !trait && 'after:absolute after:inset-x-sm after:bottom-0 after:h-xxs after:bg-primary')
       : vide
-        /* Atténuée, jamais éteinte : une rubrique vide se prend, c'est en y allant qu'on la remplit. */
-        ? 'text-text-subtle hover:text-text'
+        /* Atténuée, jamais éteinte, et lisible : `textSubtle` n'est pas une couleur de texte. Ce qui la
+           distingue d'un onglet plein est le poids, pas le contraste. */
+        ? 'font-normal text-text-muted hover:text-text'
         : 'text-text-muted hover:text-text',
   );
 }
@@ -413,6 +417,7 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
     onChange(tabs[j].id);
   };
   return (
+    // valeur-en-dur-ok: requête de conteneur à 640 px, la largeur où la fiche quitte le téléphone
     <div className={cn('relative flex shrink-0 items-center border-b border-border-soft bg-bg px-base @min-[640px]/fiche:px-xl', className)}>
       <div ref={rangee} role="tablist" aria-label={ariaLabel} className={RANGEE}>
         <TraitGlissant place={trait} />
@@ -527,11 +532,13 @@ function Chevrons({ rangee }: { rangee: React.RefObject<HTMLDivElement | null> }
   return (
     <>
       {bords.avant ? (
+        // valeur-en-dur-ok: empilement local, les chevrons au-dessus de la rangée qui défile
         <span className="pointer-events-none absolute inset-y-0 z-10 flex items-center bg-linear-to-r from-bg from-60% to-transparent pr-xl" style={{ left: bords.gauche }}>
           <IconButton variant="ghost" size="sm" className="pointer-events-auto" label="Onglets précédents" icon={<Icon role="previous" size="sm" />} onClick={() => aller(-1)} />
         </span>
       ) : null}
       {bords.apres ? (
+        // valeur-en-dur-ok: empilement local, les chevrons au-dessus de la rangée qui défile
         <span className="pointer-events-none absolute inset-y-0 z-10 flex items-center justify-end bg-linear-to-l from-bg from-60% to-transparent pl-xl" style={{ right: bords.droite, paddingRight: bords.retrait }}>
           <IconButton variant="ghost" size="sm" className="pointer-events-auto" label="Onglets suivants" icon={<Icon role="next" size="sm" />} onClick={() => aller(1)} />
         </span>
@@ -552,6 +559,7 @@ function Chevrons({ rangee }: { rangee: React.RefObject<HTMLDivElement | null> }
  */
 export function RecordRailSkeleton() {
   return (
+    // valeur-en-dur-ok: requête de conteneur à 640 px, la largeur où la fiche quitte le téléphone
     <div aria-hidden="true" className="shrink-0 border-b border-border-soft bg-bg px-base @min-[640px]/fiche:px-xl">
       <div className="flex h-[calc(var(--arq-control-md)+var(--spacing-xs))] items-center gap-base">
         {/* Cinq traits : de quoi occuper la rangée sans prétendre dire combien de rubriques arrivent. */}
@@ -599,6 +607,7 @@ export function RecordZone({ children, aside, asideLabel = 'Informations' }: Rec
       {/* Le haut de la colonne (Louis, 12/11/2026) : le premier titre de groupe se pose de sorte que
           son filet, 8 px sous lui, tombe sur celui de la barre d'onglets secondaire (une commande
           plus 4 px de haut) : (32 + 4) − une ligne de titre − 8. Des jetons, pas une cote recopiée. */}
+      {/* valeur-en-dur-ok: la colonne d'informations, 340 px (Charte) */}
       <aside aria-label={asideLabel} className="relative flex w-[340px] shrink-0 flex-col gap-xl overflow-y-auto border-l border-border-soft px-lg pt-[calc(var(--arq-control-md)+var(--spacing-xs)-var(--text-description--line-height)-var(--spacing-sm))] pb-base">
         {aside}
       </aside>

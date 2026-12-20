@@ -13,7 +13,7 @@ import { cn } from '../_lib/cn';
  * shadcn livre ses composants avec Lucide, et le jeu officiel d'Arquos est
  * Phosphor. Un seul dessin de coche dans tout le produit.
  *
- * `size-[18px]` plutôt que les 16 px de shadcn : la case reste petite, mais
+ * `size-[calc(var(--spacing-base)+var(--spacing-xxs))]` plutôt que les 16 px de shadcn : la case reste petite, mais
  * l'écart avec `iconSize.md` disparaît, et la coche ne flotte plus dans son
  * carré.
  */
@@ -25,7 +25,7 @@ export function Checkbox({
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        'peer size-[18px] shrink-0 rounded-control border border-border bg-bg outline-none transition-colors',
+        'peer size-[calc(var(--spacing-base)+var(--spacing-xxs))] shrink-0 rounded-control border border-border bg-bg outline-none transition-colors',
         'focus-visible:border-primary focus-ring',
         'disabled:pointer-events-none disabled:opacity-50',
         'aria-invalid:border-danger',
@@ -43,7 +43,8 @@ export function Checkbox({
           // Le trait d'un état partiel : ni coché, ni décoché. Un carré de
           // 8 px, pas une icône — Phosphor n'a rien à cette taille qui ne
           // devienne illisible.
-          <span aria-hidden="true" className="block h-[2px] w-[9px] rounded-full bg-current" />
+          // valeur-en-dur-ok: le dessin de la coche, au pixel
+          <span aria-hidden="true" className="block h-xxs w-[9px] rounded-full bg-current" />
         ) : (
           <Icon role="check" size="xs" />
         )}

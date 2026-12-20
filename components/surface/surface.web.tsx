@@ -191,6 +191,7 @@ export function RecordSection({ title, actions, children, className, as = 'h2', 
   alors les bords. `:where` n'ajoute aucun poids : ce qui gagnait sur `px-0` gagne encore.
 */
 const COLONNES =
+  // valeur-en-dur-ok: la largeur minimale d'une colonne de champs (Charte)
   'columns-[340px] gap-x-5xl [&>*]:break-inside-avoid [&>*]:border-0 [&>*:where(:not([data-arq=button]))]:px-0 ' +
   '[&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)]';
 /* La colonne du libellé : 190 px, celle de `FieldRow`, pour toute ligne qui se dessine en grille. */

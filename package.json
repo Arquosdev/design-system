@@ -26,19 +26,22 @@
     "native.ts",
     "README.md",
     "CLAUDE.md",
-    "scripts/check-bordures.mjs"
+    "scripts/check-bordures.mjs",
+    "scripts/check-champs.mjs",
+    "scripts/check-tableaux.mjs"
   ],
   "scripts": {
     "build": "node scripts/build-tokens.mjs && node scripts/build-catalog.mjs",
     "catalog": "node scripts/build-catalog.mjs",
-    "check": "tsc --noEmit && node scripts/check-version.mjs && node scripts/build-tokens.mjs --check && node scripts/build-catalog.mjs --check && node scripts/check-contraste.mjs && node scripts/check-francais.mjs && node scripts/check-bordures.mjs components && npm run test --silent",
+    "check": "tsc --noEmit && node scripts/check-version.mjs && node scripts/build-tokens.mjs --check && node scripts/build-catalog.mjs --check && node scripts/check-contraste.mjs && node scripts/check-francais.mjs && node scripts/check-bordures.mjs components && node scripts/check-champs.mjs components stories && node scripts/check-tableaux.mjs components stories && node scripts/check-valeurs.mjs && npm run test --silent",
     "storybook": "storybook dev -p 6006",
     "vitrine": "storybook build -o dist-vitrine",
     "contraste": "node scripts/check-contraste.mjs",
     "types": "tsc --noEmit",
     "version-libre": "node scripts/check-version.mjs",
     "contraste-rendu": "node scripts/check-contraste-rendu.mjs",
-    "test": "node --test --experimental-strip-types \"components/**/*.logic.test.ts\""
+    "test": "node --test --experimental-strip-types \"components/**/*.logic.test.ts\"",
+    "clavier": "node scripts/check-clavier.mjs"
   },
   "repository": {
     "type": "git",

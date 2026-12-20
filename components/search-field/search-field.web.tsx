@@ -15,7 +15,7 @@ import { searchKeyAction } from './search-field.logic';
 export type SearchFieldTone = 'page' | 'nav';
 
 const CADRE =
-  'flex h-[34px] min-w-0 items-center gap-sm rounded-control border px-sm text-small transition-colors';
+  'flex h-[calc(var(--arq-control-md)+var(--spacing-xxs))] min-w-0 items-center gap-sm rounded-control border px-sm text-small transition-colors';
 
 /*
   Les couleurs, par fond. Sur la navigation claire d'aujourd'hui, les deux teintes rendent la

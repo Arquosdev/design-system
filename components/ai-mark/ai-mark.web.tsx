@@ -18,9 +18,9 @@ import { ThinkingDots } from '../thinking-dots/thinking-dots.web';
 */
 
 const TAILLES = {
-  sm: { boite: 'size-[20px]', icone: 'xs' },
-  md: { boite: 'size-[28px]', icone: 'sm' },
-  lg: { boite: 'size-[40px]', icone: 'lg' },
+  sm: { boite: 'size-lg', icone: 'xs' },
+  md: { boite: 'size-(--arq-control-sm)', icone: 'sm' },
+  lg: { boite: 'size-3xl', icone: 'lg' },
 } as const;
 
 export interface AiMarkProps extends React.HTMLAttributes<HTMLSpanElement> {

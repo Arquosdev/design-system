@@ -52,7 +52,7 @@ export const ToolButton = React.forwardRef<HTMLButtonElement, ToolButtonProps>(
         <span className="max-sm:sr-only">{children}</span>
         {extra && <span className="font-normal max-sm:hidden">{extra}</span>}
         {count !== undefined && count > 0 && (
-          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-xs text-caption-bold text-text-on-dark">
+          <span className="inline-flex h-[calc(var(--spacing-base)+var(--spacing-xxs))] min-w-[calc(var(--spacing-base)+var(--spacing-xxs))] items-center justify-center rounded-full bg-primary px-xs text-caption-bold text-text-on-dark">
             {count}
           </span>
         )}

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Dialog } from 'radix-ui';
 
 import { cn } from '../_lib/cn';
-import { aLaSouris } from '../_lib/modalite';
+import { rendreLeFocus } from '../_lib/modalite';
 import { clampPan, drawnBox, ZOOM, type Box } from './photo-viewer.logic';
 import { Icon } from '../icon/icon.web';
 import type { IconRole } from '../../src/icons';
@@ -203,8 +203,8 @@ export function PhotoViewer({
             // Couper la reprise de Radix — elle viserait un `Trigger` absent —
             // et rendre le focus nous-mêmes.
             e.preventDefault();
-            // Refermée à la souris, le focus ne revient pas sur la vignette : pas d'anneau qui reste.
-            if (!aLaSouris()) origin.current?.focus();
+            // Le focus revient sur la vignette, sans anneau après un clic.
+            rendreLeFocus(origin.current);
           }}
           onKeyDown={(e) => {
             if (e.key === 'ArrowLeft') deplacer(-1);
@@ -287,6 +287,7 @@ export function PhotoViewer({
               // palette-brute-ok: plaque de remplacement posée sur le voile
               // sombre de la visionneuse. Aucune surface sémantique ne
               // convient — `bgMuted` disparaîtrait, `border` n'est pas un fond.
+              // valeur-en-dur-ok: une case sans photo sur le fond sombre ; aucun jeton de surface ne s'y lit
               <div className="flex h-full max-h-[500px] w-[76vw] max-w-[760px] items-center justify-center rounded-block bg-grey-200 px-lg text-center text-body text-text-muted">
                 Photo indisponible — {current.name}
               </div>
@@ -369,7 +370,7 @@ function ActionRow({
           aria-label={action.label}
           title={action.label}
           className={cn(
-            'grid size-[40px] place-items-center',
+            'grid size-3xl place-items-center',
             // Blanc et marine en dur, comme les flèches et la croix : la
             // visionneuse est toujours sur voile sombre, elle ne suit pas le
             // thème de la page. `bg-bg` aurait viré au sombre la nuit, et le
@@ -392,7 +393,8 @@ function Arrow({ direction, onClick }: { direction: 'prec' | 'suiv'; onClick: ()
       onClick={onClick}
       aria-label={direction === 'prec' ? 'Photo précédente' : 'Photo suivante'}
       className={cn(
-        'absolute top-1/2 z-10 size-[44px] -translate-y-1/2 rounded-control bg-white/15 text-subhead text-text-on-dark',
+        // valeur-en-dur-ok: empilement local, les flèches au-dessus de la photo
+        'absolute top-1/2 z-10 size-[calc(var(--spacing-3xl)+var(--spacing-xs))] -translate-y-1/2 rounded-control bg-white/15 text-subhead text-text-on-dark',
         'outline-none hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-white',
         direction === 'prec' ? 'left-sm sm:left-lg' : 'right-sm sm:right-lg',
       )}

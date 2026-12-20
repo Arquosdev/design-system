@@ -95,6 +95,7 @@ export function MultiFilter({
           </div>
         ) : null}
         {/* 11 entrées de 28 px entières, comme `Combobox` : une entrée coupée se lit comme un défaut. */}
+        {/* valeur-en-dur-ok: onze entrées entières de 28 px et le rembourrage */}
         <ul role="group" aria-label={label} className="max-h-[316px] overflow-y-auto p-xs">
           {visibles.length === 0 ? (
             <li className="px-sm py-xs text-caption text-text-muted">Aucun choix ne correspond.</li>

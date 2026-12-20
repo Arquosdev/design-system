@@ -30,11 +30,14 @@ barre d'outils, et on veut garder l'écran sous les yeux pendant qu'on le change
 
 ## Anatomie
 
-- Voile : `colors.brand` à 35 %, posé sur la zone de contenu et non sur la page
-- Panneau : 460 px, toute la hauteur, `colors.bg`, `shadow.pop`, trait à gauche
-- En-tête : hauteur du bandeau de tête (`--arq-bandeau-tete`, 60 px bordure comprise, un plancher), pour que son filet tombe au pixel de celui de la liste derrière (Louis, 14/11/2026) ; titre en `typography.bodyLarge` gras, détail en `small` discret,
-  bouton de fermeture de 30 px
-- Corps : défile seul, `spacing.lg` de marge, `spacing.lg` entre les sections
+- Pas de voile : la liste qu'on règle reste visible derrière
+- Panneau : `w-panel` (460 px), borné à son conteneur, toute la hauteur, `colors.bg`, filet
+  `borderSoft` à gauche et ombre `shadow-card`, au rang `panneau` de l'empilement
+- En-tête : hauteur du bandeau de tête (`--arq-bandeau-tete`, 60 px bordure comprise, un
+  plancher) ; titre en `subhead` graisse 600, détail en `small` discret, croix de
+  `--arq-control-sm` (28 px)
+- Corps : défile seul, `spacing.lg` de marge, `spacing.lg` entre les sections ; titre de
+  section en `overline`, en capitales
 - Pied : fixe, action discrète à gauche, action attendue à droite
 
 ## Trois règles qu'il porte
@@ -42,28 +45,39 @@ barre d'outils, et on veut garder l'écran sous les yeux pendant qu'on le change
 **Il se pose sur la zone de contenu, pas sur la page.** La navigation reste
 visible : on règle un écran, on ne le quitte pas. Le parent doit être `relative`.
 
-**Le voile ferme, il ne valide pas.** Dans un panneau de filtres on clique
+**Un clic dehors ferme, il ne valide pas.** Dans un panneau de filtres on clique
 beaucoup ; enregistrer au clic extérieur ferait écrire par accident.
 
 **Le pied ne défile pas.** Ce qui applique le réglage ne doit jamais se
 chercher, même après vingt contrôles.
 
+## Ouvert tant qu'il est monté
+
+Pas de prop `open` : l'appelant monte le tiroir pour l'ouvrir et le démonte pour le fermer.
+`onClose` dit qu'il faut le démonter (croix, Échap, clic dehors).
+
 ## Exemple
 
 ```tsx
-<Drawer
-  title="Filtres"
-  detail="3 actifs · 29 disponibles"
-  onClose={fermer}
-  secondary={<button onClick={vider}>Tout réinitialiser</button>}
-  primary={<button onClick={appliquer}>Appliquer</button>}
->
-  <DrawerSection title="Équipement">…</DrawerSection>
-  <DrawerSection title="Immeuble" separated>…</DrawerSection>
-</Drawer>
+{filtresOuverts && (
+  <Drawer
+    title="Filtres"
+    detail="3 actifs · 29 disponibles"
+    onClose={fermer}
+    secondary={<Button variant="outline" onClick={vider}>Tout réinitialiser</Button>}
+    primary={<Button onClick={appliquer}>Appliquer</Button>}
+  >
+    <DrawerSection title="Équipement">…</DrawerSection>
+    <DrawerSection title="Immeuble" separated>…</DrawerSection>
+  </Drawer>
+)}
 ```
 
 ## Accessibilité
 
-`role="dialog"` et `aria-label` portent le titre. Le voile est un `button` nommé,
-donc atteignable au clavier — fermer ne demande pas la souris.
+Bâti sur le `Dialog` de Radix, sans portail : `role="dialog"`, `aria-modal="true"`, nommé par
+son titre et décrit par son détail. À l'ouverture, le focus entre dans le panneau ; le Tab y
+reste enfermé ; Échap ferme (un menu ouvert dedans se ferme d'abord) ; à la fermeture, le
+focus revient à ce qui l'a ouvert, sans anneau si on a fermé à la souris (`_lib/modalite`).
+Un menu ou une liste ouverts dedans se posent dans le panneau (`ConteneurFlottant`), où la
+molette les fait défiler.

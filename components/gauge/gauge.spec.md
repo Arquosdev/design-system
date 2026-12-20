@@ -1,8 +1,8 @@
 ---
 name: Gauge
-status: beta
+status: déprécié
 layer: metier
-role: Montrer une proportion d'un coup d'œil, avec son chiffre écrit à côté.
+role: Déprécié — montrait une proportion en anneau ; prendre `ProgressBar` (ou `Meter` dans une liste).
 keywords: [jauge, anneau, donut, pourcentage, progression, taux, completude]
 platforms: [web]
 replaces:
@@ -12,6 +12,18 @@ replaces:
 
 # Gauge
 
+> **Déprécié.** Une seule forme de jauge dans le design system : la barre
+> (Louis, 12/11/2026 : plus de cercle). Ne plus l'employer :
+>
+> - une proportion mise en avant dans une carte → `ProgressBar` (fiche
+>   `Progress`), sous le chiffre qui la dit ;
+> - une proportion dans une colonne de liste → `Meter`, la même barre avec son
+>   pourcentage.
+>
+> Les deux lisent les mêmes seuils (`_lib/proportion.ts`) : un taux garde sa
+> couleur en passant de l'anneau à la barre. Le creux de l'anneau (`centered`)
+> n'a pas d'équivalent : poser le bouton à côté du chiffre.
+
 ## Quand l'utiliser
 
 - Une proportion qu'on veut saisir sans lire : un taux de complétude, une couverture, un avancement.
@@ -19,9 +31,9 @@ replaces:
 
 ## Quand NE PAS l'utiliser
 
-- **Pour un nombre qui n'est pas une proportion** (57 photos) → `StatTile`. Un anneau suppose un tout, et 57 ne se rapporte à rien.
+- **Pour un nombre qui n'est pas une proportion** (57 photos) → `Metric`. Un anneau suppose un tout, et 57 ne se rapporte à rien.
 - **En série.** Cinq anneaux côte à côte se comparent moins bien que cinq barres — l'œil compare mal des angles.
-- **Pour une progression en cours** (un envoi, un calcul) → une barre de progression, qui dit qu'on attend.
+- **Pour une progression en cours** (un envoi, un calcul) → `ProgressBar`.
 
 ## Props
 
@@ -32,6 +44,8 @@ replaces:
 | `size`  | `number`                              | `64`        | Diamètre en pixels             |
 | `tone`    | `'success' \| 'warning' \| 'danger'`  | automatique | Force la couleur               |
 | `centered`   | `ReactNode` | —         | Ce qui se pose au creux de l'anneau — prévu pour un bouton |
+
+Plus les attributs d'un `<div>` (sauf `role`), posés sur l'enveloppe.
 
 Sans `tone`, la couleur suit la valeur : rouge en dessous de 34, orange en
 dessous de 67, vert au-delà. **Elle ne porte jamais l'information seule** — le
@@ -53,9 +67,10 @@ import { Gauge } from '@arquos/design-system/web';
   creux ouvre le détail de ce qui manque. Pas un chiffre : il se confondrait
   avec le pourcentage, à deux centimètres de lui.
 
-- Anneau : `7px` d'épaisseur, piste `colors.border`, arc coloré, extrémité arrondie
+- Anneau à gauche, texte à droite, `spacing.md` entre eux
+- Anneau : `7px` d'épaisseur, piste `colors.border`, arc `colors.success`, `colors.warning` ou `colors.danger`, extrémité arrondie
 - Départ à midi, sens horaire
-- Pourcentage : `typography.title` en gras · label : `typography.caption`, `colors.textMuted`
+- Pourcentage (arrondi à l'entier) : `typography.title` en gras · label en dessous : `typography.caption`, `colors.textMuted`
 
 ## États
 
@@ -67,5 +82,5 @@ import { Gauge } from '@arquos/design-system/web';
 
 ## Accessibilité
 
-- `role="img"` avec un `aria-label` qui dit la valeur et ce qu'elle mesure : « Taux de connaissance : 100 % ».
-- Le pourcentage est du texte, pas une image — il reste lu et sélectionnable.
+- L'enveloppe entière est un `role="img"` avec un `aria-label` qui dit la valeur et ce qu'elle mesure : « Taux de connaissance : 100 % ». Le pourcentage et le libellé écrits sont donc lus par cet `aria-label`, pas comme du texte à part.
+- Un bouton posé par `centered` se retrouve DANS ce `role="img"`, où un lecteur d'écran peut ne pas l'annoncer : une raison de plus de passer à `ProgressBar` avec un bouton à côté.

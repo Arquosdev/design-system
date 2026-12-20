@@ -1,5 +1,39 @@
 # Monter une app vers la version courante
 
+## Clavier, lecteur d'écran et valeurs en dur (20/12/2026, ticket 1246t8zawet)
+
+**Change** (web) : le focus revient TOUJOURS à ce qui a ouvert un panneau, une boîte de dialogue ou
+un menu, souris comprise ; après un clic, l'élément est marqué `data-focus-rendu` et `focus-ring`
+n'y dessine pas d'anneau. `sansAnneauALaSouris` garde son nom et ne coupe plus le retour du focus.
+`Drawer` est bâti sur le `Dialog` de Radix (`aria-modal`, focus enfermé, Échap, retour du focus),
+au rang `panneau` de l'empilement (60 → 50) ; son voile-bouton n'existe plus, le clic dehors ferme
+toujours. Les onglets vides sont en `textMuted`. Le panneau « Actions » de `SelectionBar` est un
+`Popover`. `Combobox` ne s'ouvre plus au seul focus (la flèche bas l'ouvre ; ouvert d'emblée avec
+`autoFocus`). La valeur modifiable d'un `FieldRow` se nomme « Libellé : valeur, modifier »
+(`editLabel`, field-row.logic.ts) et reprend le focus après Entrée ou Échap.
+
+**Nouveau** : `Menu`, `MenuTrigger`, `MenuContent` (le `DropdownMenu` de Radix, au dessin de
+`PopoverContent` + `MENU_CONTENT`) : rôles `menu`/`menuitem`, flèches, Début, Fin. `MenuItem`,
+`MenuSeparator`, `MenuLabel` et `MenuSub` y prennent leur rôle d'eux-mêmes ; posés dans un
+`PopoverContent`, ils gardent leur dessin et répondent aux flèches haut et bas. `id` sur `Combobox`
+et `DateField` ; l'erreur de `DateField` est reliée au champ (`aria-describedby`). `onRetry` sur
+`EmptyStateError` web, comme sur le mobile. `SEARCH_THRESHOLD` vit dans combobox.logic.ts (même
+valeur, 12, toujours exporté par `web`) ; `RADIO_MAX` (6) à côté. Mobile : les choix de `FieldRow`
+font 44 points et s'annoncent en boutons radio cochés ; l'aide (`InfoTipButton`) se touche sur 44.
+Contrôles : `check-valeurs` (z-*, duration-*, cotes `[NNpx]`, palette brute, sur web, natif et
+`_lib` ; dérogation « valeur-en-dur-ok: raison »), `npm run clavier` (focus et rôles au rendu) ;
+`check-champs` et `check-tableaux` sont livrés dans le paquet.
+
+**À reprendre chez un consommateur** :
+- web : `onReessayer` → `onRetry` sur `EmptyStateError` (`app/(app)/error.tsx`,
+  `components/error-boundary.tsx`) ; l'ancien nom reste accepté.
+- web : les menus composés à la main dans un `PopoverContent` passent à `Menu` + `MenuTrigger` +
+  `MenuContent` pour gagner les rôles d'un menu (`components/record/actions-menu.tsx`,
+  `app/(app)/maintenance/planning/ajout.tsx`, `app/(app)/contracts/configuration/type-picker.tsx`).
+- web : un `Drawer` qui portait une marge ou un `z-` pour passer devant autre chose est à revoir à
+  l'œil (`components/column-panel.tsx`, `components/list/condition-filters.tsx`).
+- mobile V2 : rien d'obligatoire (`onRetry` y était déjà).
+
 ## `SearchPicker` : choisir dans un référentiel en tapant dans le champ (19/12/2026, ticket 1246t8za6y8)
 
 **Nouveau** (web) : `SearchPicker`, le champ où l'on tape pour choisir un objet que l'appelant cherche
