@@ -136,7 +136,7 @@ export function DrawerSection({
       )}
     >
       <div className="flex items-baseline gap-sm">
-        <span className="text-overline uppercase text-text-muted">
+        <span className="text-overline font-bold uppercase text-text-muted">
           {title}
         </span>
         {detail && <span className="text-caption text-text-muted">{detail}</span>}
