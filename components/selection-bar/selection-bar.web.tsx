@@ -53,7 +53,7 @@ export function SelectionBar({
           <PopoverTrigger asChild>
             <button
               type="button"
-              className="flex h-(--arq-control-sm) shrink-0 items-center gap-xs rounded-control px-md text-small font-semibold whitespace-nowrap text-bg hover:bg-bg/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg sm:hidden"
+              className="flex h-(--arq-control-sm) shrink-0 items-center gap-xs rounded-control px-md text-small font-semibold whitespace-nowrap text-bg hover:bg-bg/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg focus-visible:data-[focus-rendu]:outline-none sm:hidden"
             >
               Actions
               <Icon role={ouvert ? 'collapse' : 'expand'} className="size-4" aria-hidden />

@@ -53,7 +53,8 @@ export function Markdown({ children, renderLink, externes = 'lien', className }:
       case 'texte': return <React.Fragment key={c}>{m.texte}</React.Fragment>;
       case 'gras': return <strong key={c} className="font-semibold text-text">{ligne(m.enfants, c)}</strong>;
       case 'italique': return <em key={c}>{ligne(m.enfants, c)}</em>;
-      case 'code': return <code key={c} className="rounded-control bg-bg-muted px-xs py-px text-[0.92em] text-text">{m.texte}</code>;
+      // valeur-en-dur-ok: 5 px, entre xxs (2) et xs (4), le retrait du code en ligne d'avant le lot 1246t8zawet.
+      case 'code': return <code key={c} className="rounded-control bg-bg-muted px-[5px] py-px text-[0.92em] text-text">{m.texte}</code>;
       case 'lien':
         if (externes === 'texte' && !lienSansSortie(m.href)) {
           return (
