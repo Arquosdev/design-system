@@ -620,7 +620,11 @@ function RecordZoneBody({ busy, zoneRef, children }: { busy: boolean; zoneRef?: 
   return (
     // `@container` : ce qui s'y pose se règle sur la largeur de la zone, pas sur celle de
     // la fenêtre. Un panneau ouvert à côté (l'assistant) la rétrécit sans changer la fenêtre.
-    <div ref={c?.zone} aria-busy={busy || undefined} className="@container min-h-0 min-w-0 flex-1 overflow-y-auto">
+    // `relative` : la zone contient ce qui s'y pose en absolu. Sans elle, un texte pour lecteur
+    // d'écran (`sr-only`, la description d'un ⓘ) prenait le `body` pour repère, échappait au
+    // défilement de la zone et allongeait la page : toute la fenêtre défilait sous une longue
+    // fiche (Louis, 22/12/2026, 1925 px pour une fenêtre de 768).
+    <div ref={c?.zone} aria-busy={busy || undefined} className="@container relative min-h-0 min-w-0 flex-1 overflow-y-auto">
       {busy ? (
         /* Les marges de la page chargée (24 px de côté et sous les onglets), pas un dessin à part. */
         /* Les rubriques qui arrivent, dans leur format et sans carte (Louis, 09/12/2026). */
