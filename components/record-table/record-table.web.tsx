@@ -212,6 +212,16 @@ export interface RecordTableProps<T> {
    * relevés d'un équipement. Les lignes doivent arriver déjà rangées.
    */
   group?: (row: T) => string;
+  /**
+   * Ce que la bande montre à la place de son seul nom : une poignée devant lui, une étiquette. Le
+   * groupe, lui, reste ce que `group` rend. `row` est la première ligne de la bande.
+   */
+  groupContent?: (group: string, row: T) => React.ReactNode;
+  /**
+   * LES GESTES D'UNE BANDE (Louis, 22/12/2026 : monter et descendre un composant entier d'un devis) :
+   * dessinés comme ceux d'une ligne (`RowActions`), au bout de la bande. Aucun geste : une liste vide.
+   */
+  groupActions?: (group: string, row: T) => readonly RowAction[];
   /** La ligne choisie (sa clé) : fond d'information et filet bleu à gauche. */
   activeKey?: string | null;
   /**
@@ -306,6 +316,8 @@ export function RecordTable<T>({
   density = 'standard',
   detail,
   group,
+  groupContent,
+  groupActions,
   activeKey,
   onAdd,
   addLabel,
@@ -870,6 +882,7 @@ export function RecordTable<T>({
             const leDetail = detail ? detail(row) : null;
             const deplie = leDetail != null && deplies.has(id);
             const bande = group ? group(row) : null;
+            const gestesDeBande = bande != null && groupActions ? groupActions(bande, row) : null;
             const nouvelleBande = bande != null && (rang === 0 || group!(sorted[rang - 1]) !== bande);
             return (
               <React.Fragment key={id}>
@@ -880,7 +893,12 @@ export function RecordTable<T>({
                     colSpan={toutesColonnes}
                     className="border-b border-border-soft bg-bg px-md py-xs pl-xl text-left text-caption-bold text-text-muted max-sm:block max-sm:px-base"
                   >
-                    {bande}
+                    {gestesDeBande?.length ? (
+                      <span className="flex items-center justify-between gap-sm">
+                        <span className="min-w-0">{groupContent ? groupContent(bande!, row) : bande}</span>
+                        <RowActions actions={gestesDeBande} name={bande!} />
+                      </span>
+                    ) : groupContent ? groupContent(bande!, row) : bande}
                   </th>
                 </tr>
               ) : null}

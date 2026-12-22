@@ -55,6 +55,9 @@ export interface SectionTableProps<T> {
   detail?: (row: T) => React.ReactNode;
   /** Une bande avant chaque groupe de lignes qui se suivent (l'année). */
   group?: (row: T) => string;
+  /** Ce que la bande montre, et ses gestes (voir `RecordTable`). */
+  groupContent?: RecordTableProps<T>['groupContent'];
+  groupActions?: RecordTableProps<T>['groupActions'];
   /** La ligne choisie : fond d'information et filet bleu à gauche. */
   activeKey?: string | null;
   /** Entre le titre et le tableau : des puces de filtre, un bandeau. */
@@ -109,6 +112,8 @@ export function SectionTable<T>({
   selection,
   detail,
   group,
+  groupContent,
+  groupActions,
   activeKey,
   toolbar,
   headingLevel = 2,
@@ -153,6 +158,8 @@ export function SectionTable<T>({
               selection={selection}
               detail={detail}
               group={group}
+              groupContent={groupContent}
+              groupActions={groupActions}
               activeKey={activeKey}
               onAdd={onAdd}
               addLabel={addLabel}
@@ -196,6 +203,8 @@ export function SectionTable<T>({
           selection={selection}
           detail={detail}
           group={group}
+          groupContent={groupContent}
+          groupActions={groupActions}
           activeKey={activeKey}
           /* La ligne « + » discrète en fin de tableau, façon Airtable (Louis, 13/11/2026). */
           onAdd={onAdd}

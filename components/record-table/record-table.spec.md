@@ -61,6 +61,8 @@ titre, sans retrait de plus.
 | `density`    | `'standard' \| 'compact'`              | `'standard'` | La hauteur des lignes : voir « Choisir la densité » |
 | `detail`     | `(row) => ReactNode`                   | —            | Le détail d'une ligne, déplié sous elle par un chevron ; `null` = pas de détail |
 | `group`      | `(row) => string`                      | —            | Une bande avant chaque groupe de lignes qui se suivent (déjà rangées) |
+| `groupContent` | `(group, row) => ReactNode` | — | Ce que la bande montre à la place de son seul nom (une poignée, une étiquette) |
+| `groupActions` | `(group, row) => RowAction[]` | — | Les gestes d'une bande entière, dessinés comme ceux d'une ligne (`RowActions`) : monter et descendre un composant d'un devis (Louis, 22/12/2026) |
 | `activeKey`  | `string \| null`                      | —            | La ligne choisie : fond d'information, filet bleu à gauche |
 | `onAdd`      | `() => void`                           | —            | La ligne « + » en fin de tableau : voir « La ligne d'ajout » |
 | `addLabel`   | `string`                               | —            | Le geste, ÉCRIT dans la ligne (« Nouvel équipement ») : c'est le texte visible autant que le nom accessible. Sans lui ni `onAdd`, pas de ligne |
