@@ -251,6 +251,7 @@
   --shadow-control: 0 0 0 1px rgba(16, 24, 40, 0.12), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
   --shadow-control-hover: 0 0 0 1px rgba(16, 24, 40, 0.18), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
   --shadow-control-solid: 0 1px 2px 0 rgba(16, 24, 40, 0.1);
+  --shadow-control-inactive: inset 0 0 0 1px #C8D3DA, inset 0 2px 0 0 #F6F7F9;
   --shadow-fab: 0 4px 12px rgba(13, 90, 183, 0.30);
 }
 
@@ -414,7 +415,7 @@
  * parts de blanc (`--arq-relief-…`) quand sa couleur ne supporte pas celles d’Arquos. */
 @utility relief-primary {
   background-image: linear-gradient(color-mix(in srgb, white var(--arq-relief-top, 12%), var(--color-primary)), var(--color-primary));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, black 12%, var(--color-primary)), inset 0 2px color-mix(in srgb, white 40%, var(--color-primary)), 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, black 12%, var(--color-primary)), inset 0 2px color-mix(in srgb, white 40%, var(--color-primary)), var(--arq-relief-drop, 0 1px 2px rgba(0, 0, 0, 0.08));
   @media (hover: hover) {
     &:hover {
       background-image: linear-gradient(color-mix(in srgb, white var(--arq-relief-top-hover, 18%), var(--color-primary)), color-mix(in srgb, white var(--arq-relief-bottom-hover, 10%), var(--color-primary)));
@@ -423,10 +424,43 @@
 }
 @utility relief-brand {
   background-image: linear-gradient(color-mix(in srgb, white var(--arq-relief-top, 12%), var(--color-brand)), var(--color-brand));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, black 12%, var(--color-brand)), inset 0 2px color-mix(in srgb, white 40%, var(--color-brand)), 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, black 12%, var(--color-brand)), inset 0 2px color-mix(in srgb, white 40%, var(--color-brand)), var(--arq-relief-drop, 0 1px 2px rgba(0, 0, 0, 0.08));
   @media (hover: hover) {
     &:hover {
       background-image: linear-gradient(color-mix(in srgb, white var(--arq-relief-top-hover, 18%), var(--color-brand)), color-mix(in srgb, white var(--arq-relief-bottom-hover, 10%), var(--color-brand)));
+    }
+  }
+}
+
+/* Le bouton qui détruit : la même forme, en rouge. */
+@utility relief-destructive {
+  background-image: linear-gradient(color-mix(in srgb, white 4%, var(--color-destructive)), color-mix(in srgb, black 10%, var(--color-destructive)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, black 22%, var(--color-destructive)), inset 0 2px color-mix(in srgb, white 36%, var(--color-destructive)), 0 1px 2px rgba(0, 0, 0, 0.08);
+  @media (hover: hover) {
+    &:hover {
+      background-image: linear-gradient(color-mix(in srgb, white 10%, var(--color-destructive)), var(--color-destructive));
+    }
+  }
+}
+
+/* Le bouton blanc et ce qui se dessine comme lui. Le dégradé seul : le contour reste
+ * `shadow-control`, qu’un fond d’état posé après (`bg-info-bg`) ne doit pas emporter. */
+@utility relief-outline {
+  background-image: linear-gradient(#FFFFFF, #F6F7F9);
+  @media (hover: hover) {
+    &:hover {
+      background-image: linear-gradient(#F6F7F9, #EAEEF1);
+    }
+  }
+}
+
+/* Le bouton bleu pâle. */
+@utility relief-secondary {
+  background-image: linear-gradient(color-mix(in srgb, white 50%, var(--color-secondary)), var(--color-secondary));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 20%, var(--color-secondary)), 0 1px 2px rgba(0, 0, 0, 0.08);
+  @media (hover: hover) {
+    &:hover {
+      background-image: linear-gradient(color-mix(in srgb, white 20%, var(--color-secondary)), var(--color-secondary));
     }
   }
 }

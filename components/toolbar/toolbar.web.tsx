@@ -8,8 +8,8 @@ import { cn } from '../_lib/cn';
 
 const BOUTON =
   // Le même que le bouton secondaire (12/11/2026) : blanc, contour par ombre, 28 px, 12 px.
-  'flex h-(--arq-control-sm) items-center gap-[calc(var(--spacing-xs)+var(--spacing-xxs))] rounded-control bg-bg px-[calc(var(--spacing-sm)+var(--spacing-xxs))] ' +
-  'text-caption font-medium whitespace-nowrap text-text shadow-control transition-[background-color,box-shadow] hover:bg-bg-hover hover:shadow-control-hover ' +
+  'flex h-(--arq-control-sm) items-center gap-[calc(var(--spacing-xs)+var(--spacing-xxs))] rounded-control bg-bg relief-outline px-[calc(var(--spacing-sm)+var(--spacing-xxs))] ' +
+  'text-caption font-medium whitespace-nowrap text-text shadow-control transition-[background-color,box-shadow] hover:shadow-control-hover ' +
   'focus-ring [&_svg]:size-3.5';
 
 /** La barre au-dessus d'une liste : ce qu'on peut lui faire. */
@@ -119,7 +119,7 @@ export function ToolbarSearch({ value, onChange, placeholder = 'Rechercher', lab
         'transition-[width,background-color,box-shadow] duration-(--arq-duration-normal) ease-out motion-reduce:transition-none',
         ouverte
           ? 'w-full gap-sm border border-border bg-bg px-sm focus-ring-within sm:w-64'
-          : 'size-(--arq-control-sm) cursor-pointer justify-center bg-bg shadow-control hover:bg-bg-hover hover:shadow-control-hover',
+          : 'size-(--arq-control-sm) cursor-pointer justify-center bg-bg relief-outline shadow-control hover:shadow-control-hover',
         className,
       )}
       onMouseDown={(e) => {

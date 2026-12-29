@@ -27,6 +27,9 @@ export const shadow = {
   control: '0 0 0 1px rgba(16, 24, 40, 0.12), 0 1px 2px 0 rgba(16, 24, 40, 0.06)',
   controlHover: '0 0 0 1px rgba(16, 24, 40, 0.18), 0 1px 2px 0 rgba(16, 24, 40, 0.06)',
   controlSolid: '0 1px 2px 0 rgba(16, 24, 40, 0.1)',
+  // Un bouton NON CLIQUABLE : le filet et le trait clair des autres, SANS ombre portée. Il a leur
+  // forme, et il est à plat : rien ne le décolle de la page (Louis, 29/12/2026).
+  controlInactive: `inset 0 0 0 1px ${colors.border}, inset 0 2px 0 0 ${colors.bgMuted}`,
   fab: '0 4px 12px rgba(13, 90, 183, 0.30)', // bouton flottant — teintée de bleu
 } as const;
 
@@ -73,7 +76,7 @@ export const shadowNative = {
 
 export type ShadowToken = keyof typeof shadow;
 
-// LE RELIEF DU BOUTON PRINCIPAL (Louis, 29/12/2026, ticket 1246t8zbx5x). Quatre traits, tous
+// LE RELIEF DES BOUTONS (Louis, 29/12/2026, ticket 1246t8zbx5x). D'abord le principal. Quatre traits, tous
 // déduits de la couleur du bouton, jamais écrits à la main : un dégradé, un peu plus clair en
 // haut ; un filet un peu plus foncé ; un trait clair juste sous le bord haut ; une micro-ombre.
 //
@@ -91,6 +94,33 @@ export const relief = {
   edge: 0.12, // filet du contour, part de noir
 } as const;
 
+/**
+ * Le relief du bouton qui détruit : la même amplitude, prise vers le bas. Le rouge est plus clair
+ * que le bleu : douze parts de blanc en haut feraient tomber le libellé à 4,45. Le haut s'éclaircit
+ * donc peu (5,10 ; 4,60 au survol) et c'est le BAS qui fonce.
+ */
+export const reliefDanger = {
+  top: 0.04, // part de blanc
+  bottom: 0.1, // part de NOIR
+  topHover: 0.1, // part de blanc (le bas au survol est la couleur même)
+  light: 0.36, // part de blanc
+  edge: 0.22, // part de noir
+} as const;
+
+/**
+ * Le relief du bouton BLANC (`outline`, outils de liste, sélecteurs) : du blanc vers un gris à
+ * peine posé, un cran plus gris au survol. Le contour reste l'ombre `control`.
+ */
+export const reliefOutline = {
+  top: colors.bg,
+  bottom: colors.bgMuted,
+  topHover: colors.bgMuted,
+  bottomHover: colors.borderSoft,
+} as const;
+
+/** Le relief du bouton bleu pâle (`secondary`) : `top` et `bottomHover` en parts, `edge` en part de la marque. */
+export const reliefSecondary = { top: 0.5, topHover: 0.2, edge: 0.2 } as const;
+
 /** L'ombre portée du bouton en relief. */
 export const reliefDrop = '0 1px 2px rgba(0, 0, 0, 0.08)';
 
@@ -100,6 +130,14 @@ export function mixColor(color: string, to: 'white' | 'black', part: number): st
   return `#${[1, 3, 5]
     .map((i) => parseInt(color.slice(i, i + 2), 16))
     .map((v) => Math.round(v + (target - v) * part).toString(16).padStart(2, '0'))
+    .join('')}`.toUpperCase();
+}
+
+/** Une part de `color` posée sur `on` : `color-mix(in srgb, color part, on)`. */
+function blend(color: string, on: string, part: number): string {
+  return `#${[1, 3, 5]
+    .map((i) => [parseInt(color.slice(i, i + 2), 16), parseInt(on.slice(i, i + 2), 16)])
+    .map(([c, o]) => Math.round(o + (c - o) * part).toString(16).padStart(2, '0'))
     .join('')}`.toUpperCase();
 }
 
@@ -115,7 +153,20 @@ export function reliefColors(color: string) {
   };
 }
 
+/** Les teintes du relief du bouton qui détruit. */
+export function reliefDangerColors(color: string) {
+  return {
+    top: mixColor(color, 'white', reliefDanger.top),
+    bottom: mixColor(color, 'black', reliefDanger.bottom),
+    topHover: mixColor(color, 'white', reliefDanger.topHover),
+    bottomHover: color,
+    light: mixColor(color, 'white', reliefDanger.light),
+    edge: mixColor(color, 'black', reliefDanger.edge),
+  };
+}
+
 const primaryRelief = reliefColors(colors.primary);
+const dangerRelief = reliefDangerColors(colors.danger);
 
 /**
  * Le relief en React Native (nouvelle architecture), à étaler dans le style d'un bouton plein.
@@ -132,5 +183,47 @@ export const reliefNative = {
     backgroundColor: colors.primaryDark,
     experimental_backgroundImage: undefined,
     boxShadow: undefined,
+  },
+  /** Un bouton plein qui FLOTTE (la bulle de l'assistant) : le même relief, l'ombre `fab` dessous. */
+  floating: {
+    backgroundColor: colors.primary,
+    experimental_backgroundImage: `linear-gradient(${primaryRelief.top}, ${primaryRelief.bottom})`,
+    boxShadow: `inset 0 0 0 1px ${primaryRelief.edge}, inset 0 2px 0 0 ${primaryRelief.light}, ${shadow.fab}`,
+  },
+  danger: {
+    backgroundColor: colors.danger,
+    experimental_backgroundImage: `linear-gradient(${dangerRelief.top}, ${dangerRelief.bottom})`,
+    boxShadow: `inset 0 0 0 1px ${dangerRelief.edge}, inset 0 2px 0 0 ${dangerRelief.light}, ${reliefDrop}`,
+  },
+  dangerPressed: {
+    backgroundColor: dangerRelief.edge,
+    experimental_backgroundImage: undefined,
+    boxShadow: undefined,
+  },
+  outline: {
+    backgroundColor: colors.bg,
+    experimental_backgroundImage: `linear-gradient(${reliefOutline.top}, ${reliefOutline.bottom})`,
+    boxShadow: shadow.control,
+  },
+  outlinePressed: {
+    backgroundColor: colors.borderSoft,
+    experimental_backgroundImage: undefined,
+    boxShadow: shadow.controlHover,
+  },
+  secondary: {
+    backgroundColor: colors.infoBg,
+    experimental_backgroundImage: `linear-gradient(${mixColor(colors.infoBg, 'white', reliefSecondary.top)}, ${colors.infoBg})`,
+    boxShadow: `inset 0 0 0 1px ${blend(colors.primary, colors.infoBg, reliefSecondary.edge)}, ${reliefDrop}`,
+  },
+  secondaryPressed: {
+    backgroundColor: colors.infoBg,
+    experimental_backgroundImage: undefined,
+    boxShadow: undefined,
+  },
+  /** Un bouton non cliquable : la forme des autres, à plat. */
+  inactive: {
+    backgroundColor: colors.inactiveBg,
+    experimental_backgroundImage: undefined,
+    boxShadow: shadow.controlInactive,
   },
 };

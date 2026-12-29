@@ -1,10 +1,13 @@
 # Monter une app vers la version courante
 
-## Le bouton principal en relief (29/12/2026, ticket 1246t8zbx5x)
+## Les boutons en relief (29/12/2026, ticket 1246t8zbx5x)
 
 **Change** (web et mobile) : `Button` `default`, `IconButton` `solid` et l'action principale de
 `SelectionBar` portent un dégradé, un filet, un trait clair en haut et une micro-ombre. Taille,
-arrondi, texte et marges ne bougent pas ; les autres variantes non plus.
+arrondi, texte et marges ne bougent pas. `destructive`, `outline`, `secondary` et l'état `inactive`
+prennent la même forme (`relief-destructive`, `relief-outline`, `relief-secondary`,
+`shadow-control-inactive`), et avec `outline` ce qui se dessine comme lui : barre d'outils, loupe,
+`Select` en `sm`, `MultiFilter`, pied de tableau. La plaque grise n'a plus de `border`.
 **Nouveau** : les classes `relief-primary` et `relief-brand` (à côté du `bg-…` de même nom ; `cn`
 les retire quand un autre `bg-…` suit) ; `relief`, `reliefColors` et `reliefNative` (`primary`,
 `pressed`) dans les jetons. `check-contraste` mesure le blanc sur le haut du dégradé.
@@ -13,7 +16,10 @@ les retire quand un autre `bg-…` suit) ; `relief`, `reliefColors` et `reliefNa
   `Button` ou `buttonVariants`. Une page qui remplace `--primary` par une autre couleur règle aussi
   `--arq-relief-top`, `--arq-relief-top-hover` et `--arq-relief-bottom-hover` si le blanc n'y est
   plus lisible (`lib/portal/apparence.ts`).
-- mobile : un bouton plein que `Button` ne sait pas rendre étale `reliefNative.primary`.
+- web : un bouton blanc dessiné à la main (`bg-bg … shadow-control`) ajoute `relief-outline` ;
+- mobile : un bouton que `Button` ne sait pas rendre étale `reliefNative.primary`, `.danger`,
+  `.outline` ou `.inactive`, et `.floating` s'il flotte (sur le web, `--arq-relief-drop` remplace
+  l'ombre portée).
 
 ## Clavier, lecteur d'écran et valeurs en dur (20/12/2026, ticket 1246t8zawet)
 

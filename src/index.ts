@@ -24,7 +24,7 @@ export {
 export { spacing, type SpacingToken } from './spacing';
 export { radius, type RadiusToken } from './radius';
 export {
-  shadow, shadowNative, relief, reliefColors, reliefNative, mixColor,
+  shadow, shadowNative, relief, reliefDanger, reliefOutline, reliefSecondary, reliefColors, reliefDangerColors, reliefNative, mixColor,
   type ShadowToken,
 } from './elevation';
 export { duration, easing, glide, type DurationToken } from './motion';

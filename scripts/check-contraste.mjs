@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { colors, palette, tagPalette } from '../src/colors.ts';
-import { reliefColors } from '../src/elevation.ts';
+import { reliefColors, reliefDangerColors } from '../src/elevation.ts';
 import { fontSize } from '../src/typography.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -214,8 +214,8 @@ if (pairesFaibles.length) {
 // Le relief d'un bouton plein : son libellé blanc se mesure sur le point le plus CLAIR du dégradé,
 // au repos et au survol. Aucune classe ne dit ces teintes : elles se déduisent de la couleur.
 const reliefsFaibles = [];
-for (const fond of ['primary', 'brand']) {
-  const teintes = reliefColors(colors[fond]);
+for (const fond of ['primary', 'brand', 'danger']) {
+  const teintes = fond === 'danger' ? reliefDangerColors(colors.danger) : reliefColors(colors[fond]);
   for (const point of ['top', 'topHover']) {
     const r = ratio(colors.textOnDark, teintes[point]);
     if (list) console.log(`  ${r >= SEUIL_TEXTE ? '✓' : '✗'} ${`textOnDark sur relief ${fond}.${point}`.padEnd(40)} ${r.toFixed(2)}`);

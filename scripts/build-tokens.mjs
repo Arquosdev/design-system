@@ -24,7 +24,7 @@ import {
 } from '../src/typography.ts';
 import { spacing } from '../src/spacing.ts';
 import { radius } from '../src/radius.ts';
-import { relief, reliefDrop, shadow } from '../src/elevation.ts';
+import { relief, reliefDanger, reliefDrop, reliefOutline, reliefSecondary, shadow } from '../src/elevation.ts';
 import { iconSize, iconWeight, icons } from '../src/icons.ts';
 import { duration, easing, glide } from '../src/motion.ts';
 import { layers } from '../src/layers.ts';
@@ -428,7 +428,7 @@ function buildJson() {
     },
     relief: {
       $description:
-        "Relief du bouton principal, en parts de blanc (`top`, `topHover`, `bottomHover`, `light`) ou de noir (`edge`) mêlées à sa couleur. Web : `relief-primary` ; mobile : `reliefNative`.",
+        "Relief des boutons, en parts de blanc (`top`, `topHover`, `bottomHover`, `light`) ou de noir (`edge`) mêlées à sa couleur. Web : `relief-primary` ; mobile : `reliefNative`.",
       ...group(relief, 'number'),
     },
     fontFamily: {
@@ -784,19 +784,63 @@ function buildTailwind() {
     ...reliefUtility('primary'),
     ...reliefUtility('brand'),
     '',
+    '/* Le bouton qui détruit : la même forme, en rouge. */',
+    ...reliefDangerUtility(),
+    '',
+    '/* Le bouton blanc et ce qui se dessine comme lui. Le dégradé seul : le contour reste',
+    ' * `shadow-control`, qu\u2019un fond d\u2019état posé après (`bg-info-bg`) ne doit pas emporter. */',
+    ...gradientUtility('outline', [reliefOutline.top, reliefOutline.bottom], [reliefOutline.topHover, reliefOutline.bottomHover]),
+    '',
+    '/* Le bouton bleu pâle. */',
+    ...gradientUtility(
+      'secondary',
+      [`color-mix(in srgb, white ${pct(reliefSecondary.top)}, var(--color-secondary))`, 'var(--color-secondary)'],
+      [`color-mix(in srgb, white ${pct(reliefSecondary.topHover)}, var(--color-secondary))`, 'var(--color-secondary)'],
+      `inset 0 0 0 1px color-mix(in srgb, var(--color-primary) ${pct(reliefSecondary.edge)}, var(--color-secondary)), ${reliefDrop}`,
+    ),
+    '',
   ].join('\n');
+}
+
+function pct(part) {
+  return `${Math.round(part * 100)}%`;
+}
+
+/** Un utilitaire `relief-<nom>` : un dégradé au repos, un au survol, une ombre s'il en porte une. */
+function gradientUtility(name, rest, hover, boxShadow) {
+  return [
+    `@utility relief-${name} {`,
+    `  background-image: linear-gradient(${rest.join(', ')});`,
+    ...(boxShadow ? [`  box-shadow: ${boxShadow};`] : []),
+    '  @media (hover: hover) {',
+    '    &:hover {',
+    `      background-image: linear-gradient(${hover.join(', ')});`,
+    '    }',
+    '  }',
+    '}',
+  ];
+}
+
+function reliefDangerUtility() {
+  const color = 'var(--color-destructive)';
+  const mix = (encre, part) => `color-mix(in srgb, ${encre} ${pct(part)}, ${color})`;
+  return gradientUtility(
+    'destructive',
+    [mix('white', reliefDanger.top), mix('black', reliefDanger.bottom)],
+    [mix('white', reliefDanger.topHover), color],
+    `inset 0 0 0 1px ${mix('black', reliefDanger.edge)}, inset 0 2px ${mix('white', reliefDanger.light)}, ${reliefDrop}`,
+  );
 }
 
 /** L'utilitaire `relief-<nom>` : dégradé, filet, trait clair et ombre, survol compris. */
 function reliefUtility(name) {
   const color = `var(--color-${name})`;
-  const pct = (part) => `${Math.round(part * 100)}%`;
   const veil = (token, part) => `color-mix(in srgb, white var(--arq-relief-${token}, ${pct(part)}), ${color})`;
   return [
     `@utility relief-${name} {`,
     `  background-image: linear-gradient(${veil('top', relief.top)}, ${color});`,
     `  box-shadow: inset 0 0 0 1px color-mix(in srgb, black ${pct(relief.edge)}, ${color}), ` +
-      `inset 0 2px color-mix(in srgb, white ${pct(relief.light)}, ${color}), ${reliefDrop};`,
+      `inset 0 2px color-mix(in srgb, white ${pct(relief.light)}, ${color}), var(--arq-relief-drop, ${reliefDrop});`,
     '  @media (hover: hover) {',
     '    &:hover {',
     `      background-image: linear-gradient(${veil('top-hover', relief.topHover)}, ${veil('bottom-hover', relief.bottomHover)});`,

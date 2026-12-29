@@ -67,9 +67,9 @@ export function MultiFilter({
         aria-label={texte}
         className={cn(
           // Le dessin de `SelectTrigger size="sm"`, au pixel : un filtre posé parmi les boutons.
-          'flex h-(--arq-control-sm) w-fit max-w-full items-center gap-xs whitespace-nowrap rounded-control bg-bg',
+          'flex h-(--arq-control-sm) w-fit max-w-full items-center gap-xs whitespace-nowrap rounded-control bg-bg relief-outline',
           'px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption font-medium text-text shadow-control',
-          'outline-none transition-colors hover:bg-bg-hover hover:shadow-control-hover focus-ring',
+          'outline-none transition-colors hover:shadow-control-hover focus-ring',
           'disabled:pointer-events-none disabled:opacity-50',
           '[&[data-state=open]>svg]:rotate-180',
           // Un filtre qui restreint se voit : la teinte de l'information, comme une ligne choisie.

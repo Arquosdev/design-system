@@ -57,7 +57,7 @@ const twMerge = extendTailwindMerge<'relief'>({
     },
     // `relief-…` peint PAR-DESSUS le fond : un `bg-…` posé après lui (plaque grise d'un bouton
     // inactif, fond choisi par un appelant) le retire, sinon le dégradé cacherait ce fond.
-    classGroups: { relief: [{ relief: ['primary', 'brand'] }] },
+    classGroups: { relief: [{ relief: ['primary', 'brand', 'destructive', 'outline', 'secondary'] }] },
     conflictingClassGroups: { 'bg-color': ['relief'] },
   },
   override: {
