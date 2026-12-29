@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 
 import { colors } from '../../src/colors';
-import { shadow } from '../../src/elevation';
+import { reliefNative } from '../../src/elevation';
 import { touchHeight } from '../../src/control';
 import type { IconRole } from '../../src/icons';
 import { radius } from '../../src/radius';
@@ -70,18 +70,19 @@ export interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> 
   et dont il n'y a rien à dire.
 */
 const VARIANTES: Record<ButtonVariant, { fond: ViewStyle; encre: string; presse: ViewStyle }> = {
-  default: { fond: { backgroundColor: colors.primary }, encre: colors.textOnDark, presse: { backgroundColor: colors.primaryDark } },
-  secondary: { fond: { backgroundColor: colors.infoBg }, encre: colors.onInfoBg, presse: { opacity: 0.8 } },
+  // En relief, comme sur le web (Louis, 29/12/2026) ; enfoncé, il s'aplatit.
+  default: { fond: reliefNative.primary, encre: colors.textOnDark, presse: reliefNative.pressed },
+  secondary: { fond: reliefNative.secondary, encre: colors.onInfoBg, presse: reliefNative.secondaryPressed },
   // Gris pâle à bordure douce, comme sur le web (Louis, 07/10/2026).
   // Comme le web (Louis, 13/12/2026 : « en fond blanc comme sur la partie web ») : fond blanc, AUCUNE
   // bordure, le contour est l'ombre `control` — la même chaîne que le web, que la nouvelle architecture lit.
   outline: {
-    fond: { backgroundColor: colors.bg, boxShadow: shadow.control },
+    fond: reliefNative.outline,
     encre: colors.text,
-    presse: { backgroundColor: colors.bgMuted, boxShadow: shadow.controlHover },
+    presse: reliefNative.outlinePressed,
   },
   ghost: { fond: { backgroundColor: 'transparent' }, encre: colors.textMuted, presse: { backgroundColor: colors.bgMuted } },
-  destructive: { fond: { backgroundColor: colors.danger }, encre: colors.textOnDark, presse: { opacity: 0.9 } },
+  destructive: { fond: reliefNative.danger, encre: colors.textOnDark, presse: reliefNative.dangerPressed },
   link: { fond: { backgroundColor: 'transparent', paddingHorizontal: 0 }, encre: colors.primary, presse: { opacity: 0.7 } },
 };
 
@@ -162,11 +163,7 @@ const styles = StyleSheet.create({
   normal: { minHeight: touchHeight.md, paddingHorizontal: spacing.base },
   petit: { minHeight: touchHeight.sm, paddingHorizontal: spacing.md },
   carre: { width: touchHeight.md, paddingHorizontal: 0 },
-  inactif: {
-    backgroundColor: colors.inactiveBg,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
+  inactif: reliefNative.inactive,
   desactive: { opacity: 0.5 },
   souligne: { textDecorationLine: 'underline' },
 });

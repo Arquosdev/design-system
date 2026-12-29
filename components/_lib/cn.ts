@@ -50,11 +50,15 @@ const SPACINGS = [
  * Le défaut valait pour tous les axes : `p`, `px`, `py`, `m`, `gap`, `space`,
  * `inset`, `w`, `h`. Les déclarer ici les rend surchargeables d'un coup.
  */
-const twMerge = extendTailwindMerge({
+const twMerge = extendTailwindMerge<'relief'>({
   extend: {
     theme: {
       spacing: SPACINGS,
     },
+    // `relief-…` peint PAR-DESSUS le fond : un `bg-…` posé après lui (plaque grise d'un bouton
+    // inactif, fond choisi par un appelant) le retire, sinon le dégradé cacherait ce fond.
+    classGroups: { relief: [{ relief: ['primary', 'brand', 'destructive', 'outline', 'secondary'] }] },
+    conflictingClassGroups: { 'bg-color': ['relief'] },
   },
   override: {
     classGroups: {

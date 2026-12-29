@@ -120,7 +120,7 @@ export const SelectTrigger = React.forwardRef<
         secondaire, son ombre. Un sélecteur posé entre deux boutons d'une barre d'outils ou
         d'un en-tête (la période du Tableau de bord) s'aligne sur eux.
       */
-      size === 'sm' && 'h-(--arq-control-sm) gap-xs bg-bg px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption font-medium text-text shadow-control hover:bg-bg-hover hover:shadow-control-hover',
+      size === 'sm' && 'h-(--arq-control-sm) gap-xs bg-bg relief-outline px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption font-medium text-text shadow-control hover:shadow-control-hover',
       'outline-none transition-colors',
       'focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',

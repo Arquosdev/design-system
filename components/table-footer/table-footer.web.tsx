@@ -79,7 +79,7 @@ export function TableFooter({
         <Select value={String(perPage)} onValueChange={(v) => onPerPage(Number(v))}>
           <SelectTrigger
             aria-label={perPageLabel}
-            className="h-(--arq-control-sm) shrink-0 gap-[calc(var(--spacing-xs)+var(--spacing-xxs))] border-0 px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption font-medium shadow-control hover:bg-bg-hover hover:shadow-control-hover [&>svg]:size-3.5"
+            className="h-(--arq-control-sm) shrink-0 gap-[calc(var(--spacing-xs)+var(--spacing-xxs))] border-0 px-[calc(var(--spacing-sm)+var(--spacing-xxs))] text-caption font-medium relief-outline shadow-control hover:shadow-control-hover [&>svg]:size-3.5"
           >
             <SelectValue />
           </SelectTrigger>

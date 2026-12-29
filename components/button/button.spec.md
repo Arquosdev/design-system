@@ -95,6 +95,29 @@ de la refonte (Louis, 13/12/2026). Sur le web (`button.web.tsx`), il a 6 px
 d'arrondi (`radius.control`) et 28 px de haut, comme les champs et les barres
 d'outils qu'il côtoie. Ne pas aligner l'un sur l'autre.
 
+**Le bouton principal est en relief** (Louis, 29/12/2026) : un dégradé un peu plus clair en
+haut, un filet un peu plus foncé, un trait clair sous le bord haut, une micro-ombre. Rien n'est
+écrit en teinte : la classe `relief-primary`, posée à côté de `bg-primary`, déduit tout de la
+couleur en vigueur (parts dans `relief`, `src/elevation.ts`), donc le portail d'un client garde la
+sienne. Un `bg-…` passé en `className` retire le relief avec le fond, la plaque grise d'`inactive`
+aussi. Le filet est une ombre intérieure : hauteur et marges ne bougent pas. Le blanc du libellé
+est mesuré sur le point le plus clair, 5,13 au repos et 4,51 au survol (`check-contraste.mjs`).
+
+**Les autres boutons ont la même forme** (Louis, le même jour : « les boutons inactifs,
+secondaires, supprimés, il faut les reprendre »), chacun avec son poids :
+- `destructive` : le relief du principal, en rouge (`relief-destructive`). Le rouge étant plus
+  clair que le bleu, c'est le bas qui fonce : 5,10 au repos, 4,60 au survol ;
+- `outline` : du blanc vers un gris à peine posé (`relief-outline`), un cran plus gris au survol.
+  Le contour reste l'ombre `control`. Ce qui se dessine comme lui prend la même classe : les
+  boutons d'une barre d'outils, la loupe, `Select` en `sm`, `MultiFilter`, le « 25 par page » ;
+- `secondary` : le même dégradé en bleu pâle, avec son filet (`relief-secondary`) ;
+- `inactive` : le filet et le trait clair, en gris, SANS dégradé ni ombre portée
+  (`shadow-control-inactive`). Il a la forme des autres et il est à plat : il ne promet rien.
+`ghost` et `link` n'ont pas de plaque, donc pas de relief.
+
+Un bouton plein qui flotte (la bulle de l'assistant) garde le relief et son ombre de fenêtre :
+`--arq-relief-drop` sur le web, `reliefNative.floating` sur le mobile.
+
 **Choisir la variante :** `default` pour l'action principale — **une seule par page**.
 Sur une fiche, c'est **toujours le menu « Actions »** en haut à droite, seul bouton de
 l'en-tête (Louis, 14/12/2026 : les gestes de rubrique sont des entrées de ce menu). Sur une
@@ -134,7 +157,7 @@ import { Button } from '@arquos/design-system/web';
 
 ## États
 
-- **Survol** : `default` et `destructive` passent à 90 % d'opacité de fond,
+- **Survol** : le dégradé de `default` s'éclaircit ; celui de `destructive` aussi, celui de `outline` se grise,
   `secondary` à 80 % ; `outline` prend le fond `bgHover` et une ombre plus franche
   (`shadow-control-hover`) ; `ghost` passe son texte gris au bleu `primary` ;
   `link` se souligne.
@@ -207,8 +230,9 @@ Mêmes noms de variantes, mêmes teintes (`secondary` y est `infoBg` / `onInfoBg
   enfant et se place où on l'écrit.
 - `loading` remplace le libellé par un `ActivityIndicator` (sur le web, le
   libellé reste et la roue prend la place de l'icône).
-- pressé plutôt que survolé : `default` passe à `primaryDark`, `outline` et
-  `ghost` au fond `bgMuted`.
+- le même relief, par `reliefNative` (à étaler dans le style d'un bouton plein dessiné par une app) ;
+- pressé plutôt que survolé : un bouton en relief s'aplatit et fonce (`default` passe à
+  `primaryDark`, `outline` à `borderSoft`) ; `ghost` prend le fond `bgMuted`.
 
 `inactive` pose la plaque grise et porte sa raison en `accessibilityHint` ; il
 n'y a pas d'infobulle au doigt, donc **toucher le bouton gris affiche sa raison

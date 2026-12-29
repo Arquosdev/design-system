@@ -101,7 +101,7 @@ export const SelectionAction = React.forwardRef<HTMLButtonElement, SelectionActi
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg',
           'disabled:opacity-50',
           primary
-            ? 'bg-primary text-text-on-dark hover:bg-primary-dark'
+            ? 'bg-primary relief-primary text-text-on-dark'
             : 'text-bg hover:bg-bg/10',
           className,
         )}

@@ -14,12 +14,13 @@ const iconButton = cva(
       variant: {
         // Le même secondaire que `Button` (Louis, 12/11/2026) : une ombre pour contour, le glyphe
         // en couleur de texte. La loupe des fiches et celle des listes se dessinent ainsi pareil.
-        outline: 'bg-bg text-text shadow-control hover:bg-bg-hover hover:shadow-control-hover',
+        outline: 'bg-bg relief-outline text-text shadow-control hover:shadow-control-hover',
         soft: 'bg-info-bg text-on-info-bg hover:opacity-80',
         ghost: 'bg-transparent text-text-muted hover:bg-bg-muted',
         // L'action d'un compositeur : envoyer. Pleine et marine, comme l'avion en
         // papier de myArquos ; l'assistant du web la peignait à la main (10/10/2026).
-        solid: 'border-0 bg-brand text-text-on-dark hover:opacity-90',
+        // En relief comme le bouton principal (29/12/2026), dans son marine.
+        solid: 'border-0 bg-brand relief-brand text-text-on-dark',
       },
       size: {
         // 28 × 28 dans les deux tailles : un bouton d'icône a la hauteur des boutons (12/11/2026).

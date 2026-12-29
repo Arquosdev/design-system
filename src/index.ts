@@ -23,7 +23,10 @@ export {
 } from './typography';
 export { spacing, type SpacingToken } from './spacing';
 export { radius, type RadiusToken } from './radius';
-export { shadow, shadowNative, type ShadowToken } from './elevation';
+export {
+  shadow, shadowNative, relief, reliefDanger, reliefOutline, reliefSecondary, reliefColors, reliefDangerColors, reliefNative, mixColor,
+  type ShadowToken,
+} from './elevation';
 export { duration, easing, glide, type DurationToken } from './motion';
 export { layers, type LayerToken } from './layers';
 export { borderWidth, type BorderWidthToken } from './border';
@@ -102,7 +105,7 @@ import {
 } from './typography';
 import { spacing } from './spacing';
 import { radius } from './radius';
-import { shadow, shadowNative } from './elevation';
+import { shadow, shadowNative, relief, reliefNative } from './elevation';
 import { duration, easing, glide } from './motion';
 import { layers } from './layers';
 import { borderWidth } from './border';
@@ -125,6 +128,8 @@ export const tokens = {
   radius,
   shadow,
   shadowNative,
+  relief,
+  reliefNative,
   duration,
   easing,
   glide,

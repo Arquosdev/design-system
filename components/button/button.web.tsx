@@ -27,8 +27,11 @@ import { availability, availabilityAttributes, blocksActivation } from './button
   28 px, texte de 12 px en graisse 500, icônes de 14 px, rembourrage de 10 px,
   arrondi de 6 px — partout, panneaux et boîtes de dialogue compris.
   - secondaire (`outline`) : fond blanc, AUCUNE bordure, le contour est une
-    ombre (`shadow-control`), plus franche au survol, fond `bgHover` ;
-  - principal et destructif : la même forme pleine, une micro-ombre ;
+    ombre (`shadow-control`), plus franche au survol, et un dégradé à peine gris (`relief-outline`) ;
+  - principal : la même forme, en relief (`relief-primary`, Louis, 29/12/2026) : dégradé, filet,
+    trait clair en haut. Le filet est une ombre intérieure : la taille ne bouge pas ;
+  - destructif : le relief du principal, en rouge (`relief-destructive`) ;
+  - inactif : la même forme, grise et à plat, sans ombre portée (`shadow-control-inactive`) ;
   - le fantôme et le lien ne changent pas.
 */
 export const buttonVariants = cva(
@@ -40,11 +43,11 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-control-solid hover:bg-primary/90',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        outline: 'bg-bg text-text shadow-control hover:bg-bg-hover hover:shadow-control-hover',
+        default: 'bg-primary relief-primary text-primary-foreground',
+        secondary: 'bg-secondary relief-secondary text-secondary-foreground',
+        outline: 'bg-bg relief-outline text-text shadow-control hover:shadow-control-hover',
         ghost: 'text-muted-foreground hover:text-primary',
-        destructive: 'bg-destructive text-destructive-foreground shadow-control-solid hover:bg-destructive/90',
+        destructive: 'bg-destructive relief-destructive text-destructive-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
@@ -84,8 +87,8 @@ export const buttonVariants = cva(
  * où l'on cherche à savoir s'il l'est.
  */
 export const INACTIVE_SURFACE =
-  'cursor-not-allowed border border-border bg-inactive-bg text-on-inactive-bg shadow-none ' +
-  'hover:border-border hover:bg-inactive-bg hover:text-on-inactive-bg hover:no-underline';
+  'cursor-not-allowed bg-inactive-bg text-on-inactive-bg shadow-control-inactive ' +
+  'hover:bg-inactive-bg hover:text-on-inactive-bg hover:shadow-control-inactive hover:no-underline';
 
 /**
  * L'habillage d'un LIEN non cliquable (`variant="link"`) : un texte gris, sans plaque ni
