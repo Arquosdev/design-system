@@ -113,6 +113,12 @@ export interface FieldRowProps {
    */
   other?: boolean;
   /**
+   * L'éditeur de CE champ, à la place de celui de son `kind` : un choix qui se tape et
+   * s'enrichit (`SearchPicker` et sa ligne « + Nouveau … »). Rendu ouvert au clic sur la
+   * valeur ; « Annuler » et Échap restent ceux de la ligne (ticket 1246t8z8rm5).
+   */
+  editor?: (onSave: (value: string | string[]) => void) => React.ReactNode;
+  /**
    * Rouvrir l'éditeur depuis l'extérieur — la valeur dont ce champ dépend vient
    * de changer, et celle-ci est périmée. Passer un nombre différent à chaque
    * demande : c'est le CHANGEMENT qui ouvre, pas la valeur.
@@ -349,6 +355,7 @@ function ReadRow({
   onViewSchematics,
   action,
   other = false,
+  editor,
   requestOpen,
   landmark = false,
   readOnly = false,
@@ -410,7 +417,15 @@ function ReadRow({
     if (!actif || actif === document.body) valeur.current?.focus();
   }, [enSaisie]);
 
-  const editeur = enSaisie ? (
+  const editeur = !enSaisie ? null : editor ? (
+    <div className="flex flex-wrap items-center gap-sm" onKeyDown={(e) => e.key === 'Escape' && setEnSaisie(false)}>
+      {/* On y tape un nom : trop étroit, « Annuler » passe dessous plutôt que de le couper. */}
+      <div className="min-w-40 flex-1">{editor(valider)}</div>
+      <Button variant="outline" size="sm" onClick={() => setEnSaisie(false)}>
+        Annuler
+      </Button>
+    </div>
+  ) : (
     <Editor
       kind={kind}
       label={label}
@@ -420,7 +435,7 @@ function ReadRow({
       onValider={valider}
       onAnnuler={() => setEnSaisie(false)}
     />
-  ) : null;
+  );
 
   return (
     <div

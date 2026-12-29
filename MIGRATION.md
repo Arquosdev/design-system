@@ -1,5 +1,11 @@
 # Monter une app vers la version courante
 
+## Un champ peut porter son propre éditeur (29/12/2026, ticket 1246t8z8rm5)
+
+**Nouveau** (web) : `editor` sur `FieldRow`, qui remplace l'éditeur du `kind` quand on clique la
+valeur. Pour un choix qui s'enrichit : `SearchPicker` et « + Nouveau … » au lieu de
+« Autre, saisir une valeur… ». Rien à reprendre.
+
 ## Les boutons en relief (29/12/2026, ticket 1246t8zbx5x)
 
 **Change** (web et mobile) : `Button` `default`, `IconButton` `solid` et l'action principale de

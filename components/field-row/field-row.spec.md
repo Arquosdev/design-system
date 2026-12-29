@@ -114,6 +114,7 @@ refuse (`npm run aides` dans `web`).
 | `onViewSchematics` | `() => void`                             | —          | Ouvre ces schémas |
 | `landmark`     | `boolean`                                   | `false`    | Désigne la ligne : la recherche vient d'y emmener |
 | `other`      | `boolean`                                   | `false`    | Ajoute « Autre, saisir une valeur… » au menu, qui bascule en saisie libre |
+| `editor`     | `(onSave) => ReactNode`                     | —          | Web. L'éditeur de ce champ, à la place de celui de son `kind` : un `SearchPicker` et sa ligne « + Nouveau … ». « Annuler » et Échap restent à la ligne |
 | `requestOpen` | `number`                              | —          | Rouvre l'éditeur depuis l'extérieur. C'est le **changement** de valeur qui ouvre |
 | `info`      | `ReactNode` (`string` en natif)             | —          | L'aide du champ, en bulle sombre sur une icône à droite du libellé (voir plus bas) |
 | `origin`    | `string`                                    | —          | Provenance de la valeur, en infobulle          |
@@ -256,6 +257,8 @@ enfant du DOM n'est pas le dernier de chaque colonne.
   actuelle ». La retirer la remplacerait en silence.
 - **« Autre »** : bascule le menu en saisie libre. À n'offrir que là où le
   service accepte une valeur hors liste.
+- **Choix qui s'enrichit** (`editor`, web) : la liste se tape et se complète. « Autre » n'y
+  convient pas : rien n'y retrouve un nom déjà connu.
 - **Rouverte de l'extérieur** (`requestOpen`) : la valeur dont ce champ
   dépend a changé. On ne peut pas la vider — le service refuse le vide — donc on
   rouvre le menu pour que le choix se fasse maintenant.
