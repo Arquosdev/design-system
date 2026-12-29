@@ -28,7 +28,9 @@ import { availability, availabilityAttributes, blocksActivation } from './button
   arrondi de 6 px — partout, panneaux et boîtes de dialogue compris.
   - secondaire (`outline`) : fond blanc, AUCUNE bordure, le contour est une
     ombre (`shadow-control`), plus franche au survol, fond `bgHover` ;
-  - principal et destructif : la même forme pleine, une micro-ombre ;
+  - principal : la même forme, en relief (`relief-primary`, Louis, 29/12/2026) : dégradé, filet,
+    trait clair en haut. Le filet est une ombre intérieure : la taille ne bouge pas ;
+  - destructif : la même forme pleine, une micro-ombre ;
   - le fantôme et le lien ne changent pas.
 */
 export const buttonVariants = cva(
@@ -40,7 +42,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-control-solid hover:bg-primary/90',
+        default: 'bg-primary relief-primary text-primary-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         outline: 'bg-bg text-text shadow-control hover:bg-bg-hover hover:shadow-control-hover',
         ghost: 'text-muted-foreground hover:text-primary',

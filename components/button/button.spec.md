@@ -95,6 +95,14 @@ de la refonte (Louis, 13/12/2026). Sur le web (`button.web.tsx`), il a 6 px
 d'arrondi (`radius.control`) et 28 px de haut, comme les champs et les barres
 d'outils qu'il côtoie. Ne pas aligner l'un sur l'autre.
 
+**Le bouton principal est en relief** (Louis, 29/12/2026) : un dégradé un peu plus clair en
+haut, un filet un peu plus foncé, un trait clair sous le bord haut, une micro-ombre. Rien n'est
+écrit en teinte : la classe `relief-primary`, posée à côté de `bg-primary`, déduit tout de la
+couleur en vigueur (parts dans `relief`, `src/elevation.ts`), donc le portail d'un client garde la
+sienne. Un `bg-…` passé en `className` retire le relief avec le fond, la plaque grise d'`inactive`
+aussi. Le filet est une ombre intérieure : hauteur et marges ne bougent pas. Le blanc du libellé
+est mesuré sur le point le plus clair, 5,13 au repos et 4,51 au survol (`check-contraste.mjs`).
+
 **Choisir la variante :** `default` pour l'action principale — **une seule par page**.
 Sur une fiche, c'est **toujours le menu « Actions »** en haut à droite, seul bouton de
 l'en-tête (Louis, 14/12/2026 : les gestes de rubrique sont des entrées de ce menu). Sur une
@@ -134,7 +142,7 @@ import { Button } from '@arquos/design-system/web';
 
 ## États
 
-- **Survol** : `default` et `destructive` passent à 90 % d'opacité de fond,
+- **Survol** : le dégradé de `default` s'éclaircit ; `destructive` passe à 90 % d'opacité de fond,
   `secondary` à 80 % ; `outline` prend le fond `bgHover` et une ombre plus franche
   (`shadow-control-hover`) ; `ghost` passe son texte gris au bleu `primary` ;
   `link` se souligne.
@@ -207,7 +215,8 @@ Mêmes noms de variantes, mêmes teintes (`secondary` y est `infoBg` / `onInfoBg
   enfant et se place où on l'écrit.
 - `loading` remplace le libellé par un `ActivityIndicator` (sur le web, le
   libellé reste et la roue prend la place de l'icône).
-- pressé plutôt que survolé : `default` passe à `primaryDark`, `outline` et
+- le même relief, par `reliefNative` (à étaler dans le style d'un bouton plein dessiné par une app) ;
+- pressé plutôt que survolé : `default` s'aplatit et passe à `primaryDark`, `outline` et
   `ghost` au fond `bgMuted`.
 
 `inactive` pose la plaque grise et porte sa raison en `accessibilityHint` ; il

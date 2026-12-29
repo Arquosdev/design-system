@@ -6,6 +6,8 @@
 // Le web consomme `--arq-shadow-*`, le mobile consomme `shadowNative.*`
 // (React Native ne comprend pas la syntaxe CSS `box-shadow`).
 
+import { colors } from './colors.ts';
+
 export const shadow = {
   card: '0 2px 8px rgba(0, 0, 0, 0.04)', // un contrôle en relief : curseur, onglet actif, déclencheur
   // ANCIENNE ombre de carte, à côté d'une bordure douce (13/10/2026). Plus aucun composant ne la
@@ -70,3 +72,65 @@ export const shadowNative = {
 } as const;
 
 export type ShadowToken = keyof typeof shadow;
+
+// LE RELIEF DU BOUTON PRINCIPAL (Louis, 29/12/2026, ticket 1246t8zbx5x). Quatre traits, tous
+// déduits de la couleur du bouton, jamais écrits à la main : un dégradé, un peu plus clair en
+// haut ; un filet un peu plus foncé ; un trait clair juste sous le bord haut ; une micro-ombre.
+//
+// Des parts, et non des teintes, parce que le bleu n'est pas toujours celui d'Arquos : le portail
+// d'un client porte la couleur de son entreprise. Le web les applique en CSS (`relief-primary`,
+// `relief-brand`), le mobile par `reliefNative`.
+//
+// `topHover` est la borne : le blanc du libellé y fait 4,51 sur le bleu de la marque, pour 4,5
+// exigé. `check-contraste.mjs` mesure le point le plus clair, au repos et au survol.
+export const relief = {
+  top: 0.12, // haut du dégradé au repos, part de blanc (le bas est la couleur même)
+  topHover: 0.18, // haut du dégradé au survol
+  bottomHover: 0.1, // bas du dégradé au survol
+  light: 0.4, // trait clair sous le bord haut, part de blanc
+  edge: 0.12, // filet du contour, part de noir
+} as const;
+
+/** L'ombre portée du bouton en relief. */
+export const reliefDrop = '0 1px 2px rgba(0, 0, 0, 0.08)';
+
+/** `color` mêlée d'une part de blanc ou de noir : le même calcul que `color-mix(in srgb, …)`. */
+export function mixColor(color: string, to: 'white' | 'black', part: number): string {
+  const target = to === 'white' ? 255 : 0;
+  return `#${[1, 3, 5]
+    .map((i) => parseInt(color.slice(i, i + 2), 16))
+    .map((v) => Math.round(v + (target - v) * part).toString(16).padStart(2, '0'))
+    .join('')}`.toUpperCase();
+}
+
+/** Les teintes du relief d'une couleur. */
+export function reliefColors(color: string) {
+  return {
+    top: mixColor(color, 'white', relief.top),
+    bottom: color,
+    topHover: mixColor(color, 'white', relief.topHover),
+    bottomHover: mixColor(color, 'white', relief.bottomHover),
+    light: mixColor(color, 'white', relief.light),
+    edge: mixColor(color, 'black', relief.edge),
+  };
+}
+
+const primaryRelief = reliefColors(colors.primary);
+
+/**
+ * Le relief en React Native (nouvelle architecture), à étaler dans le style d'un bouton plein.
+ * `pressed` l'aplatit : un bouton enfoncé n'a plus de relief.
+ */
+export const reliefNative = {
+  primary: {
+    backgroundColor: colors.primary,
+    experimental_backgroundImage: `linear-gradient(${primaryRelief.top}, ${primaryRelief.bottom})`,
+    // L'ordre compte : la première ombre est au-dessus. Le filet couvre le premier point du trait clair.
+    boxShadow: `inset 0 0 0 1px ${primaryRelief.edge}, inset 0 2px 0 0 ${primaryRelief.light}, ${reliefDrop}`,
+  },
+  pressed: {
+    backgroundColor: colors.primaryDark,
+    experimental_backgroundImage: undefined,
+    boxShadow: undefined,
+  },
+};

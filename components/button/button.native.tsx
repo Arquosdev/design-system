@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 
 import { colors } from '../../src/colors';
-import { shadow } from '../../src/elevation';
+import { reliefNative, shadow } from '../../src/elevation';
 import { touchHeight } from '../../src/control';
 import type { IconRole } from '../../src/icons';
 import { radius } from '../../src/radius';
@@ -70,7 +70,8 @@ export interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> 
   et dont il n'y a rien à dire.
 */
 const VARIANTES: Record<ButtonVariant, { fond: ViewStyle; encre: string; presse: ViewStyle }> = {
-  default: { fond: { backgroundColor: colors.primary }, encre: colors.textOnDark, presse: { backgroundColor: colors.primaryDark } },
+  // En relief, comme sur le web (Louis, 29/12/2026) ; enfoncé, il s'aplatit.
+  default: { fond: reliefNative.primary, encre: colors.textOnDark, presse: reliefNative.pressed },
   secondary: { fond: { backgroundColor: colors.infoBg }, encre: colors.onInfoBg, presse: { opacity: 0.8 } },
   // Gris pâle à bordure douce, comme sur le web (Louis, 07/10/2026).
   // Comme le web (Louis, 13/12/2026 : « en fond blanc comme sur la partie web ») : fond blanc, AUCUNE

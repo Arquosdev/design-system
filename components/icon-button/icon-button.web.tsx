@@ -19,7 +19,8 @@ const iconButton = cva(
         ghost: 'bg-transparent text-text-muted hover:bg-bg-muted',
         // L'action d'un compositeur : envoyer. Pleine et marine, comme l'avion en
         // papier de myArquos ; l'assistant du web la peignait à la main (10/10/2026).
-        solid: 'border-0 bg-brand text-text-on-dark hover:opacity-90',
+        // En relief comme le bouton principal (29/12/2026), dans son marine.
+        solid: 'border-0 bg-brand relief-brand text-text-on-dark',
       },
       size: {
         // 28 × 28 dans les deux tailles : un bouton d'icône a la hauteur des boutons (12/11/2026).

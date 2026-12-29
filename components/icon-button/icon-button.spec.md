@@ -64,7 +64,8 @@ d'entretien » vaut mieux que « Télécharger », répété quinze fois dans un
 ## États
 
 - **Survol** : `outline` prend le fond `bgHover` et l'ombre `shadow-control-hover` ;
-  `ghost` le fond `bgMuted` ; `soft` passe à 80 % d'opacité, `solid` à 90 %.
+  `ghost` le fond `bgMuted` ; `soft` passe à 80 % d'opacité, `solid` éclaircit son dégradé
+  (`relief-brand`, le relief du bouton principal dans le marine).
 - **Inactif** (`inactive`) : la plaque grise de `Button` — la même surface
   (`INACTIVE_SURFACE`), parce qu'un bouton d'icône et un bouton de texte inactifs
   se retrouvent côte à côte dans une barre d'outils. Il garde le focus et le

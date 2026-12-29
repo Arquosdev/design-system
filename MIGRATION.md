@@ -1,5 +1,20 @@
 # Monter une app vers la version courante
 
+## Le bouton principal en relief (29/12/2026, ticket 1246t8zbx5x)
+
+**Change** (web et mobile) : `Button` `default`, `IconButton` `solid` et l'action principale de
+`SelectionBar` portent un dégradé, un filet, un trait clair en haut et une micro-ombre. Taille,
+arrondi, texte et marges ne bougent pas ; les autres variantes non plus.
+**Nouveau** : les classes `relief-primary` et `relief-brand` (à côté du `bg-…` de même nom ; `cn`
+les retire quand un autre `bg-…` suit) ; `relief`, `reliefColors` et `reliefNative` (`primary`,
+`pressed`) dans les jetons. `check-contraste` mesure le blanc sur le haut du dégradé.
+**À reprendre chez un consommateur** :
+- web : un bouton principal dessiné à la main (`bg-primary` sur un `button` ou un lien) passe par
+  `Button` ou `buttonVariants`. Une page qui remplace `--primary` par une autre couleur règle aussi
+  `--arq-relief-top`, `--arq-relief-top-hover` et `--arq-relief-bottom-hover` si le blanc n'y est
+  plus lisible (`lib/portal/apparence.ts`).
+- mobile : un bouton plein que `Button` ne sait pas rendre étale `reliefNative.primary`.
+
 ## Clavier, lecteur d'écran et valeurs en dur (20/12/2026, ticket 1246t8zawet)
 
 **Change** (web) : le focus revient TOUJOURS à ce qui a ouvert un panneau, une boîte de dialogue ou

@@ -15,6 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { colors, palette, tagPalette } from '../src/colors.ts';
+import { reliefColors } from '../src/elevation.ts';
 import { fontSize } from '../src/typography.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -210,6 +211,24 @@ if (pairesFaibles.length) {
   process.exit(1);
 }
 
+// Le relief d'un bouton plein : son libellé blanc se mesure sur le point le plus CLAIR du dégradé,
+// au repos et au survol. Aucune classe ne dit ces teintes : elles se déduisent de la couleur.
+const reliefsFaibles = [];
+for (const fond of ['primary', 'brand']) {
+  const teintes = reliefColors(colors[fond]);
+  for (const point of ['top', 'topHover']) {
+    const r = ratio(colors.textOnDark, teintes[point]);
+    if (list) console.log(`  ${r >= SEUIL_TEXTE ? '✓' : '✗'} ${`textOnDark sur relief ${fond}.${point}`.padEnd(40)} ${r.toFixed(2)}`);
+    if (r < SEUIL_TEXTE) reliefsFaibles.push(`${fond}.${point} (${teintes[point]}) : ${r.toFixed(2)}`);
+  }
+}
+if (reliefsFaibles.length) {
+  console.error(`\n✗ relief trop clair sous un libellé blanc, il faut ${SEUIL_TEXTE} :\n`);
+  for (const l of reliefsFaibles) console.error(`  ${l}`);
+  console.error('\n  Baisser la part de blanc dans `relief` (src/elevation.ts).\n');
+  process.exit(1);
+}
+
 for (const name of readdirSync(COMPONENTS).filter((n) => !n.startsWith('_'))) {
   const fichier = join(COMPONENTS, name, `${name}.web.tsx`);
   if (!existsSync(fichier)) continue;
@@ -284,6 +303,7 @@ if (tagsFaibles.length) {
 }
 
 console.log(`✓ paires d'état : ${PAIRES.length} paire(s) de jetons lisibles`);
+console.log('✓ relief : le libellé blanc est lisible sur le haut du dégradé, survol compris');
 console.log(`✓ contraste : ${controlees} paire(s) au-dessus du seuil`);
 console.log(`✓ teintes catégorielles : ${Object.keys(tagPalette).length} paire(s) lisibles`);
 console.log('✓ palette : aucun composant ne tape dans les rampes brutes');

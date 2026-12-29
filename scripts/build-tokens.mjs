@@ -24,7 +24,7 @@ import {
 } from '../src/typography.ts';
 import { spacing } from '../src/spacing.ts';
 import { radius } from '../src/radius.ts';
-import { shadow } from '../src/elevation.ts';
+import { relief, reliefDrop, shadow } from '../src/elevation.ts';
 import { iconSize, iconWeight, icons } from '../src/icons.ts';
 import { duration, easing, glide } from '../src/motion.ts';
 import { layers } from '../src/layers.ts';
@@ -426,6 +426,11 @@ function buildJson() {
       $description: 'Trois niveaux d\'élévation, chacun attaché à un usage précis.',
       ...group(shadow, 'shadow', '', DESCRIPTIONS.shadow),
     },
+    relief: {
+      $description:
+        "Relief du bouton principal, en parts de blanc (`top`, `topHover`, `bottomHover`, `light`) ou de noir (`edge`) mêlées à sa couleur. Web : `relief-primary` ; mobile : `reliefNative`.",
+      ...group(relief, 'number'),
+    },
     fontFamily: {
       $type: 'fontFamily',
       $value: fontFamily,
@@ -773,7 +778,32 @@ function buildTailwind() {
     `  --arq-focus-ring: ${colors.navFocus};`,
     '}',
     '',
+    '/* Le relief du bouton principal (`relief` de src/elevation.ts), à poser à côté du `bg-…` de même',
+    ' * nom. Il se déduit de la couleur en vigueur : un portail client garde la sienne, et règle les',
+    ' * parts de blanc (`--arq-relief-…`) quand sa couleur ne supporte pas celles d\u2019Arquos. */',
+    ...reliefUtility('primary'),
+    ...reliefUtility('brand'),
+    '',
   ].join('\n');
+}
+
+/** L'utilitaire `relief-<nom>` : dégradé, filet, trait clair et ombre, survol compris. */
+function reliefUtility(name) {
+  const color = `var(--color-${name})`;
+  const pct = (part) => `${Math.round(part * 100)}%`;
+  const veil = (token, part) => `color-mix(in srgb, white var(--arq-relief-${token}, ${pct(part)}), ${color})`;
+  return [
+    `@utility relief-${name} {`,
+    `  background-image: linear-gradient(${veil('top', relief.top)}, ${color});`,
+    `  box-shadow: inset 0 0 0 1px color-mix(in srgb, black ${pct(relief.edge)}, ${color}), ` +
+      `inset 0 2px color-mix(in srgb, white ${pct(relief.light)}, ${color}), ${reliefDrop};`,
+    '  @media (hover: hover) {',
+    '    &:hover {',
+    `      background-image: linear-gradient(${veil('top-hover', relief.topHover)}, ${veil('bottom-hover', relief.bottomHover)});`,
+    '    }',
+    '  }',
+    '}',
+  ];
 }
 
 // --------------------------------------------------------------- write
