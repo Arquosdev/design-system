@@ -1,5 +1,14 @@
 # Monter une app vers la version courante
 
+## Un geste refusé se voit grisé, et dit pourquoi au clic (30/12/2026, ticket 1246t8zbzhe)
+
+**Change** (web) : un clic sur un `Button` ou un `IconButton` `inactive` annonce son `inactiveReason`
+en bas de l'écran (`Toast`, ton `error`). Il était avalé en silence.
+**Nouveau** (web) : `refusal` sur `FieldRow`, la raison pour laquelle cette personne ne corrige pas la
+valeur : texte simple, sans pointillé, et le clic l'annonce.
+**À reprendre chez un consommateur** : garder `onSave` et passer `refusal`, plutôt que retirer
+`onSave` quand le droit manque ; ne plus annoncer soi-même la raison d'un bouton `inactive`.
+
 ## Les icônes en deux tons (30/12/2026, ticket 1246t8zbzhp)
 
 **Change** (web et mobile) : `Icon` dessine une chose en deux tons (Phosphor « duotone ») : le

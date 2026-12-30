@@ -38,7 +38,7 @@ replaces:
 | `variant`   | `'outline' \| 'soft' \| 'ghost' \| 'solid'` | `'outline'`  | Poids visuel. `solid` : l'action d'un compositeur (envoyer), pleine et marine (`brand`) ; une seule par compositeur |
 | `size`      | `'sm' \| 'md'`                          | `'md'`       | **Les deux valent 28 × 28** (`--arq-control-sm`), icône de 14 px : `sm` est gardé pour compatibilité, sans effet propre |
 | `inactive`  | `boolean`                               | `false`      | Le geste est impossible ici, et on peut dire pourquoi |
-| `inactiveReason` | `string`                           | —            | La raison — s'ajoute au `label` dans l'infobulle |
+| `inactiveReason` | `string`                           | —            | La raison — s'ajoute au `label` dans l'infobulle, et un clic la dit en bas de l'écran (web) |
 | `disabled`  | `boolean`                               | `false`      | Retire le contrôle |
 
 Plus les attributs d'un `<button>` HTML, sauf `children`. Le bouton transmet sa
