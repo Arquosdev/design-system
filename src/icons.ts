@@ -144,6 +144,9 @@ export const icons = {
   // Un rapport : des chiffres mis en graphique (Louis, 07/10/2026 : l'entrée
   // Rapports portait la même icône que le Tableau de bord).
   report: 'ChartLineUp',
+  /** Le Tableau de bord : quatre carrés (Louis, 30/12/2026). L'aplat du graphique se lisait comme
+      « un truc bizarre derrière ». */
+  dashboard: 'SquaresFour',
 
   // -- Dire un état --------------------------------------------------------
   compliant: 'CheckCircle',
@@ -258,6 +261,8 @@ export const icons = {
   partQuote: 'Toolbox',
   /** « À faire » : une liste cochée, distincte du calendrier du Planning (12/11/2026). */
   todo: 'ListChecks',
+  /** « Mon travail » : une case cochée, dont les deux tons se voient, à la différence de la liste de `todo` (Louis, 30/12/2026). */
+  myWork: 'CheckSquare',
   /** L'ordre de service (web, 09/12/2026) : un tournevis, distinct de la clé de la visite (`maintenance`), de la caisse des devis de pièces et de la liste cochée des Tâches (Louis : « on a déjà la même icône pour les tâches »). */
   serviceOrder: 'Screwdriver',
   /** Les deux stores où s'installe l'application mobile (page myArquos, 12/11/2026). */
