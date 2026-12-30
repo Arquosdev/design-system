@@ -49,6 +49,10 @@ est impossible devient alors de le tenter — et il ne se passe rien.
 `disabled` garde son emploi : le contrôle qui n'est pas là pour cet
 utilisateur, et dont il n'y a rien à dire.
 
+**Un clic sur un bouton `inactive` dit sa raison** (web) : `inactiveReason` s'annonce en bas de
+l'écran, en `error` (Louis, 30/12/2026, ticket 1246t8zbzhe : « quand tu cliques sur un bouton grisé
+parce que tu as pas les droits, là tu dois avoir l'alerte »). `IconButton` fait de même.
+
 **Un bouton `inactive` muet est le défaut, pas une variante.** La raison va soit
 dans `inactiveReason`, soit dans une phrase visible juste à côté — pas dans les
 deux, un lecteur d'écran la lirait deux fois.

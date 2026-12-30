@@ -22,6 +22,8 @@ export interface EmptyStateProps {
   hint: string;
   actionLabel?: string;
   onAction?: () => void;
+  /** Pourquoi cette personne ne peut pas faire le geste (un droit) : le bouton est grisé, et le clic la dit. */
+  actionReason?: string;
   /**
    * PLUSIEURS GESTES qui remplissent la zone, à la place de `actionLabel` : « Nouvel immeuble » et
    * « Rattacher un immeuble » sur l'onglet vide d'une fiche client (Louis, 20/12/2026, ticket
@@ -50,6 +52,7 @@ export function EmptyState({
   hint,
   actionLabel,
   onAction,
+  actionReason,
   actions,
   density = 'page',
   className,
@@ -74,7 +77,7 @@ export function EmptyState({
       {actions ? (
         <div data-slot="empty-state-actions" className="mt-base flex flex-wrap items-center justify-center gap-sm">{actions}</div>
       ) : actionLabel && onAction ? (
-        <Button variant="outline" size="sm" className="mt-base" onClick={onAction}>{actionLabel}</Button>
+        <Button variant="outline" size="sm" className="mt-base" inactive={Boolean(actionReason)} inactiveReason={actionReason} onClick={onAction}>{actionLabel}</Button>
       ) : <CreationButton />}
     </div>
   );

@@ -66,6 +66,7 @@ titre, sans retrait de plus.
 | `activeKey`  | `string \| null`                      | —            | La ligne choisie : fond d'information, filet bleu à gauche |
 | `onAdd`      | `() => void`                           | —            | La ligne « + » en fin de tableau : voir « La ligne d'ajout » |
 | `addLabel`   | `string`                               | —            | Le geste, ÉCRIT dans la ligne (« Nouvel équipement ») : c'est le texte visible autant que le nom accessible. Sans lui ni `onAdd`, pas de ligne |
+| `addReason`  | `string`                               | —            | Pourquoi cette personne n'ajoute pas : la ligne est grisée, `onAdd` annonce la raison |
 | `link`       | `React.ElementType`                    | `'a'`        | Ce qui dessine le lien d'une cellule (`RecordColumn.href`) : le `Link` du routeur |
 
 **La ligne d'ajout, façon Airtable** (Louis, 13/11/2026). Après la dernière ligne

@@ -6,6 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '../_lib/cn';
 import { Icon } from '../icon/icon.web';
+import { useToast } from '../toast/toast.web';
 import { availability, availabilityAttributes, blocksActivation } from './button.logic';
 
 /**
@@ -115,7 +116,8 @@ export interface ButtonProps
    * Pourquoi le geste est impossible — une phrase, en français, telle qu'on la
    * dirait.
    *
-   * Elle devient l'infobulle et la description accessible. **Ne pas la passer
+   * Elle devient l'infobulle et la description accessible, et un clic la dit en bas de l'écran
+   * (toast en `error`). **Ne pas la passer
    * quand la phrase est déjà écrite à côté du bouton** : un lecteur d'écran la
    * lirait deux fois. Mais l'une des deux doit exister — un bouton inactif muet
    * est le défaut qu'on corrige, pas une variante acceptable.
@@ -153,6 +155,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Component = asChild ? Slot : 'button';
     const state = availability({ inactive, disabled: disabled || loading });
     const bloque = blocksActivation(state);
+    const { announce } = useToast();
 
     return (
       <Component
@@ -184,12 +187,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
           `stopPropagation` en plus de `preventDefault` : sans lui, un bouton
           inactif posé dans une ligne cliquable ouvrirait la fiche.
+
+          ET LE CLIC DIT LA RAISON, en bas de l'écran (Louis, 30/12/2026, ticket 1246t8zbzhe :
+          « quand tu cliques sur un bouton grisé parce que tu as pas les droits, là tu dois avoir
+          l'alerte ») : l'infobulle ne se trouve qu'en attendant au survol, et jamais au doigt.
         */
         onClick={
           bloque
             ? (e: React.MouseEvent<HTMLButtonElement>) => {
                 e.preventDefault();
                 e.stopPropagation();
+                if (state === 'inactive' && inactiveReason) announce(inactiveReason, { tone: 'error' });
               }
             : onClick
         }

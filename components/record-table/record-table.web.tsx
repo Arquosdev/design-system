@@ -233,6 +233,8 @@ export interface RecordTableProps<T> {
   onAdd?: () => void;
   /** Le nom du geste, lu par le lecteur d'écran et en info-bulle : « Nouvel équipement ». */
   addLabel?: string;
+  /** Pourquoi cette personne n'ajoute pas (un droit) : la ligne « + » est grisée, et `onAdd` l'annonce. */
+  addReason?: string;
   /** Ce qui dessine le lien d'une cellule (`RecordColumn.href`) : le `Link` du routeur. Un `<a>` à défaut. */
   link?: React.ElementType;
   /**
@@ -321,6 +323,7 @@ export function RecordTable<T>({
   activeKey,
   onAdd,
   addLabel,
+  addReason,
   link: Lien = 'a',
   format,
   rowActions,
@@ -1081,10 +1084,12 @@ export function RecordTable<T>({
                   type="button"
                   data-ligne-d-ajout
                   onClick={onAdd}
+                  aria-disabled={addReason ? true : undefined}
+                  title={addReason}
                   /* L'anneau au clavier seulement, et posé en DEDANS : `focus-ring` le dessine
                      deux pixels en dehors, donc hors du tableau, où l'enveloppe qui défile en
                      largeur le rogne. Même règle (`:focus-visible`), autre décalage. */
-                  className="flex h-(--arq-control-md) w-full items-center text-description text-text-muted transition-colors duration-(--arq-duration-rapide) outline-none hover:bg-bg-hover hover:text-text focus-visible:outline-(length:--arq-border-epais) focus-visible:-outline-offset-2 focus-visible:outline-primary"
+                  className="flex h-(--arq-control-md) w-full items-center text-description text-text-muted transition-colors duration-(--arq-duration-rapide) outline-none hover:bg-bg-hover hover:text-text focus-visible:outline-(length:--arq-border-epais) focus-visible:-outline-offset-2 focus-visible:outline-primary aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
                 >
                   <span className="sticky left-0 flex items-center gap-xs pl-xl whitespace-nowrap max-sm:pl-base">
                     <Icon role="add" size="xs" aria-hidden />
