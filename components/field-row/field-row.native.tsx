@@ -1,16 +1,20 @@
 import * as React from 'react';
-import { Pressable, StyleSheet, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle,
+} from 'react-native';
 
 import { colors } from '../../src/colors';
 import { touchHeight } from '../../src/control';
 import { radius } from '../../src/radius';
 import { spacing } from '../../src/spacing';
-import { fontFamilyNative, typography } from '../../src/typography';
+import { typography } from '../../src/typography';
 import { Text } from '../text/text.native';
 import { InfoTipBubble, InfoTipButton, useInfoTip } from '../info-tip/info-tip.native';
 import { debordTactile } from '../button/button.logic';
+import { Button } from '../button/button.native';
+import { Input } from '../input/input.native';
+import { numberDraft, numberKeys, readDraft, sameValue, SAVE_FAILED, type InPlaceSave } from '../in-place/in-place.logic';
 import {
-  emailValide,
   isEmpty as estVideLogique,
   valueText,
   editLabel,
@@ -37,8 +41,11 @@ export interface FieldRowProps {
   display?: string;
   kind?: FieldKind;
   options?: readonly FieldOption[];
-  /** Absent = lecture seule. */
-  onSave?: (v: string | string[]) => void;
+  /**
+   * Enregistre la correction ; absent = lecture seule. Rendre une PROMESSE : les boutons se grisent
+   * jusqu'à sa réponse, et un texte rendu est le REFUS, dit sous le champ qui garde la saisie.
+   */
+  onSave?: (v: string | string[]) => InPlaceSave;
   /**
    * La valeur MÈNE quelque part : une adresse ouvre Plans, un téléphone
    * compose, un email écrit.
@@ -89,6 +96,11 @@ const SAVE_TINT: Record<FieldSave, string> = {
  * soulignement pointillé porte donc seul le signal « ceci se corrige », ce qui
  * lui donne plus de poids qu'en web. Une valeur non éditable ne le porte pas.
  *
+ * **Une seule façon de corriger, celle du web** (Louis, 30/12/2026, ticket 1246t8zc08c) : rien ne
+ * bouge dans la page, « Enregistrer » puis « Annuler » à chaque fois, jamais d'enregistrement en
+ * quittant le champ. Au doigt, la saisie monte dans un panneau au-dessus du clavier : posée sur la
+ * ligne, elle finirait dessous, et ses boutons ne se toucheraient pas hors de la ligne sur Android.
+ *
  * `multi` n'a pas d'éditeur natif : la valeur se lit, la correction se fait
  * ailleurs. À écrire le jour où un écran mobile en a besoin.
  */
@@ -109,30 +121,13 @@ export function FieldRow({
 }: FieldRowProps) {
   const editable = !!onSave && !onPress && !readOnly && kind !== 'multi';
   const [enSaisie, setEnSaisie] = React.useState(false);
-  const [brouillon, setBrouillon] = React.useState('');
   const aide = useInfoTip();
   const vide = estVideLogique(value);
   // Ce que la ligne montre et annonce ; l'éditeur, lui, part de la valeur brute.
   // Vide et corrigible : « Ajouter », comme sur le web (1246t8z8h34).
   const lu = vide ? emptyText(editable) : display ? display : valueText(value);
 
-  const ouvrir = () => {
-    if (!editable) return;
-    setBrouillon(vide ? '' : valueText(value));
-    setEnSaisie(true);
-  };
-
-  const [enFaute, setEnFaute] = React.useState(false);
-  const valider = (v: string) => {
-    // Une adresse mal formée ne part pas : la ligne reste ouverte et le dit.
-    if (kind === 'email' && !emailValide(v)) {
-      setEnFaute(true);
-      return;
-    }
-    setEnFaute(false);
-    onSave?.(kind === 'email' ? v.trim() : v);
-    setEnSaisie(false);
-  };
+  const ouvrir = () => { if (editable) setEnSaisie(true); };
 
   return (
     <View style={[!last && styles.filet, style]}>
@@ -145,47 +140,6 @@ export function FieldRow({
       </View>
 
       <View style={styles.colonneValeur}>
-        {enSaisie && kind !== 'choice' ? (
-          <>
-          <TextInput
-            autoFocus
-            value={brouillon}
-            onChangeText={(t) => {
-              setBrouillon(t);
-              if (enFaute) setEnFaute(false);
-            }}
-            onBlur={() => valider(brouillon)}
-            onSubmitEditing={() => valider(brouillon)}
-            keyboardType={kind === 'number' ? 'numeric' : kind === 'email' ? 'email-address' : 'default'}
-            autoCapitalize={kind === 'email' ? 'none' : undefined}
-            autoCorrect={kind === 'email' ? false : undefined}
-            textContentType={kind === 'email' ? 'emailAddress' : undefined}
-            accessibilityLabel={label}
-            selectionColor={colors.primary}
-            style={[styles.saisie, enFaute && styles.saisieEnFaute]}
-          />
-          {enFaute ? (
-            <Text variant="caption" style={styles.faute} accessibilityLiveRegion="polite">
-              Cette adresse email est mal formée.
-            </Text>
-          ) : null}
-          </>
-        ) : enSaisie ? (
-          <View style={styles.choix}>
-            {options.map((o) => (
-              <Pressable
-                key={o.value}
-                onPress={() => valider(o.value)}
-                // Un choix parmi d'autres : le lecteur d'écran dit lequel est retenu.
-                accessibilityRole="radio"
-                accessibilityState={{ checked: Array.isArray(value) ? value.includes(o.value) : o.value === value }}
-                style={({ pressed }) => [styles.option, pressed && styles.optionPressee]}
-              >
-                <Text variant="small">{o.label}</Text>
-              </Pressable>
-            ))}
-          </View>
-        ) : (
           <View style={styles.lecture}>
             <Pressable
               onPress={onPress ?? ouvrir}
@@ -229,11 +183,106 @@ export function FieldRow({
               </Text>
             ) : null}
           </View>
-        )}
       </View>
     </View>
+    {enSaisie && onSave ? (
+      <Saisie label={label} value={value} kind={kind} options={options} onSave={onSave} onFermer={() => setEnSaisie(false)} />
+    ) : null}
     {info ? <InfoTipBubble text={info} open={aide.ouverte} onClose={aide.fermer} style={styles.bulle} /> : null}
     </View>
+  );
+}
+
+/** La correction : le champ et ses deux boutons, au-dessus du clavier. La page derrière ne bouge pas. */
+function Saisie({ label, value, kind, options, onSave, onFermer }: {
+  label: string;
+  value: string | string[] | null;
+  kind: FieldKind;
+  options: readonly FieldOption[];
+  onSave: (v: string | string[]) => InPlaceSave;
+  onFermer: () => void;
+}) {
+  const [depart] = React.useState(() => {
+    const brut = estVideLogique(value) ? '' : valueText(value);
+    if (kind === 'choice') return options.find((o) => o.value === brut || o.label === brut)?.value ?? brut;
+    return kind === 'number' ? numberDraft(brut) : brut;
+  });
+  const [saisie, setSaisie] = React.useState(depart);
+  const [refus, setRefus] = React.useState<string | null>(null);
+  const [envoi, setEnvoi] = React.useState(false);
+  const inchange = sameValue(saisie, depart);
+
+  const enregistrer = async () => {
+    if (envoi) return;
+    if (inchange) { onFermer(); return; }
+    const lu = kind === 'multi' ? { value: saisie, refusal: null } : readDraft(kind, saisie);
+    if (lu.refusal) { setRefus(lu.refusal); return; }
+    setRefus(null);
+    setEnvoi(true);
+    try {
+      const r = await onSave(lu.value);
+      if (typeof r === 'string') { setRefus(r || null); setEnvoi(false); return; }
+      onFermer();
+    } catch {
+      setRefus(SAVE_FAILED);
+      setEnvoi(false);
+    }
+  };
+  const annuler = () => { if (!envoi) onFermer(); };
+  const changer = (v: string) => { setSaisie(v); setRefus(null); };
+
+  return (
+    // Le bouton retour d'Android annule, comme Échap sur le web.
+    <Modal transparent animationType="fade" onRequestClose={annuler}>
+      <KeyboardAvoidingView style={styles.fond} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        {/* Toucher à côté ferme une saisie intacte, et garde celle qu'on a commencée. */}
+        <Pressable style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no" onPress={() => { if (inchange) annuler(); }} />
+        <View style={styles.panneau} accessibilityViewIsModal>
+          <Text variant="small" tone="muted">{label}</Text>
+          {kind === 'choice' ? (
+            <ScrollView style={styles.liste} keyboardShouldPersistTaps="handled">
+              {options.map((o) => {
+                const retenu = o.value === saisie;
+                return (
+                  <Pressable
+                    key={o.value}
+                    disabled={envoi}
+                    onPress={() => changer(o.value)}
+                    // Un choix parmi d'autres : le lecteur d'écran dit lequel est retenu.
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: retenu }}
+                    style={({ pressed }) => [styles.option, retenu && styles.optionRetenue, pressed && styles.optionPressee]}
+                  >
+                    <Text variant="body" tone={retenu ? 'primary' : 'text'}>{o.label}</Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+          ) : (
+            <Input
+              autoFocus
+              value={saisie}
+              editable={!envoi}
+              invalid={Boolean(refus)}
+              onChangeText={(t) => changer(kind === 'number' ? numberKeys(t) : t)}
+              onSubmitEditing={() => void enregistrer()}
+              submitBehavior="submit"
+              returnKeyType="done"
+              keyboardType={kind === 'number' ? 'numbers-and-punctuation' : kind === 'email' ? 'email-address' : 'default'}
+              autoCapitalize={kind === 'email' ? 'none' : undefined}
+              autoCorrect={kind === 'email' ? false : undefined}
+              textContentType={kind === 'email' ? 'emailAddress' : undefined}
+              accessibilityLabel={label}
+            />
+          )}
+          {refus ? <Text variant="caption" style={styles.refus} accessibilityLiveRegion="polite">{refus}</Text> : null}
+          <View style={styles.boutons}>
+            <Button style={styles.bouton} disabled={envoi} onPress={() => void enregistrer()}>Enregistrer</Button>
+            <Button style={styles.bouton} variant="outline" disabled={envoi} onPress={annuler}>Annuler</Button>
+          </View>
+        </View>
+      </KeyboardAvoidingView>
+    </Modal>
   );
 }
 
@@ -292,33 +341,43 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs,
     paddingVertical: spacing.xxs,
   },
-  saisieEnFaute: { borderColor: colors.danger },
-  faute: { color: colors.danger, marginTop: spacing.xs },
-  saisie: {
-    height: touchHeight.sm,
-    borderRadius: radius.control,
-    borderWidth: 2,
-    borderColor: colors.primary,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 0,
-    fontSize: typography.small.fontSize,
-    fontFamily: fontFamilyNative[400],
-    color: colors.text,
+  fond: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    // L'encre du texte à 40 % : la page se devine derrière, sans se lire.
+    backgroundColor: `${colors.text}66`,
   },
-  choix: {
+  panneau: {
+    gap: spacing.md,
+    padding: spacing.base,
+    paddingBottom: spacing.xl,
+    backgroundColor: colors.bg,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
+  },
+  liste: {
+    maxHeight: 320,
+  },
+  refus: {
+    color: colors.danger,
+  },
+  boutons: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.xs,
+    gap: spacing.sm,
+  },
+  bouton: {
+    flex: 1,
   },
   option: {
     // 44 points : la cible tactile d'un choix.
     minHeight: touchHeight.md,
     justifyContent: 'center',
     borderRadius: radius.control,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
+  },
+  optionRetenue: {
+    backgroundColor: colors.infoBg,
   },
   optionPressee: {
     backgroundColor: colors.bgMuted,

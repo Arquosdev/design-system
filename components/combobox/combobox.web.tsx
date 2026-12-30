@@ -10,10 +10,12 @@ import {
 } from './combobox.logic.ts';
 
 import * as React from 'react';
+import { flushSync } from 'react-dom';
 import { Command as CommandPrimitive } from 'cmdk';
 
 import { NO_AUTOFILL } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
+import { AncreDeListe, IN_PLACE_BARE, IN_PLACE_TEXT, useListInPlace } from '../_lib/in-place-context';
 import { Icon } from '../icon/icon.web';
 import {
   CommandEmpty,
@@ -21,7 +23,7 @@ import {
   CommandList,
   CommandSizeProvider,
 } from '../command/command.web';
-import { Popover, PopoverAnchor, PopoverContent } from '../popover/popover.web';
+import { Popover, PopoverContent } from '../popover/popover.web';
 
 export type { ComboboxOption };
 export { SEARCH_THRESHOLD };
@@ -98,6 +100,8 @@ export function Combobox({
   /* Les deux règles vivent dans `combobox.logic.ts`, où elles sont éprouvées :
      ce qui compte comme choix, et ce que le champ montre. */
   const choices = React.useMemo(() => realChoices(options), [options]);
+  // Dans une correction en place, le cadre et les deux boutons sont ceux d'`InPlace`.
+  const enPlace = useListInPlace(ouvert && !disabled);
   const contenu = displayedText(options, value, ouvert, frappe);
   const invite = displayedPlaceholder(options, value, ouvert, placeholder);
 
@@ -112,16 +116,20 @@ export function Combobox({
       // se lire dans le libellé, accents ignorés. Voir `matchScore`.
       filter={(libelle, frappe, motsCles) => matchScore(libelle, frappe, motsCles)}
       loop
+      // La liste s'ouvre sur la valeur retenue, pas sur la première : Entrée ne la remplace pas.
+      defaultValue={enPlace ? realChoices(options).find((o) => o.value === value)?.label : undefined}
       className="w-full"
       onKeyDown={(e) => {
         if (e.key === 'Escape') { close(); return; }
+        // Tab va aux boutons, que la liste couvre : elle se referme d'abord.
+        if (enPlace && ouvert && e.key === 'Tab') { flushSync(close); return; }
         // La flèche bas ouvre la liste ; le focus seul ne l'ouvre pas (un panneau qui rend le
         // focus au champ la rouvrait par-dessus).
         if (!ouvert && e.key === 'ArrowDown') setOuvert(true);
       }}
     >
       <Popover open={ouvert && !disabled} onOpenChange={(o) => !o && close()}>
-        <PopoverAnchor asChild>
+        <AncreDeListe frame={enPlace?.frame}>
           <div
             ref={ancre}
             className={cn(
@@ -131,6 +139,7 @@ export function Combobox({
               'border border-border bg-bg px-md shadow-card',
               'focus-within:ring-2 focus-within:ring-primary',
               disabled && 'pointer-events-none opacity-50',
+              enPlace && IN_PLACE_BARE,
               className,
             )}
           >
@@ -150,6 +159,7 @@ export function Combobox({
                 // La graisse d'`Input` (balayage du 15/11/2026) : un champ cherchable reste un champ.
                 'min-w-0 flex-1 bg-transparent text-caption text-text outline-none',
                 'placeholder:font-normal placeholder:text-text-muted',
+                enPlace && IN_PLACE_TEXT,
               )}
             />
             <Icon
@@ -161,11 +171,11 @@ export function Combobox({
               )}
             />
           </div>
-        </PopoverAnchor>
+        </AncreDeListe>
 
         <PopoverContent
           // valeur-en-dur-ok: largeur plancher de la liste, mesurée sur les libellés
-          className="w-[var(--radix-popover-trigger-width)] min-w-[220px] p-0"
+          className={cn('w-[var(--radix-popover-trigger-width)] min-w-[220px] p-0', enPlace && 'flex flex-col overflow-hidden')}
           /* Le focus ne quitte jamais le champ : on tape pendant que la liste
              se resserre. Sans ça, la première frappe partirait dans le vide. */
           onOpenAutoFocus={(e) => e.preventDefault()}
@@ -210,7 +220,7 @@ export function Combobox({
             */}
             {/* Entrées de 28 px depuis le 12/11/2026 : 11 × 28 + 4 + 4 = 316, toujours entières. */}
             {/* valeur-en-dur-ok: onze entrées entières et le rembourrage */}
-            <CommandList className="max-h-[calc(11*var(--arq-control-sm)+var(--spacing-sm))]">
+            <CommandList className={cn('max-h-[calc(11*var(--arq-control-sm)+var(--spacing-sm))]', enPlace && 'min-h-0 flex-1')}>
               <CommandEmpty>Aucun choix ne correspond.</CommandEmpty>
               {choices.map((o) => (
                 <CommandItem
@@ -230,6 +240,7 @@ export function Combobox({
               ))}
             </CommandList>
           </CommandSizeProvider>
+          {enPlace?.actions}
         </PopoverContent>
       </Popover>
     </CommandPrimitive>

@@ -206,6 +206,38 @@ const SCENARIOS = [
     attendre((f.texte ?? '').includes('7'), 'FieldRow : la phrase ne suit pas la valeur enregistrée');
   }],
 
+  ['InPlace : Tab mène à « Enregistrer » puis « Annuler », et quitter avec un changement garde la saisie', async (page) => {
+    await ouvrir(page, 'Composants/Métier/InPlace', 'Defaut');
+    const valeur = page.getByRole('button', { name: /^Nom : .+, modifier$/ });
+    const champ = page.getByRole('textbox', { name: 'Nom' });
+    await valeur.focus();
+    await touche(page, 'Enter');
+    await champ.fill('refus');
+    await touche(page, 'Tab');
+    attendre((await focus(page)).texte === 'Enregistrer', 'InPlace : Tab ne mène pas à « Enregistrer »');
+    await touche(page, 'Tab');
+    attendre((await focus(page)).texte === 'Annuler', 'InPlace : le second Tab ne mène pas à « Annuler »');
+    await touche(page, 'Tab');
+    await page.mouse.click(900, 600);
+    attendre(await champ.inputValue() === 'refus', 'InPlace : quitter le champ perd la saisie');
+    await champ.press('Enter');
+    const refus = page.getByRole('alert');
+    await refus.waitFor();
+    attendre(await champ.getAttribute('aria-describedby') === await refus.getAttribute('id'), 'InPlace : le refus n’est pas relié au champ');
+    attendre(await champ.inputValue() === 'refus', 'InPlace : le refus perd la saisie');
+    await champ.press('Escape');
+    attendre(/Archives, modifier$/.test((await focus(page)).texte ?? ''), 'InPlace : Échap ne rend pas la valeur, ou pas le focus');
+  }],
+
+  ['InPlace : un choix simple attend « Enregistrer »', async (page) => {
+    await ouvrir(page, 'Composants/Métier/InPlace', 'Choix');
+    await page.getByRole('button', { name: /^État : Moyen/ }).click();
+    await page.getByRole('option', { name: 'Bon' }).click();
+    attendre(await page.getByRole('button', { name: 'Enregistrer' }).isVisible(), 'InPlace : le choix s’est enregistré seul');
+    await page.getByRole('button', { name: 'Annuler' }).click();
+    attendre(await page.getByRole('button', { name: /^État : Moyen, modifier/ }).isVisible(), 'InPlace : « Annuler » ne rend pas le choix d’avant');
+  }],
+
   ['Combobox : un libellé par id, la flèche bas ouvre, le focus seul non', async (page) => {
     await ouvrir(page, 'Composants/Générique/Combobox', 'AvecSonLibelle');
     const champ = page.getByLabel('Marque de la machine');

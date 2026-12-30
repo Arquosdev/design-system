@@ -899,6 +899,36 @@
       }
     },
     {
+      "name": "InPlace",
+      "status": "beta",
+      "layer": "metier",
+      "role": "Corriger une valeur là où elle se lit, sans que rien ne bouge, avec « Enregistrer » et « Annuler ».",
+      "keywords": [
+        "correction",
+        "en place",
+        "pointilles",
+        "edition",
+        "inline",
+        "tableau",
+        "cellule",
+        "enregistrer",
+        "annuler"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/in-place",
+      "specFile": "components/in-place/in-place.spec.md",
+      "fichiers": {
+        "web": "components/in-place/in-place.web.tsx",
+        "logique": "components/in-place/in-place.logic.ts"
+      }
+    },
+    {
       "name": "Input",
       "status": "stable",
       "layer": "generique",

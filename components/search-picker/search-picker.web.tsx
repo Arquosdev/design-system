@@ -1,13 +1,15 @@
 'use client';
 
 import * as React from 'react';
+import { flushSync } from 'react-dom';
 import { Command as CommandPrimitive } from 'cmdk';
 
 import { NO_AUTOFILL } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
+import { AncreDeListe, IN_PLACE_BARE, IN_PLACE_TEXT, useListInPlace } from '../_lib/in-place-context';
 import { Icon } from '../icon/icon.web';
 import { CommandList, CommandSizeProvider } from '../command/command.web';
-import { Popover, PopoverAnchor, PopoverContent } from '../popover/popover.web';
+import { Popover, PopoverContent } from '../popover/popover.web';
 import { SkeletonRows } from '../skeleton/skeleton.web';
 import { pickerInputText, pickerPlaceholder } from './search-picker.logic';
 
@@ -78,6 +80,8 @@ export function SearchPicker({
   const [ouvertLibre, setOuvertLibre] = React.useState(false);
   const ouvert = ouvertTenu ?? ouvertLibre;
   const champ = React.useRef<HTMLInputElement>(null);
+  // Dans une correction en place, le cadre et les deux boutons sont ceux d'`InPlace`.
+  const enPlace = useListInPlace(ouvert && !disabled);
   const ancre = React.useRef<HTMLDivElement>(null);
   const liste = React.useRef<HTMLDivElement>(null);
   const pied = React.useRef<HTMLDivElement>(null);
@@ -116,6 +120,7 @@ export function SearchPicker({
         if (ouvert && e.key === 'Tab' && !e.shiftKey) {
           const bouton = pied.current?.querySelector<HTMLElement>('button:not(:disabled)');
           if (bouton) { e.preventDefault(); bouton.focus(); }
+          else if (enPlace) flushSync(() => changer(false));
           return;
         }
         if (e.key === 'Enter' && onEnterWithoutRow && !liste.current?.querySelector('[cmdk-item][data-selected="true"]')) {
@@ -125,7 +130,7 @@ export function SearchPicker({
       }}
     >
       <Popover open={ouvert && !disabled} onOpenChange={(o) => { if (!o) changer(false); }}>
-        <PopoverAnchor asChild>
+        <AncreDeListe frame={enPlace?.frame}>
           <div
             ref={ancre}
             data-search-picker=""
@@ -135,6 +140,7 @@ export function SearchPicker({
               'border border-border bg-bg px-md shadow-card',
               'focus-within:ring-2 focus-within:ring-primary',
               disabled && 'pointer-events-none opacity-50',
+              enPlace && IN_PLACE_BARE,
               className,
             )}
           >
@@ -153,6 +159,7 @@ export function SearchPicker({
               className={cn(
                 'min-w-0 flex-1 truncate bg-transparent text-caption text-text outline-none',
                 'placeholder:font-normal placeholder:text-text-muted',
+                enPlace && IN_PLACE_TEXT,
               )}
             />
             {!ouvert && valueText && valueDetail ? (
@@ -164,7 +171,7 @@ export function SearchPicker({
               className={cn('shrink-0 text-text-subtle transition-transform', ouvert && 'rotate-180')}
             />
           </div>
-        </PopoverAnchor>
+        </AncreDeListe>
 
         <PopoverContent
           className="flex w-[var(--radix-popover-trigger-width)] min-w-80 flex-col overflow-hidden p-0"
@@ -189,6 +196,7 @@ export function SearchPicker({
             ) : null}
             {footer ? <div ref={pied} onKeyDown={(e) => { if (e.key === 'Escape') { changer(false); champ.current?.focus(); } }} className={cn((loading || aDesLignes || empty) && 'border-t border-border-soft')}>{footer}</div> : null}
           </CommandSizeProvider>
+          {enPlace?.actions}
         </PopoverContent>
       </Popover>
     </CommandPrimitive>

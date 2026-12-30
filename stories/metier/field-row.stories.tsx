@@ -13,12 +13,8 @@ const meta = {
   parameters: docsDe(specification),
   args: { label: 'Charge utile (kg)', value: '630' },
   argTypes: {
-    kind: choices(['text', 'number', 'choice', 'multi'], "L'éditeur qui s'ouvre au clic."),
+    kind: choices(['text', 'long', 'number', 'choice', 'multi', 'date', 'email'], "L'éditeur qui s'ouvre au clic."),
     status: choices(['filled', 'missing', 'to_check'], "L'état de la DONNÉE."),
-    save: choices(
-      ['saving', 'ok', 'error'],
-      "Où en est l'ENREGISTREMENT de la dernière correction.",
-    ),
   },
 } satisfies Meta<typeof FieldRow>;
 
@@ -104,14 +100,12 @@ export const ChoixMultiple: Story = {
   },
 };
 
-/** Le retour d'enregistrement appartient à la ligne : un bandeau en bas d'écran
- *  ne dirait pas QUEL champ a échoué. */
-export const Enregistrement: Story = {
+/** Un refus se dit sous le champ, qui garde la saisie. Ouvrir, changer, enregistrer. */
+export const Refus: Story = {
   render: () => (
     <div className="max-w-[520px]">
-      <FieldRow label="Charge utile (kg)" value="630" onSave={() => {}} save="saving" />
-      <FieldRow label="Vitesse (m/s)" value="1" onSave={() => {}} save="ok" />
-      <FieldRow label="Marque" value="ORONA" onSave={() => {}} save="error" />
+      <FieldRow label="Numéro" value="ASC-204" onSave={async () => 'Ce numéro est déjà pris.'} />
+      <FieldRow label="Vitesse (m/s)" value="1" kind="number" onSave={async () => null} />
     </div>
   ),
 };
