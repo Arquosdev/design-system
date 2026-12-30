@@ -66,7 +66,7 @@ export interface InPlaceProps {
   onSave: (value: string | string[]) => InPlaceSave;
   /** L'alignement de la valeur : à droite dans une colonne de montants. */
   align?: 'left' | 'right';
-  /** L'unité, lue après la valeur et qui reste en place pendant la saisie : « min ». */
+  /** L'unité, lue après la valeur et qui reste en place pendant la saisie : « min ». Avec `display`, seule la saisie la montre. */
   suffix?: string;
   /** Le mot d'une valeur vide, « Ajouter » par défaut. */
   empty?: string;
@@ -76,6 +76,13 @@ export interface InPlaceProps {
   minWidth?: number;
   /** Ouvrir de l'extérieur : passer un nombre différent à chaque demande. */
   requestOpen?: number;
+  /** Ouvert dès son arrivée dans la page : un champ qui paraît parce qu'on vient de le demander. */
+  defaultOpen?: boolean;
+  /**
+   * La saisie à chaque frappe, pour un calcul qui se refait sous les yeux (le total d'un
+   * chiffrage) ; `null` quand le champ se referme. Ce n'est PAS un enregistrement.
+   */
+  onDraft?: (value: InPlaceValue) => void;
   /** La valeur se lit mais ne s'ouvre pas en ce moment (un autre enregistrement est en cours). */
   disabled?: boolean;
   /** La raison d'une valeur ou sa provenance, au survol. */
@@ -111,10 +118,10 @@ export const IN_PLACE_BOX = { 'data-in-place-box': '' } as const;
  */
 export function InPlace(props: InPlaceProps) {
   const {
-    label, value, display, kind = 'text', options = [], suffix, empty, tone, requestOpen,
+    label, value, display, kind = 'text', options = [], suffix, empty, tone, requestOpen, defaultOpen = false, editor,
     disabled = false, align = 'left', title, id, className, children,
   } = props;
-  const [ouvert, setOuvert] = React.useState(false);
+  const [ouvert, setOuvert] = React.useState(defaultOpen && !disabled);
 
   // Ajusté pendant le rendu, pas dans un effet : l'effet dessinerait d'abord la valeur fermée.
   const [derniereDemande, setDerniereDemande] = React.useState(requestOpen);
@@ -123,10 +130,16 @@ export function InPlace(props: InPlaceProps) {
     if (requestOpen !== undefined && !disabled) setOuvert(true);
   }
 
+  /* Le refus d'un champ déjà refermé sur sa valeur neuve (la page l'a montrée sans attendre le
+     serveur) : il se rouvre avec la saisie et sa raison. Rien de ce qui est tapé ne se perd. */
+  const [reprise, setReprise] = React.useState<Reprise | null>(null);
+  const reprendre = React.useCallback((r: Reprise) => { setReprise(r); setOuvert(true); }, []);
+
   const repos = React.useRef<HTMLSpanElement>(null);
   const rendreLeFocus = React.useRef(false);
   const fermer = React.useCallback((focus: boolean) => {
     rendreLeFocus.current = focus;
+    setReprise(null);
     setOuvert(false);
   }, []);
   React.useEffect(() => {
@@ -142,8 +155,14 @@ export function InPlace(props: InPlaceProps) {
     : display ?? (kind === 'date' ? dateText(value)
       : kind === 'number' && typeof value === 'string' ? numberDraft(value)
         : Array.isArray(value) ? value.join(', ') : value ?? '');
-  const unite = suffix && !vide ? `\u00a0${suffix}` : '';
+  // Une valeur mise en forme (« 4 h » pour 240) dit déjà son unité : `suffix` est celle de la saisie.
+  const unite = suffix && !vide && display === undefined ? `\u00a0${suffix}` : '';
   const ouvrir = () => { if (!disabled) setOuvert(true); };
+  /** Le clic qui termine une SÉLECTION dans la valeur (on la copie) n'ouvre pas le champ. */
+  const selectionne = () => {
+    const s = window.getSelection();
+    return Boolean(s && !s.isCollapsed && s.toString().trim() && repos.current?.contains(s.anchorNode));
+  };
 
   return (
     <>
@@ -156,9 +175,10 @@ export function InPlace(props: InPlaceProps) {
         aria-label={editLabel(label, vide ? '' : `${texte}${unite}`)}
         title={title}
         data-slot="in-place"
+        data-kind={editor ? 'editor' : kind}
         data-in-place-open={ouvert ? '' : undefined}
         // Dans une ligne de tableau, corriger une cellule n'ouvre pas la ligne.
-        onClick={(e) => { e.stopPropagation(); ouvrir(); }}
+        onClick={(e) => { e.stopPropagation(); if (!selectionne()) ouvrir(); }}
         onKeyDown={(e) => {
           if (e.key !== 'Enter' && e.key !== ' ') return;
           e.preventDefault();
@@ -183,7 +203,7 @@ export function InPlace(props: InPlaceProps) {
           ? (value as string[]).map((v) => <span key={v}>{options.find((o) => o.value === v)?.label ?? v}</span>)
           : `${texte}${unite}`)}
       </span>
-      {ouvert ? <Saisie {...props} kind={kind} options={options} align={align} repos={repos} onFermer={fermer} /> : null}
+      {ouvert ? <Saisie {...props} kind={kind} options={options} align={align} repos={repos} reprise={reprise} onReprendre={reprendre} onFermer={fermer} /> : null}
     </>
   );
 }
@@ -224,16 +244,24 @@ function fenetreDe(el: HTMLElement) {
   return { haut, bas, gauche, droite };
 }
 
+/** Une saisie refusée après que le champ s'est refermé. */
+interface Reprise { saisie: InPlaceValue; refus: string }
+
 const FOCALISABLE = 'input:not([type=hidden]):not(:disabled),textarea,select,button:not(:disabled),[contenteditable=true],[tabindex]:not([tabindex="-1"])';
 
 function Saisie({
   label, value, kind = 'text', options = [], other = false, editor, onSave, align = 'left', suffix,
-  minWidth, repos, onFermer,
-}: InPlaceProps & { repos: React.RefObject<HTMLSpanElement | null>; onFermer: (focus: boolean) => void }) {
+  minWidth, onDraft, repos, reprise, onReprendre, onFermer,
+}: InPlaceProps & {
+  repos: React.RefObject<HTMLSpanElement | null>;
+  reprise: Reprise | null;
+  onReprendre: (r: Reprise) => void;
+  onFermer: (focus: boolean) => void;
+}) {
   const [depart, setDepart] = React.useState<InPlaceValue>(() => departDe(kind, value, options));
-  const [saisie, setSaisie] = React.useState<InPlaceValue>(depart);
+  const [saisie, setSaisie] = React.useState<InPlaceValue>(reprise ? reprise.saisie : depart);
   const [libre, setLibre] = React.useState(false);
-  const [refus, setRefus] = React.useState<string | null>(null);
+  const [refus, setRefus] = React.useState<string | null>(reprise?.refus ?? null);
   const [envoi, setEnvoi] = React.useState(false);
   const [listeOuverte, setListeOuverte] = React.useState(false);
   const messageId = React.useId();
@@ -246,12 +274,20 @@ function Saisie({
   /* La valeur a changé sous une saisie intacte (quelqu'un d'autre l'a corrigée) : la saisie suit. */
   const [connue, setConnue] = React.useState(value);
   const attente = React.useRef(false);
+  const [ecriteAilleurs, setEcriteAilleurs] = React.useState(false);
+  React.useEffect(() => { if (ecriteAilleurs) onFermer(false); }, [ecriteAilleurs, onFermer]);
   if (!sameValue(connue, value)) {
     setConnue(value);
-    if (inchange && !envoi) {
-      const neuf = departDe(kind, value, options);
+    const neuf = departDe(kind, value, options);
+    if (reprise && !envoi) {
+      // Rouvert par un refus : la page retire la valeur qu'elle montrait d'avance, la saisie reste.
+      setDepart(neuf);
+    } else if (inchange && !envoi) {
       setDepart(neuf);
       setSaisie(neuf);
+    } else if (!envoi && sameValue(neuf, saisie)) {
+      // La valeur vaut désormais la saisie : elle s'est écrite par un autre geste (« Utiliser quand même »).
+      setEcriteAilleurs(true);
     }
   }
 
@@ -262,17 +298,17 @@ function Saisie({
     vivant.current = true;
     return () => { vivant.current = false; clearTimeout(minuterie.current); };
   }, []);
-  /* Enregistré : le champ se referme quand la page montre la valeur neuve, pour ne pas laisser
-     relire l'ancienne un instant. Deux secondes au plus : le serveur a pu garder la même. */
+  /* Le champ se referme quand la page montre la valeur neuve, pour ne pas laisser relire
+     l'ancienne un instant ; une page qui la montre avant la réponse du serveur le referme aussitôt. Deux secondes au plus : le serveur a pu garder la même. */
   React.useEffect(() => {
-    if (attente.current && !sameValue(value, depart)) onFermer(true);
-  }, [value, depart, onFermer]);
+    if ((attente.current || envoi) && !sameValue(value, depart)) onFermer(true);
+  }, [value, depart, envoi, onFermer]);
 
   const reprendre = () => {
     const c = cadre.current;
     if (c && !c.contains(document.activeElement)) c.querySelector<HTMLElement>(FOCALISABLE)?.focus({ preventScroll: true });
   };
-  const refuser = (raison: string) => { setEnvoi(false); setRefus(raison); requestAnimationFrame(reprendre); };
+  const refuser = (raison: string) => { setEnvoi(false); setRefus(raison || null); requestAnimationFrame(reprendre); };
 
   const enregistrer = () => {
     if (envoi) return;
@@ -285,8 +321,13 @@ function Saisie({
     if (!suite || typeof suite.then !== 'function') { onFermer(true); return; }
     setEnvoi(true);
     suite.then((r) => {
-      if (!vivant.current) return;
-      if (typeof r === 'string' && r) { refuser(r); return; }
+      if (!vivant.current) {
+        // Refermé sur une valeur que la page a retirée depuis : le champ revient avec la saisie.
+        if (typeof r === 'string' && r) onReprendre({ saisie, refus: r });
+        return;
+      }
+      // Un texte vide : rien n'est écrit et rien n'est à dire (une confirmation qu'on a fermée).
+      if (typeof r === 'string') { refuser(r); return; }
       if (!sameValue(derniere.current, depart)) { onFermer(true); return; }
       attente.current = true;
       minuterie.current = setTimeout(() => onFermer(true), 2000);
@@ -297,6 +338,10 @@ function Saisie({
 
   const annuler = () => { if (!envoi) onFermer(true); };
   const changer = React.useCallback((v: InPlaceValue) => { setSaisie(v); setRefus(null); }, []);
+  const suivre = React.useRef(onDraft);
+  React.useLayoutEffect(() => { suivre.current = onDraft; });
+  React.useEffect(() => { suivre.current?.(saisie); }, [saisie]);
+  React.useEffect(() => () => suivre.current?.(null), []);
 
   /* Rien de lisible à enregistrer : une date vidée ou impossible, aucun choix coché. */
   const [refusDuControle, setRefusDuControle] = React.useState<string | null>(null);
@@ -375,11 +420,13 @@ function Saisie({
   React.useEffect(() => {
     const c = cadre.current;
     if (!c) return;
+    // Rouvert par un refus pendant qu'on corrige un autre champ : il ne lui prend pas le curseur.
+    if (reprise && document.activeElement?.closest('[data-slot=in-place-shell]')) return;
     if (!c.contains(document.activeElement)) c.querySelector<HTMLElement>(FOCALISABLE)?.focus({ preventScroll: true });
     const el = document.activeElement;
     if (el instanceof HTMLTextAreaElement) el.setSelectionRange(el.value.length, el.value.length);
     else if (el instanceof HTMLInputElement && kind === 'number') el.select();
-  }, [libre, kind]);
+  }, [libre, kind, reprise]);
 
   /* Échap annule, et rien d'autre : pris à la fenêtre, avant le panneau qui se refermerait avec. */
   const gestes = React.useRef({ annuler });

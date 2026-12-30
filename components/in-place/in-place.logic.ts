@@ -9,7 +9,8 @@ export type InPlaceValue = string | string[] | null;
  * Ce que rend un enregistrement.
  *
  * Une promesse grise les boutons jusqu'à sa réponse. Résolue par un texte, c'est le REFUS : il
- * se dit sous le champ, qui reste ouvert avec la saisie. Résolue par rien, c'est enregistré.
+ * se dit sous le champ, qui reste ouvert avec la saisie ; un texte VIDE, c'est « rien n'est écrit,
+ * rien n'est à dire » (une confirmation qu'on a fermée). Résolue par rien, c'est enregistré.
  */
 export type InPlaceSave = void | Promise<string | null | undefined | void>;
 

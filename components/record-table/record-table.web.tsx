@@ -562,7 +562,9 @@ export function RecordTable<T>({
   */
   // valeur-en-dur-ok: empilement local des colonnes et de l'en-tête collants
   const stickyBox = 'sticky left-0 z-20';
-  const stickyIdentity = 'sticky z-10';
+  // Une valeur qui se corrige DANS l'identité passe devant les lignes d'en dessous, figées au même plan.
+  // valeur-en-dur-ok: le même empilement local
+  const stickyIdentity = 'sticky z-10 has-[[data-in-place-open]]:z-20';
   /*
     Ces deux plans servent DEUX FOIS : dans le corps et dans l'en-tête. C'est
     ce qui rend l'ordre vrai partout plutôt qu'à un seul endroit.

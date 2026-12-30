@@ -11,11 +11,9 @@ import { cn } from '../_lib/cn';
 import { FIELD_PAIR } from '../_lib/field-pair';
 import {
   dateText,
-  SAVE_TEXT,
   STATUS_TEXT,
   EMPTY,
   type FieldOption,
-  type FieldSave,
   type FieldStatus,
 } from './field-row.logic';
 
@@ -55,11 +53,6 @@ export interface FieldRowProps {
   tone?: 'success' | 'warning' | 'danger';
   status?: FieldStatus;
   /**
-   * Le retour d'enregistrement, à côté de la valeur. Il appartient à la ligne :
-   * un bandeau en bas d'écran ne dirait pas QUEL champ a échoué.
-   */
-  save?: FieldSave;
-  /**
    * L'AIDE du champ, en bulle sur une petite icône à droite du libellé (Louis, 13/12/2026,
    * ticket 1246t8z94wh) : au survol, au focus clavier, au clic ou au toucher. C'est la place
    * de toute explication — « Proposée en journée au secteur… ». Jamais une phrase grise sous
@@ -91,6 +84,8 @@ export interface FieldRowProps {
    * demande : c'est le CHANGEMENT qui ouvre, pas la valeur.
    */
   requestOpen?: number;
+  /** Ouvert dès son arrivée : la ligne paraît parce qu'on vient de la demander. */
+  defaultOpen?: boolean;
   /**
    * Les schémas qui expliquent COMMENT la mesure se prend — pas où elle a été
    * lue. Distincts des photos : sur site ils servent à mesurer, au bureau ils
@@ -276,12 +271,6 @@ const STATUS_CLASS: Record<FieldStatus, string> = {
 
 // Formulations reprises telles quelles du module actuel (index.html:4671) : le
 // wording de la fiche ne change pas parce qu'on la réécrit.
-const SAVE_CLASS: Record<FieldSave, string> = {
-  saving: 'text-text-muted',
-  ok: 'text-success',
-  error: 'text-danger',
-};
-
 
 
 /*
@@ -313,7 +302,6 @@ function ReadRow({
   onSave,
   status,
   tone,
-  save,
   origin,
   info,
   photos,
@@ -324,6 +312,7 @@ function ReadRow({
   other = false,
   editor,
   requestOpen,
+  defaultOpen,
   landmark = false,
   readOnly = false,
   href,
@@ -435,6 +424,7 @@ function ReadRow({
               onSave={onSave}
               tone={tone}
               requestOpen={requestOpen}
+              defaultOpen={defaultOpen}
               title={origin}
               className="text-description"
             />
@@ -491,20 +481,6 @@ function ReadRow({
               )}
             >
               {STATUS_TEXT[status]}
-            </span>
-          ) : null}
-          {save ? (
-            // `status` et non `alert` : l'échec est déjà visible — la valeur
-            // d'avant est revenue sous les yeux de l'utilisateur. Interrompre
-            // le lecteur d'écran une deuxième fois n'apporterait rien.
-            <span
-              role="status"
-              className={cn(
-                'shrink-0 text-caption font-bold',
-                SAVE_CLASS[save],
-              )}
-            >
-              {SAVE_TEXT[save]}
             </span>
           ) : null}
         </div>

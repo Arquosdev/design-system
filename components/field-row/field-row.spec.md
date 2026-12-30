@@ -103,18 +103,18 @@ refuse (`npm run aides` dans `web`).
 | `label`      | `string`                                    | —          | Le libellé du champ                            |
 | `value`      | `string \| string[] \| null`                | —          | La valeur courante ; `null` = non renseignée. C'est elle que l'éditeur reçoit : brute (`3000`), jamais mise en forme |
 | `display`    | `string`                                  | —          | Ce que la ligne montre quand ce n'est pas ce qu'on édite : « 3 000,00 € » pour `3000`. Ignoré quand la valeur est vide |
-| `kind`       | `'text' \| 'number' \| 'choice' \| 'multi' \| 'date' \| 'email'` | `'text'`   | Détermine l'éditeur qui s'ouvre à la saisie    |
+| `kind`       | `'text' \| 'long' \| 'number' \| 'choice' \| 'multi' \| 'date' \| 'email'` | `'text'`   | Détermine l'éditeur qui s'ouvre à la saisie    |
 | `options`    | `{ value: string; label: string }[]`        | `[]`       | Requis pour `choice` et `multi`                |
-| `onSave`     | `(v: string \| string[]) => void`           | —          | Appelé à la validation. Absent = lecture seule |
+| `onSave`     | `(v) => void \| Promise<string \| null>`     | —          | Enregistre. Absent = lecture seule. Rendre une promesse : un texte rendu est le REFUS, dit sous le champ (`in-place.spec.md`) |
 | `status`     | `'filled' \| 'missing' \| 'to_check'` | —          | Pastille affichée à droite de la valeur        |
-| `save` | `'saving' \| 'ok' \| 'error'`              | —          | Retour d'enregistrement, à côté de la valeur   |
 | `photos`     | `readonly { name: string }[]`                | —          | Photos qui justifient la valeur — la plaque où elle a été lue |
 | `onViewPhotos` | `() => void`                              | —          | Ouvre ces photos. Le picto n'existe que si les deux sont fournis |
 | `schematics`    | `readonly { name: string }[]`                | —          | Schémas expliquant **comment** la mesure se prend |
 | `onViewSchematics` | `() => void`                             | —          | Ouvre ces schémas |
 | `landmark`     | `boolean`                                   | `false`    | Désigne la ligne : la recherche vient d'y emmener |
 | `other`      | `boolean`                                   | `false`    | Ajoute « Autre, saisir une valeur… » au menu, qui bascule en saisie libre |
-| `editor`     | `(onSave) => ReactNode`                     | —          | Web. L'éditeur de ce champ, à la place de celui de son `kind` : un `SearchPicker` et sa ligne « + Nouveau … ». « Annuler » et Échap restent à la ligne |
+| `editor`     | `({ value, onValue }) => ReactNode`         | —          | Web. L'éditeur de ce champ, à la place de celui de son `kind` : un `SearchPicker` et sa ligne « + Nouveau … ». Il change la saisie, il n'enregistre pas |
+| `defaultOpen` | `boolean`                              | `false`    | Web. Ouverte dès son arrivée : la ligne paraît parce qu'on vient de la demander |
 | `requestOpen` | `number`                              | —          | Rouvre l'éditeur depuis l'extérieur. C'est le **changement** de valeur qui ouvre |
 | `info`      | `ReactNode` (`string` en natif)             | —          | L'aide du champ, en bulle sombre sur une icône à droite du libellé (voir plus bas) |
 | `origin`    | `string`                                    | —          | Provenance de la valeur, en infobulle          |
@@ -181,10 +181,8 @@ L'éditeur ouvre le **clavier d'adresse** du téléphone (`inputMode="email"`,
 automatique : un correcteur qui « répare » `jdupont@` en `Jdupont@` change
 l'adresse.
 
-**Une adresse mal formée ne part pas.** La ligne reste ouverte, sa bordure passe
-en `danger` et une ligne le dit : « Cette adresse email est mal formée. ».
-Entrée garde la main dans le champ ; cliquer ailleurs laisse le champ ouvert
-sans le reprendre, pour ne pas enfermer la personne. Échap annule. La règle
+**Une adresse mal formée ne part pas.** La ligne reste ouverte et le dit sous le
+champ : « Cette adresse email est mal formée. ». La règle
 (`emailValide`) est volontairement simple — un @, un domaine à point, pas
 d'espace — et **le vide passe** : effacer une adresse est un geste permis.
 `onSave` reçoit l'adresse sans ses espaces de bord.
@@ -209,12 +207,6 @@ bonne date que l'appelant ait passé l'une ou l'autre.
 **Passer de l'ISO reste la bonne façon**, et c'est ce que le service rend. Une
 valeur qui n'est pas de l'ISO passe telle quelle à l'écran : un champ peut
 porter « vers 1978 », que rien n'oblige à cacher.
-
-Entrée enregistre, comme sur l'éditeur texte. Mais l'éditeur de date
-**n'enregistre pas à la perte de focus**, contrairement à lui : « ailleurs » y est souvent le bouton de calendrier du champ
-lui-même, et la sortie de focus enregistrerait la date d'avant au moment précis
-où l'on ouvre la grille pour la changer. Deux boutons explicites, comme la
-multi-sélection.
 
 Voir `date-field.spec.md` : c'est là que vit la raison d'être du format, et elle
 est une corruption de données réelle.
@@ -262,6 +254,8 @@ enfant du DOM n'est pas le dernier de chaque colonne.
 - **Rouverte de l'extérieur** (`requestOpen`) : la valeur dont ce champ
   dépend a changé. On ne peut pas la vider — le service refuse le vide — donc on
   rouvre le menu pour que le choix se fasse maintenant.
+- **En correction** (Louis, 30/12/2026, ticket 1246t8zc08c) : rien ne bouge, « Enregistrer » puis
+  « Annuler » à chaque fois, le refus sous le champ. La pièce est `InPlace` : lire `in-place.spec.md`.
 - **Multi-sélection** (Louis, 15/12/2026, ticket 1246t8z9fa2) : en lecture, une valeur
   par ligne, en texte, et UN pointillé sous le bloc, puisqu'un clic ouvre tout le champ.
   Ni pastille ni couleur (« affreux »), ni virgule (illisible, 26/11/2026). En saisie, une
@@ -275,10 +269,6 @@ enfant du DOM n'est pas le dernier de chaque colonne.
 - **Désignée** (`landmark`) : défile **une seule fois**, le fond s'allume puis
   s'efface, le libellé se souligne. Redéfiler à chaque rendu empêcherait de
   bouger la page à la main.
-- **Enregistrement** : « Enregistrement… », puis « ✓ Enregistré » ou
-  « ⚠ Non enregistré ». Le retour reste sur la ligne — un bandeau en bas d'écran
-  ne dirait pas quel champ a échoué. **Ne l'afficher que si la correction part
-  vraiment.**
 
 ## Accessibilité
 
@@ -310,6 +300,12 @@ qui s'ouvre (`onPress`), texte simple sinon ; le vide corrigible dit « Ajouter 
 par la même `emptyText`. **Un écart reste, noté au ticket** : le natif n'a pas
 d'état `mode="input"`. Les formulaires de création de myArquos (relevé, écart)
 dessinent leurs champs eux-mêmes ; ils prendront cet état quand ils seront repris.
+
+**La correction monte dans un panneau au-dessus du clavier** (30/12/2026, ticket
+1246t8zc08c) : le champ, puis « Enregistrer » et « Annuler », 44 points chacun. La
+page derrière ne bouge pas. `onSave` suit le même contrat que sur le web ; toucher
+à côté ne ferme qu'une saisie intacte. Aucun écran de myArquos ne corrige encore une
+valeur en place : `save` reste pour ceux qui le liraient.
 
 **Une prop de plus, `onPress`** : la valeur MÈNE quelque part — une adresse
 ouvre Plans, un téléphone compose. Sur le web ce serait un lien ; React Native

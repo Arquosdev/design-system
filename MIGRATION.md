@@ -1,5 +1,19 @@
 # Monter une app vers la version courante
 
+## Une valeur se corrige d'une seule façon, et rien ne bouge (30/12/2026, ticket 1246t8zc08c)
+
+**Change** (web) : la correction d'un `FieldRow` se pose PAR-DESSUS la valeur, au pixel, sans pousser la page.
+« Enregistrer » puis « Annuler » à chaque fois, choix simple compris ; quitter le champ n'enregistre plus.
+`onSave` peut rendre une promesse : un texte rendu est le refus, dit sous le champ, qui garde la saisie.
+`editor` reçoit `{ value, onValue }` au lieu de `onSave`. La prop `save` est retirée.
+**Change** (mobile) : la correction d'un `FieldRow` monte dans un panneau au-dessus du clavier, mêmes boutons.
+**Nouveau** (web) : `InPlace`, la même correction dans une cellule de tableau ; `kind="long"` et `defaultOpen` sur `FieldRow`.
+**À reprendre** :
+- `onSave={(v) => void corriger(v)}` devient `onSave={(v) => corriger(v)}`, la promesse résolue par la raison d'un refus ;
+- le refus affiché à côté de la ligne, `save=` et le message « Enregistré » d'un champ s'enlèvent ;
+- une valeur en pointillés dessinée à la main (`border-b border-dashed`) passe par `InPlace` ;
+- un test qui enregistrait par un choix, `blur()` ou Tab clique « Enregistrer » ; un nombre est un `spinbutton`.
+
 ## La recherche sur la page, à la hauteur d'un bouton (30/12/2026, ticket 1246t8zbvyh)
 
 **Change** (web) : `SearchField` et `searchFrameClass()` passent de 34 à 28 px sur la page, texte de 13 px,
