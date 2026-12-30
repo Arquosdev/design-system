@@ -40,6 +40,7 @@ bouton enregistrer. […] Il faut un bouton enregistrer et annuler, à chaque fo
 | --- | --- |
 | Entrée | enregistre ; dans un texte long, va à la ligne (⌘ ou Ctrl + Entrée enregistre) |
 | Échap | annule, et ne ferme pas le panneau autour |
+| ouvrir le champ suivant pendant que le premier s'écrit | le curseur reste dans le suivant, le premier se referme seul |
 | Tab | va à « Enregistrer », puis à « Annuler » |
 | Clic ailleurs | referme si rien n'a changé |
 

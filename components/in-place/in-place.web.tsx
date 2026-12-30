@@ -145,6 +145,9 @@ export function InPlace(props: InPlaceProps) {
   React.useEffect(() => {
     if (ouvert || !rendreLeFocus.current) return;
     rendreLeFocus.current = false;
+    // Écrit pendant qu'on ouvrait le champ suivant : le curseur y reste.
+    const ailleurs = document.activeElement;
+    if (ailleurs && ailleurs !== document.body) return;
     repos.current?.focus({ preventScroll: true });
   }, [ouvert]);
 
