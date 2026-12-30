@@ -160,8 +160,8 @@ export interface FieldRowProps {
    * « les trucs modifiables et qui deviennent non modifiables, faut enlever les pointillés […] quand
    * tu cliques sur un champ qui doit être modifiable et qui peut pas être modifiable, là l'alerte
    * doit apparaître »). La valeur se lit en texte simple, et un clic (ou Entrée) dit la phrase en bas
-   * de l'écran. Ne vaut que sur une valeur qui se corrigerait, donc avec `onSave` : une valeur
-   * calculée n'a rien à refuser. Vide ou absente, la ligne se corrige.
+   * de l'écran. Pour une valeur qu'un AUTRE corrigerait ; une valeur calculée n'a rien à refuser.
+   * Passée à côté d'`onSave`, elle l'emporte ; absente, la ligne se corrige.
    */
   refusal?: string;
   /**
@@ -378,7 +378,7 @@ function ReadRow({
   const lien = Boolean(href || onOpen);
   const corrigible = Boolean(onSave) && !readOnly && !lien;
   const editable = corrigible && !refusal;
-  const refuse = corrigible && Boolean(refusal);
+  const refuse = Boolean(refusal) && !readOnly && !lien;
   const { announce } = useToast();
 
   /*
@@ -537,7 +537,7 @@ function ReadRow({
               title={origin ?? (refuse ? refusal : undefined)}
               onClick={ouvrir}
               onKeyDown={(e) => {
-                if (!corrigible) return;
+                if (!editable && !refuse) return;
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   ouvrir();

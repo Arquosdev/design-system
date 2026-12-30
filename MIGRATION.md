@@ -8,6 +8,7 @@ en bas de l'écran (`Toast`, ton `error`). Il était avalé en silence.
 valeur : texte simple, sans pointillé, et le clic l'annonce.
 **À reprendre chez un consommateur** : garder `onSave` et passer `refusal`, plutôt que retirer
 `onSave` quand le droit manque ; ne plus annoncer soi-même la raison d'un bouton `inactive`.
+
 ## Le nuancier : onze couleurs, dix tons (30/12/2026, ticket 1246t8zbzhf)
 
 **Change** (web et mobile) : `palette` porte onze couleurs (`blue`, `indigo`, `purple`, `pink`, `red`, `orange`,

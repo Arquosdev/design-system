@@ -119,7 +119,7 @@ refuse (`npm run aides` dans `web`).
 | `info`      | `ReactNode` (`string` en natif)             | —          | L'aide du champ, en bulle sombre sur une icône à droite du libellé (voir plus bas) |
 | `origin`    | `string`                                    | —          | Provenance de la valeur, en infobulle          |
 | `readOnly`   | `boolean`                                   | `false`    | Force la lecture seule                         |
-| `refusal`    | `string`                                    | —          | Web. Pourquoi CETTE personne ne corrige pas cette valeur (un droit qui manque) : texte simple, sans pointillé, et un clic dit la phrase en bas de l'écran. Avec `onSave`, qui dit que la valeur se corrigerait |
+| `refusal`    | `string`                                    | —          | Web. Pourquoi CETTE personne ne corrige pas cette valeur (un droit qui manque) : texte simple, sans pointillé, et un clic dit la phrase en bas de l'écran. L'emporte sur `onSave` ; jamais sur une valeur calculée |
 | `href`       | `string`                                    | —          | La valeur est un AUTRE objet : en bleu, un vrai lien vers sa fiche. Exclut `onSave` |
 | `onOpen`     | `() => void`                                | —          | Remplace la navigation du clic simple (le routeur de l'application) ; ⌘-clic garde le nouvel onglet |
 
