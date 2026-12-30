@@ -11,6 +11,12 @@ couleur, aucune taille ne bouge.
 **À reprendre chez un consommateur** : retirer `weight="active"` des icônes qui accompagnent un
 titre ou une ligne ; il ne reste que sur un état (onglet sélectionné, statut, lecture et pause).
 
+## La recherche sur la page, à la hauteur d'un bouton (30/12/2026, ticket 1246t8zbvyh)
+
+**Change** (web) : `SearchField` et `searchFrameClass()` passent de 34 à 28 px sur la page, texte de 13 px,
+loupe de 14 px. `tone="nav"` ne bouge pas. **À reprendre** : un test ou un calcul qui attendait 34 px sur la page.
+Un texte d'attente de recherche est « Rechercher », sans complément ; ce qu'on cherche va dans `label`.
+
 ## Une icône pour les agents (30/12/2026, ticket 1246t8zbqzc)
 
 **Nouveau** (web et mobile) : le rôle `aiAgent`, un petit robot, pour un agent qui travaille seul.

@@ -88,7 +88,7 @@ export function MultiFilter({
               autoComplete="off"
               value={frappe}
               onChange={(e) => setFrappe(e.target.value)}
-              placeholder="Rechercher…"
+              placeholder="Rechercher"
               aria-label={`Rechercher dans ${label}`}
               className="h-(--arq-control-sm) w-full rounded-control bg-transparent px-sm text-caption text-text outline-none placeholder:text-text-muted"
             />
