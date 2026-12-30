@@ -16,7 +16,7 @@
 //
 // Les couleurs de la marque y sont telles quelles : bleu 600, orange 300, marine = bleu 900.
 // Tout ce qui suit (états, étiquettes, graphiques) se prend dans ces tons : une couleur nouvelle
-// n'est jamais une valeur isolée. Seule exception, la barre marine, plus bas.
+// n'est jamais une valeur isolée. Seule exception, le bandeau marine de myArquos (`brandBand`).
 
 export const palette = {
   blue: {
@@ -177,7 +177,7 @@ export const colors = {
    * **Plus foncé que `brand`** : Louis, le
    * 14/12/2026, « OK pour B sur web et mobile », B étant #00234F, préféré à
    * #001C40 d'abord retenu. Ce n'est pas un cran de la palette,
-   * d'où la valeur écrite ici. Le pendant web est `navBg`, la même valeur.
+   * d'où la valeur écrite ici. Le web ne s'en sert plus (30/12/2026).
    * `brand` ne bouge pas : il sert aussi d'encre aux titres et aux repères.
    *
    * Les encres posées dessus y gagnent : blanc 15,52 (14,30 sur `brand`), le
@@ -260,10 +260,9 @@ export const colors = {
      prix d'une paire de teinte unique, et il vaut mieux le dire que de
      découvrir un bandeau repeint.
 
-     **La barre de navigation principale ne le porte plus depuis le 14/12/2026** (ticket
-     1246t8z9arb) : passée en marine, son entrée active est marine clair à encre blanche
-     (`navBgActive`, `textOnNavActive`). L'exception vaut toujours pour le bouton secondaire et
-     les listes posées sur la page (rail d'une fiche, barre d'outils, filtres).
+     **La barre de navigation principale le porte de nouveau depuis le 30/12/2026** (ticket
+     1246t8zc0em), par ses propres jetons (`navBgActive`, `textOnNavActive`) : marine du 14 au
+     30/12/2026, elle avait alors une entrée active marine clair à encre blanche.
   */
   onInfoBg: core.blue, // 5,49 sur infoBg — la couleur de la marque
 
@@ -346,48 +345,39 @@ export const colors = {
    */
   textOnInfoBg: palette.blue[800],
   /**
-   * LA BARRE DE NAVIGATION EN MARINE (Louis, 14/12/2026, ticket 1246t8z9arb : « Option 2,
-   * j'adore »). Le bandeau de myArquos est marine (`EnTeteMarine.tsx`) ; la barre de gauche du web
-   * prend la même couleur pour que les deux se ressemblent. **#00234F** :
-   * Louis a voulu, le même soir, « une teinte un poil plus foncée sur web et mobile », puis,
-   * #001C40 se lisant presque comme du noir à côté du blanc, « OK pour B ». Avant : un gris
-   * presque blanc (« design-eu », 25/09/2026), l'entrée active en bleu pâle et encre de marque.
+   * LA BARRE DE NAVIGATION EN GRIS (Louis, 30/12/2026, ticket 1246t8zc0em : « je pense qu'il faut la
+   * remettre en gris »). Elle défait le marine du 14/12/2026 (1246t8z9arb). Le bandeau de myArquos
+   * reste marine (`brandBand`) ; la page de connexion du web suit la barre.
    *
-   * **Les teintes sont celles de la maquette validée**, artboard « 2 · Menu marine », et le nuancier
-   * du 30/12/2026 n'y touche pas : des bleus grisés pour les encres et l'entrée active, et du blanc TRANSLUCIDE pour le survol, le champ
-   * et les filets. Le translucide est écrit ici déjà mélangé au marine (8 %, 14 %, 16 %, 12 %) :
-   * la barre n'a qu'un fond, et un jeton opaque se mesure, là où une opacité échappe aux deux
-   * contrôles de contraste.
+   * Tout se prend dans le nuancier : la barre au gris 50, le survol au 100, la page blanche à côté.
+   * **L'entrée active reprend le bleu pâle et l'encre de la marque** (`infoBg` / `onInfoBg`), la
+   * paire de tout état sélectionné : la règle de Louis des 30 et 31/08/2026. Un fond gris ou blanc
+   * ne s'y voit pas assez.
    *
-   * Les contrastes sont mesurés par `check-contraste.mjs` (au plus bas : le titre de groupe, AA).
-   * Le bleu d'action, pour l'anneau du clavier, n'y faisait que 2 environ : d'où `navFocus`.
-   *
-   * **Une étiquette posée sur la barre est au FORMAT SOMBRE** (Louis, 14/12/2026 : « comme ce qu'on
-   * a fait sur mobile […] étiquette sombre »), les `TONS_SOMBRES` de myArquos : un fond teinté
-   * translucide, un filet de la même teinte, une encre pâle. Jamais le rond rouge plein.
+   * Aucun texte au gris 500 : 3,8 sur le gris 50, sous le seuil. Les encres discrètes sont au 600.
    */
-  navBg: '#00234F',
-  navBgHover: '#14355D', // blanc à 8 % sur le marine
-  /** L'entrée ACTIVE : marine clair, encre blanche, en gras. Défait « l'encre de la marque » du 31/08/2026 sur la barre. */
-  navBgActive: '#13437D',
-  navBorder: '#244268', // blanc à 14 % sur le marine : filets, séparateurs de blocs
-  textOnNav: '#F5F9FD',
-  textOnNavMuted: '#BFD4ED',
-  /** Le titre d'un groupe de la barre (Général, Parc…), un cran plus discret que le texte secondaire. */
-  textOnNavHeading: '#99B8DE',
-  textOnNavActive: palette.white,
+  navBg: palette.grey[50],
+  navBgHover: palette.grey[100],
+  navBgActive: palette.blue[100],
+  /** Le filet de la barre, celui de l'en-tête de la page à côté : les deux se rejoignent. */
+  navBorder: palette.grey[100],
+  textOnNav: palette.grey[800],
+  textOnNavMuted: palette.grey[600],
+  /** Le titre d'un groupe de la barre (Général, Parc…) : la capitale et le petit corps le distinguent du texte secondaire. */
+  textOnNavHeading: palette.grey[600],
+  textOnNavActive: core.blue,
   /** Le champ posé dans la barre (la recherche du menu, celle des Paramètres) : son fond et son cadre. */
-  navFieldBg: '#14355D', // blanc à 8 %
-  navFieldBorder: '#29466B', // blanc à 16 %
+  navFieldBg: palette.white,
+  navFieldBorder: palette.grey[100],
   /** Le raccourci clavier (⌘K) dans le champ de la barre. */
-  navKbdBg: '#1F3D64', // blanc à 12 %
-  textOnNavKbd: '#DFEAF8',
-  /** L'anneau du clavier dans la barre : le bleu d'action n'y fait que 2,15 sur le marine. */
-  navFocus: '#BFD4ED',
-  /** L'étiquette d'alerte posée sur la barre (le compte des tâches, des notifications) : rouge sombre de myArquos. */
-  navDangerBg: '#352E4F', // rgba(239,83,80,0.22) sur le marine
-  navDangerBorder: '#833D50', // rgba(239,83,80,0.55)
-  textOnNavDanger: '#FFB4AE',
+  navKbdBg: palette.grey[50],
+  textOnNavKbd: palette.grey[600],
+  /** L'anneau du clavier dans la barre : le bleu d'action, comme partout. */
+  navFocus: core.blue,
+  /** L'étiquette d'alerte posée sur la barre (le compte des tâches, des demandes) : l'étiquette rouge des pages. */
+  navDangerBg: palette.red[100],
+  navDangerBorder: palette.red[200],
+  textOnNavDanger: palette.red[700],
   /** L'orange de la marque comme MARQUEUR : trait, barre, jamais un texte. */
   brandAccent: core.orange,
   black: palette.black,
