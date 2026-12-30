@@ -17,12 +17,13 @@ const CADRE = 'flex min-w-0 items-center gap-sm rounded-control border px-sm tra
 
 /*
   La taille suit le fond (Louis, 30/12/2026, ticket 1246t8zbvyh : « elle est grosse par rapport au reste de l'appli »).
-  Dans une navigation, 34 px : la hauteur du bouton « Rechercher » et de la cloche voisine. Sur la page, 28 px, celle
+  Dans une navigation, `control.md` et le corps des entrées du menu (Louis, le même jour, une fois les tailles
+  remontées : « je la trouve un peu grosse du coup »). Sur la page, `control.sm`, la hauteur
   des boutons et de la recherche d'une liste (`ToolbarSearch`), et le corps des lignes que le champ filtre.
 */
 const TAILLE: Record<SearchFieldTone, { cadre: string; encre: string; loupe: string }> = {
   page: { cadre: 'h-(--arq-control-sm) text-description', encre: 'text-description', loupe: 'size-3.5' },
-  nav: { cadre: 'h-[calc(var(--arq-control-md)+var(--spacing-xxs))] text-small', encre: 'text-small', loupe: 'size-4' },
+  nav: { cadre: 'h-(--arq-control-md) text-description', encre: 'text-description', loupe: 'size-4' },
 };
 
 /*

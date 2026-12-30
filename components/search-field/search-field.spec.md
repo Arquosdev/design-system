@@ -41,11 +41,11 @@ hauteur des boutons ; dans une navigation, il garde celle du bouton « Recherche
 
 ## Anatomie
 
-- Cadre : `searchFrameClass(tone)`, **30 px** de haut sur la page (`control.sm`, celle d'un bouton), **36 px**
+- Cadre : `searchFrameClass(tone)`, **30 px** de haut sur la page (`control.sm`, celle d'un bouton), **34 px**
   dans une navigation (celle du bouton du menu principal et de la cloche voisine), bordure `colors.borderSoft` qui se marque au survol, fond
   `colors.bg` (sur la page ; les jetons `nav*` dans une navigation), retrait `spacing.sm`, `radius.control`
 - Loupe : rôle `search`, 14 px sur la page, 16 px dans une navigation, `colors.textMuted`
-- Texte : `description` (14 px) sur la page, `small` (15 px) dans une navigation, le texte d'attente en `colors.textMuted`
+- Texte : `description` (14 px) partout, celui des entrées d'un menu, le texte d'attente en `colors.textMuted`
 - Croix : rôle `close`, paraît dès qu'on a tapé ; elle efface et rend le focus au champ
 - Focus : bordure `colors.primary` et l'anneau du dépôt
 
