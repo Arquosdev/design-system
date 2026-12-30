@@ -135,23 +135,20 @@ import {
 
 import { glyphStroke, glyphWeight, iconSize, type IconRole, type IconWeightToken } from '../../src/icons';
 import { cn } from '../_lib/cn';
-import { CONSTELLATION } from './constellation';
+import { Face } from '../face/face.web';
 
 type ProprietesDeDessin = React.SVGProps<SVGSVGElement> & { size?: number | string; weight?: string; mirrored?: boolean };
 
-/** Le dessin de `aiAssist`, tracé ici : Phosphor n'en a pas de ce genre (voir ./constellation.ts). */
-const Constellation = React.forwardRef<SVGSVGElement, ProprietesDeDessin>(function Constellation(
-  { size = '1em', weight, mirrored, color = 'currentColor', ...props },
+/** Le dessin de `aiAssist` : le visage de l'assistant, toujours bleu (voir ../face). */
+const AssistantFace = React.forwardRef<SVGSVGElement, ProprietesDeDessin & { still?: boolean }>(function AssistantFace(
+  { size, weight, mirrored, ...props },
   ref,
 ) {
-  // La graisse et le miroir n'ont pas de sens pour des points pleins et symétriques.
+  // La graisse et le miroir n'ont pas de sens pour un visage. Une grille un peu plus large : à la taille des autres icônes.
   void weight;
   void mirrored;
-  return (
-    <svg ref={ref} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill={color} {...props}>
-      {CONSTELLATION.map((p) => <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r={p.r} />)}
-    </svg>
-  );
+  void ref;
+  return <Face size={size} viewBox="-1 -1 26 26" {...props} />;
 }) as unknown as PhosphorIcon;
 
 /** Le panneau simple EN MIROIR : la barre à droite, comme la colonne d'une fiche (12/11/2026). */
@@ -232,7 +229,7 @@ const GLYPHS: Record<IconRole, PhosphorIcon> = {
   safety: ShieldCheck,
   maintenance: Wrench,
   measure: Ruler,
-  aiAssist: Constellation,
+  aiAssist: AssistantFace,
   aiAgent: Robot,
   calculate: Calculator,
   recalculate: ArrowsClockwise,
@@ -340,6 +337,8 @@ export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'role' | 
    * alors décorative, et la répéter fait bégayer le lecteur d'écran.
    */
   label?: string;
+  /** `aiAssist` seulement : le visage immobile, dans une barre de navigation. Ailleurs, il est animé. */
+  still?: boolean;
 }
 
 /**
@@ -354,6 +353,7 @@ export function Icon({
   size = 'md',
   weight = 'default',
   label,
+  still,
   className,
   ...props
 }: IconProps) {
@@ -376,6 +376,7 @@ export function Icon({
         lisible, ce qui est exactement ce qu'un rôle d'icône veut dire.
       */
       data-role={role}
+      {...(role === 'aiAssist' ? { still } : {})}
       className={cn('shrink-0', className)}
       {...(label
         ? { role: 'img', 'aria-label': label }

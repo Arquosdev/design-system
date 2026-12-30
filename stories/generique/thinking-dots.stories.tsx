@@ -18,7 +18,7 @@ export const Defaut: Story = {};
 
 export const Tailles: Story = {
   render: () => (
-    <div className="flex items-center gap-base text-primary">
+    <div className="flex items-center gap-base">
       <ThinkingDots size="xs" />
       <ThinkingDots size="sm" />
       <ThinkingDots size="md" />

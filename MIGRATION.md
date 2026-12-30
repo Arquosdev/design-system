@@ -1,5 +1,15 @@
 # Monter une app vers la version courante
 
+## Le visage de l'assistant (30/12/2026, ticket 1246t8zc0bx)
+
+**Change** (web et mobile) : `aiAssist` n'est plus une constellation de points mais un visage, un rond bleu et deux
+yeux, animé. `AiMark` et `ThinkingDots` sont ce visage : plus de tuile carrée, plus de points, plus de prop `color`.
+**Nouveau** : `Face`, et `still` sur `Icon` (le visage immobile, dans la couleur des icônes voisines).
+**À reprendre chez un consommateur** :
+- une barre de navigation pose `<Icon role="aiAssist" still />` ;
+- un bouton rond qui portait `aiAssist` en blanc sur le bleu prend `Face` à sa taille ;
+- la couleur du texte voisin ne change plus rien au visage : retirer `text-primary` sur lui.
+
 ## Le nuancier : onze couleurs, dix tons (30/12/2026, ticket 1246t8zbzhf)
 
 **Change** (web et mobile) : `palette` porte onze couleurs (`blue`, `indigo`, `purple`, `pink`, `red`, `orange`,
