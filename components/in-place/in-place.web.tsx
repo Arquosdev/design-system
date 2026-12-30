@@ -388,6 +388,16 @@ function Saisie({
     }
 
     const vue = fenetreDe(r);
+    /* Dans un tableau, la saisie passe DEVANT la colonne de gauche restée collée : les boutons d'une
+       colonne étroite débordent dessus. Elle s'efface quand on fait glisser sa valeur dessous. */
+    const cellule = r.closest('td');
+    c.style.zIndex = cellule ? '25' : '';
+    for (const td of cellule?.parentElement?.children ?? []) {
+      if (td !== cellule && getComputedStyle(td).position === 'sticky') {
+        const b = td.getBoundingClientRect();
+        if (b.left < bloc.left) vue.gauche = Math.max(vue.gauche, b.right);
+      }
+    }
     const cache = t.bottom < vue.haut || t.top > vue.bas || t.right < vue.gauche || t.left > vue.droite;
     c.style.visibility = cache ? 'hidden' : 'visible';
 
@@ -556,7 +566,7 @@ function Saisie({
         data-slot="in-place-shell"
         style={{ left: 0, top: 0 }}
         // Au-dessus de la page, sous les en-têtes collants, qui passent devant quand on fait défiler.
-        className="fixed z-[5] text-left focus-within:z-[6]" // valeur-en-dur-ok: empilement local, sous le collant (10)
+        className="fixed z-[5] text-left focus-within:z-[6]" // valeur-en-dur-ok: empilement local, sous le collant (10) ; 25 dans une cellule, sous l'en-tête du tableau (30)
         onClick={(e) => e.stopPropagation()}
         onDoubleClick={(e) => e.stopPropagation()}
         onPointerDownCapture={() => {
