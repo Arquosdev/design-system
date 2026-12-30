@@ -474,17 +474,17 @@ const reinforced = (size: IconSizeToken, weight: IconWeightToken) =>
 
 /**
  * La graisse Phosphor d'une icône, décidée ICI pour le web et le mobile. Un objet suit
- * `iconWeight`. Un signe reste au trait : épais jusqu'à `lg` ou quand il est la chose (`active`, le
- * « + » d'un bouton flottant), courant ailleurs. Jamais plein : le « + » plein de Phosphor est un
+ * `iconWeight`. Un signe reste au trait, épais comme avant les deux tons, courant en `subtle`.
+ * Jamais plein : le « + » plein de Phosphor est un
  * carré percé.
  */
 export function glyphWeight(
   role: IconRole,
-  size: IconSizeToken,
+  _size: IconSizeToken,
   weight: IconWeightToken,
 ): 'bold' | 'regular' | (typeof iconWeight)[IconWeightToken] {
   if (!LINE_ICON_SET.has(icons[role])) return iconWeight[weight];
-  return weight === 'active' || reinforced(size, weight) ? 'bold' : 'regular';
+  return weight === 'subtle' ? 'regular' : 'bold';
 }
 
 /**
