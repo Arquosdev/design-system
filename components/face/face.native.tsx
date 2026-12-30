@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { AccessibilityInfo, Animated, Easing, View, type StyleProp, type ViewStyle } from 'react-native';
-import { Path, Svg } from 'react-native-svg';
+import { Circle, Path, Svg } from 'react-native-svg';
 
 import { colors } from '../../src/colors';
-import { BLINK, EYES, EYE_R, EYE_Y, SEARCH, STILL_PATH } from './geometry';
+import { BLINK, EYES, EYE_R, EYE_Y, FILLED_PATH, FROM_256, GLYPH, SEARCH } from './geometry';
 
 /*
   Le visage de l'assistant, sur le téléphone (voir face.web.tsx) : il cligne, et cherche des yeux quand il réfléchit. Il n'y
@@ -34,49 +34,66 @@ function useBoucle(duration: number, actif: boolean) {
   return valeur;
 }
 
+/** Les deux yeux : ils clignent, et cherchent quand l'assistant réfléchit. */
+function Eyes({ size, xs, y, r, color, immobile, thinking = false }: { size: number; xs: readonly number[]; y: number; r: number; color: string; immobile: boolean; thinking?: boolean }) {
+  const cherche = thinking && !immobile;
+  const clin = useBoucle(BLINK.duration, !immobile);
+  const recherche = useBoucle(SEARCH.duration, cherche);
+  const u = size / 24;
+  const vers = (valeurs: readonly number[]) =>
+    recherche.interpolate({ inputRange: [...SEARCH.at], outputRange: valeurs.map((v) => v * u) });
+  return (
+    <Animated.View style={{ position: 'absolute', left: 0, top: 0, width: size, height: size, transform: cherche ? [{ translateX: vers(SEARCH.x) }, { translateY: vers(SEARCH.y) }] : [] }}>
+      {xs.map((x) => (
+        <Animated.View
+          key={x}
+          style={{
+            position: 'absolute', left: (x - r) * u, top: (y - r) * u, width: r * 2 * u, height: r * 2 * u, borderRadius: r * u, backgroundColor: color,
+            transform: [{ scaleY: clin.interpolate({ inputRange: [...BLINK.at], outputRange: [...BLINK.open] }) }],
+          }}
+        />
+      ))}
+    </Animated.View>
+  );
+}
+
+const annonce = (label?: string, thinking = false) => (label
+  ? { accessible: true, accessibilityRole: thinking ? 'progressbar' as const : 'image' as const, accessibilityLabel: label }
+  : { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' as const });
+
 export interface FaceProps {
   /** Côté en points. Défaut 24. */
   size?: number;
   /** L'assistant travaille : il cherche des yeux. */
   thinking?: boolean;
-  /** Immobile, dans la couleur donnée. Réservé aux barres de navigation. */
-  still?: boolean;
-  /** La couleur du visage immobile. */
-  color?: string;
-  /** Sur un fond bleu : le rond en blanc, les yeux en bleu. */
-  inverse?: boolean;
   /** Ce qui est annoncé au lecteur d'écran. Vide, le dessin est décoratif. */
   label?: string;
   style?: StyleProp<ViewStyle>;
 }
 
-export function Face({ size = 24, thinking = false, still = false, inverse = false, color = colors.text, label, style }: FaceProps) {
-  const immobile = useMoinsDeMouvement() || still;
-  const clin = useBoucle(BLINK.duration, !immobile);
-  const recherche = useBoucle(SEARCH.duration, thinking && !immobile);
-  const u = size / 24;
-  const vers = (valeurs: readonly number[]) =>
-    recherche.interpolate({ inputRange: [...SEARCH.at], outputRange: valeurs.map((v) => v * u) });
-  const cherche = thinking && !immobile;
+/** L'icône `aiAssist`. Interne au design system : un écran prend `Icon role="aiAssist"`. */
+export function FaceGlyph({ size = 18, color = colors.text, filled = false, still = false, strokeWidth = 0, label, style }: { size?: number; color?: string; filled?: boolean; still?: boolean; strokeWidth?: number; label?: string; style?: StyleProp<ViewStyle> }) {
+  const immobile = useMoinsDeMouvement() || still || filled;
   return (
-    <View
-      style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: still ? undefined : inverse ? colors.textOnDark : colors.primary }, style]}
-      {...(label
-        ? { accessible: true, accessibilityRole: thinking ? 'progressbar' as const : 'image' as const, accessibilityLabel: label }
-        : { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' as const })}
-    >
-      {still ? <Svg width={size} height={size} viewBox="0 0 24 24"><Path d={STILL_PATH} fill={color} fillRule="evenodd" /></Svg> : <Animated.View style={{ width: size, height: size, transform: cherche ? [{ translateX: vers(SEARCH.x) }, { translateY: vers(SEARCH.y) }] : [] }}>
-        {EYES.map((x) => (
-          <Animated.View
-            key={x}
-            style={{
-              position: 'absolute', left: (x - EYE_R) * u, top: (EYE_Y - EYE_R) * u, width: EYE_R * 2 * u, height: EYE_R * 2 * u,
-              borderRadius: EYE_R * u, backgroundColor: inverse ? colors.primary : colors.textOnDark,
-              transform: [{ scaleY: clin.interpolate({ inputRange: [...BLINK.at], outputRange: [...BLINK.open] }) }],
-            }}
-          />
-        ))}
-      </Animated.View>}
+    <View style={[{ width: size, height: size }, style]} {...annonce(label)}>
+      <Svg width={size} height={size} viewBox="0 0 24 24">
+        {filled ? <Path d={FILLED_PATH} fill={color} fillRule="evenodd" /> : (
+          <>
+            <Circle cx={12} cy={12} r={GLYPH.ring} fill={color} opacity={GLYPH.tone} />
+            <Circle cx={12} cy={12} r={GLYPH.ring} fill="none" stroke={color} strokeWidth={GLYPH.stroke + strokeWidth * FROM_256} />
+          </>
+        )}
+      </Svg>
+      {filled ? null : <Eyes size={size} xs={GLYPH.eyes} y={GLYPH.eyeY} r={GLYPH.eyeR} color={color} immobile={immobile} />}
+    </View>
+  );
+}
+
+export function Face({ size = 24, thinking = false, label, style }: FaceProps) {
+  const immobile = useMoinsDeMouvement();
+  return (
+    <View style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.primary }, style]} {...annonce(label, thinking)}>
+      <Eyes size={size} xs={EYES} y={EYE_Y} r={EYE_R} color={colors.textOnDark} immobile={immobile} thinking={thinking} />
     </View>
   );
 }

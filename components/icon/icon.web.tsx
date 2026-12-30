@@ -135,21 +135,14 @@ import {
 
 import { glyphStroke, glyphWeight, iconSize, type IconRole, type IconWeightToken } from '../../src/icons';
 import { cn } from '../_lib/cn';
-import { Face } from '../face/face.web';
+import { FaceGlyph } from '../face/face.web';
 
 type ProprietesDeDessin = React.SVGProps<SVGSVGElement> & { size?: number | string; weight?: string; mirrored?: boolean };
 
-/** Le dessin de `aiAssist` : le visage de l'assistant, toujours bleu (voir ../face). */
-const AssistantFace = React.forwardRef<SVGSVGElement, ProprietesDeDessin & { still?: boolean }>(function AssistantFace(
-  { size, weight, mirrored, ...props },
-  ref,
-) {
-  // La graisse et le miroir n'ont pas de sens pour un visage. Une grille un peu plus large : à la taille des autres icônes.
-  void weight;
-  void mirrored;
-  void ref;
-  return <Face size={size} viewBox="-1 -1 26 26" {...props} />;
-}) as unknown as PhosphorIcon;
+/** Le dessin de `aiAssist` : le visage de l'assistant, en deux tons comme les autres (voir ../face). */
+const AssistantFace = (({ weight, mirrored: _miroir, ...props }: ProprietesDeDessin & { still?: boolean }) => (
+  <FaceGlyph filled={weight === 'fill'} {...props} />
+)) as unknown as PhosphorIcon;
 
 /** Le panneau simple EN MIROIR : la barre à droite, comme la colonne d'une fiche (12/11/2026). */
 const SidebarSimpleADroite = React.forwardRef<unknown, React.ComponentProps<typeof SidebarSimple>>(

@@ -3,12 +3,12 @@
 import * as React from 'react';
 
 import { cn } from '../_lib/cn';
-import { BLINK, EYES, EYE_R, EYE_Y, SEARCH, STILL_PATH } from './geometry';
+import { BLINK, EYES, EYE_R, EYE_Y, FILLED_PATH, FROM_256, GLYPH, SEARCH } from './geometry';
 
 /*
   Le VISAGE de l'assistant (Louis, 30/12/2026, ticket 1246t8zc0bx) : un rond bleu, deux yeux blancs. Il cligne, suit la
-  souris et ce qu'on écrit, et cherche des yeux quand il réfléchit. `still` : immobile et dans la couleur de ses voisines,
-  pour une barre de navigation, où un rond bleu se perdait sur le marine.
+  souris et ce qu'on écrit, et cherche des yeux quand il réfléchit. `FaceGlyph` est le même en icône à deux tons, dans la
+  couleur de ses voisines ; `still` l'immobilise, pour une barre de navigation.
 
   Le clignement et la recherche sont en SMIL, dans le dessin : aucune feuille de style à déclarer chez qui le pose. Quand
   le système demande moins de mouvement, il est immobile.
@@ -71,24 +71,63 @@ const useMoinsDeMouvement = () => React.useSyncExternalStore(suivreLeReglage, ()
 
 const enBoucle = { repeatCount: 'indefinite' } as const;
 
-export interface FaceProps extends Omit<React.SVGProps<SVGSVGElement>, 'role' | 'ref' | 'width' | 'height'> {
-  /** Côté en pixels. Défaut 24. */
-  size?: number | string;
-  /** L'assistant travaille : il cherche des yeux. */
-  thinking?: boolean;
-  /** Immobile, dans la couleur du texte. Réservé aux barres de navigation. */
-  still?: boolean;
-  /** Ce qui est annoncé au lecteur d'écran. Vide, le dessin est décoratif. */
-  label?: string;
-}
-
-export function Face({ size = 24, thinking = false, still = false, label, className, ...props }: FaceProps) {
-  const immobile = useMoinsDeMouvement() || still;
+/** Les deux yeux : ils suivent, clignent, et cherchent quand l'assistant réfléchit. */
+function Eyes({ xs, y, r, className, immobile, thinking = false }: { xs: readonly number[]; y: number; r: number; className: string; immobile: boolean; thinking?: boolean }) {
   const regard = React.useRef<SVGGElement>(null);
   React.useEffect(() => {
     if (immobile || thinking || !regard.current) return;
     return watch(regard.current);
   }, [immobile, thinking]);
+  return (
+    <g ref={regard} className="transition-transform duration-(--arq-duration-normal) ease-out">
+      <g>
+        {thinking && !immobile ? (
+          <animateTransform attributeName="transform" type="translate" dur={`${SEARCH.duration}ms`} {...enBoucle}
+            values={SEARCH.x.map((x, i) => `${x} ${SEARCH.y[i]}`).join(';')} keyTimes={SEARCH.at.join(';')} />
+        ) : null}
+        {xs.map((x) => (
+          <ellipse key={x} cx={x} cy={y} rx={r} ry={r} className={className}>
+            {immobile ? null : (
+              <animate attributeName="ry" dur={`${BLINK.duration}ms`} {...enBoucle}
+                values={BLINK.open.map((o) => (r * o).toFixed(2)).join(';')} keyTimes={BLINK.at.join(';')} />
+            )}
+          </ellipse>
+        ))}
+      </g>
+    </g>
+  );
+}
+
+type Dessin = Omit<React.SVGProps<SVGSVGElement>, 'role' | 'ref' | 'width' | 'height'>;
+
+export interface FaceProps extends Dessin {
+  /** Côté en pixels. Défaut 24. */
+  size?: number | string;
+  /** L'assistant travaille : il cherche des yeux. */
+  thinking?: boolean;
+  /** Ce qui est annoncé au lecteur d'écran. Vide, le dessin est décoratif. */
+  label?: string;
+}
+
+/** L'icône `aiAssist`. Interne au design system : un écran prend `Icon role="aiAssist"`. */
+export function FaceGlyph({ size = 18, filled = false, still = false, strokeWidth = 0, stroke, ...props }: Dessin & { size?: number | string; filled?: boolean; still?: boolean }) {
+  const immobile = useMoinsDeMouvement() || still || filled;
+  void stroke;
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" data-animated={!immobile} {...props}>
+      {filled ? <path d={FILLED_PATH} fillRule="evenodd" /> : (
+        <>
+          <circle cx="12" cy="12" r={GLYPH.ring} opacity={GLYPH.tone} />
+          <circle cx="12" cy="12" r={GLYPH.ring} fill="none" stroke="currentColor" strokeWidth={GLYPH.stroke + Number(strokeWidth) * FROM_256} />
+          <Eyes xs={GLYPH.eyes} y={GLYPH.eyeY} r={GLYPH.eyeR} className="fill-current" immobile={immobile} />
+        </>
+      )}
+    </svg>
+  );
+}
+
+export function Face({ size = 24, thinking = false, label, className, ...props }: FaceProps) {
+  const immobile = useMoinsDeMouvement();
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24"
@@ -97,25 +136,8 @@ export function Face({ size = 24, thinking = false, still = false, label, classN
       className={cn('shrink-0', className)}
       {...props}
     >
-      {still ? <path d={STILL_PATH} fill="currentColor" fillRule="evenodd" /> : <>
       <circle cx="12" cy="12" r="12" className="fill-primary" />
-      <g ref={regard} className="transition-transform duration-(--arq-duration-normal) ease-out">
-        <g>
-          {thinking && !immobile ? (
-            <animateTransform attributeName="transform" type="translate" dur={`${SEARCH.duration}ms`} {...enBoucle}
-              values={SEARCH.x.map((x, i) => `${x} ${SEARCH.y[i]}`).join(';')} keyTimes={SEARCH.at.join(';')} />
-          ) : null}
-          {EYES.map((x) => (
-            <ellipse key={x} cx={x} cy={EYE_Y} rx={EYE_R} ry={EYE_R} className="fill-text-on-dark">
-              {immobile ? null : (
-                <animate attributeName="ry" dur={`${BLINK.duration}ms`} {...enBoucle}
-                  values={BLINK.open.map((o) => (EYE_R * o).toFixed(2)).join(';')} keyTimes={BLINK.at.join(';')} />
-              )}
-            </ellipse>
-          ))}
-        </g>
-      </g>
-      </>}
+      <Eyes xs={EYES} y={EYE_Y} r={EYE_R} className="fill-text-on-dark" immobile={immobile} thinking={thinking} />
     </svg>
   );
 }

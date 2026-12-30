@@ -15,8 +15,8 @@ replaces:
 ## Quand l'utiliser
 
 - Pour un bouton rond dont il est tout le dessin (le bouton de l'assistant), à la taille du bouton.
-- Le plus souvent, prendre une pièce qui le porte déjà : `Icon role="aiAssist"` dans une ligne ou un
-  menu, `AiMark` là où l'assistant parle, `ThinkingDots` pour une attente de l'assistant.
+- **À côté d'autres icônes** (menu, liste, bouton) → `Icon role="aiAssist"` : le même visage en deux tons,
+  dans leur couleur, `still` dans une barre de navigation (Louis, 30/12/2026). `AiMark` là où l'assistant parle, `ThinkingDots` pour une attente de l'assistant.
 
 ## Quand NE PAS l'utiliser
 
@@ -30,8 +30,6 @@ replaces:
 | ---------- | --------- | ------- | ----------------------------------------------------------------- |
 | `size`     | `number`  | `24`    | Son côté, en pixels                                               |
 | `thinking` | `boolean` | `false` | Il cherche des yeux : l'assistant travaille                       |
-| `still`    | `boolean` | `false` | Immobile et dans la couleur des icônes voisines, dans une barre de navigation |
-| `inverse`  | `boolean` | `false` | Mobile seulement : rond blanc et yeux bleus, sur un fond bleu     |
 | `label`    | `string`  | —       | Annoncé au lecteur d'écran ; vide, décoratif                      |
 
 Sur le web, il suit la souris et ce qu'on écrit ; sur les deux, il cligne. Quand le système demande

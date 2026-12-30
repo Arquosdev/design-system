@@ -183,7 +183,7 @@ export const icons = {
   safety: 'ShieldCheck',
   maintenance: 'Wrench',
   measure: 'Ruler',
-  /** Le visage de l'assistant, un rond bleu et deux yeux, dessiné ici (components/face) ; une
+  /** Le visage de l'assistant, deux yeux dans un cercle en deux tons, dessiné ici (components/face) ; une
    *  constellation de points auparavant (Louis, 30/12/2026, ticket 1246t8zc0bx). */
   aiAssist: 'AssistantFace',
   /** Un agent qui travaille seul (la bibliothèque d'agents). Un petit robot, pour ne plus le
@@ -492,8 +492,7 @@ export function glyphWeight(
  * à mi-chemin du gras (24), que Phosphor ne propose pas en deux tons. 0 : pas de renfort.
  */
 export function glyphStroke(role: IconRole, size: IconSizeToken, weight: IconWeightToken): 0 | 4 {
-  // Le visage est tracé ici, en aplats : il n'a pas de trait.
-  if (LINE_ICON_SET.has(icons[role]) || icons[role] === 'AssistantFace') return 0;
+  if (LINE_ICON_SET.has(icons[role])) return 0;
   return reinforced(size, weight) ? 4 : 0;
 }
 

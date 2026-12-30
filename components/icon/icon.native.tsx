@@ -136,13 +136,11 @@ import {
 
 import { colors } from '../../src/colors';
 import { glyphStroke, glyphWeight, iconSize, type IconRole, type IconWeightToken } from '../../src/icons';
-import { Face } from '../face/face.native';
+import { FaceGlyph } from '../face/face.native';
 
-/** Le dessin de `aiAssist` : le visage de l'assistant, bleu, ou blanc sur un fond bleu (voir ../face). */
-function AssistantFace({ size = 18, color, still, style, accessibilityLabel }: { size?: number; color?: string; still?: boolean; style?: StyleProp<ViewStyle>; accessibilityLabel?: string }) {
-  // À la taille des autres icônes, dont le dessin ne touche pas le bord de sa boîte.
-  const cote = Math.round((size * 24) / 26);
-  return <Face size={cote} still={still} color={color} inverse={color === colors.textOnDark} label={accessibilityLabel} style={[{ margin: (size - cote) / 2 }, style]} />;
+/** Le dessin de `aiAssist` : le visage de l'assistant, en deux tons comme les autres (voir ../face). */
+function AssistantFace({ weight, accessibilityLabel, ...props }: { size?: number; weight?: string; color?: string; still?: boolean; strokeWidth?: number; style?: StyleProp<ViewStyle>; accessibilityLabel?: string }) {
+  return <FaceGlyph filled={weight === 'fill'} label={accessibilityLabel} {...props} />;
 }
 
 /** Le panneau simple EN MIROIR : la barre à droite, comme la colonne d'une fiche (12/11/2026). */
