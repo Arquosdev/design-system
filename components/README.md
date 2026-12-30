@@ -16,7 +16,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | --- | --- | --- | --- |
 | [Accordion](accordion/accordion.spec.md) | Grouper des champs sous un titre pliable, pour qu'une page longue reste parcourable. | 🖥️ 📱 | stable |
 | [ActiveFilters](active-filters/active-filters.spec.md) | Montrer ce qui restreint la liste, et permettre de le défaire d'un clic. | 🖥️ | beta |
-| [AiMark](ai-mark/ai-mark.spec.md) | Dire « c'est l'assistant » : sa constellation en blanc sur le dégradé de la marque, immobile ou animée quand il travaille. | 🖥️ 📱 | beta |
+| [AiMark](ai-mark/ai-mark.spec.md) | Dire « c'est l'assistant » : son visage, qui cherche des yeux quand il travaille. | 🖥️ 📱 | beta |
 | [AlertDialog](alert-dialog/alert-dialog.spec.md) | Demande de confirmer un geste qui ne se défait pas, en disant ce qu'il emporte, avant de l'accomplir. | 🖥️ | beta |
 | [Avatar](avatar/avatar.spec.md) | Représenter une personne par sa photo, ou à défaut par ses initiales. | 🖥️ | stable |
 | [Badge](badge/badge.spec.md) | Poser une étiquette courte qui qualifie l'élément à côté duquel elle se trouve. | 🖥️ 📱 | stable |
@@ -32,6 +32,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [DateField](date-field/date-field.spec.md) | Saisir une date au clavier, ou la choisir dans un calendrier, et la rendre en ISO. | 🖥️ | beta |
 | [Drawer](drawer/drawer.spec.md) | Ouvrir un panneau latéral pour régler ce qu'on regarde, sans quitter l'écran. | 🖥️ | beta |
 | [EmptyState](empty-state/empty-state.spec.md) | Dire pourquoi une zone est vide, et ce qu'on peut y faire. | 🖥️ 📱 | stable |
+| [Face](face/face.spec.md) | Le visage de l'assistant, un rond bleu et deux yeux, animé partout sauf dans une barre de navigation. | 🖥️ 📱 | beta |
 | [FieldsSection](fields-section/fields-section.spec.md) | Ranger les champs d'une rubrique de fiche (libellé / valeur) en colonnes selon la largeur, sous sa tête. | 🖥️ | beta |
 | [FileField](file-field/file-field.spec.md) | Joindre un ou plusieurs fichiers, en disant ce qui est permis et en refusant sur le champ ce qui ne l'est pas. | 🖥️ | beta |
 | [FilterChips](filter-chips/filter-chips.spec.md) | Restreindre une liste à une de ses parties, par une barre de puces. | 🖥️ | beta |
@@ -72,7 +73,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [Tag](tag/tag.spec.md) | Distinguer une valeur de référentiel par sa couleur, sans la juger. | 🖥️ 📱 | stable |
 | [Text](text/text.spec.md) | Écrire du texte avec un préréglage typographique et un ton de couleur, sans jamais recomposer une taille à la main. | 📱 | beta |
 | [Textarea](textarea/textarea.spec.md) | Recueillir un texte de plusieurs lignes — une observation, un commentaire. | 🖥️ | stable |
-| [ThinkingDots](thinking-dots/thinking-dots.spec.md) | Dire que l'assistant réfléchit, par la constellation de son icône animée en vague. | 🖥️ 📱 | beta |
+| [ThinkingDots](thinking-dots/thinking-dots.spec.md) | Dire que l'assistant réfléchit, par son visage qui cherche des yeux. | 🖥️ 📱 | beta |
 | [Timeline](timeline/timeline.spec.md) | Montrer une suite d'étapes dans l'ordre, ce qui est fait, où l'on en est et ce qui reste. | 🖥️ | beta |
 | [Toast](toast/toast.spec.md) | Annoncer sans quitter la page ce qui vient de réussir ou d'échouer. | 🖥️ | beta |
 | [Toolbar](toolbar/toolbar.spec.md) | Réunir au-dessus d'une liste ce qu'on peut lui faire — filtrer, composer, exporter, changer de vue. | 🖥️ | beta |

@@ -134,20 +134,13 @@ import {
   NavigationArrow,
 } from 'phosphor-react-native';
 
-import { Circle, Svg } from 'react-native-svg';
-
 import { colors } from '../../src/colors';
-import { iconSize, iconWeight, type IconRole } from '../../src/icons';
-import { CONSTELLATION } from './constellation';
+import { glyphStroke, glyphWeight, iconSize, type IconRole, type IconWeightToken } from '../../src/icons';
+import { FaceGlyph } from '../face/face.native';
 
-/** Le dessin de `aiAssist`, tracé ici comme sur le web (voir ./constellation.ts). */
-function Constellation({ size = 18, color = colors.text, weight, ...props }: { size?: number; color?: string; weight?: string; style?: StyleProp<ViewStyle> } & Record<string, unknown>) {
-  void weight; // des points pleins n'ont pas de graisse
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill={color} {...props}>
-      {CONSTELLATION.map((p) => <Circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r={p.r} />)}
-    </Svg>
-  );
+/** Le dessin de `aiAssist` : le visage de l'assistant, en deux tons comme les autres (voir ../face). */
+function AssistantFace({ weight, accessibilityLabel, ...props }: { size?: number; weight?: string; color?: string; still?: boolean; strokeWidth?: number; style?: StyleProp<ViewStyle>; accessibilityLabel?: string }) {
+  return <FaceGlyph filled={weight === 'fill'} label={accessibilityLabel} {...props} />;
 }
 
 /** Le panneau simple EN MIROIR : la barre à droite, comme la colonne d'une fiche (12/11/2026). */
@@ -218,7 +211,7 @@ const DESSINS: Record<IconRole, PhosphorIcon> = {
   safety: ShieldCheck,
   maintenance: Wrench,
   measure: Ruler,
-  aiAssist: Constellation as unknown as PhosphorIcon,
+  aiAssist: AssistantFace as unknown as PhosphorIcon,
   aiAgent: Robot,
   calculate: Calculator,
   recalculate: ArrowsClockwise,
@@ -314,8 +307,8 @@ export interface IconProps {
   role: IconRole;
   /** Échelon de `iconSize`. Défaut `md` (18). */
   size?: keyof typeof iconSize;
-  /** Échelon de `iconWeight`. Défaut `default` (bold). */
-  weight?: keyof typeof iconWeight;
+  /** Échelon de `iconWeight`. Défaut `default` (deux tons ; un signe reste au trait, voir `glyphWeight`). */
+  weight?: IconWeightToken;
   /**
    * Ce que l'icône dit, quand elle le dit seule. Vide, elle est décorative et
    * se masque aux lecteurs d'écran — même règle que sur le web.
@@ -328,6 +321,8 @@ export interface IconProps {
    * qu'un texte courant aurait.
    */
   color?: string;
+  /** `aiAssist` seulement : le visage immobile, dans une barre de navigation. Ailleurs, il est animé. */
+  still?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -337,14 +332,18 @@ export function Icon({
   weight = 'default',
   label,
   color = colors.text,
+  still,
   style,
 }: IconProps) {
   const Dessin = DESSINS[role];
+  const renfort = glyphStroke(role, size, weight);
   return (
     <Dessin
       size={iconSize[size]}
-      weight={iconWeight[weight]}
+      weight={glyphWeight(role, size, weight)}
+      {...(renfort ? { stroke: color, strokeWidth: renfort } : {})}
       color={color}
+      {...(role === 'aiAssist' ? { still } : {})}
       style={style}
       {...(label
         ? { accessible: true, accessibilityRole: 'image' as const, accessibilityLabel: label }

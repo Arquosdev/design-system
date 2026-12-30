@@ -133,26 +133,16 @@ import {
   NavigationArrow,
 } from '@phosphor-icons/react';
 
-import { iconSize, iconWeight, type IconRole } from '../../src/icons';
+import { glyphStroke, glyphWeight, iconSize, type IconRole, type IconWeightToken } from '../../src/icons';
 import { cn } from '../_lib/cn';
-import { CONSTELLATION } from './constellation';
+import { FaceGlyph } from '../face/face.web';
 
 type ProprietesDeDessin = React.SVGProps<SVGSVGElement> & { size?: number | string; weight?: string; mirrored?: boolean };
 
-/** Le dessin de `aiAssist`, tracé ici : Phosphor n'en a pas de ce genre (voir ./constellation.ts). */
-const Constellation = React.forwardRef<SVGSVGElement, ProprietesDeDessin>(function Constellation(
-  { size = '1em', weight, mirrored, color = 'currentColor', ...props },
-  ref,
-) {
-  // La graisse et le miroir n'ont pas de sens pour des points pleins et symétriques.
-  void weight;
-  void mirrored;
-  return (
-    <svg ref={ref} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill={color} {...props}>
-      {CONSTELLATION.map((p) => <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r={p.r} />)}
-    </svg>
-  );
-}) as unknown as PhosphorIcon;
+/** Le dessin de `aiAssist` : le visage de l'assistant, en deux tons comme les autres (voir ../face). */
+const AssistantFace = (({ weight, mirrored: _miroir, ...props }: ProprietesDeDessin & { still?: boolean }) => (
+  <FaceGlyph filled={weight === 'fill'} {...props} />
+)) as unknown as PhosphorIcon;
 
 /** Le panneau simple EN MIROIR : la barre à droite, comme la colonne d'une fiche (12/11/2026). */
 const SidebarSimpleADroite = React.forwardRef<unknown, React.ComponentProps<typeof SidebarSimple>>(
@@ -232,7 +222,7 @@ const GLYPHS: Record<IconRole, PhosphorIcon> = {
   safety: ShieldCheck,
   maintenance: Wrench,
   measure: Ruler,
-  aiAssist: Constellation,
+  aiAssist: AssistantFace,
   aiAgent: Robot,
   calculate: Calculator,
   recalculate: ArrowsClockwise,
@@ -331,8 +321,8 @@ export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'role' | 
   role: IconRole;
   /** Échelon de `iconSize`. Défaut `md` (18). */
   size?: keyof typeof iconSize;
-  /** Échelon de `iconWeight`. Défaut `default` (bold). */
-  weight?: keyof typeof iconWeight;
+  /** Échelon de `iconWeight`. Défaut `default` (deux tons ; un signe reste au trait, voir `glyphWeight`). */
+  weight?: IconWeightToken;
   /**
    * Ce que l'icône dit, quand elle le dit seule.
    *
@@ -340,6 +330,8 @@ export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'role' | 
    * alors décorative, et la répéter fait bégayer le lecteur d'écran.
    */
   label?: string;
+  /** `aiAssist` seulement : le visage immobile, dans une barre de navigation. Ailleurs, il est animé. */
+  still?: boolean;
 }
 
 /**
@@ -354,14 +346,17 @@ export function Icon({
   size = 'md',
   weight = 'default',
   label,
+  still,
   className,
   ...props
 }: IconProps) {
   const Glyph = GLYPHS[role];
+  const renfort = glyphStroke(role, size, weight);
   return (
     <Glyph
       size={iconSize[size]}
-      weight={iconWeight[weight]}
+      weight={glyphWeight(role, size, weight)}
+      {...(renfort ? { stroke: 'currentColor', strokeWidth: renfort } : {})}
       /*
         Le rôle est écrit dans le DOM, et ce n'est pas décoratif.
 
@@ -374,6 +369,7 @@ export function Icon({
         lisible, ce qui est exactement ce qu'un rôle d'icône veut dire.
       */
       data-role={role}
+      {...(role === 'aiAssist' ? { still } : {})}
       className={cn('shrink-0', className)}
       {...(label
         ? { role: 'img', 'aria-label': label }

@@ -1,9 +1,12 @@
+'use client';
+
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '../_lib/cn';
 import { availability, availabilityAttributes, blocksActivation } from '../button/button.logic';
 import { INACTIVE_SURFACE } from '../button/button.web';
+import { useToast } from '../toast/toast.web';
 
 const iconButton = cva(
   'inline-flex shrink-0 items-center justify-center rounded-control outline-none ' +
@@ -58,6 +61,7 @@ export interface IconButtonProps
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
   ({ label, icon, variant, size, className, type, inactive, inactiveReason, disabled, onClick, ...props }, ref) => {
     const state = availability({ inactive, disabled });
+    const { announce } = useToast();
     return (
     <button
       ref={ref}
@@ -76,6 +80,8 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
           ? (e: React.MouseEvent<HTMLButtonElement>) => {
               e.preventDefault();
               e.stopPropagation();
+              // Le clic dit la raison, comme sur `Button` (30/12/2026, ticket 1246t8zbzhe).
+              if (state === 'inactive' && inactiveReason) announce(inactiveReason, { tone: 'error' });
             }
           : onClick
       }

@@ -117,6 +117,15 @@ export interface FieldRowProps {
   landmark?: boolean;
   readOnly?: boolean;
   /**
+   * POURQUOI CETTE PERSONNE NE CORRIGE PAS CETTE VALEUR (Louis, 30/12/2026, ticket 1246t8zbzhe :
+   * « les trucs modifiables et qui deviennent non modifiables, faut enlever les pointillés […] quand
+   * tu cliques sur un champ qui doit être modifiable et qui peut pas être modifiable, là l'alerte
+   * doit apparaître »). La valeur se lit en texte simple, et un clic (ou Entrée) dit la phrase en bas
+   * de l'écran. Pour une valeur qu'un AUTRE corrigerait ; une valeur calculée n'a rien à refuser.
+   * Passée à côté d'`onSave`, elle l'emporte ; absente, la ligne se corrige.
+   */
+  refusal?: string;
+  /**
    * La valeur est UN AUTRE OBJET (le client d'un immeuble, l'immeuble d'un équipement) :
    * elle se peint en bleu et un clic l'OUVRE, elle se corrige sur sa fiche (règle 4).
    * `href` en fait un vrai lien (clic du milieu, nouvel onglet) ; `onOpen`, s'il est là,
@@ -315,12 +324,15 @@ function ReadRow({
   defaultOpen,
   landmark = false,
   readOnly = false,
+  refusal,
   href,
   onOpen,
   className,
 }: FieldRowProps) {
   const lien = Boolean(href || onOpen);
-  const editable = Boolean(onSave) && !readOnly && !lien;
+  const corrigible = Boolean(onSave) && !readOnly && !lien;
+  const editable = corrigible && !refusal;
+  const refuse = Boolean(refusal) && !readOnly && !lien;
 
   const isEmpty = value === null || value === '' || (Array.isArray(value) && value.length === 0);
   const plusieurs = !display && Array.isArray(value) && value.length > 0 && kind !== 'date';
@@ -412,7 +424,7 @@ function ReadRow({
             >
               {display ?? (Array.isArray(value) ? value.join(', ') : value)}
             </a>
-          ) : editable && onSave ? (
+          ) : editable || refuse ? (
             <InPlace
               label={label}
               value={value}
@@ -421,7 +433,8 @@ function ReadRow({
               options={options}
               other={other}
               editor={editor}
-              onSave={onSave}
+              onSave={onSave ?? (() => {})}
+              refusal={refuse ? refusal : undefined}
               tone={tone}
               requestOpen={requestOpen}
               defaultOpen={defaultOpen}

@@ -74,6 +74,7 @@ bouton enregistrer. […] Il faut un bouton enregistrer et annuler, à chaque fo
 | `minWidth` | `number` | selon le genre | La largeur mini de la saisie dans une cellule |
 | `requestOpen`, `defaultOpen` | `number`, `boolean` | — | Ouvrir de l'extérieur, ou dès l'arrivée |
 | `onDraft` | `(v \| null) => void` | — | La saisie à chaque frappe (un total qui se refait) ; `null` à la fermeture |
+| `refusal` | `string` | — | Pourquoi CETTE personne ne corrige pas la valeur : texte simple, sans pointillés, et le clic le dit en bas de l'écran. L'emporte sur `onSave` |
 | `disabled` | `boolean` | `false` | La valeur se lit, elle ne s'ouvre pas en ce moment |
 
 ### `onSave` rend une promesse

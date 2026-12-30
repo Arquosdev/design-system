@@ -86,13 +86,17 @@ export const Icones: Story = {
       </Section>
 
       <Section
-        title="Graisses"
-        what="Le choix est sémantique, pas esthétique. `actif` (fill) quand l'icône EST la chose — une pastille d'état, un onglet sélectionné. `default` (bold) quand elle accompagne un texte. `discret` reste rare : le mobile ne s'en sert que neuf fois sur 459."
+        title="Deux tons, plein, au trait"
+        what="Une chose est en deux tons, un signe reste au trait : la pièce en décide, aucun écran ne choisit un dessin. `active` (plein) dit un état, comme un onglet sélectionné ou un statut."
       >
         <div className="flex items-center gap-xl">
           {(['default', 'active', 'subtle'] as const).map((g) => (
             <div key={g} className="flex flex-col items-center gap-xs">
-              <Icon role="compliant" weight={g} size="xl" className="text-success" />
+              <div className="flex items-center gap-base">
+                <Icon role="compliant" weight={g} size="xl" className="text-success" />
+                <Icon role="building" weight={g} size="xl" />
+                <Icon role="add" weight={g} size="xl" />
+              </div>
               <code className="text-caption text-text-muted">{g}</code>
             </div>
           ))}

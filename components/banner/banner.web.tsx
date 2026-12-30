@@ -15,11 +15,11 @@ export interface BannerProps extends React.ComponentProps<'div'> {
 
 const TONES: Record<BannerTone, string> = {
   // Le dessin des pastilles (Louis, 12/11/2026) : fond pâle, filet de 1 px de la même teinte.
-  info: 'border-primary/15 bg-info-bg text-text-on-info-bg',
+  info: 'border-info-border bg-info-bg text-text-on-info-bg',
   // Un état réussi qui DURE sur la page (10/10/2026) : la paire de jetons du succès, jamais dissociée.
-  success: 'border-success/20 bg-success-bg text-on-success-bg',
-  warning: 'border-warning/25 bg-warning-bg text-on-warning-bg',
-  danger: 'border-danger/20 bg-danger-bg text-on-danger-bg',
+  success: 'border-success-border bg-success-bg text-on-success-bg',
+  warning: 'border-warning-border bg-warning-bg text-on-warning-bg',
+  danger: 'border-danger-border bg-danger-bg text-on-danger-bg',
 };
 
 /**

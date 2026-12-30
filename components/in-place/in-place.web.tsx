@@ -20,6 +20,7 @@ import {
 import { Input } from '../input/input.web';
 import { NO_AUTOFILL } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
+import { useToast } from '../toast/toast.web';
 import { InPlaceContext, type InPlaceControl } from '../_lib/in-place-context';
 import {
   actionsSide,
@@ -83,6 +84,12 @@ export interface InPlaceProps {
    * chiffrage) ; `null` quand le champ se referme. Ce n'est PAS un enregistrement.
    */
   onDraft?: (value: InPlaceValue) => void;
+  /**
+   * Pourquoi CETTE PERSONNE ne corrige pas cette valeur (Louis, 30/12/2026, ticket 1246t8zbzhe) : elle se
+   * lit en texte simple, sans pointillés, et un clic (ou Entrée) dit la phrase en bas de l'écran.
+   * Passée à côté d'`onSave`, elle l'emporte.
+   */
+  refusal?: string;
   /** La valeur se lit mais ne s'ouvre pas en ce moment (un autre enregistrement est en cours). */
   disabled?: boolean;
   /** La raison d'une valeur ou sa provenance, au survol. */
@@ -119,15 +126,17 @@ export const IN_PLACE_BOX = { 'data-in-place-box': '' } as const;
 export function InPlace(props: InPlaceProps) {
   const {
     label, value, display, kind = 'text', options = [], suffix, empty, tone, requestOpen, defaultOpen = false, editor,
-    disabled = false, align = 'left', title, id, className, children,
+    refusal, disabled = false, align = 'left', title, id, className, children,
   } = props;
-  const [ouvert, setOuvert] = React.useState(defaultOpen && !disabled);
+  const { announce } = useToast();
+  const [ouvertDemande, setOuvert] = React.useState(defaultOpen && !disabled && !refusal);
+  const ouvert = ouvertDemande && !refusal;
 
   // Ajusté pendant le rendu, pas dans un effet : l'effet dessinerait d'abord la valeur fermée.
   const [derniereDemande, setDerniereDemande] = React.useState(requestOpen);
   if (requestOpen !== derniereDemande) {
     setDerniereDemande(requestOpen);
-    if (requestOpen !== undefined && !disabled) setOuvert(true);
+    if (requestOpen !== undefined && !disabled && !refusal) setOuvert(true);
   }
 
   /* Le refus d'un champ déjà refermé sur sa valeur neuve (la page l'a montrée sans attendre le
@@ -154,13 +163,16 @@ export function InPlace(props: InPlaceProps) {
   const vide = estVide(value);
   const plusieurs = !display && Array.isArray(value) && value.length > 0;
   const texte = vide
-    ? empty ?? emptyText(true)
+    ? (refusal ? emptyText(false) : empty ?? emptyText(true))
     : display ?? (kind === 'date' ? dateText(value)
       : kind === 'number' && typeof value === 'string' ? numberDraft(value)
         : Array.isArray(value) ? value.join(', ') : value ?? '');
   // Une valeur mise en forme (« 4 h » pour 240) dit déjà son unité : `suffix` est celle de la saisie.
   const unite = suffix && !vide && display === undefined ? `\u00a0${suffix}` : '';
-  const ouvrir = () => { if (!disabled) setOuvert(true); };
+  const ouvrir = () => {
+    if (refusal) announce(refusal, { tone: 'error' });
+    else if (!disabled) setOuvert(true);
+  };
   /** Le clic qui termine une SÉLECTION dans la valeur (on la copie) n'ouvre pas le champ. */
   const selectionne = () => {
     const s = window.getSelection();
@@ -174,9 +186,10 @@ export function InPlace(props: InPlaceProps) {
         id={id}
         role="button"
         tabIndex={disabled || ouvert ? -1 : 0}
-        aria-disabled={disabled || undefined}
-        aria-label={editLabel(label, vide ? '' : `${texte}${unite}`)}
-        title={title}
+        aria-disabled={disabled || refusal ? true : undefined}
+        aria-label={refusal ? `${label} : ${texte}${unite}` : editLabel(label, vide ? '' : `${texte}${unite}`)}
+        title={title ?? refusal}
+        data-refused={refusal ? '' : undefined}
         data-slot="in-place"
         data-kind={editor ? 'editor' : kind}
         data-in-place-open={ouvert ? '' : undefined}
@@ -189,7 +202,7 @@ export function InPlace(props: InPlaceProps) {
           ouvrir();
         }}
         className={cn(
-          'min-w-0 break-words', POINTILLE,
+          'min-w-0 break-words', refusal ? 'cursor-not-allowed rounded-control outline-none focus-ring' : POINTILLE,
           kind === 'long' && 'whitespace-pre-line',
           align === 'right' && 'text-right tabular-nums',
           // Plusieurs valeurs, une sous l'autre, et UN pointillé sous le bloc : le clic ouvre tout le champ.

@@ -45,8 +45,8 @@ function duree(message: string, tone: ToastTone): number {
  */
 const TEINTES: Record<ToastTone, string> = {
   info: 'border-text bg-text text-text-on-dark',
-  success: 'border-success/20 bg-success-bg text-on-success-bg',
-  error: 'border-danger/20 bg-danger-bg text-on-danger-bg',
+  success: 'border-success-border bg-success-bg text-on-success-bg',
+  error: 'border-danger-border bg-danger-bg text-on-danger-bg',
 };
 
 /** Le glyphe de chaque ton : les mêmes que ceux des bandeaux du produit. */

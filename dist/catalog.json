@@ -68,14 +68,14 @@
       "name": "AiMark",
       "status": "beta",
       "layer": "generique",
-      "role": "Dire « c'est l'assistant » : sa constellation en blanc sur le dégradé de la marque, immobile ou animée quand il travaille.",
+      "role": "Dire « c'est l'assistant » : son visage, qui cherche des yeux quand il travaille.",
       "keywords": [
         "assistant",
         "ia",
         "marque",
         "avatar",
         "chat",
-        "constellation"
+        "visage"
       ],
       "platforms": [
         "web",
@@ -573,6 +573,35 @@
         "web": "components/empty-state/empty-state.web.tsx",
         "mobile": "components/empty-state/empty-state.native.tsx",
         "logique": "components/empty-state/empty-state.logic.ts"
+      }
+    },
+    {
+      "name": "Face",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Le visage de l'assistant, un rond bleu et deux yeux, animé partout sauf dans une barre de navigation.",
+      "keywords": [
+        "assistant",
+        "ia",
+        "visage",
+        "yeux",
+        "avatar",
+        "marque",
+        "animation"
+      ],
+      "platforms": [
+        "web",
+        "mobile"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/face",
+      "specFile": "components/face/face.spec.md",
+      "fichiers": {
+        "web": "components/face/face.web.tsx",
+        "mobile": "components/face/face.native.tsx"
       }
     },
     {
@@ -1970,7 +1999,7 @@
       "name": "ThinkingDots",
       "status": "beta",
       "layer": "generique",
-      "role": "Dire que l'assistant réfléchit, par la constellation de son icône animée en vague.",
+      "role": "Dire que l'assistant réfléchit, par son visage qui cherche des yeux.",
       "keywords": [
         "assistant",
         "ia",
@@ -1978,7 +2007,7 @@
         "réflexion",
         "chargement",
         "chat",
-        "points",
+        "visage",
         "animation"
       ],
       "platforms": [

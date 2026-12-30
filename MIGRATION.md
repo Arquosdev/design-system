@@ -14,6 +14,53 @@
 - une valeur en pointillés dessinée à la main (`border-b border-dashed`) passe par `InPlace` ;
 - un test qui enregistrait par un choix, `blur()` ou Tab clique « Enregistrer » ; un nombre est un `spinbutton`.
 
+## Un geste refusé se voit grisé, et dit pourquoi au clic (30/12/2026, ticket 1246t8zbzhe)
+
+**Change** (web) : un clic sur un `Button` ou un `IconButton` `inactive` annonce son `inactiveReason`
+en bas de l'écran (`Toast`, ton `error`). Il était avalé en silence.
+**Nouveau** (web) : `refusal` sur `FieldRow` et `InPlace`, la raison pour laquelle cette personne ne corrige pas la
+valeur : texte simple, sans pointillé, et le clic l'annonce. `actionReason` sur `EmptyState` grise son geste
+de même, et le bouton de création doublé dans un état vide est grisé avec celui de l'en-tête.
+**À reprendre chez un consommateur** : garder `onSave` et passer `refusal`, plutôt que retirer
+`onSave` quand le droit manque ; ne plus annoncer soi-même la raison d'un bouton `inactive`.
+
+## Le visage de l'assistant (30/12/2026, ticket 1246t8zc0bx)
+
+**Change** (web et mobile) : la constellation de points devient un visage, deux yeux qui clignent. L'icône `aiAssist` est
+ce visage en deux tons, dans la couleur du texte comme les autres. `AiMark` et `ThinkingDots` sont le rond bleu
+plein : plus de tuile carrée, plus de points, plus de prop `color`.
+**Nouveau** : `Face`, le rond bleu, et `still` sur `Icon` (`aiAssist` immobile).
+**À reprendre chez un consommateur** :
+- une barre de navigation pose `<Icon role="aiAssist" still />` ;
+- un bouton rond qui portait `aiAssist` en blanc sur le bleu prend `Face` à sa taille.
+
+## Le nuancier : onze couleurs, dix tons (30/12/2026, ticket 1246t8zbzhf)
+
+**Change** (web et mobile) : `palette` porte onze couleurs (`blue`, `indigo`, `purple`, `pink`, `red`, `orange`,
+`amber`, `lime`, `green`, `teal`, `grey`) de dix tons, 50 à 900, à la même clarté d'une couleur à l'autre. Les
+états et `tagPalette` s'y prennent : état = fond 100, bordure 200, encre 700 ; étiquette de type = 50, 200, 600.
+Chaque type garde sa teinte. La marque ne bouge pas (`primary`, `warning`, `brand`), ni la barre marine.
+**Nouveau** : `successBorder`, `dangerBorder`, `warningBorder`, `infoBorder` ; `dangerMark`, le rouge d'une
+jauge ou d'un point ; `callBg` / `onCallBg`, un dépannage fait au planning.
+**À reprendre chez un consommateur** :
+- LES NUMÉROS CHANGENT DE SENS : le bleu de la marque est `blue[600]` (500 avant), l'orange `orange[300]` (500) ;
+- `palette.marine` n'existe plus : le marine des titres est `blue[900]`, `colors.brand` ;
+- une barre ou un point rouge passe de `bg-danger` à `bg-danger-mark` ;
+- une bordure `border-success/20` posée sur `bg-success-bg` devient `border-success-border` ;
+- une couleur recopiée en dur (carte, PDF, email, `TONS` du téléphone) se relit ici ;
+- `bgSubtle` est blanc : une surface qui comptait sur lui pour se détacher prend `bgMuted`.
+
+## Les icônes en deux tons (30/12/2026, ticket 1246t8zbzhp)
+
+**Change** (web et mobile) : `Icon` dessine une chose en deux tons (Phosphor « duotone ») : le
+trait, et la même couleur à 20 % dedans. `default` était en gras, `subtle` au trait ; `active` reste
+plein. Les signes (flèches, chevrons, « + », croix, coche, points, loupe…) restent au trait. Aucune
+couleur, aucune taille ne bouge.
+**Nouveau** : `LINE_ICONS`, `glyphWeight` et `glyphStroke` (`src/icons.ts`), et
+`scripts/check-icones.mjs`, à lancer sur ses propres dossiers.
+**À reprendre chez un consommateur** : retirer `weight="active"` des icônes qui accompagnent un
+titre ou une ligne ; il ne reste que sur un état (onglet sélectionné, statut, lecture et pause).
+
 ## La recherche sur la page, à la hauteur d'un bouton (30/12/2026, ticket 1246t8zbvyh)
 
 **Change** (web) : `SearchField` et `searchFrameClass()` passent de 34 à 28 px sur la page, texte de 13 px,

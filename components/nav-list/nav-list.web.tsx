@@ -53,7 +53,7 @@ export interface NavItem {
 export function NavDot() {
   return (
     <>
-      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-danger" />
+      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-danger-mark" />
       <span className="sr-only">, à traiter</span>
     </>
   );
