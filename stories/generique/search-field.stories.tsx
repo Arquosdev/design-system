@@ -2,6 +2,7 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { SearchField, searchFrameClass } from '../../components/search-field/search-field.web';
+import { Button } from '../../components/button/button.web';
 import { Icon } from '../../components/icon/icon.web';
 import specification from '../../components/search-field/search-field.spec.md?raw';
 import { docsDe } from '../fiche';
@@ -44,17 +45,14 @@ export const Defaut: Story = {
   },
 };
 
-/** Côte à côte avec le bouton « Rechercher » du menu principal : même cadre, même hauteur, même police. */
-export const AuPresDuBoutonDuMenu: Story = {
+/** Sous un bouton : même hauteur, il ne pèse pas plus que lui. */
+export const SousUnBouton: Story = {
   render: function Rendu(a) {
     const [q, setQ] = React.useState('');
     return (
       <div className="flex w-60 flex-col gap-sm">
-        <button type="button" className={`${searchFrameClass()} w-full text-left`}>
-          <Icon role="search" className="size-4" aria-hidden />
-          <span className="flex-1 truncate">Rechercher</span>
-        </button>
-        <SearchField {...a} value={q} onChange={setQ} />
+        <Button variant="outline">Nouvelle conversation</Button>
+        <SearchField {...a} value={q} onChange={setQ} placeholder="Chercher une conversation" />
       </div>
     );
   },

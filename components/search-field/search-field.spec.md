@@ -19,8 +19,11 @@ replaces:
 Louis, 14/12/2026 (ticket 1246t8z9apu) : « La barre de recherche dans les réglages est différente
 de la barre de recherche dans la barre de navigation principale. Est-ce que c'est normal ? ». Les
 champs qui filtrent une colonne ou une rubrique étaient dessinés à la main, chacun à sa façon
-(bordure marquée, loupe ou pas, 28 px, texte de 12 px). Ils ont tous la forme du bouton
-« Rechercher » du menu principal.
+(bordure marquée, loupe ou pas, 28 px, texte de 12 px). Ils ont tous le même dessin.
+
+Louis, 30/12/2026 (ticket 1246t8zbvyh) : « elle est grosse par rapport au reste de l'appli […] faut pas
+changer la barre de recherche qui est dans la barre de navigation ». Sur la page, le champ prend la
+hauteur des boutons ; dans une navigation, il garde celle du bouton « Rechercher ».
 
 ## Quand l'utiliser
 
@@ -38,11 +41,11 @@ champs qui filtrent une colonne ou une rubrique étaient dessinés à la main, c
 
 ## Anatomie
 
-- Cadre : `searchFrameClass(tone)`, **34 px** de haut (la hauteur du bouton du menu principal et de la
-  cloche voisine, mesurée au rendu), bordure `colors.borderSoft` qui se marque au survol, fond
+- Cadre : `searchFrameClass(tone)`, **28 px** de haut sur la page (`control.sm`, celle d'un bouton), **34 px**
+  dans une navigation (celle du bouton du menu principal et de la cloche voisine), bordure `colors.borderSoft` qui se marque au survol, fond
   `colors.bg` (sur la page ; les jetons `nav*` dans une navigation), retrait `spacing.sm`, `radius.control`
-- Loupe : rôle `search`, 16 px, `colors.textMuted`
-- Texte : `small` (14 px), le texte d'attente en `colors.textMuted`
+- Loupe : rôle `search`, 14 px sur la page, 16 px dans une navigation, `colors.textMuted`
+- Texte : `description` (13 px) sur la page, `small` (14 px) dans une navigation, le texte d'attente en `colors.textMuted`
 - Croix : rôle `close`, paraît dès qu'on a tapé ; elle efface et rend le focus au champ
 - Focus : bordure `colors.primary` et l'anneau du dépôt
 
@@ -52,9 +55,7 @@ champs qui filtrent une colonne ou une rubrique étaient dessinés à la main, c
 champ posé dans une barre de navigation (la colonne des Paramètres) et pour le bouton du menu
 principal (`searchFrameClass('nav')`). La seconde ne prend que des jetons `nav*` : cadre
 `navFieldBorder`, fond `navFieldBg` (les jetons du champ posé dans la barre, pas ceux d'une entrée), texte `textOnNav`, loupe et texte d'attente `textOnNavMuted`,
-survol `navBorder`. Sur la navigation claire d'aujourd'hui les deux rendent la même chose ; quand
-la barre passe en marine (ticket 1246t8z9arb), seuls ses jetons changent et le champ suit. Ne
-jamais recopier les couleurs claires dans un écran : choisir le fond.
+survol `navBorder`. Le fond règle aussi la taille (voir Anatomie). Ne jamais recopier les couleurs claires dans un écran : choisir le fond.
 
 ## Le clavier
 

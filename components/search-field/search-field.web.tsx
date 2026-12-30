@@ -14,8 +14,17 @@ import { searchKeyAction } from './search-field.logic';
  */
 export type SearchFieldTone = 'page' | 'nav';
 
-const CADRE =
-  'flex h-[calc(var(--arq-control-md)+var(--spacing-xxs))] min-w-0 items-center gap-sm rounded-control border px-sm text-small transition-colors';
+const CADRE = 'flex min-w-0 items-center gap-sm rounded-control border px-sm transition-colors';
+
+/*
+  La taille suit le fond (Louis, 30/12/2026, ticket 1246t8zbvyh : « elle est grosse par rapport au reste de l'appli »).
+  Dans une navigation, 34 px : la hauteur du bouton « Rechercher » et de la cloche voisine. Sur la page, 28 px, celle
+  des boutons et de la recherche d'une liste (`ToolbarSearch`), et le corps des lignes que le champ filtre.
+*/
+const TAILLE: Record<SearchFieldTone, { cadre: string; encre: string; loupe: string }> = {
+  page: { cadre: 'h-(--arq-control-sm) text-description', encre: 'text-description', loupe: 'size-3.5' },
+  nav: { cadre: 'h-[calc(var(--arq-control-md)+var(--spacing-xxs))] text-small', encre: 'text-small', loupe: 'size-4' },
+};
 
 /*
   Les couleurs, par fond. Sur la navigation claire d'aujourd'hui, les deux teintes rendent la
@@ -36,19 +45,19 @@ const TEINTE: Record<SearchFieldTone, { cadre: string; encre: string; croix: str
 };
 
 /**
- * Le cadre du bouton « Rechercher » du menu principal, et de tout champ qui filtre une colonne
- * ou une rubrique (Louis, 14/12/2026, ticket 1246t8z9apu : « La barre de recherche dans les
+ * Le cadre du bouton « Rechercher » du menu principal (`'nav'`), et de tout champ qui filtre une
+ * colonne ou une rubrique (Louis, 14/12/2026, ticket 1246t8z9apu : « La barre de recherche dans les
  * réglages est différente de la barre de recherche dans la barre de navigation principale »).
  * Il porte la couleur discrète de son fond : une loupe dedans la prend sans la redire.
  *
  * Exporté pour que le bouton du menu principal le PRENNE au lieu de le recopier : les deux ne
- * peuvent plus diverger. **34 px** est la hauteur du bouton du menu et de la cloche voisine
- * dans la barre latérale, mesurée au rendu le 14/12/2026 ; elle n'est pas dans l'échelle des
- * contrôles (28 / 32 / 40), et c'est voulu : le champ s'aligne sur la barre latérale, pas sur
- * un bouton. Cadre pâle, qui se marque au survol.
+ * peuvent plus diverger. Dans une navigation, **34 px** est la hauteur du bouton du menu et de la
+ * cloche voisine, mesurée au rendu le 14/12/2026 ; elle n'est pas dans l'échelle des contrôles
+ * (28 / 32 / 40), et c'est voulu. Sur la page, **28 px**, comme un bouton. Cadre pâle, qui se
+ * marque au survol.
  */
 export function searchFrameClass(tone: SearchFieldTone = 'page'): string {
-  return `${CADRE} ${TEINTE[tone].cadre}`;
+  return `${CADRE} ${TAILLE[tone].cadre} ${TEINTE[tone].cadre}`;
 }
 
 export interface SearchFieldProps
@@ -69,8 +78,8 @@ export interface SearchFieldProps
 
 /**
  * Le champ de recherche en ligne : il filtre ce qui est dessous ou à côté de lui (une colonne
- * de gauche, une rubrique, la liste d'un panneau). Loupe, cadre pâle, même hauteur et même
- * police que le bouton « Rechercher » du menu principal ; une croix l'efface, Échap aussi.
+ * de gauche, une rubrique, la liste d'un panneau). Loupe, cadre pâle, à la hauteur d'un bouton sur
+ * la page et du bouton « Rechercher » dans une navigation ; une croix l'efface, Échap aussi.
  *
  * Toujours ouvert, sans raccourci de page : ce n'est pas la recherche d'une liste
  * (`ToolbarSearch`, repliée en loupe, « / »), ni une palette (`CommandInput`).
@@ -105,7 +114,7 @@ export function SearchField({
   };
   return (
     <label data-slot="search-field" className={cn(searchFrameClass(tone), 'w-full focus-within:border-primary focus-ring-within', className)}>
-      <Icon role="search" className="size-4 shrink-0" aria-hidden />
+      <Icon role="search" className={cn('shrink-0', TAILLE[tone].loupe)} aria-hidden />
       <input
         {...props}
         ref={attacher}
@@ -126,7 +135,7 @@ export function SearchField({
         aria-label={label ?? placeholder}
         autoComplete="off"
         spellCheck={false}
-        className={cn('h-full min-w-0 flex-1 bg-transparent text-small outline-none [&::-webkit-search-cancel-button]:hidden', TEINTE[tone].encre)}
+        className={cn('h-full min-w-0 flex-1 bg-transparent outline-none [&::-webkit-search-cancel-button]:hidden', TAILLE[tone].encre, TEINTE[tone].encre)}
       />
       {value ? (
         <button
