@@ -4,6 +4,7 @@
 
 **Change** (web) : `SearchField` et `searchFrameClass()` passent de 34 à 28 px sur la page, texte de 13 px,
 loupe de 14 px. `tone="nav"` ne bouge pas. **À reprendre** : un test ou un calcul qui attendait 34 px sur la page.
+Un texte d'attente de recherche est « Rechercher », sans complément ; ce qu'on cherche va dans `label`.
 
 ## Une icône pour les agents (30/12/2026, ticket 1246t8zbqzc)
 

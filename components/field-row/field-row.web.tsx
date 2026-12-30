@@ -685,7 +685,7 @@ function Editor({ kind, label, value, options, other, onValider, onAnnuler }: Ed
               onValue={prendre}
               ariaLabel={label}
               autoFocus
-              placeholder={`Rechercher : ${label.toLowerCase()}`}
+              placeholder="Rechercher"
               className="h-(--arq-control-sm) border-(length:--arq-border-epais) border-primary"
             />
           </div>
