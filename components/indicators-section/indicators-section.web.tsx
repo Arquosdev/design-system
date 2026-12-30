@@ -35,7 +35,7 @@ export function IndicatorsSection({ actions, as, className, children, ...props }
 }
 
 const VALUE_TONES = { default: 'text-text', danger: 'text-danger', success: 'text-success' } as const;
-const DOTS = { success: 'bg-success', warning: 'bg-warning', danger: 'bg-danger' } as const;
+const DOTS = { success: 'bg-success', warning: 'bg-warning', danger: 'bg-danger-mark' } as const;
 
 /** Un chiffre clé : son libellé, le grand chiffre, une sous-ligne. */
 export function Indicator({ label, value, caption, tone = 'default', dot, action }: {

@@ -30,7 +30,7 @@ const theme = create({
 
   // La marine plutôt que le bleu d'action : la barre du haut est une surface,
   // pas un bouton. Le bleu reste réservé à ce qui se clique.
-  appBg: palette.marine[50],
+  appBg: palette.blue[50],
   appContentBg: colors.bg,
   appPreviewBg: colors.bg,
   appBorderColor: colors.borderSoft,

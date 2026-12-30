@@ -1,77 +1,155 @@
-// Arquos design system — colour palette.
-// Each ramp goes from 50 (lightest) to 800 (darkest) in 9 steps.
-// Core brand tokens are exposed via the `core` map and via semantic aliases
-// (primary, danger, success…) so screens reference meaning rather than hex.
+// Arquos design system — les couleurs.
+//
+// LE NUANCIER (Louis, 30/12/2026, ticket 1246t8zbzhf : « d'avoir un ensemble de couleurs propres
+// avec plusieurs tons, un vrai design system professionnel »). Onze couleurs, dix tons chacune, de
+// 50 (clair) à 900 (foncé). UN MÊME TON A LA MÊME CLARTÉ DANS TOUTES LES COULEURS (OKLCH) : deux
+// étiquettes voisines pèsent pareil, et deux couleurs s'échangent sans perdre le contraste.
+//
+//   50        fond d'une étiquette de type, d'un état clos, ligne survolée ou choisie
+//   100       fond d'un état, filet de tableau
+//   200       bordure d'une étiquette, d'un bouton, d'un champ
+//   300, 400  graphiques, repères
+//   500       icônes, jauges
+//   600       encre d'une étiquette, bouton plein
+//   700       encre d'un état
+//   800, 900  texte principal, marine
+//
+// Les couleurs de la marque y sont telles quelles : bleu 600, orange 300, marine = bleu 900.
+// Tout ce qui suit (états, étiquettes, graphiques) se prend dans ces tons : une couleur nouvelle
+// n'est jamais une valeur isolée. Seule exception, la barre marine, plus bas.
 
 export const palette = {
   blue: {
-    50: '#E1ECFA',
-    100: '#B4D2F5',
-    200: '#87B7F0',
-    300: '#5A9CEC',
-    400: '#2F7BCE',
-    500: '#0D5AB7', // core Blue
-    600: '#0A4B93',
-    700: '#073B6F',
-    800: '#052B4B',
+    50: '#EEF5FE',
+    100: '#DCEBFF',
+    200: '#BEDAFE',
+    300: '#91C1FF',
+    400: '#5DA3FD',
+    500: '#2C7FE4',
+    600: '#0D5AB7', // core Blue : le bleu de la marque
+    700: '#044A98',
+    800: '#083A76',
+    900: '#00295B', // core Marine : le marine des titres
   },
-  marine: {
-    50: '#F5F9FD',
-    100: '#DFEAF8',
-    200: '#BFD4ED',
-    300: '#99B8DE',
-    400: '#6E97C8',
-    500: '#3B6DA7',
-    600: '#13437D',
-    700: '#00295B', // core Marine
-    800: '#001C40',
+  indigo: {
+    50: '#F2F4FF',
+    100: '#E4E9FF',
+    200: '#CDD5FE',
+    300: '#ADB8FF',
+    400: '#8B96FE',
+    500: '#686FE9',
+    600: '#4A4CBD',
+    700: '#3C3E9C',
+    800: '#2E3179',
+    900: '#22245A',
   },
-  orange: {
-    50: '#FFF3DD',
-    100: '#FFE0B0',
-    200: '#FFCD84',
-    300: '#FFBA58',
-    400: '#FFA836',
-    500: '#FFA522', // core Orange
-    600: '#CC841B',
-    700: '#996315',
-    800: '#66420E',
+  purple: {
+    50: '#F5F2FE',
+    100: '#ECE5FF',
+    200: '#DCCFFF',
+    300: '#C6AEFF',
+    400: '#AE88FB',
+    500: '#8E60E1',
+    600: '#6B3DB6',
+    700: '#583296',
+    800: '#442775',
+    900: '#321D57',
   },
-  green: {
-    50: '#F3FCFB',
-    100: '#DFF7F3',
-    200: '#B6ECE3',
-    300: '#85E0D1',
-    400: '#59D4C0',
-    500: '#2EB89A',
-    600: '#17A679',
-    700: '#0C7C59',
-    800: '#032B1F',
+  pink: {
+    50: '#FDF0F6',
+    100: '#FCE1EE',
+    200: '#F9C7DF',
+    300: '#F2A1CA',
+    400: '#E477B1',
+    500: '#C64C91',
+    600: '#9C296D',
+    700: '#812159',
+    800: '#641B44',
+    900: '#4B1332',
   },
   red: {
-    50: '#FDF7F7',
-    // Éclairci le 07/10/2026 (Louis : le rouge pâle des étiquettes et des
-    // alertes, « un peu trop foncé ») : #F1C0C1 pesait deux fois plus que le
-    // vert et l'orange pâles qu'il côtoie.
-    100: '#FCE6E6',
-    200: '#EB9E9F',
-    300: '#E26F71',
-    400: '#DA494B',
-    500: '#BE3A37',
-    600: '#943124',
-    700: '#5E1F17',
-    800: '#2D0F0B',
+    50: '#FEF1F0',
+    100: '#FEE2E0',
+    200: '#FEC8C4',
+    300: '#FEA09B',
+    400: '#F9716C',
+    500: '#DC4041',
+    600: '#AF141F',
+    700: '#901218',
+    800: '#701112',
+    900: '#540D0C',
+  },
+  orange: {
+    50: '#FEF2E6',
+    100: '#FFE5CB',
+    200: '#FFCD97',
+    300: '#FFA522', // core Orange : l’orange de la marque
+    400: '#EB8400',
+    500: '#C56001',
+    600: '#964201',
+    700: '#7E3400',
+    800: '#642600',
+    900: '#4C1A00',
+  },
+  amber: {
+    50: '#FDF4E0',
+    100: '#F8E8C8',
+    200: '#FBD17E',
+    300: '#F2B106',
+    400: '#D19500',
+    500: '#A77606',
+    600: '#7D5503',
+    700: '#694501',
+    800: '#533400',
+    900: '#3F2600',
+  },
+  lime: {
+    50: '#F1F7E9',
+    100: '#E3EFD2',
+    200: '#CAE2A9',
+    300: '#A7CD6B',
+    400: '#89B147',
+    500: '#659003',
+    600: '#486B00',
+    700: '#3A5801',
+    800: '#2B4500',
+    900: '#1E3300',
+  },
+  green: {
+    50: '#EBF8EF',
+    100: '#D7F2DF',
+    200: '#B2E6C3',
+    300: '#78D59B',
+    400: '#48BB79',
+    500: '#049957',
+    600: '#01713F',
+    700: '#025D33',
+    800: '#014927',
+    900: '#00361B',
+  },
+  teal: {
+    50: '#EBF7F9',
+    100: '#D7EFF4',
+    200: '#B2E1EC',
+    300: '#78CCE0',
+    400: '#21B4D1',
+    500: '#078FA9',
+    600: '#01697E',
+    700: '#005668',
+    800: '#014352',
+    900: '#00323E',
   },
   grey: {
-    50: '#F6F7F9',
-    100: '#EAEEF1',
-    200: '#C8D3DA',
-    300: '#A4B5C1',
-    400: '#8094A3',
-    500: '#5D6D79',
-    600: '#4D5B66',
-    700: '#3F4950',
-    800: '#232B2F',
+    50: '#F4F6F9',
+    100: '#E8EBEF',
+    200: '#CDD3DC',
+    300: '#B2BBC8',
+    400: '#949FB0',
+    500: '#727E90',
+    600: '#535F71',
+    700: '#424E5F',
+    800: '#313B4A',
+    900: '#1F2835',
   },
   white: '#FFFFFF',
   black: '#000000',
@@ -79,26 +157,26 @@ export const palette = {
 
 // Brand core — the 4 named colours from the spec.
 export const core = {
-  marine: palette.marine[700],
-  blue: palette.blue[500],
-  orange: palette.orange[500],
+  marine: palette.blue[900],
+  blue: palette.blue[600],
+  orange: palette.orange[300],
   white: palette.white,
 } as const;
 
 // Semantic aliases — prefer these in screen code so meaning stays decoupled
-// from raw values (e.g. `colors.danger` rather than `palette.red[500]`).
+// from raw values (e.g. `colors.danger` rather than `palette.red[600]`).
 export const colors = {
   // Brand
   primary: core.blue, // main interactive accent (CTAs, links, active state)
-  primaryDark: palette.blue[700],
+  primaryDark: palette.blue[800],
   brand: core.marine, // dominant brand surface (headers, hero blocks)
   /**
    * Le bandeau marine de myArquos : l'en-tête des écrans, sa barre repliée,
    * la barre d'état et tout ce qui s'y raccorde.
    *
-   * **Plus foncé que `brand`, entre le marine 700 et le 800** : Louis, le
-   * 14/12/2026, « OK pour B sur web et mobile », B étant #00234F, préféré au
-   * marine 800 (#001C40) d'abord retenu. Ce n'est pas un cran de la palette,
+   * **Plus foncé que `brand`** : Louis, le
+   * 14/12/2026, « OK pour B sur web et mobile », B étant #00234F, préféré à
+   * #001C40 d'abord retenu. Ce n'est pas un cran de la palette,
    * d'où la valeur écrite ici. Le pendant web est `navBg`, la même valeur.
    * `brand` ne bouge pas : il sert aussi d'encre aux titres et aux repères.
    *
@@ -137,26 +215,31 @@ export const colors = {
   // pas quelle couleur de texte reste lisible, et c'est ainsi que le badge
   // « Conforme » a vécu à 2,77 pour 1 — sous le seuil — sans que personne le
   // voie. `scripts/check-contraste.mjs` vérifie désormais chaque paire.
-  /**
-   * Le vert de la réussite — **vert 700, pas 600.**
-   *
-   * Le 600 (#17A679) échouait dans ses deux rôles à 3,1 pour 1 : illisible en
-   * texte sur blanc, et illisible sous du texte blanc. Un token qui ne tient
-   * dans aucun de ses emplois n'est pas un token.
-   *
-   * Le 700 donne 5,19 dans les deux sens, ce qui le met au niveau de `danger`
-   * (5,45) — les deux états ont enfin le même poids.
-   */
-  success: palette.green[700],
+  // Un état prend toujours les mêmes tons : fond 100, bordure 200, encre 700 ; en plein, 600.
+  success: palette.green[600], // 6,11 sur blanc, en texte comme en fond
   successBg: palette.green[100],
-  onSuccessBg: palette.green[700], // 4,63 sur successBg
-  danger: palette.red[500],
+  successBorder: palette.green[200],
+  onSuccessBg: palette.green[700], // 6,75 sur successBg
+  danger: palette.red[600], // 7,14 sur blanc
   dangerBg: palette.red[100],
-  onDangerBg: palette.red[600], // 6,46 sur dangerBg (4,79 avant le 07/10/2026)
-  warning: palette.orange[500],
-  warningBg: palette.orange[50],
-  onWarningBg: palette.orange[700], // 4,61 sur warningBg
-  infoBg: palette.blue[50],
+  dangerBorder: palette.red[200],
+  onDangerBg: palette.red[700], // 7,51 sur dangerBg
+  /** Le rouge d'une JAUGE, d'une barre ou d'un point : plus vif que `danger`. Jamais un texte, ni un fond sous du texte. */
+  dangerMark: palette.red[500],
+  /** L'orange de la marque, en plein : une jauge, un point. Son encre est `text`. */
+  warning: palette.orange[300],
+  /** À faire, à surveiller : jaune, pour ne pas se confondre avec l'orange du dépannage. */
+  warningBg: palette.amber[100],
+  warningBorder: palette.amber[200],
+  onWarningBg: palette.amber[700], // 7,08 sur warningBg
+  /**
+   * Un DÉPANNAGE fait, au planning : l'orange de son type. Il empruntait `warningBg`, et un
+   * dépannage terminé se lisait « à surveiller ».
+   */
+  callBg: palette.orange[50],
+  onCallBg: palette.orange[600], // 6,19 sur callBg
+  infoBg: palette.blue[100],
+  infoBorder: palette.blue[200],
   /*
      **L'encre d'un état sélectionné est celle de la marque.**
 
@@ -165,8 +248,8 @@ export const colors = {
      des boutons principaux, pour le texte. » L'état actif doit se lire comme
      la marque, pas comme un bleu neutre plus sombre.
 
-     `blue[700]` donnait 9,43 de contraste sur `infoBg`, `primary` en donne
-     **5,56** : au-dessus du seuil AA de 4,5, en dessous de AAA. Le renoncement
+     Un bleu plus sombre donnait 9,43 de contraste sur `infoBg`, `primary` en donne
+     **5,49** : au-dessus du seuil AA de 4,5, en dessous de AAA. Le renoncement
      est mesuré et assumé, pas subi.
 
      **Ce que ce jeton emporte, parce qu'il sert à dix composants.** Sept
@@ -182,7 +265,7 @@ export const colors = {
      (`navBgActive`, `textOnNavActive`). L'exception vaut toujours pour le bouton secondaire et
      les listes posées sur la page (rail d'une fiche, barre d'outils, filtres).
   */
-  onInfoBg: core.blue, // 5,56 sur infoBg — la couleur de la marque
+  onInfoBg: core.blue, // 5,49 sur infoBg — la couleur de la marque
 
   /*
      **La paire d'un contrôle NON CLIQUABLE.**
@@ -206,50 +289,36 @@ export const colors = {
      Un fond gris PLEIN règle les deux défauts d'un coup. Il ne ressemble à
      aucune variante active — c'est ce que Louis demande — et ses deux teintes
      sont des jetons, donc `scripts/check-contraste.mjs` les apparie à la
-     source : **5,99 pour 1**.
+     source : **7 pour 1**.
 
      Le fond est le gris 100 et non le gris 50 : posé à côté d'un bouton blanc
      `outline`, le gris 50 ne se distingue pas du fond de page.
   */
   inactiveBg: palette.grey[100],
-  onInactiveBg: palette.grey[600], // 5,99 sur inactiveBg
+  onInactiveBg: palette.grey[700], // 7,07 sur inactiveBg
 
   // Neutrals
   bg: palette.white,
   /**
-   * La surface d'un en-tête — de section, de tableau, du rail.
-   *
-   * Presque blanche, à peine tirée vers le bleu : elle détache l'en-tête de son
-   * contenu sans peser. `bgMuted` (le gris 50) le faisait, et l'écran entier
-   * paraissait grisé — c'est ce que la fiche actuelle emploie depuis toujours,
-   * on l'écrit enfin.
-   *
-   * Hors des rampes : cette teinte n'est pas un échelon de gris, c'est une
-   * nuance de blanc. La poser sur `grey[50]` la rendrait terne.
+   * La surface d'un en-tête — de section, de tableau, du rail. BLANCHE depuis le 30/12/2026 : elle
+   * valait #FCFDFE, un des cinq presque-blancs que l'œil ne séparait pas. Le filet fait l'en-tête.
    */
-  bgSubtle: '#FCFDFE',
+  bgSubtle: palette.white,
   /** Une ligne CHOISIE dans une liste (la note ouverte, l'agence courante) : un bleu à peine teinté, sans trait. */
-  bgSelected: '#F5F8FD',
+  bgSelected: palette.blue[50],
   /** Une ligne SURVOLÉE dans une liste ou une carte, et le fond d'un bouton secondaire survolé. */
-  bgHover: '#FAFBFC',
+  bgHover: palette.grey[50],
   bgMuted: palette.grey[50],
   border: palette.grey[200],
   borderSoft: palette.grey[100], // séparateurs internes, bordures de carte
-  text: palette.grey[800],
-  textMuted: palette.grey[500],
+  text: palette.grey[900],
+  textMuted: palette.grey[600], // 6,48 sur blanc
   /**
-   * Gris le plus clair — **jamais pour du texte.**
-   *
-   * 3,14 pour 1 sur blanc : au-dessus du seuil des éléments non textuels (3),
-   * en dessous de celui du texte (4,5). Il vaut pour une icône, un chevron, une
-   * bordure. Pour un texte discret — un compteur, une légende, une marque de
-   * réserve — prendre `textMuted`, qui est à 5,34.
-   *
-   * Vingt et un usages textuels ont été repris le 25/08/2026, dont toutes les
-   * marques de réserve : WCAG les traite comme du texte, et c'est justement
-   * celles qu'on croit décoratives.
+   * Gris le plus clair — **jamais pour du texte.** Au-dessus du seuil des éléments non textuels (3),
+   * en dessous de celui du texte (4,5) : une icône, un chevron, une bordure. Pour un texte discret —
+   * un compteur, une légende, une marque de réserve — prendre `textMuted`.
    */
-  textSubtle: palette.grey[400],
+  textSubtle: palette.grey[500],
   textOnDark: palette.white,
 
   /**
@@ -270,22 +339,22 @@ export const colors = {
    *
    * **La valeur rend à la prose ce que l'exception lui avait pris** : c'est le
    * marine que la règle des paires appelait à l'origine. Mesuré sur `infoBg` :
-   * **9,43**, contre 5,56 pour `primary`. AAA au lieu d'AA de justesse, et
+   * **9,25**, contre 5,49 pour `primary`. AAA au lieu d'AA de justesse, et
    * franchement distinct du bleu cliquable.
    *
    * Le nom suit `textOnDark` : une encre nommée par le fond qu'elle habite.
    */
-  textOnInfoBg: palette.blue[700],
+  textOnInfoBg: palette.blue[800],
   /**
    * LA BARRE DE NAVIGATION EN MARINE (Louis, 14/12/2026, ticket 1246t8z9arb : « Option 2,
    * j'adore »). Le bandeau de myArquos est marine (`EnTeteMarine.tsx`) ; la barre de gauche du web
-   * prend la même couleur pour que les deux se ressemblent. **#00234F, entre marine 700 et 800** :
-   * Louis a voulu, le même soir, « une teinte un poil plus foncée sur web et mobile », puis, le
-   * marine 800 (#001C40) se lisant presque comme du noir à côté du blanc, « OK pour B ». Avant : un gris
+   * prend la même couleur pour que les deux se ressemblent. **#00234F** :
+   * Louis a voulu, le même soir, « une teinte un poil plus foncée sur web et mobile », puis,
+   * #001C40 se lisant presque comme du noir à côté du blanc, « OK pour B ». Avant : un gris
    * presque blanc (« design-eu », 25/09/2026), l'entrée active en bleu pâle et encre de marque.
    *
-   * **Les teintes sont celles de la maquette validée**, artboard « 2 · Menu marine » : la rampe
-   * `marine` pour les encres et l'entrée active, et du blanc TRANSLUCIDE pour le survol, le champ
+   * **Les teintes sont celles de la maquette validée**, artboard « 2 · Menu marine », et le nuancier
+   * du 30/12/2026 n'y touche pas : des bleus grisés pour les encres et l'entrée active, et du blanc TRANSLUCIDE pour le survol, le champ
    * et les filets. Le translucide est écrit ici déjà mélangé au marine (8 %, 14 %, 16 %, 12 %) :
    * la barre n'a qu'un fond, et un jeton opaque se mesure, là où une opacité échappe aux deux
    * contrôles de contraste.
@@ -300,21 +369,21 @@ export const colors = {
   navBg: '#00234F',
   navBgHover: '#14355D', // blanc à 8 % sur le marine
   /** L'entrée ACTIVE : marine clair, encre blanche, en gras. Défait « l'encre de la marque » du 31/08/2026 sur la barre. */
-  navBgActive: palette.marine[600],
+  navBgActive: '#13437D',
   navBorder: '#244268', // blanc à 14 % sur le marine : filets, séparateurs de blocs
-  textOnNav: palette.marine[50],
-  textOnNavMuted: palette.marine[200],
+  textOnNav: '#F5F9FD',
+  textOnNavMuted: '#BFD4ED',
   /** Le titre d'un groupe de la barre (Général, Parc…), un cran plus discret que le texte secondaire. */
-  textOnNavHeading: palette.marine[300],
+  textOnNavHeading: '#99B8DE',
   textOnNavActive: palette.white,
   /** Le champ posé dans la barre (la recherche du menu, celle des Paramètres) : son fond et son cadre. */
   navFieldBg: '#14355D', // blanc à 8 %
   navFieldBorder: '#29466B', // blanc à 16 %
   /** Le raccourci clavier (⌘K) dans le champ de la barre. */
   navKbdBg: '#1F3D64', // blanc à 12 %
-  textOnNavKbd: palette.marine[100],
+  textOnNavKbd: '#DFEAF8',
   /** L'anneau du clavier dans la barre : le bleu d'action n'y fait que 2,15 sur le marine. */
-  navFocus: palette.marine[200],
+  navFocus: '#BFD4ED',
   /** L'étiquette d'alerte posée sur la barre (le compte des tâches, des notifications) : rouge sombre de myArquos. */
   navDangerBg: '#352E4F', // rgba(239,83,80,0.22) sur le marine
   navDangerBorder: '#833D50', // rgba(239,83,80,0.55)
@@ -332,11 +401,11 @@ export const colors = {
    * seulement leur teinte, si bien qu'une barre empilée se lit en niveaux de
    * gris. Elles ne disent rien : le rouge reste réservé à l'alerte (`danger`).
    */
-  chart1: palette.marine[700],
-  chart2: palette.blue[500],
-  chart3: palette.blue[300],
-  chart4: palette.blue[100],
-  chart5: palette.orange[500],
+  chart1: palette.blue[900],
+  chart2: palette.blue[600],
+  chart3: palette.blue[400],
+  chart4: palette.blue[200],
+  chart5: palette.orange[300],
   chart6: palette.grey[400],
   /** La série de comparaison (N-1, la période d'avant) : un gris, en pointillé ou en barre fantôme. */
   chartComparison: palette.grey[300],
@@ -353,32 +422,34 @@ export const colors = {
  * « Ascenseur » pouvait tomber en vert, une pastille verte cesserait de vouloir
  * dire « conforme ».
  *
- * Dix paires, chacune un fond très clair et son encre. Toutes au-dessus de 4,6
- * pour 1 sur leur fond ET de 4,5 sur blanc — vérifiées par
- * `scripts/check-contraste.mjs`, comme les paires de statut.
+ * Le modèle est celui des badges d'Attio (Thomas, 04/11/2026) : un fond très clair, une bordure
+ * fine un cran plus soutenue, l'encre d'un ton moyen de la même teinte. Depuis le 30/12/2026, les
+ * trois se prennent dans le nuancier — fond 50, bordure 200, encre 600 — au lieu de onze triplets
+ * isolés : chaque teinte pèse pareil. Louis, le même jour : les étiquettes restent en plusieurs
+ * couleurs, chaque type garde la sienne. Contrôlées par `scripts/check-contraste.mjs`.
  */
+const tag = (ramp: { readonly 50: string; readonly 200: string; readonly 600: string }) => ({
+  bg: ramp[50],
+  border: ramp[200],
+  ink: ramp[600],
+});
+
 export const tagPalette = {
-  /*
-    Calquées sur les badges d'Attio (Thomas, 04/11/2026, relevé sur Refero) :
-    un fond très clair, une bordure fine un cran plus soutenue, l'encre d'un
-    ton moyen de la même teinte. Les encres d'Attio sont un peu plus claires :
-    elles sont assombries juste assez pour passer 4,5:1 en 12 px.
-  */
-  blue:   { bg: '#EAF2FF', border: '#C9DDFE', ink: '#1F5BC4' },
-  teal:   { bg: '#E6F6F9', border: '#BDE5EE', ink: '#11718A' },
-  green:  { bg: '#E8F6EC', border: '#C3E6CD', ink: '#1F7438' },
-  lime:   { bg: '#EFF6E1', border: '#D5E7B4', ink: '#4A6F12' },
-  amber:  { bg: '#FFF5DC', border: '#F6DFA2', ink: '#8A5A00' },
-  orange: { bg: '#FFF0E5', border: '#FBD5B8', ink: '#A44C0C' },
-  red:    { bg: '#FEEDEB', border: '#F9CDC7', ink: '#B9352A' },
-  pink:   { bg: '#FCEDF6', border: '#F3C9E1', ink: '#A72E76' },
-  purple: { bg: '#F3EFFE', border: '#DACFFB', ink: '#6A3FCB' },
-  indigo: { bg: '#EEF0FE', border: '#CFD5FB', ink: '#4141BE' },
+  blue: tag(palette.blue),
+  teal: tag(palette.teal),
+  green: tag(palette.green),
+  lime: tag(palette.lime),
+  amber: tag(palette.amber),
+  orange: tag(palette.orange),
+  red: tag(palette.red),
+  pink: tag(palette.pink),
+  purple: tag(palette.purple),
+  indigo: tag(palette.indigo),
   /**
    * La teinte neutre. Elle n'entre pas dans le tirage automatique : on la
    * choisit, pour une valeur qui ne doit pas ressortir (« Autre »).
    */
-  slate:  { bg: '#F2F4F6', border: '#DDE1E6', ink: '#525E6A' },
+  slate: tag(palette.grey),
 } as const;
 
 export type TagTone = keyof typeof tagPalette;

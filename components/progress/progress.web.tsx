@@ -13,7 +13,7 @@ import { borner, proportionTone } from '../_lib/proportion';
 const TONES = {
   success: 'bg-success',
   warning: 'bg-warning',
-  danger: 'bg-danger',
+  danger: 'bg-danger-mark',
   primary: 'bg-primary',
   // Une quantité sans jugement (le stock d'une pièce au-dessus de son seuil).
   neutral: 'bg-text-subtle',
