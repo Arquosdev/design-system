@@ -185,6 +185,9 @@ export const icons = {
   /** Une constellation de points, dessinée par le design system : Phosphor n'a
    *  rien de ce genre, et son étincelle faisait daté (Louis, 09/10/2026). */
   aiAssist: 'Constellation',
+  /** Un agent qui travaille seul (la bibliothèque d'agents). Un petit robot, pour ne plus le
+   *  confondre avec l'assistant à qui l'on parle (Louis, 30/12/2026, ticket 1246t8zbqzc). */
+  aiAgent: 'Robot',
   /** Une valeur que l'écran SAIT calculer — la course d'une gaine, tirée de
    *  trois hauteurs ou de la somme des entre-niveaux. Le rôle dit « je peux la
    *  calculer pour toi », jamais « voici une calculatrice ». */

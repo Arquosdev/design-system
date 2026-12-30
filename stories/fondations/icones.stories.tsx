@@ -22,7 +22,7 @@ const GROUPES: { title: string; roles: IconRole[] }[] = [
     roles: ['compliant', 'check', 'discrepancy', 'blocking', 'warning', 'info', 'notApplicable', 'offline', 'sync', 'syncPaused'],
   },
   { title: 'Photos', roles: ['photo', 'photos', 'takePhoto', 'photoUnavailable', 'switchCamera'] },
-  { title: 'Le métier', roles: ['document', 'tag', 'safety', 'maintenance', 'measure', 'aiAssist'] },
+  { title: 'Le métier', roles: ['document', 'tag', 'safety', 'maintenance', 'measure', 'aiAssist', 'aiAgent'] },
 ];
 
 export const Icones: Story = {

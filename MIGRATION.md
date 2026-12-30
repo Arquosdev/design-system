@@ -1,5 +1,10 @@
 # Monter une app vers la version courante
 
+## Une icône pour les agents (30/12/2026, ticket 1246t8zbqzc)
+
+**Nouveau** (web et mobile) : le rôle `aiAgent`, un petit robot, pour un agent qui travaille seul.
+`aiAssist` (la constellation) reste l'assistant à qui l'on parle. Rien à reprendre.
+
 ## Un champ peut porter son propre éditeur (29/12/2026, ticket 1246t8z8rm5)
 
 **Nouveau** (web) : `editor` sur `FieldRow`, qui remplace l'éditeur du `kind` quand on clique la
