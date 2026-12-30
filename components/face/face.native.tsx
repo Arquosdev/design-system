@@ -66,13 +66,15 @@ export interface FaceProps {
   size?: number;
   /** L'assistant travaille : il cherche des yeux. */
   thinking?: boolean;
+  /** Immobile tant qu'il ne réfléchit pas : un petit visage, à côté d'un texte. */
+  still?: boolean;
   /** Ce qui est annoncé au lecteur d'écran. Vide, le dessin est décoratif. */
   label?: string;
   style?: StyleProp<ViewStyle>;
 }
 
 /** L'icône `aiAssist`. Interne au design system : un écran prend `Icon role="aiAssist"`. */
-export function FaceGlyph({ size = 18, color = colors.text, filled = false, still = false, strokeWidth = 0, label, style }: { size?: number; color?: string; filled?: boolean; still?: boolean; strokeWidth?: number; label?: string; style?: StyleProp<ViewStyle> }) {
+export function FaceGlyph({ size = 18, color = colors.text, filled = false, still = true, strokeWidth = 0, label, style }: { size?: number; color?: string; filled?: boolean; still?: boolean; strokeWidth?: number; label?: string; style?: StyleProp<ViewStyle> }) {
   const immobile = useMoinsDeMouvement() || still || filled;
   return (
     <View style={[{ width: size, height: size }, style]} {...annonce(label)}>
@@ -89,8 +91,9 @@ export function FaceGlyph({ size = 18, color = colors.text, filled = false, stil
   );
 }
 
-export function Face({ size = 24, thinking = false, label, style }: FaceProps) {
-  const immobile = useMoinsDeMouvement();
+export function Face({ size = 24, thinking = false, still = false, label, style }: FaceProps) {
+  const moins = useMoinsDeMouvement();
+  const immobile = moins || (still && !thinking);
   return (
     <View style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.primary }, style]} {...annonce(label, thinking)}>
       <Eyes size={size} xs={EYES} y={EYE_Y} r={EYE_R} color={colors.textOnDark} immobile={immobile} thinking={thinking} />

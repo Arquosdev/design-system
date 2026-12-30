@@ -10,4 +10,4 @@ export interface AiMarkProps extends Omit<FaceProps, 'size' | 'still'> {
   size?: keyof typeof TAILLES;
 }
 
-export const AiMark = ({ size = 'md', ...props }: AiMarkProps) => <Face size={TAILLES[size]} {...props} />;
+export const AiMark = ({ size = 'md', ...props }: AiMarkProps) => <Face size={TAILLES[size]} still={size !== 'lg'} {...props} />;

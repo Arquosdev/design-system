@@ -338,7 +338,7 @@ export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'role' | 
    * alors décorative, et la répéter fait bégayer le lecteur d'écran.
    */
   label?: string;
-  /** `aiAssist` seulement : le visage immobile, dans une barre de navigation. Ailleurs, il est animé. */
+  /** `aiAssist` seulement : le visage immobile. Il l'est par défaut : seul un grand visage (`Face`) bouge. */
   still?: boolean;
 }
 

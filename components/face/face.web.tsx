@@ -8,7 +8,7 @@ import { BLINK, EYES, EYE_R, EYE_Y, FILLED_PATH, FROM_256, GLYPH, SEARCH } from 
 /*
   Le VISAGE de l'assistant (Louis, 30/12/2026, ticket 1246t8zc0bx) : un rond bleu, deux yeux blancs. Il cligne, suit la
   souris et ce qu'on écrit, et cherche des yeux quand il réfléchit. `FaceGlyph` est le même en icône à deux tons, dans la
-  couleur de ses voisines ; `still` l'immobilise, pour une barre de navigation.
+  couleur de ses voisines, et il est immobile : seul un grand visage bouge (Louis, 30/12/2026, ticket 1246t8zc10d).
 
   Le clignement et la recherche sont en SMIL, dans le dessin : aucune feuille de style à déclarer chez qui le pose. Quand
   le système demande moins de mouvement, il est immobile.
@@ -105,12 +105,14 @@ export interface FaceProps extends Dessin {
   size?: number | string;
   /** L'assistant travaille : il cherche des yeux. */
   thinking?: boolean;
+  /** Immobile tant qu'il ne réfléchit pas : un petit visage, à côté d'un texte. */
+  still?: boolean;
   /** Ce qui est annoncé au lecteur d'écran. Vide, le dessin est décoratif. */
   label?: string;
 }
 
 /** L'icône `aiAssist`. Interne au design system : un écran prend `Icon role="aiAssist"`. */
-export function FaceGlyph({ size = 18, filled = false, still = false, strokeWidth = 0, stroke, ...props }: Dessin & { size?: number | string; filled?: boolean; still?: boolean }) {
+export function FaceGlyph({ size = 18, filled = false, still = true, strokeWidth = 0, stroke, ...props }: Dessin & { size?: number | string; filled?: boolean; still?: boolean }) {
   const immobile = useMoinsDeMouvement() || still || filled;
   void stroke;
   return (
@@ -126,8 +128,9 @@ export function FaceGlyph({ size = 18, filled = false, still = false, strokeWidt
   );
 }
 
-export function Face({ size = 24, thinking = false, label, className, ...props }: FaceProps) {
-  const immobile = useMoinsDeMouvement();
+export function Face({ size = 24, thinking = false, still = false, label, className, ...props }: FaceProps) {
+  const moins = useMoinsDeMouvement();
+  const immobile = moins || (still && !thinking);
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24"
