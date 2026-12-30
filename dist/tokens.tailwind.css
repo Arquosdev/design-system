@@ -9,35 +9,42 @@
 @theme {
   /* Couleurs sémantiques */
   --color-primary: #0D5AB7;
-  --color-primary-dark: #073B6F;
+  --color-primary-dark: #083A76;
   --color-brand: #00295B;
   --color-brand-band: #00234F;
   --color-brand-band-veil: rgba(255,255,255,0.12);
-  --color-success: #0C7C59;
-  --color-success-bg: #DFF7F3;
-  --color-on-success-bg: #0C7C59;
-  --color-danger: #BE3A37;
-  --color-danger-bg: #FCE6E6;
-  --color-on-danger-bg: #943124;
+  --color-success: #01713F;
+  --color-success-bg: #D7F2DF;
+  --color-success-border: #B2E6C3;
+  --color-on-success-bg: #025D33;
+  --color-danger: #AF141F;
+  --color-danger-bg: #FEE2E0;
+  --color-danger-border: #FEC8C4;
+  --color-on-danger-bg: #901218;
+  --color-danger-mark: #DC4041;
   --color-warning: #FFA522;
-  --color-warning-bg: #FFF3DD;
-  --color-on-warning-bg: #996315;
-  --color-info-bg: #E1ECFA;
+  --color-warning-bg: #F8E8C8;
+  --color-warning-border: #FBD17E;
+  --color-on-warning-bg: #694501;
+  --color-call-bg: #FEF2E6;
+  --color-on-call-bg: #964201;
+  --color-info-bg: #DCEBFF;
+  --color-info-border: #BEDAFE;
   --color-on-info-bg: #0D5AB7;
-  --color-inactive-bg: #EAEEF1;
-  --color-on-inactive-bg: #4D5B66;
+  --color-inactive-bg: #E8EBEF;
+  --color-on-inactive-bg: #424E5F;
   --color-bg: #FFFFFF;
-  --color-bg-subtle: #FCFDFE;
-  --color-bg-selected: #F5F8FD;
-  --color-bg-hover: #FAFBFC;
-  --color-bg-muted: #F6F7F9;
-  --color-border: #C8D3DA;
-  --color-border-soft: #EAEEF1;
-  --color-text: #232B2F;
-  --color-text-muted: #5D6D79;
-  --color-text-subtle: #8094A3;
+  --color-bg-subtle: #FFFFFF;
+  --color-bg-selected: #EEF5FE;
+  --color-bg-hover: #F4F6F9;
+  --color-bg-muted: #F4F6F9;
+  --color-border: #CDD3DC;
+  --color-border-soft: #E8EBEF;
+  --color-text: #1F2835;
+  --color-text-muted: #535F71;
+  --color-text-subtle: #727E90;
   --color-text-on-dark: #FFFFFF;
-  --color-text-on-info-bg: #073B6F;
+  --color-text-on-info-bg: #083A76;
   --color-nav-bg: #00234F;
   --color-nav-bg-hover: #14355D;
   --color-nav-bg-active: #13437D;
@@ -58,68 +65,124 @@
   --color-black: #000000;
   --color-chart1: #00295B;
   --color-chart2: #0D5AB7;
-  --color-chart3: #5A9CEC;
-  --color-chart4: #B4D2F5;
+  --color-chart3: #5DA3FD;
+  --color-chart4: #BEDAFE;
   --color-chart5: #FFA522;
-  --color-chart6: #8094A3;
-  --color-chart-comparison: #A4B5C1;
-  --color-chart-grid: #EAEEF1;
+  --color-chart6: #949FB0;
+  --color-chart-comparison: #B2BBC8;
+  --color-chart-grid: #E8EBEF;
 
   /* Palette — pour les cas que le sémantique ne couvre pas */
-  --color-blue-50: #E1ECFA;
-  --color-blue-100: #B4D2F5;
-  --color-blue-200: #87B7F0;
-  --color-blue-300: #5A9CEC;
-  --color-blue-400: #2F7BCE;
-  --color-blue-500: #0D5AB7;
-  --color-blue-600: #0A4B93;
-  --color-blue-700: #073B6F;
-  --color-blue-800: #052B4B;
-  --color-marine-50: #F5F9FD;
-  --color-marine-100: #DFEAF8;
-  --color-marine-200: #BFD4ED;
-  --color-marine-300: #99B8DE;
-  --color-marine-400: #6E97C8;
-  --color-marine-500: #3B6DA7;
-  --color-marine-600: #13437D;
-  --color-marine-700: #00295B;
-  --color-marine-800: #001C40;
-  --color-orange-50: #FFF3DD;
-  --color-orange-100: #FFE0B0;
-  --color-orange-200: #FFCD84;
-  --color-orange-300: #FFBA58;
-  --color-orange-400: #FFA836;
-  --color-orange-500: #FFA522;
-  --color-orange-600: #CC841B;
-  --color-orange-700: #996315;
-  --color-orange-800: #66420E;
-  --color-green-50: #F3FCFB;
-  --color-green-100: #DFF7F3;
-  --color-green-200: #B6ECE3;
-  --color-green-300: #85E0D1;
-  --color-green-400: #59D4C0;
-  --color-green-500: #2EB89A;
-  --color-green-600: #17A679;
-  --color-green-700: #0C7C59;
-  --color-green-800: #032B1F;
-  --color-red-50: #FDF7F7;
-  --color-red-100: #FCE6E6;
-  --color-red-200: #EB9E9F;
-  --color-red-300: #E26F71;
-  --color-red-400: #DA494B;
-  --color-red-500: #BE3A37;
-  --color-red-600: #943124;
-  --color-red-700: #5E1F17;
-  --color-red-800: #2D0F0B;
-  --color-grey-50: #F6F7F9;
-  --color-grey-100: #EAEEF1;
-  --color-grey-200: #C8D3DA;
-  --color-grey-300: #A4B5C1;
-  --color-grey-400: #8094A3;
-  --color-grey-500: #5D6D79;
-  --color-grey-600: #4D5B66;
-  --color-grey-700: #3F4950;
-  --color-grey-800: #232B2F;
+  --color-blue-50: #EEF5FE;
+  --color-blue-100: #DCEBFF;
+  --color-blue-200: #BEDAFE;
+  --color-blue-300: #91C1FF;
+  --color-blue-400: #5DA3FD;
+  --color-blue-500: #2C7FE4;
+  --color-blue-600: #0D5AB7;
+  --color-blue-700: #044A98;
+  --color-blue-800: #083A76;
+  --color-blue-900: #00295B;
+  --color-indigo-50: #F2F4FF;
+  --color-indigo-100: #E4E9FF;
+  --color-indigo-200: #CDD5FE;
+  --color-indigo-300: #ADB8FF;
+  --color-indigo-400: #8B96FE;
+  --color-indigo-500: #686FE9;
+  --color-indigo-600: #4A4CBD;
+  --color-indigo-700: #3C3E9C;
+  --color-indigo-800: #2E3179;
+  --color-indigo-900: #22245A;
+  --color-purple-50: #F5F2FE;
+  --color-purple-100: #ECE5FF;
+  --color-purple-200: #DCCFFF;
+  --color-purple-300: #C6AEFF;
+  --color-purple-400: #AE88FB;
+  --color-purple-500: #8E60E1;
+  --color-purple-600: #6B3DB6;
+  --color-purple-700: #583296;
+  --color-purple-800: #442775;
+  --color-purple-900: #321D57;
+  --color-pink-50: #FDF0F6;
+  --color-pink-100: #FCE1EE;
+  --color-pink-200: #F9C7DF;
+  --color-pink-300: #F2A1CA;
+  --color-pink-400: #E477B1;
+  --color-pink-500: #C64C91;
+  --color-pink-600: #9C296D;
+  --color-pink-700: #812159;
+  --color-pink-800: #641B44;
+  --color-pink-900: #4B1332;
+  --color-red-50: #FEF1F0;
+  --color-red-100: #FEE2E0;
+  --color-red-200: #FEC8C4;
+  --color-red-300: #FEA09B;
+  --color-red-400: #F9716C;
+  --color-red-500: #DC4041;
+  --color-red-600: #AF141F;
+  --color-red-700: #901218;
+  --color-red-800: #701112;
+  --color-red-900: #540D0C;
+  --color-orange-50: #FEF2E6;
+  --color-orange-100: #FFE5CB;
+  --color-orange-200: #FFCD97;
+  --color-orange-300: #FFA522;
+  --color-orange-400: #EB8400;
+  --color-orange-500: #C56001;
+  --color-orange-600: #964201;
+  --color-orange-700: #7E3400;
+  --color-orange-800: #642600;
+  --color-orange-900: #4C1A00;
+  --color-amber-50: #FDF4E0;
+  --color-amber-100: #F8E8C8;
+  --color-amber-200: #FBD17E;
+  --color-amber-300: #F2B106;
+  --color-amber-400: #D19500;
+  --color-amber-500: #A77606;
+  --color-amber-600: #7D5503;
+  --color-amber-700: #694501;
+  --color-amber-800: #533400;
+  --color-amber-900: #3F2600;
+  --color-lime-50: #F1F7E9;
+  --color-lime-100: #E3EFD2;
+  --color-lime-200: #CAE2A9;
+  --color-lime-300: #A7CD6B;
+  --color-lime-400: #89B147;
+  --color-lime-500: #659003;
+  --color-lime-600: #486B00;
+  --color-lime-700: #3A5801;
+  --color-lime-800: #2B4500;
+  --color-lime-900: #1E3300;
+  --color-green-50: #EBF8EF;
+  --color-green-100: #D7F2DF;
+  --color-green-200: #B2E6C3;
+  --color-green-300: #78D59B;
+  --color-green-400: #48BB79;
+  --color-green-500: #049957;
+  --color-green-600: #01713F;
+  --color-green-700: #025D33;
+  --color-green-800: #014927;
+  --color-green-900: #00361B;
+  --color-teal-50: #EBF7F9;
+  --color-teal-100: #D7EFF4;
+  --color-teal-200: #B2E1EC;
+  --color-teal-300: #78CCE0;
+  --color-teal-400: #21B4D1;
+  --color-teal-500: #078FA9;
+  --color-teal-600: #01697E;
+  --color-teal-700: #005668;
+  --color-teal-800: #014352;
+  --color-teal-900: #00323E;
+  --color-grey-50: #F4F6F9;
+  --color-grey-100: #E8EBEF;
+  --color-grey-200: #CDD3DC;
+  --color-grey-300: #B2BBC8;
+  --color-grey-400: #949FB0;
+  --color-grey-500: #727E90;
+  --color-grey-600: #535F71;
+  --color-grey-700: #424E5F;
+  --color-grey-800: #313B4A;
+  --color-grey-900: #1F2835;
   --color-white: #FFFFFF;
   --color-black: #000000;
 
@@ -251,7 +314,7 @@
   --shadow-control: 0 0 0 1px rgba(16, 24, 40, 0.12), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
   --shadow-control-hover: 0 0 0 1px rgba(16, 24, 40, 0.18), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
   --shadow-control-solid: 0 1px 2px 0 rgba(16, 24, 40, 0.1);
-  --shadow-control-inactive: inset 0 0 0 1px #C8D3DA, inset 0 2px 0 0 #F6F7F9;
+  --shadow-control-inactive: inset 0 0 0 1px #CDD3DC, inset 0 2px 0 0 #F4F6F9;
   --shadow-fab: 0 4px 12px rgba(13, 90, 183, 0.30);
 }
 
@@ -259,27 +322,27 @@
  * Ne pas les redéfinir dans les apps — la traduction se fait ici. */
 :root {
   --background: #FFFFFF;
-  --foreground: #232B2F;
+  --foreground: #1F2835;
   --card: #FFFFFF;
-  --card-foreground: #232B2F;
+  --card-foreground: #1F2835;
   --popover: #FFFFFF;
-  --popover-foreground: #232B2F;
+  --popover-foreground: #1F2835;
   --primary: #0D5AB7;
   --primary-foreground: #FFFFFF;
-  --secondary: #E1ECFA;
+  --secondary: #DCEBFF;
   --secondary-foreground: #0D5AB7;
-  --muted: #F6F7F9;
-  --muted-foreground: #5D6D79;
-  --accent: #E1ECFA;
+  --muted: #F4F6F9;
+  --muted-foreground: #535F71;
+  --accent: #DCEBFF;
   --accent-foreground: #0D5AB7;
-  --destructive: #BE3A37;
+  --destructive: #AF141F;
   --destructive-foreground: #FFFFFF;
-  --success: #0C7C59;
+  --success: #01713F;
   --success-foreground: #FFFFFF;
   --warning: #FFA522;
-  --warning-foreground: #232B2F;
-  --border: #C8D3DA;
-  --input: #C8D3DA;
+  --warning-foreground: #1F2835;
+  --border: #CDD3DC;
+  --input: #CDD3DC;
   --ring: #0D5AB7;
   --radius: 8px;
 }
@@ -339,12 +402,12 @@
   --animate-repere-libelle: repere-libelle 3200ms ease-out;
 
   @keyframes repere {
-    0%, 38% { background-color: #E1ECFA; }
+    0%, 38% { background-color: #DCEBFF; }
     100% { background-color: transparent; }
   }
   @keyframes repere-libelle {
     0%, 38% { text-decoration-color: #0D5AB7; color: #0D5AB7; }
-    100% { text-decoration-color: transparent; color: #5D6D79; }
+    100% { text-decoration-color: transparent; color: #535F71; }
   }
 }
 
@@ -374,12 +437,12 @@
 @media (prefers-reduced-motion: reduce) {
   @theme {
     @keyframes repere {
-      0%, 80% { background-color: #E1ECFA; }
+      0%, 80% { background-color: #DCEBFF; }
       100% { background-color: transparent; }
     }
     @keyframes repere-libelle {
       0%, 80% { text-decoration-color: #0D5AB7; color: #0D5AB7; }
-      100% { text-decoration-color: transparent; color: #5D6D79; }
+      100% { text-decoration-color: transparent; color: #535F71; }
     }
   }
 }
@@ -446,10 +509,10 @@
 /* Le bouton blanc et ce qui se dessine comme lui. Le dégradé seul : le contour reste
  * `shadow-control`, qu’un fond d’état posé après (`bg-info-bg`) ne doit pas emporter. */
 @utility relief-outline {
-  background-image: linear-gradient(#FFFFFF, #F6F7F9);
+  background-image: linear-gradient(#FFFFFF, #F4F6F9);
   @media (hover: hover) {
     &:hover {
-      background-image: linear-gradient(#F6F7F9, #EAEEF1);
+      background-image: linear-gradient(#F4F6F9, #E8EBEF);
     }
   }
 }

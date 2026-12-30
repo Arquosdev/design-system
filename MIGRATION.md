@@ -1,5 +1,21 @@
 # Monter une app vers la version courante
 
+## Le nuancier : onze couleurs, dix tons (30/12/2026, ticket 1246t8zbzhf)
+
+**Change** (web et mobile) : `palette` porte onze couleurs (`blue`, `indigo`, `purple`, `pink`, `red`, `orange`,
+`amber`, `lime`, `green`, `teal`, `grey`) de dix tons, 50 à 900, à la même clarté d'une couleur à l'autre. Les
+états et `tagPalette` s'y prennent : état = fond 100, bordure 200, encre 700 ; étiquette de type = 50, 200, 600.
+Chaque type garde sa teinte. La marque ne bouge pas (`primary`, `warning`, `brand`), ni la barre marine.
+**Nouveau** : `successBorder`, `dangerBorder`, `warningBorder`, `infoBorder` ; `dangerMark`, le rouge d'une
+jauge ou d'un point ; `callBg` / `onCallBg`, un dépannage fait au planning.
+**À reprendre chez un consommateur** :
+- LES NUMÉROS CHANGENT DE SENS : le bleu de la marque est `blue[600]` (500 avant), l'orange `orange[300]` (500) ;
+- `palette.marine` n'existe plus : le marine des titres est `blue[900]`, `colors.brand` ;
+- une barre ou un point rouge passe de `bg-danger` à `bg-danger-mark` ;
+- une bordure `border-success/20` posée sur `bg-success-bg` devient `border-success-border` ;
+- une couleur recopiée en dur (carte, PDF, email, `TONS` du téléphone) se relit ici ;
+- `bgSubtle` est blanc : une surface qui comptait sur lui pour se détacher prend `bgMuted`.
+
 ## La recherche sur la page, à la hauteur d'un bouton (30/12/2026, ticket 1246t8zbvyh)
 
 **Change** (web) : `SearchField` et `searchFrameClass()` passent de 34 à 28 px sur la page, texte de 13 px,

@@ -31,7 +31,7 @@ function resoudre(classe) {
   // `bg-success-bg` → colors.successBg ; `text-orange-700` → palette.orange[700]
   const nu = classe.replace(/^(bg|text|border)-/, '');
 
-  const rampe = /^(blue|marine|orange|green|red|grey)-(\d{2,3})$/.exec(nu);
+  const rampe = /^(blue|indigo|purple|pink|red|orange|amber|lime|green|teal|grey)-(\d{2,3})$/.exec(nu);
   if (rampe) return palette[rampe[1]]?.[Number(rampe[2])] ?? null;
 
   // Le vocabulaire shadcn traduit par `tokens.tailwind.css`.
@@ -40,13 +40,13 @@ function resoudre(classe) {
     foreground: colors.text,
     primary: colors.primary,
     'primary-foreground': colors.textOnDark,
-    secondary: palette.grey[100],
+    secondary: colors.infoBg,
     'secondary-foreground': colors.text,
     destructive: colors.danger,
     'destructive-foreground': colors.textOnDark,
     muted: colors.bgMuted,
     'muted-foreground': colors.textMuted,
-    accent: palette.blue[50],
+    accent: colors.infoBg,
     'accent-foreground': colors.primary,
   };
   if (ALIAS[nu]) return ALIAS[nu];
@@ -116,7 +116,7 @@ function seuilPour(source) {
 /**
  * La palette brute dans un composant.
  *
- * `CLAUDE.md` l'interdit — `colors.primary`, jamais `palette.blue[500]` — mais
+ * `CLAUDE.md` l'interdit — `colors.primary`, jamais `palette.blue[600]` — mais
  * rien ne le vérifiait, et cinq composants posaient `bg-blue-50 text-blue-700`
  * à la main pour dire « cette entrée est retenue ». Une teinte employée cinq
  * fois mérite son nom : c'est ce qui permet de la changer une seule fois.
@@ -134,7 +134,7 @@ function paletteBrute(source) {
       .some((l) => l.includes('palette-brute-ok:'));
     if (autorisee) return;
     for (const [, classe] of row.matchAll(
-      /\b((?:bg|text|border)-(?:blue|marine|orange|green|red|grey)-\d{2,3})\b/g,
+      /\b((?:bg|text|border)-(?:blue|indigo|purple|pink|red|orange|amber|lime|green|teal|grey)-\d{2,3})\b/g,
     )) {
       fautes.push({ row: i + 1, classe });
     }
@@ -177,8 +177,9 @@ const PAIRES = [
   ['successBg', 'onSuccessBg'],
   ['dangerBg', 'onDangerBg'],
   ['warningBg', 'onWarningBg'],
+  ['callBg', 'onCallBg'],
   // `onInfoBg` vaut `primary` : l'exception voulue par Louis le 31/08/2026 pour
-  // que l'état sélectionné porte l'encre de la marque. 5,56 — au-dessus du
+  // que l'état sélectionné porte l'encre de la marque. 5,49 — au-dessus du
   // seuil, en dessous de AAA, et c'est assumé. Ce contrôle la mesure, il ne la
   // défait pas.
   ['infoBg', 'onInfoBg'],
