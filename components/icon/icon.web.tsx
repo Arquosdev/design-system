@@ -133,7 +133,7 @@ import {
   NavigationArrow,
 } from '@phosphor-icons/react';
 
-import { iconSize, iconWeight, type IconRole } from '../../src/icons';
+import { glyphStroke, glyphWeight, iconSize, type IconRole, type IconWeightToken } from '../../src/icons';
 import { cn } from '../_lib/cn';
 import { CONSTELLATION } from './constellation';
 
@@ -331,8 +331,8 @@ export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'role' | 
   role: IconRole;
   /** Échelon de `iconSize`. Défaut `md` (18). */
   size?: keyof typeof iconSize;
-  /** Échelon de `iconWeight`. Défaut `default` (bold). */
-  weight?: keyof typeof iconWeight;
+  /** Échelon de `iconWeight`. Défaut `default` (deux tons ; un signe reste au trait, voir `glyphWeight`). */
+  weight?: IconWeightToken;
   /**
    * Ce que l'icône dit, quand elle le dit seule.
    *
@@ -358,10 +358,12 @@ export function Icon({
   ...props
 }: IconProps) {
   const Glyph = GLYPHS[role];
+  const renfort = glyphStroke(role, size, weight);
   return (
     <Glyph
       size={iconSize[size]}
-      weight={iconWeight[weight]}
+      weight={glyphWeight(role, size, weight)}
+      {...(renfort ? { stroke: 'currentColor', strokeWidth: renfort } : {})}
       /*
         Le rôle est écrit dans le DOM, et ce n'est pas décoratif.
 

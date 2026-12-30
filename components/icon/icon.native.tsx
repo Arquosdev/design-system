@@ -137,7 +137,7 @@ import {
 import { Circle, Svg } from 'react-native-svg';
 
 import { colors } from '../../src/colors';
-import { iconSize, iconWeight, type IconRole } from '../../src/icons';
+import { glyphStroke, glyphWeight, iconSize, type IconRole, type IconWeightToken } from '../../src/icons';
 import { CONSTELLATION } from './constellation';
 
 /** Le dessin de `aiAssist`, tracé ici comme sur le web (voir ./constellation.ts). */
@@ -314,8 +314,8 @@ export interface IconProps {
   role: IconRole;
   /** Échelon de `iconSize`. Défaut `md` (18). */
   size?: keyof typeof iconSize;
-  /** Échelon de `iconWeight`. Défaut `default` (bold). */
-  weight?: keyof typeof iconWeight;
+  /** Échelon de `iconWeight`. Défaut `default` (deux tons ; un signe reste au trait, voir `glyphWeight`). */
+  weight?: IconWeightToken;
   /**
    * Ce que l'icône dit, quand elle le dit seule. Vide, elle est décorative et
    * se masque aux lecteurs d'écran — même règle que sur le web.
@@ -340,10 +340,12 @@ export function Icon({
   style,
 }: IconProps) {
   const Dessin = DESSINS[role];
+  const renfort = glyphStroke(role, size, weight);
   return (
     <Dessin
       size={iconSize[size]}
-      weight={iconWeight[weight]}
+      weight={glyphWeight(role, size, weight)}
+      {...(renfort ? { stroke: color, strokeWidth: renfort } : {})}
       color={color}
       style={style}
       {...(label

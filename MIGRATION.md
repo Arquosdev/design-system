@@ -1,5 +1,16 @@
 # Monter une app vers la version courante
 
+## Les icônes en deux tons (30/12/2026, ticket 1246t8zbzhp)
+
+**Change** (web et mobile) : `Icon` dessine une chose en deux tons (Phosphor « duotone ») : le
+trait, et la même couleur à 20 % dedans. `default` était en gras, `subtle` au trait ; `active` reste
+plein. Les signes (flèches, chevrons, « + », croix, coche, points, loupe…) restent au trait. Aucune
+couleur, aucune taille ne bouge.
+**Nouveau** : `LINE_ICONS`, `glyphWeight` et `glyphStroke` (`src/icons.ts`), et
+`scripts/check-icones.mjs`, à lancer sur ses propres dossiers.
+**À reprendre chez un consommateur** : retirer `weight="active"` des icônes qui accompagnent un
+titre ou une ligne ; il ne reste que sur un état (onglet sélectionné, statut, lecture et pause).
+
 ## Une icône pour les agents (30/12/2026, ticket 1246t8zbqzc)
 
 **Nouveau** (web et mobile) : le rôle `aiAgent`, un petit robot, pour un agent qui travaille seul.

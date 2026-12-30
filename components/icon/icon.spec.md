@@ -39,11 +39,36 @@ d'un coup.
 | --- | --- | --- |
 | `role` | — | Le rôle métier, pas le nom du dessin |
 | `size` | `'md'` | `xs` 14 · `sm` 16 · `md` 18 · `lg` 22 · `xl` 28 |
-| `weight` | `'default'` | `default` bold · `active` fill · `subtle` regular |
+| `weight` | `'default'` | `default` deux tons · `active` plein · `subtle` deux tons au trait fin |
 | `label` | — | Ce que l'icône dit, **quand elle le dit seule** |
 
-**La graisse est sémantique** : `active` quand l'icône *est* la chose — pastille
-d'état, onglet sélectionné ; `default` quand elle accompagne un texte.
+## Deux tons, sauf les signes
+
+**Toute icône qui montre une chose est en deux tons** (Louis, 30/12/2026, ticket
+1246t8zbzhp) : le trait, et la même couleur à 20 % dans la forme. Aucune couleur
+ne s'ajoute, l'icône garde celle de son parent.
+
+**Un signe reste au trait** : flèche, chevron, « + », croix, coche, points,
+loupe, réglettes, cercle vide. Il n'a pas de forme à remplir, et un « + » en deux
+tons est un carré gris. La liste est `LINE_ICONS` (`src/icons.ts`), par nom de
+dessin.
+
+**Le dessin se choisit dans la pièce, jamais à l'écran** (`glyphWeight` et
+`glyphStroke`) :
+
+| `weight` | Une chose | Un signe |
+| --- | --- | --- |
+| `default` | deux tons ; trait renforcé jusqu'à `md`, pour tenir à 14 px à côté d'un texte | gras jusqu'à `md`, au trait au-delà |
+| `active` | plein | gras |
+| `subtle` | deux tons, trait fin | au trait |
+
+**`active` dit un état, il ne décore pas** : l'onglet sélectionné, la pastille
+d'un statut, lecture et pause. Une icône posée devant un titre ou dans une ligne
+prend `default`, donc rien à écrire.
+
+`node scripts/check-icones.mjs <dossiers>` refuse une graisse Phosphor écrite à
+la main, un import de Phosphor hors de la pièce, un `active` posé sur une chose
+qui n'est pas un état, et un signe rendu en deux tons.
 
 **`label` se laisse vide la plupart du temps.** Si un texte voisin dit déjà la
 chose, l'icône est décorative et se masque aux lecteurs d'écran. Dans un
@@ -57,7 +82,8 @@ chose, l'icône est décorative et se masque aux lecteurs d'écran. Dans un
 <IconButton label="Supprimer" icon={<Icon role="delete" size="sm" />} />
 ```
 
-Ajouter un rôle : deux lignes dans `src/icons.ts`, une dans `icon.web.tsx`.
+Ajouter un rôle : deux lignes dans `src/icons.ts`, une dans `icon.web.tsx`. Si le
+dessin est un signe, son nom va aussi dans `LINE_ICONS`.
 
 ## Anatomie
 
@@ -82,9 +108,6 @@ Le design system ne dépend d'aucun paquet Phosphor : chaque app installe le sie
 npm install @phosphor-icons/react   # web
 npm install phosphor-react-native   # mobile
 ```
-
-Côté mobile, `Icon` n'existe pas encore : lire le nom du dessin dans `icons` et
-la taille dans `iconSize`.
 
 Le vocabulaire complet est dans la vitrine : **Fondations → Icônes**.
 

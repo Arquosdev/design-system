@@ -87,7 +87,7 @@ export function Accordion({
             les deux formulaires d'un même relevé se ressemblent (Thomas, 27/10/2026). */}
         {icon ? (
           <View style={styles.tuile}>
-            <Icon role={icon} size="md" weight="active" color={colors.primary} />
+            <Icon role={icon} size="md" color={colors.primary} />
           </View>
         ) : null}
 
