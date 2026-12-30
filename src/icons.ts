@@ -31,20 +31,21 @@ export const iconSize = {
 } as const;
 
 /**
- * Graisses Phosphor retenues. Phosphor en propose six ; trois suffisent, et
- * s'en tenir à celles-là est ce qui donne au produit un trait reconnaissable.
+ * Graisses des icônes qui montrent un OBJET : un trait, et un aplat pâle de la même couleur à
+ * l'intérieur, le « duotone » de Phosphor (Louis, 30/12/2026, ticket 1246t8zbzhp : « j'aurais aimé
+ * mettre des icônes duotone […] modifier partout »).
  *
  * Le choix n'est pas esthétique, il est sémantique : `fill` dit que l'icône
- * *est* la chose (une pastille d'état, un onglet actif), `bold` dit qu'elle
- * accompagne un texte.
+ * *est* la chose (une pastille d'état, un onglet actif), le deux tons qu'elle
+ * accompagne un texte. Un SIGNE n'est jamais en deux tons : voir `LINE_ICONS`.
  */
 export const iconWeight = {
   /** Le trait courant — l'icône accompagne un libellé ou une action. */
-  default: 'bold',
+  default: 'duotone',
   /** L'icône est elle-même l'objet : pastille d'état, onglet sélectionné. */
   active: 'fill',
-  /** Trait fin — décor discret, jamais porteur d'information seule. */
-  subtle: 'regular',
+  /** Décor discret, jamais porteur d'information seule. Le même deux tons : c'est sa couleur qui l'efface. */
+  subtle: 'duotone',
 } as const;
 
 /**
@@ -433,6 +434,68 @@ export const icons = {
   fieldPlace: 'MapPin',
   fieldYesNo: 'ToggleLeft',
 } as const;
+
+/**
+ * **Les SIGNES se dessinent d'un simple trait, jamais en deux tons** (Louis, 28/12/2026 : « le
+ * plus, ce format duotone est affreux »). Une flèche, un chevron, un plus n'ont pas d'intérieur :
+ * l'aplat pâle s'y voit comme une tache derrière le signe. Le deux tons reste aux objets : une
+ * enveloppe, un dossier, un ascenseur.
+ *
+ * Un dessin ajouté à `icons` qui n'a pas de surface à remplir s'ajoute ici.
+ * `scripts/check-icones.mjs` refuse un signe oublié (flèche, chevron, points…).
+ */
+export const LINE_ICONS: readonly IconName[] = [
+  // Se déplacer, ouvrir, fermer
+  'CaretRight', 'CaretLeft', 'CaretDown', 'CaretUp', 'CaretCircleDown',
+  'ArrowRight', 'ArrowDown', 'ArrowSquareOut', 'ArrowLineDown', 'ArrowLineUp',
+  'ArrowsOutSimple', 'ArrowsInSimple', 'X', 'SignOut',
+  // Agir
+  'Plus', 'Minus', 'Check', 'MagnifyingGlass', 'MagnifyingGlassPlus', 'Sliders',
+  'DotsThreeVertical', 'DotsSixVertical', 'DownloadSimple', 'UploadSimple', 'Export',
+  'ArrowsClockwise', 'ArrowCounterClockwise', 'ClockCounterClockwise', 'ArrowsSplit', 'ArrowsMerge',
+  // Composer une liste, dire la nature d'une colonne
+  'ArrowsDownUp', 'Columns', 'Rows', 'ListChecks', 'TextAa', 'Hash', 'LinkSimple',
+  // Le cercle VIDE de « pas commencé » et la roue d'attente : remplis, ils diraient autre chose.
+  'Circle', 'Spinner',
+];
+
+const LINE_ICON_SET: ReadonlySet<string> = new Set(LINE_ICONS);
+
+/**
+ * Une icône jusqu'à `lg` a besoin d'un trait renforcé : à 14 px, celui du deux tons fait
+ * moins d'un pixel et pâlit sur un fond clair. `md` en est : un bouton, un en-tête de tableau ou
+ * une barre d'outils ramènent à 14 px l'icône qu'on leur donne sans taille. `lg` en est
+ * aussi : c'est la barre du bas de myArquos, à côté d'un onglet choisi, plein. Seule la grande
+ * icône d'un écran vide (`xl`) s'en passe. `subtle` garde le trait courant à toute taille (le menu
+ * marine).
+ */
+const reinforced = (size: IconSizeToken, weight: IconWeightToken) =>
+  weight === 'default' && size !== 'xl';
+
+/**
+ * La graisse Phosphor d'une icône, décidée ICI pour le web et le mobile. Un objet suit
+ * `iconWeight`. Un signe reste au trait, épais comme avant les deux tons, courant en `subtle`.
+ * Jamais plein : le « + » plein de Phosphor est un
+ * carré percé.
+ */
+export function glyphWeight(
+  role: IconRole,
+  _size: IconSizeToken,
+  weight: IconWeightToken,
+): 'bold' | 'regular' | (typeof iconWeight)[IconWeightToken] {
+  if (!LINE_ICON_SET.has(icons[role])) return iconWeight[weight];
+  return weight === 'subtle' ? 'regular' : 'bold';
+}
+
+/**
+ * Le renfort du trait d'un objet en deux tons, dans la grille de 256 de Phosphor : 16 + 4,
+ * à mi-chemin du gras (24), que Phosphor ne propose pas en deux tons. 0 : pas de renfort.
+ */
+export function glyphStroke(role: IconRole, size: IconSizeToken, weight: IconWeightToken): 0 | 4 {
+  // La constellation est tracée ici, en points pleins : elle n'a pas de trait.
+  if (LINE_ICON_SET.has(icons[role]) || icons[role] === 'Constellation') return 0;
+  return reinforced(size, weight) ? 4 : 0;
+}
 
 export type IconSizeToken = keyof typeof iconSize;
 export type IconWeightToken = keyof typeof iconWeight;

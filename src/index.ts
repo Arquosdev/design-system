@@ -87,6 +87,7 @@ export {
   iconSize,
   iconWeight,
   icons,
+  LINE_ICONS,
   type IconSizeToken,
   type IconWeightToken,
   type IconRole,

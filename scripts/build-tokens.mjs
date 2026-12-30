@@ -414,7 +414,7 @@ function buildJson() {
     },
     iconWeight: {
       $description:
-        "Graisses Phosphor retenues. Le choix est sémantique : `actif` (fill) quand l'icône EST la chose, `default` (bold) quand elle accompagne un texte.",
+        "Graisses Phosphor retenues. Le choix est sémantique : `active` (fill) quand l'icône dit un état, `default` et `subtle` (duotone) partout ailleurs. Un signe (flèche, plus, croix, coche…) reste au trait : voir `LINE_ICONS`.",
       ...group(iconWeight, 'other'),
     },
     icons: {
