@@ -11,7 +11,7 @@ const meta = {
   title: 'Composants/Générique/SearchField',
   component: SearchField,
   parameters: docsDe(specification),
-  args: { value: '', onChange: () => {}, placeholder: 'Chercher un réglage' },
+  args: { value: '', onChange: () => {}, label: 'Rechercher un réglage', placeholder: 'Rechercher' },
 } satisfies Meta<typeof SearchField>;
 
 export default meta;
@@ -52,7 +52,7 @@ export const SousUnBouton: Story = {
     return (
       <div className="flex w-60 flex-col gap-sm">
         <Button variant="outline">Nouvelle conversation</Button>
-        <SearchField {...a} value={q} onChange={setQ} placeholder="Chercher une conversation" />
+        <SearchField {...a} value={q} onChange={setQ} label="Rechercher une conversation" placeholder="Rechercher" />
       </div>
     );
   },
@@ -61,7 +61,7 @@ export const SousUnBouton: Story = {
 export const Rempli: Story = {
   render: function Rendu(a) {
     const [q, setQ] = React.useState('GSM');
-    return <div className="w-60"><SearchField {...a} value={q} onChange={setQ} placeholder="Chercher un produit" /></div>;
+    return <div className="w-60"><SearchField {...a} value={q} onChange={setQ} label="Rechercher un produit" placeholder="Rechercher" /></div>;
   },
 };
 

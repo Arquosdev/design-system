@@ -77,14 +77,17 @@ Aucun raccourci de page : plusieurs champs peuvent vivre sur un même écran.
 | Prop | Rôle |
 | --- | --- |
 | `value`, `onChange` | Contrôlé ; `onChange` reçoit la chaîne |
-| `placeholder` | Ce qu'on peut taper : « Chercher un réglage ». Défaut : « Rechercher » |
-| `label` | Le nom pour un lecteur d'écran. Défaut : le texte d'attente |
+| `placeholder` | « Rechercher », toujours : le laisser à son défaut |
+| `label` | Le nom pour un lecteur d'écran, qui dit ce qu'on cherche : « Rechercher un réglage » |
 | `onEnter`, `onArrowDown` | Les deux gestes du clavier, quand la liste les sait faire |
 | `className` | Le cadre (largeur, marge), pas le champ |
 
 Les autres props de `<input>` (`autoFocus`, `id`, `ref`, `onFocus`…) passent au champ.
 
 ## Ce qu'il faut savoir
+
+**Un seul mot : « Rechercher »** (Louis, 30/12/2026, ticket 1246t8zbvyh), jamais « Chercher une conversation » :
+le champ est déjà posé au-dessus de ce qu'il filtre. Vaut aussi pour `ToolbarSearch` et `CommandInput`.
 
 **Un garde chez le consommateur.** Le web refuse un `Input` posé avec une loupe, ou un texte
 d'attente « Chercher / Rechercher » hors de ce composant et des recherches qui font autre chose
@@ -96,7 +99,7 @@ d'attente « Chercher / Rechercher » hors de ce composant et des recherches qui
 <SearchField
   value={terme}
   onChange={setTerme}
-  placeholder="Chercher un réglage"
+  label="Rechercher un réglage"
   onEnter={ouvrirLePremier}
   onArrowDown={descendre}
 />
