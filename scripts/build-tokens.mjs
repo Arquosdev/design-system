@@ -151,9 +151,9 @@ const DESCRIPTIONS = {
     tete: "60px — le bandeau de tête : le nom de l'agence dans la barre latérale, l'en-tête d'une page à `PageHeader`. Les deux le portent, contenu centré dedans, pour que leurs filets tombent au même pixel.",
   },
   controlHeight: {
-    sm: "30px — l'action discrète : fin de ligne, barre de sélection, éditeur en place. Sous la cible tactile de 44 pt.",
-    md: '36px — LA RÉFÉRENCE. Bouton, bouton d\'icône, sélecteur, et toute ligne qui doit valoir exactement la hauteur d\'un bouton. À prendre en cas de doute : c\'est elle qui aligne trois contrôles sur une même barre.',
-    lg: '44px — la cible tactile confortable. L\'action principale d\'un écran tactile.',
+    sm: "30px — un bouton, un champ, une entrée de menu, l'action discrète : fin de ligne, barre de sélection, éditeur en place. Sous la cible tactile de 44 pt.",
+    md: '34px — LA RÉFÉRENCE. Bouton, bouton d\'icône, sélecteur, et toute ligne qui doit valoir exactement la hauteur d\'un bouton. À prendre en cas de doute : c\'est elle qui aligne trois contrôles sur une même barre.',
+    lg: '42px — l\'action principale d\'un écran, le pied d\'un tableau.',
   },
   borderWidth: {
     fin: 'Le trait courant — cartes, champs, séparateurs, tableaux.',

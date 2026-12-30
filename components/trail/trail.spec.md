@@ -72,7 +72,7 @@ import Link from 'next/link';
 
 ## Anatomie
 
-- Rang : `typography.caption` (12 px), hauteur plancher 20 px, `spacing.xs` entre les crans
+- Rang : `typography.caption` (13 px), hauteur plancher 20 px, `spacing.xs` entre les crans
 - Cran : `colors.text`, graisse 500, souligné au survol, anneau de focus au clavier
 - Séparateur : icône `next`, échelon `sm` (16 px), `colors.textSubtle`
 - Courant : `colors.text`, graisse 500, tronqué, `aria-current="page"`

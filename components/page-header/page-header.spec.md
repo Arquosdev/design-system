@@ -52,7 +52,7 @@ coup de molette.
   tiennent pas dans un bandeau de soixante : garder le filet le ferait tomber
   quarante pixels sous celui de la barre latérale, qui est juste à sa gauche
 - Fil : `Trail`, le composant commun — un seul fil d'Ariane dans le produit
-  depuis le 13/11/2026 (Louis). `caption` (12 px), parent et courant en
+  depuis le 13/11/2026 (Louis). `caption` (13 px), parent et courant en
   `colors.text`, chevron `colors.textSubtle`. **Plus de bleu** : le parent
   était en `colors.primary`, et l'en-tête d'une fiche le dessinait déjà en
   gris ; deux fils d'un dessin différent se lisaient l'un après l'autre en

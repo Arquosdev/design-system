@@ -576,7 +576,7 @@ export interface RecordZoneProps {
   children: React.ReactNode;
   /**
    * La colonne d'informations, à droite de la zone (Louis, 12/11/2026, d'après Attio) :
-   * 340 px, sous la barre d'onglets, séparée par un filet doux, avec son propre
+   * 360 px, sous la barre d'onglets, séparée par un filet doux, avec son propre
    * défilement ; la même quel que soit l'onglet. Absente : la zone prend toute la largeur.
    */
   aside?: React.ReactNode;
@@ -607,8 +607,8 @@ export function RecordZone({ children, aside, asideLabel = 'Informations' }: Rec
       {/* Le haut de la colonne (Louis, 12/11/2026) : le premier titre de groupe se pose de sorte que
           son filet, 8 px sous lui, tombe sur celui de la barre d'onglets secondaire (une commande
           plus 4 px de haut) : (32 + 4) − une ligne de titre − 8. Des jetons, pas une cote recopiée. */}
-      {/* valeur-en-dur-ok: la colonne d'informations, 340 px (Charte) */}
-      <aside aria-label={asideLabel} className="relative flex w-[340px] shrink-0 flex-col gap-xl overflow-y-auto border-l border-border-soft px-lg pt-[calc(var(--arq-control-md)+var(--spacing-xs)-var(--text-description--line-height)-var(--spacing-sm))] pb-base">
+      {/* valeur-en-dur-ok: la colonne d'informations, 360 px (Charte) */}
+      <aside aria-label={asideLabel} className="relative flex w-[360px] shrink-0 flex-col gap-xl overflow-y-auto border-l border-border-soft px-lg pt-[calc(var(--arq-control-md)+var(--spacing-xs)-var(--text-description--line-height)-var(--spacing-sm))] pb-base">
         {aside}
       </aside>
     </div>

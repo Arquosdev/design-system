@@ -105,7 +105,7 @@ déclaration de son objet, qui appartient à l'application.
 - Onglet : `small` medium, encre `textMuted` ; le courant en `primary` avec un
   trait de 2 px (`spacing.xxs`) posé sur le filet. Compteur en pastille ronde
   sur `bgMuted`. Les flèches du clavier passent d'un onglet à l'autre.
-- Seconde rangée : fond `bgMuted`, pastilles de `controlHeight.sm` (28) ;
+- Seconde rangée : fond `bgMuted`, pastilles de `controlHeight.sm` (30) ;
   la courante sur `infoBg`, comme une entrée courante de `NavList`.
 - Sur une fiche étroite (un téléphone, ou un panneau ouvert à côté), rien ne
   change : la rangée défile de côté, l'onglet courant ramené dans le champ.
@@ -154,7 +154,7 @@ il se lirait comme un trait deux fois plus épais.
 
 ## La colonne d'informations (`RecordZone aside`)
 
-D'après les « Record details » d'Attio (Louis, 12/11/2026). Une colonne de 340 px à droite, sous
+D'après les « Record details » d'Attio (Louis, 12/11/2026). Une colonne de 360 px à droite, sous
 le filet de la barre d'onglets principale (qui couvre toute la largeur ; la seconde rangée ne couvre
 que la zone de gauche), séparée par un filet vertical doux, avec son propre défilement ;
 elle reste la même quel que soit l'onglet. On y lit d'abord les **Rattachements** (une ligne par

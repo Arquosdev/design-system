@@ -31,21 +31,23 @@ export const fontFamilyNative = {
 } as const;
 
 /*
-  LA DENSITÉ « FAÇON SUPABASE » (Louis, 12/11/2026) : l'échelle descend d'un cran
-  pour aller avec des boutons à 12 px. Le texte courant passe à 14, le titre
-  d'une rubrique à 18, le nom d'une fiche et le titre d'une liste à 20.
-  `description` (13) est la ligne qui accompagne : une description d'état vide,
+  UN CRAN AU-DESSUS (Louis, 30/12/2026, ticket 1246t8zc0fm : « on a eu des retours
+  comme quoi tout était très petit et c'est vrai […] juste un cran au-dessus »).
+  L'échelle dense du 12/11/2026 (12, 13, 14, 14, 16, 18, 20, 20) remonte d'un pixel,
+  deux pour le titre d'une page, et les contrôles suivent (`control.ts`). Le texte
+  courant est à 15, un bouton et un champ à 13, le titre d'une rubrique à 19, le nom
+  d'une fiche et le titre d'une liste à 22. `description` (14) est la ligne qui accompagne : une description d'état vide,
   un titre de groupe, un libellé de champ, une cellule de tableau.
 */
 export const fontSize = {
-  caption: 12,
-  description: 13,
-  small: 14,
-  body: 14,        // ← défaut
-  subhead: 16,
-  title: 18,
-  titleLarge: 20,
-  headline: 20,
+  caption: 13,
+  description: 14,
+  small: 15,
+  body: 15,        // ← défaut
+  subhead: 17,
+  title: 19,
+  titleLarge: 22,
+  headline: 22,
   display: 32,
 } as const;
 
@@ -101,7 +103,7 @@ export function scaleFrom(fs: Record<keyof typeof fontSize, number>) {
     // ressortir est le libellé du champ, pas le nom de la section qui le range.
     // S'ÉCRIT EN CAPITALES : c'est la capitale qui le fait lire comme une
     // étiquette plutôt que comme un titre, et c'est pour ça qu'il tient à
-    // 12 px. Ajouter `uppercase` (web) ou `textTransform: 'uppercase'` (natif).
+    // la taille d'une légende. Ajouter `uppercase` (web) ou `textTransform: 'uppercase'` (natif).
     // Ne pas l'employer comme titre de bloc dans une page en lecture : là, c'est
     // `bodyBold` — voir l'accordéon de la fiche équipement.
     overline: {

@@ -21,7 +21,7 @@ colonnes, parfois sur une seule […] on s'y perd ». Une rubrique de fiche est
 est la seule exception, réservée aux photos. Rien d'autre : ni tuiles, ni grille
 de liens, ni bloc sans titre.
 
-Tous portent la tête de `RecordSection` : titre à l'encre principale (14 px,
+Tous portent la tête de `RecordSection` : titre à l'encre principale (15 px,
 graisse 600), filet doux dessous, geste ou badge à droite AU-DESSUS du filet. Le
 contenu part du bord du titre ; le seul filet d'une rubrique est celui de son titre (Louis, 09/12/2026 : « il y a trop de lignes […] ça complique la lecture ») : ni filet entre deux lignes d'une Liste, ni entre deux champs ; seul un Tableau garde ses traits de ligne. Chaque pièce pose
 `data-format` sur sa rubrique : l'application refuse, par un test, une rubrique
@@ -40,7 +40,7 @@ de fiche qui n'en déclare aucun.
 
 ## Règles
 
-- `ListRow` : titre (14 px) et sous-ligne grise ; `end` à droite (badge, lien bleu,
+- `ListRow` : titre (15 px) et sous-ligne grise ; `end` à droite (badge, lien bleu,
   chevron). **Aucune icône à gauche** (Louis, 09/12/2026 : « ça ne sert pas à grand
   chose ») : la couleur du badge et le mot suffisent.
 - Une ligne entière qui mène ailleurs prend `as` (le `Link` de l'app) : son fond
