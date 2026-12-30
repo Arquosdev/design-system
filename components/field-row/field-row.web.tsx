@@ -31,6 +31,7 @@ import { Button } from '../button/button.web';
 import { Checkbox } from '../checkbox/checkbox.web';
 import { Combobox, SEARCH_THRESHOLD } from '../combobox/combobox.web';
 import { Input } from '../input/input.web';
+import { useToast } from '../toast/toast.web';
 import {
   Select,
   SelectContent,
@@ -154,6 +155,15 @@ export interface FieldRowProps {
    */
   landmark?: boolean;
   readOnly?: boolean;
+  /**
+   * POURQUOI CETTE PERSONNE NE CORRIGE PAS CETTE VALEUR (Louis, 30/12/2026, ticket 1246t8zbzhe :
+   * « les trucs modifiables et qui deviennent non modifiables, faut enlever les pointillés […] quand
+   * tu cliques sur un champ qui doit être modifiable et qui peut pas être modifiable, là l'alerte
+   * doit apparaître »). La valeur se lit en texte simple, et un clic (ou Entrée) dit la phrase en bas
+   * de l'écran. Pour une valeur qu'un AUTRE corrigerait ; une valeur calculée n'a rien à refuser.
+   * Passée à côté d'`onSave`, elle l'emporte ; absente, la ligne se corrige.
+   */
+  refusal?: string;
   /**
    * La valeur est UN AUTRE OBJET (le client d'un immeuble, l'immeuble d'un équipement) :
    * elle se peint en bleu et un clic l'OUVRE, elle se corrige sur sa fiche (règle 4).
@@ -359,13 +369,17 @@ function ReadRow({
   requestOpen,
   landmark = false,
   readOnly = false,
+  refusal,
   href,
   onOpen,
   className,
 }: FieldRowProps) {
   const [enSaisie, setEnSaisie] = React.useState(false);
   const lien = Boolean(href || onOpen);
-  const editable = Boolean(onSave) && !readOnly && !lien;
+  const corrigible = Boolean(onSave) && !readOnly && !lien;
+  const editable = corrigible && !refusal;
+  const refuse = Boolean(refusal) && !readOnly && !lien;
+  const { announce } = useToast();
 
   /*
     Une demande d'ouverture venue de l'extérieur. Ajustée pendant le rendu et
@@ -399,7 +413,10 @@ function ReadRow({
     if (!landmark) deja.current = false;
   }, [landmark]);
 
-  const ouvrir = () => editable && setEnSaisie(true);
+  const ouvrir = () => {
+    if (refuse) { announce(refusal!, { tone: 'error' }); return; }
+    if (editable) setEnSaisie(true);
+  };
   const valider = (value: string | string[]) => {
     onSave?.(value);
     setEnSaisie(false);
@@ -511,14 +528,16 @@ function ReadRow({
             ) : (
             <span
               ref={valeur}
-              role={editable ? 'button' : undefined}
-              tabIndex={editable ? 0 : undefined}
+              role={editable || refuse ? 'button' : undefined}
+              tabIndex={editable || refuse ? 0 : undefined}
+              aria-disabled={refuse || undefined}
+              data-refused={refuse ? '' : undefined}
               // Le champ, sa valeur et le geste : « Numéro de série : 4521-B, modifier ».
-              aria-label={editable ? editLabel(label, display && typeof display === 'string' ? display : isEmpty ? '' : afficher(value, kind)) : undefined}
-              title={origin}
+              aria-label={editable ? editLabel(label, display && typeof display === 'string' ? display : isEmpty ? '' : afficher(value, kind)) : refuse ? `${label} : ${display && !isEmpty ? display : afficher(value, kind)}` : undefined}
+              title={origin ?? (refuse ? refusal : undefined)}
               onClick={ouvrir}
               onKeyDown={(e) => {
-                if (!editable) return;
+                if (!editable && !refuse) return;
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   ouvrir();
@@ -533,6 +552,8 @@ function ReadRow({
                 // Le pointillé ne grandit pas la ligne (`-mb-xxs` rend son trait et son retrait) : une ligne corrigible
                 // fait 32 px comme une ligne figée, et comme celles de la colonne d'informations (14/11/2026).
                 editable && 'cursor-text border-b border-dashed pb-px -mb-xxs outline-none focus-ring',
+                // Refusée à cette personne : du texte simple, sans pointillé ; le clic dit pourquoi.
+                refuse && 'cursor-not-allowed rounded-control outline-none focus-ring',
                 // Plusieurs valeurs : une sous l'autre, et UN pointillé sous le bloc, puisque le clic
                 // ouvre tout le champ et non une valeur.
                 plusieurs && 'inline-flex flex-col items-start',

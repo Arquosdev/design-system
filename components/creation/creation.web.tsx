@@ -23,7 +23,8 @@ import { cn } from '../_lib/cn';
 // « Couvrir » : couvrir un équipement par un contrat est l'ajout de sa rubrique (13/11/2026).
 export const LIBELLE_DE_CREATION = /^(Nouveau|Nouvelle|Nouvel|Ajouter|Couvrir|Déposer|Déclarer|Noter)\b/;
 
-type Creation = { label: string; trigger: () => void };
+/** `reason` : le bouton de l'en-tête est grisé, et pourquoi ; son double l'est aussi. */
+type Creation = { label: string; trigger: () => void; reason?: string };
 
 /** Les zones de boutons des en-têtes : `PageHeader` et l'en-tête de fiche les marquent. */
 export const ZONE_D_EN_TETE = '[data-actions-en-tete]';
@@ -63,16 +64,21 @@ export function useHeaderCreation(enabled = true, zones: string = ZONE_D_EN_TETE
   // Le LIBELLÉ seulement : React remplace le bouton d'en-tête à son gré, et un clic sur un
   // nœud détaché ne fait rien. Le bouton se relit au moment du clic.
   const [label, setLabel] = React.useState<string | null>(null);
+  const [reason, setReason] = React.useState<string | undefined>();
   React.useEffect(() => {
     if (!enabled) { setLabel(null); return; }
-    const lire = () => setLabel(boutonDeCreation(zones)?.label ?? null);
+    const lire = () => {
+      const b = boutonDeCreation(zones);
+      setLabel(b?.label ?? null);
+      setReason(b?.el.getAttribute('aria-disabled') === 'true' ? b.el.title || undefined : undefined);
+    };
     lire();
     // Les boutons d'un onglet montent dans l'en-tête après coup (un portail) : on suit la zone.
     const veille = new MutationObserver(lire);
-    document.querySelectorAll(zones).forEach((z) => veille.observe(z, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled'] }));
+    document.querySelectorAll(zones).forEach((z) => veille.observe(z, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'aria-disabled', 'title'] }));
     return () => veille.disconnect();
   }, [enabled, zones]);
-  return label ? { label, trigger: () => boutonDeCreation(zones)?.el.click() } : null;
+  return label ? { label, reason, trigger: () => boutonDeCreation(zones)?.el.click() } : null;
 }
 
 /**
@@ -108,7 +114,7 @@ export function CreationButton({ className }: { className?: string }) {
   return (
     <span ref={ref} className={cn('contents', className)}>
       {creation ? (
-        <Button variant="outline" size="sm" className="mt-base" onClick={creation.trigger}>
+        <Button variant="outline" size="sm" className="mt-base" inactive={Boolean(creation.reason)} inactiveReason={creation.reason} onClick={creation.trigger}>
           <Icon role="add" size="sm" aria-hidden />
           {creation.label}
         </Button>

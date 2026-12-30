@@ -68,6 +68,8 @@ export interface SectionTableProps<T> {
   onAdd?: () => void;
   /** Son nom, en info-bulle et pour le lecteur d'écran : « Nouvelle note ». */
   addLabel?: string;
+  /** Pourquoi cette personne n'ajoute pas : la ligne « + » est grisée. */
+  addReason?: string;
   /**
    * Secondaire ou tertiaire (voir `TableFormat`, Louis, 18/12/2026). `secondary` : le tableau seul
    * de son onglet, d'un bord à l'autre, sa barre d'outils dans `toolbar`. `tertiary`, le défaut : un
@@ -119,6 +121,7 @@ export function SectionTable<T>({
   headingLevel = 2,
   onAdd,
   addLabel,
+  addReason,
   format = 'tertiary',
   rowActions,
   className,
@@ -163,6 +166,7 @@ export function SectionTable<T>({
               activeKey={activeKey}
               onAdd={onAdd}
               addLabel={addLabel}
+              addReason={addReason}
               rowActions={rowActions}
             />
           )}
@@ -209,6 +213,7 @@ export function SectionTable<T>({
           /* La ligne « + » discrète en fin de tableau, façon Airtable (Louis, 13/11/2026). */
           onAdd={onAdd}
           addLabel={addLabel}
+          addReason={addReason}
           rowActions={rowActions}
         />
       )}
