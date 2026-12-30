@@ -61,28 +61,35 @@ const DESCRIPTIONS = {
     highlight: "Mise en avant — à réserver aux éléments qui doivent capter l'œil. Distinct de `warning`, qui alerte.",
     success: 'État de réussite — validation, conformité, synchronisation terminée.',
     successBg: 'Fond des éléments en état de réussite (pastilles, bandeaux).',
-    onSuccessBg: "L'encre à poser sur `successBg`, et nulle part ailleurs. `success` seul n'y est pas lisible (2,77 pour 1).",
+    onSuccessBg: "L'encre à poser sur `successBg`, et nulle part ailleurs. 6,75 pour 1.",
     danger: 'État de danger — erreur, écart bloquant, action destructrice.',
+    successBorder: 'Bordure d’une pastille ou d’un bandeau posé sur `successBg`.',
+    dangerMark: 'Le rouge d’une jauge, d’une barre ou d’un point. JAMAIS un texte, ni un fond sous du texte : prendre `danger`.',
     dangerBg: 'Fond des éléments en état de danger.',
-    onDangerBg: "L'encre à poser sur `dangerBg`. `danger` seul n'y est pas lisible (3,39 pour 1).",
+    dangerBorder: 'Bordure d’une pastille ou d’un bandeau posé sur `dangerBg`.',
+    onDangerBg: "L'encre à poser sur `dangerBg`. 7,51 pour 1.",
     warning: 'État de vigilance — information à confirmer, écart non bloquant.',
-    warningBg: 'Fond des éléments en état de vigilance.',
+    warningBg: 'Fond des éléments en état de vigilance : jaune, distinct de l’orange du dépannage.',
+    warningBorder: 'Bordure d’une pastille ou d’un bandeau posé sur `warningBg`.',
     onWarningBg: "L'encre à poser sur `warningBg`.",
+    callBg: 'Fond d’un dépannage FAIT au planning : l’orange de son type, jamais un état.',
+    onCallBg: "L'encre à poser sur `callBg`.",
     infoBg: "Fond des éléments retenus ou renseignés — entrée de menu courante, option choisie, décision prise.",
     onInfoBg: "L'encre à poser sur `infoBg`.",
+    infoBorder: 'Bordure d’une pastille ou d’un bandeau posé sur `infoBg`.',
     inactiveBg:
       "Fond d'un contrôle NON CLIQUABLE — bouton dont l'action est impossible ici. Un fond plein, pas une opacité : il ne doit ressembler à aucune variante active.",
     onInactiveBg:
-      "L'encre à poser sur `inactiveBg` (5,99 pour 1). Le libellé d'un contrôle inactif reste du texte : il lui faut 4,5, ce que `opacity-50` ne donnait pas (2,33).",
+      "L'encre à poser sur `inactiveBg` (7 pour 1). Le libellé d'un contrôle inactif reste du texte : il lui faut 4,5, ce que `opacity-50` ne donnait pas (2,33).",
     bg: 'Fond de page par défaut.',
     bgSubtle:
-      "En-tête de section, de tableau, du rail — presque blanc. Détache l'en-tête de son contenu sans grisser l'écran.",
+      "En-tête de section, de tableau, du rail — blanc : c'est le filet qui le détache de son contenu.",
     bgMuted: 'Fond secondaire — sections, cartes posées sur le fond de page.',
     border: 'Bordures et séparateurs.',
     text: 'Texte courant.',
     textMuted: 'Texte secondaire — libellés, métadonnées.',
     textSubtle:
-      "Gris le plus clair — JAMAIS pour du texte (3,14 pour 1 sur blanc, il en faut 4,5). Réservé aux icônes, chevrons et bordures. Pour un texte discret, prendre `textMuted`.",
+      "Gris le plus clair — JAMAIS pour du texte (sous les 4,5 qu'il faut). Réservé aux icônes, chevrons et bordures. Pour un texte discret, prendre `textMuted`.",
     textOnDark: 'Texte posé sur une surface foncée (brand, primary).',
     navBg: 'Fond de la barre de navigation principale : #00234F, comme le bandeau de myArquos (14/12/2026).',
     navBgHover: 'Survol d’une entrée de la barre (blanc à 8 % sur le marine).',
@@ -596,16 +603,16 @@ function buildTailwind() {
        le fond des boutons principaux, pour le texte. » Ce qui se lisait comme
        un bleu neutre plus sombre doit se lire comme la marque.
 
-       C'était `blue[700]` (#073B6F), qui donne 9,43 de contraste sur le bleu
-       pâle. `primary` (#0D5AB7) en donne **5,56** : au-dessus du seuil AA de
+       C'était un bleu sombre (#073B6F), qui donne 9,43 de contraste sur le bleu
+       pâle. `primary` (#0D5AB7) en donne **5,49** : au-dessus du seuil AA de
        4,5, en dessous de AAA. Le renoncement est assumé et mesuré, il n'est pas
        subi — `npm run check` le vérifie à chaque passage.
     */
-    ['--secondary', palette.blue[50]],
+    ['--secondary', colors.infoBg],
     ['--secondary-foreground', colors.primary],
     ['--muted', colors.bgMuted],
     ['--muted-foreground', colors.textMuted],
-    ['--accent', palette.blue[50]], // survol / état actif discret, pas l'orange
+    ['--accent', colors.infoBg], // survol / état actif discret, pas l'orange
     /*
        La même encre que `secondary-foreground`, et pour la même raison : c'est
        le même état, vu par deux vocabulaires. **`check-contraste.mjs` mesurait
@@ -706,7 +713,7 @@ function buildTailwind() {
     `  --animate-repere-libelle: repere-libelle 3200ms ease-out;`,
     '',
     '  @keyframes repere {',
-    `    0%, 38% { background-color: ${palette.blue[50]}; }`,
+    `    0%, 38% { background-color: ${colors.infoBg}; }`,
     '    100% { background-color: transparent; }',
     '  }',
     '  @keyframes repere-libelle {',
@@ -741,7 +748,7 @@ function buildTailwind() {
     '@media (prefers-reduced-motion: reduce) {',
     '  @theme {',
     '    @keyframes repere {',
-    `      0%, 80% { background-color: ${palette.blue[50]}; }`,
+    `      0%, 80% { background-color: ${colors.infoBg}; }`,
     '      100% { background-color: transparent; }',
     '    }',
     '    @keyframes repere-libelle {',

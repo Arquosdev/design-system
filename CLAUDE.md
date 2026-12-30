@@ -13,7 +13,7 @@ Source de vérité unique du design : tokens et composants partagés. Consommé 
 3. **Jamais une valeur de design en dur.** Ni `#0D5AB7`, ni `16px`, ni `z-50`,
    ni `duration-200`. Toujours un token.
 4. **Jamais la palette brute dans un composant.** `colors.primary`, pas
-   `palette.blue[500]`. La CI le refuse.
+   `palette.blue[600]`. La CI le refuse.
 5. **Ne pas mettre les apps à jour.** Elles restent sur leur version le temps
    que la base se construise ; la bascule se fera d'un coup. Toute PR qui change
    une règle ou une API s'inscrit dans `MIGRATION.md`.
@@ -208,7 +208,7 @@ les fiches les cartes du 12/11 et du 02/12. Copie de la Charte de ClickUp, à te
 | Règle | Comment |
 | --- | --- |
 | **Aucune carte sur une fiche** | Ni ombre, ni fond, ni cadre autour d'une rubrique. Les rubriques s'empilent sur toute la largeur de la zone, le même espace entre deux rubriques partout |
-| **Une seule tête de rubrique** | Toujours un titre, jamais de rubrique sans titre. Titre à l'encre principale (#232B2F), 14 px, graisse 600 : foncé, pour que la page ait une structure. Un filet doux dessous. Le geste (« Modifier », « Voir le plan ») ou le badge de la rubrique à droite du titre, tout à droite, au-dessus du filet. Même tête dans la colonne d'informations (`RecordSection`, `DetailGroup`) |
+| **Une seule tête de rubrique** | Toujours un titre, jamais de rubrique sans titre. Titre à l'encre principale (`text`), 14 px, graisse 600 : foncé, pour que la page ait une structure. Un filet doux dessous. Le geste (« Modifier », « Voir le plan ») ou le badge de la rubrique à droite du titre, tout à droite, au-dessus du filet. Même tête dans la colonne d'informations (`RecordSection`, `DetailGroup`) |
 | **Une seule verticale** | Titre, filet, lignes et alertes commencent sur la verticale des sous-onglets. Un seul usage du filet : sous un titre de rubrique. Aucun filet entre les éléments d'une Liste ni entre les champs (Louis, 09/12/2026 : « il y a trop de lignes […] des lignes à deux usages […] ça complique la lecture »). Seul le fond de survol marque une ligne ; seul un Tableau garde ses traits de ligne |
 | **Quatre formats (plus la Galerie des photos), et rien d'autre** | 1) Indicateurs (`IndicatorsSection`) : une rangée de chiffres clés (libellé, grand chiffre, sous-ligne), titrée « Indicateurs », au plus une par onglet, en tête ; la période va dans le libellé du chiffre (« Facturé sur 12 mois »). 2) Champs (`FieldsSection`) : libellé / valeur, le seul format en plusieurs colonnes. 3) Liste (`ListSection`, `ListRow`) : une ligne par élément, toujours sur une seule colonne, sans filet entre les éléments ni icône à gauche (Louis, 09/12/2026, sur « À traiter » : « ça ne sert pas à grand chose »), badge, lien ou chevron à droite (« À traiter », « Contrôles réglementaires », « Dans la maintenance »). 4) Tableau (`SectionTable`) : des données en colonnes. Une seule exception, réservée aux photos : 5) Galerie (`GallerySection`), des vignettes sous la même tête de rubrique (« Toutes les photos » à droite), choisie par Louis le 09/12/2026 parce qu'une photo se regarde. Ni tuiles, ni grille de liens |
 | **Les colonnes suivent l'écran** | Les champs d'une rubrique se répartissent en colonnes d'au moins 340 px environ (`FieldColumns`) : 2 sur un portable de 1 440 px avec la colonne d'informations, 3 à 1 920 px, 4 à 2 560 px, 1 sur un téléphone. Un champ n'est jamais coupé entre deux colonnes |

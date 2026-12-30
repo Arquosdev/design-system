@@ -8,7 +8,7 @@
 //  - une durée en dur : `duration-200`, `duration-[150ms]`, `delay-…` → `duration-(--arq-duration-…)` ;
 //  - une cote en pixels entre crochets : `h-[36px]`, `-mb-[2px]` → le jeton, ou une composition
 //    de jetons (`calc(var(--spacing-sm)+var(--spacing-xxs))`) ;
-//  - la palette brute : `bg-blue-50` (web), `palette.blue[500]` (natif comme web).
+//  - la palette brute : `bg-blue-50` (web), `palette.blue[600]` (natif comme web).
 //
 // Une valeur qui n'a pas de jeton et n'en mérite pas (le grain d'un dessin, une largeur de
 // colonne mesurée) se déclare : « valeur-en-dur-ok: <raison> » en commentaire, sur sa ligne
@@ -36,7 +36,7 @@ const REGLES = [
   { motif: /\bzIndex:\s*\d+/g, raison: 'empilement en dur (prendre layers.…)' },
   { motif: /(?<![\w-])(duration|delay)-(\d+|\[[\d.]+m?s\])(?![\w-])/g, raison: 'durée en dur (prendre duration-(--arq-duration-…))' },
   { motif: /(?<![\w])[a-z][\w:-]*-\[-?[\d.]+px\]/g, raison: 'cote en pixels (prendre le jeton, ou composer des jetons)' },
-  { motif: /\b(?:bg|text|border|ring|fill|stroke)-(?:blue|marine|orange|green|red|grey)-\d{2,3}\b/g, raison: 'palette brute (prendre un jeton de colors)' },
+  { motif: /\b(?:bg|text|border|ring|fill|stroke)-(?:blue|indigo|purple|pink|red|orange|amber|lime|green|teal|grey)-\d{2,3}\b/g, raison: 'palette brute (prendre un jeton de colors)' },
   { motif: /\bpalette\.\w+\[\d+\]/g, raison: 'palette brute (prendre un jeton de colors)' },
 ];
 

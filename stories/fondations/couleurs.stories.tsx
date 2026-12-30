@@ -9,18 +9,18 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const RAMPES = ['blue', 'marine', 'orange', 'green', 'red', 'grey'];
+const RAMPES = ['blue', 'indigo', 'purple', 'pink', 'red', 'orange', 'amber', 'lime', 'green', 'teal', 'grey'];
 
 export const Couleurs: Story = {
   name: 'Couleurs',
   render: () => (
     <Fondation
       title="Couleurs"
-      what="Vingt-cinq couleurs sémantiques posées sur six rampes. Dans un écran, on ne nomme jamais une teinte : on nomme une intention."
+      what="Des couleurs sémantiques posées sur onze rampes de dix tons. Dans un écran, on ne nomme jamais une teinte : on nomme une intention."
     >
       <Section
         title="Sémantiques"
-        what="À employer dans le code applicatif. `colors.primary` dit une intention, `palette.blue[500]` ne dit qu'une teinte — et la CI refuse la seconde dans un composant."
+        what="À employer dans le code applicatif. `colors.primary` dit une intention, `palette.blue[600]` ne dit qu'une teinte — et la CI refuse la seconde dans un composant."
       >
         <div className="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-3">
           {group('color').map(([name, t]) => (
@@ -76,7 +76,7 @@ export const Couleurs: Story = {
 
       <Section
         title="Palette"
-        what="Les rampes brutes, de 50 (clair) à 800 (foncé). Utiles pour composer un token sémantique — jamais dans un écran."
+        what="Les rampes brutes, de 50 (clair) à 900 (foncé), à la même clarté d’une couleur à l’autre. Utiles pour composer un token sémantique — jamais dans un écran."
       >
         <div className="flex flex-col gap-xs">
           {RAMPES.map((name) => (
