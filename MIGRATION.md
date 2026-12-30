@@ -1,5 +1,15 @@
 # Monter une app vers la version courante
 
+## La barre de navigation redevient grise (30/12/2026, ticket 1246t8zc0em)
+
+**Change** (web) : les jetons `nav*` gardent leur nom et quittent le marine. Barre au gris 50, survol au 100, filet au
+100, encres aux gris 800 et 600, champ blanc, anneau du clavier au bleu de la marque. `navBgActive` est le bleu pâle et
+`textOnNavActive` le bleu de la marque, en gras ; `navDanger*` valent l'étiquette rouge des pages.
+**À reprendre chez un consommateur** :
+- un fond qui empruntait `nav-bg` pour être MARINE prend `brand-band` ;
+- le bord entre la barre et la page se dessine : `border-nav-border`, plus `border-nav-bg` ;
+- une pastille mélangée à la main au marine se refait sur le fond clair.
+
 ## Un geste refusé se voit grisé, et dit pourquoi au clic (30/12/2026, ticket 1246t8zbzhe)
 
 **Change** (web) : un clic sur un `Button` ou un `IconButton` `inactive` annonce son `inactiveReason`

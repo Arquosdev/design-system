@@ -45,7 +45,8 @@ describe('le nuancier', () => {
     assert.equal(colors.primary, '#0D5AB7');
     assert.equal(colors.warning, '#FFA522');
     assert.equal(colors.brand, '#00295B');
-    assert.equal(colors.navBg, '#00234F');
+    // La barre de navigation du web est grise depuis le 30/12/2026.
+    assert.equal(colors.navBg, palette.grey[50]);
     assert.equal(colors.brandBand, '#00234F');
   });
 

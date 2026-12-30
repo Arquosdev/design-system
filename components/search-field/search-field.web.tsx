@@ -8,9 +8,8 @@ import { searchKeyAction } from './search-field.logic';
 
 /**
  * Où le champ est posé : sur la page (une rubrique, un panneau) ou dans une barre de navigation
- * (la colonne des Paramètres, la barre latérale). La navigation passe en marine (Louis,
- * 14/12/2026, ticket 1246t8z9arb) : un champ qui y vit prend ses couleurs des jetons `nav*`, et
- * suit la barre quand elle change de fond, sans qu'on y revienne.
+ * (la colonne des Paramètres, la barre latérale). Un champ qui y vit prend ses couleurs des
+ * jetons `nav*`, et suit la barre quand elle change de fond, sans qu'on y revienne.
  */
 export type SearchFieldTone = 'page' | 'nav';
 
@@ -27,9 +26,9 @@ const TAILLE: Record<SearchFieldTone, { cadre: string; encre: string; loupe: str
 };
 
 /*
-  Les couleurs, par fond. Sur la navigation claire d'aujourd'hui, les deux teintes rendent la
-  même chose (mesuré le 14/12/2026) : `navFieldBorder` vaut le filet doux, `navFieldBg` le blanc,
-  `textOnNavMuted` le gris discret. Seuls les jetons `nav*` changent avec le fond de la barre.
+  Les couleurs, par fond. Sur la navigation grise, les deux teintes rendent la même chose :
+  `navFieldBorder` vaut le filet doux, `navFieldBg` le blanc, `textOnNavMuted` le gris discret.
+  Seuls les jetons `nav*` changent avec le fond de la barre.
 */
 const TEINTE: Record<SearchFieldTone, { cadre: string; encre: string; croix: string }> = {
   page: {
@@ -38,7 +37,7 @@ const TEINTE: Record<SearchFieldTone, { cadre: string; encre: string; croix: str
     croix: 'hover:bg-bg-hover hover:text-text',
   },
   nav: {
-    cadre: 'border-nav-field-border bg-nav-field-bg text-text-on-nav-muted hover:border-nav-border',
+    cadre: 'border-nav-field-border bg-nav-field-bg text-text-on-nav-muted hover:border-border',
     encre: 'text-text-on-nav placeholder:text-text-on-nav-muted',
     croix: 'hover:bg-nav-bg-hover hover:text-text-on-nav',
   },
