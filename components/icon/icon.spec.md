@@ -58,7 +58,7 @@ dessin.
 
 | `weight` | Une chose | Un signe |
 | --- | --- | --- |
-| `default` | deux tons ; trait renforcé jusqu'à `md`, pour tenir à 14 px à côté d'un texte | gras jusqu'à `md`, au trait au-delà |
+| `default` | deux tons ; trait renforcé jusqu'à `lg`, pour tenir à côté d'un texte | gras jusqu'à `lg`, au trait en `xl` |
 | `active` | plein | gras |
 | `subtle` | deux tons, trait fin | au trait |
 

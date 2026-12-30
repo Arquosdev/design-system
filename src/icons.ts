@@ -462,17 +462,19 @@ export const LINE_ICONS: readonly IconName[] = [
 const LINE_ICON_SET: ReadonlySet<string> = new Set(LINE_ICONS);
 
 /**
- * Une PETITE icône (jusqu'à `md`) a besoin d'un trait renforcé : à 14 px, celui du deux tons fait
+ * Une icône jusqu'à `lg` a besoin d'un trait renforcé : à 14 px, celui du deux tons fait
  * moins d'un pixel et pâlit sur un fond clair. `md` en est : un bouton, un en-tête de tableau ou
- * une barre d'outils ramènent à 14 px l'icône qu'on leur donne sans taille. `subtle` garde le
- * trait courant à toute taille (le menu marine).
+ * une barre d'outils ramènent à 14 px l'icône qu'on leur donne sans taille. `lg` en est
+ * aussi : c'est la barre du bas de myArquos, à côté d'un onglet choisi, plein. Seule la grande
+ * icône d'un écran vide (`xl`) s'en passe. `subtle` garde le trait courant à toute taille (le menu
+ * marine).
  */
 const reinforced = (size: IconSizeToken, weight: IconWeightToken) =>
-  weight === 'default' && size !== 'lg' && size !== 'xl';
+  weight === 'default' && size !== 'xl';
 
 /**
  * La graisse Phosphor d'une icône, décidée ICI pour le web et le mobile. Un objet suit
- * `iconWeight`. Un signe reste au trait : épais en petit ou quand il est la chose (`active`, le
+ * `iconWeight`. Un signe reste au trait : épais jusqu'à `lg` ou quand il est la chose (`active`, le
  * « + » d'un bouton flottant), courant ailleurs. Jamais plein : le « + » plein de Phosphor est un
  * carré percé.
  */
@@ -486,7 +488,7 @@ export function glyphWeight(
 }
 
 /**
- * Le renfort du trait d'un petit objet en deux tons, dans la grille de 256 de Phosphor : 16 + 4,
+ * Le renfort du trait d'un objet en deux tons, dans la grille de 256 de Phosphor : 16 + 4,
  * à mi-chemin du gras (24), que Phosphor ne propose pas en deux tons. 0 : pas de renfort.
  */
 export function glyphStroke(role: IconRole, size: IconSizeToken, weight: IconWeightToken): 0 | 4 {
