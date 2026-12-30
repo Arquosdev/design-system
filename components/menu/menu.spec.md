@@ -27,7 +27,7 @@ menu de compte, un menu contextuel. Le contenant est un `PopoverContent` qui re�
 ## Anatomie
 
 - Contenant : arrondi 8, ombre de fenêtre (`shadow-pop`), un seul contour, rembourrage 4 px.
-- Entrée : 28 px (`--arq-control-sm`), texte 13 px (`text-description`), **en texte seul**.
+- Entrée : 30 px (`--arq-control-sm`), texte 14 px (`text-description`), **en texte seul**.
 - **Aucune icône devant un libellé, dans aucun menu** (Louis, 15/12/2026, ticket 1246t8z9gn1 :
   « il faut les enlever […] une cohérence globale »). Le menu « Actions » d'une fiche l'était
   depuis le 09/12/2026 (les icônes « ça fait un peu jouet alors qu'on est sur un outil pro », sur

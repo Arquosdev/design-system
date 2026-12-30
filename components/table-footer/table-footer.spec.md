@@ -43,11 +43,11 @@ reste seul, « Équipements ».
 
 ## Anatomie
 
-- Bande de 40 px (`--arq-control-lg`, que l'application lit pour garder la place d'un bouton flottant), filet `colors.borderSoft` au-dessus, **sans fond**.
-- Texte 12 px (`text-caption`), gris (`text-muted`), chiffres tabulaires.
+- Bande de 42 px (`--arq-control-lg`, que l'application lit pour garder la place d'un bouton flottant), filet `colors.borderSoft` au-dessus, **sans fond**.
+- Texte 13 px (`text-caption`), gris (`text-muted`), chiffres tabulaires.
 - À gauche « ‹ 1 / 13 › », au centre le total (tronqué plutôt que de chevaucher), à droite « 25 par page ».
-- « 25 par page » au format d'un bouton secondaire : 28 px (`--arq-control-sm`), 12 px, chevron de 14 px.
-- Les flèches sont des boutons d'icône SECONDAIRES (`IconButton variant="outline" size="sm"`, 28 × 28, comme la loupe d'une barre d'outils), le compteur en 12 px entre elles.
+- « 25 par page » au format d'un bouton secondaire : 30 px (`--arq-control-sm`), 13 px, chevron de 14 px.
+- Les flèches sont des boutons d'icône SECONDAIRES (`IconButton variant="outline" size="sm"`, 30 × 30, comme la loupe d'une barre d'outils), le compteur en 13 px entre elles.
 - `data-pied-de-page` : un repère pour l'application (un bouton flottant), sans effet ici.
 
 ## Le mot qui suit le total

@@ -9,7 +9,7 @@ import { cn } from '../_lib/cn';
  * Repris de shadcn/ui, habillé aux tokens. Deux écarts assumés avec leur
  * version :
  *
- * - **La hauteur ET le texte du bouton par défaut** (`controlHeight.sm`, 28 px, `caption`, 12 px),
+ * - **La hauteur ET le texte du bouton par défaut** (`controlHeight.sm`, 30 px, `caption`, 13 px),
  *   pour que le champ et le bouton posés côte à côte se lisent d'une même main
  *   (Louis, 14/11/2026 : « tous les inputs sont un peu gros par rapport au reste
  *   de l'application, les boutons, les textes »). Il était à 32 px en 14 px.

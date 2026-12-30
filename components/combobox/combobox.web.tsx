@@ -209,8 +209,8 @@ export function Combobox({
               = 320, la hauteur que `main` avait retenue, tombe juste.
             */}
             {/* Entrées de 28 px depuis le 12/11/2026 : 11 × 28 + 4 + 4 = 316, toujours entières. */}
-            {/* valeur-en-dur-ok: onze entrées entières de 28 px et le rembourrage */}
-            <CommandList className="max-h-[316px]">
+            {/* valeur-en-dur-ok: onze entrées entières et le rembourrage */}
+            <CommandList className="max-h-[calc(11*var(--arq-control-sm)+var(--spacing-sm))]">
               <CommandEmpty>Aucun choix ne correspond.</CommandEmpty>
               {choices.map((o) => (
                 <CommandItem

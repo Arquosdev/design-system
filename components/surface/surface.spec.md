@@ -67,7 +67,7 @@ pour les seules photos. Aucune rubrique sans titre. Même espace entre deux rubr
 ## La colonne d'informations : `DetailGroup`, `DetailRow`, `DETAIL_FIELD_ROWS`
 
 Dans la colonne de droite d'une fiche (voir `RecordLayout`), tout est en lignes : 32 px, 13 px,
-libellé de 120 px précédé d'une petite icône grise, valeur à droite ; une relation se lit en lien
+libellé de 132 px précédé d'une petite icône grise, valeur à droite ; une relation se lit en lien
 sur une seule ligne, tronquée avec info-bulle. Aucune carte, bordure ni ombre ; les groupes se
 séparent par leur titre de niveau 3, un filet doux dessous, et un espace. `DETAIL_FIELD_ROWS` met
 des `FieldRow` à ce format, toujours corrigibles en place. `RecordSection` en est la version de

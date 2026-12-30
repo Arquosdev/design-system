@@ -209,7 +209,7 @@ export function FieldColumns({ className, narrow = false, ...props }: Div & { na
   LA COLONNE D'INFORMATIONS D'UNE FICHE (Louis, 12/11/2026, d'après les « Record details »
   d'Attio). Rien en carte : une liste de lignes attribut / valeur, sans bordure ni ombre ;
   les groupes se séparent par leur titre de niveau 3 et un espace. Lignes de 32 px, texte de
-  13 px, libellé sur 120 px à gauche, précédé d'une petite icône grise quand il y en a une.
+  14 px, libellé sur 132 px à gauche, précédé d'une petite icône grise quand il y en a une.
 */
 
 /** Un groupe de la colonne : son titre (niveau 3), ses lignes, ses gestes à droite du titre. */
@@ -236,10 +236,10 @@ export function DetailGroup({ title, actions, children }: { title: React.ReactNo
 */
 const LIGNE_DE_32 = FIELD_PAIR.row;
 
-/** Une ligne de la colonne : l'icône et le libellé à gauche (120 px), la valeur à droite. */
+/** Une ligne de la colonne : l'icône et le libellé à gauche (132 px), la valeur à droite. */
 export function DetailRow({ icon, label, children }: { icon?: React.ReactNode; label: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div data-slot="detail-row" className={`grid min-h-8 grid-cols-[120px_minmax(0,1fr)] items-baseline gap-sm text-description ${LIGNE_DE_32}`}>
+    <div data-slot="detail-row" className={`grid min-h-8 grid-cols-[132px_minmax(0,1fr)] items-baseline gap-sm text-description ${LIGNE_DE_32}`}>
       <span className="flex min-w-0 items-center gap-xs text-text-muted">
         {icon ? <span className="shrink-0 [&_svg]:size-3.5" aria-hidden>{icon}</span> : null}
         <span className="truncate">{label}</span>
@@ -250,11 +250,11 @@ export function DetailRow({ icon, label, children }: { icon?: React.ReactNode; l
 }
 
 /**
- * Des `FieldRow` au format de la colonne : 120 px de libellé, 32 px de haut, 13 px, sans
+ * Des `FieldRow` au format de la colonne : 132 px de libellé, 32 px de haut, 14 px, sans
  * filet. À poser sur leur conteneur ; elles restent corrigibles en place.
  */
 export const DETAIL_FIELD_ROWS =
-  'flex min-w-0 flex-col [&>*]:grid [&>*]:min-h-8 [&>*]:grid-cols-[120px_minmax(0,1fr)] [&>*]:items-baseline [&>*]:gap-sm [&>*]:border-0 [&>*:where(:not([data-arq=button]))]:px-0 [&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)] [&>*]:text-description';
+  'flex min-w-0 flex-col [&>*]:grid [&>*]:min-h-8 [&>*]:grid-cols-[132px_minmax(0,1fr)] [&>*]:items-baseline [&>*]:gap-sm [&>*]:border-0 [&>*:where(:not([data-arq=button]))]:px-0 [&>*]:py-[calc((var(--spacing-xl)+var(--spacing-sm)-1lh)/2)] [&>*]:text-description';
 
 /** Les props communes des pièces de format (`IndicatorsSection`, `FieldsSection`, `ListSection`, `GallerySection`). */
 export type SectionProps = {

@@ -19,7 +19,7 @@ replaces:
 Louis, 14/12/2026 (ticket 1246t8z9apu) : « La barre de recherche dans les réglages est différente
 de la barre de recherche dans la barre de navigation principale. Est-ce que c'est normal ? ». Les
 champs qui filtrent une colonne ou une rubrique étaient dessinés à la main, chacun à sa façon
-(bordure marquée, loupe ou pas, 28 px, texte de 12 px). Ils ont tous le même dessin.
+(bordure marquée, loupe ou pas, 30 px, texte de 13 px). Ils ont tous le même dessin.
 
 Louis, 30/12/2026 (ticket 1246t8zbvyh) : « elle est grosse par rapport au reste de l'appli […] faut pas
 changer la barre de recherche qui est dans la barre de navigation ». Sur la page, le champ prend la
@@ -41,11 +41,11 @@ hauteur des boutons ; dans une navigation, il garde celle du bouton « Recherche
 
 ## Anatomie
 
-- Cadre : `searchFrameClass(tone)`, **28 px** de haut sur la page (`control.sm`, celle d'un bouton), **34 px**
+- Cadre : `searchFrameClass(tone)`, **30 px** de haut sur la page (`control.sm`, celle d'un bouton), **36 px**
   dans une navigation (celle du bouton du menu principal et de la cloche voisine), bordure `colors.borderSoft` qui se marque au survol, fond
   `colors.bg` (sur la page ; les jetons `nav*` dans une navigation), retrait `spacing.sm`, `radius.control`
 - Loupe : rôle `search`, 14 px sur la page, 16 px dans une navigation, `colors.textMuted`
-- Texte : `description` (13 px) sur la page, `small` (14 px) dans une navigation, le texte d'attente en `colors.textMuted`
+- Texte : `description` (14 px) sur la page, `small` (15 px) dans une navigation, le texte d'attente en `colors.textMuted`
 - Croix : rôle `close`, paraît dès qu'on a tapé ; elle efface et rend le focus au champ
 - Focus : bordure `colors.primary` et l'anneau du dépôt
 

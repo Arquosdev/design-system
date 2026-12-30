@@ -40,7 +40,7 @@ demanderait deux clics pour défaire un seul geste.
 
 - Rangée à part, sous la barre d'outils : `spacing.xl` horizontal, `spacing.md`
   en bas
-- Pastille : à la taille d'un bouton (28 px, texte `caption` de 12 px en
+- Pastille : à la taille d'un bouton (30 px, texte `caption` de 13 px en
   graisse 500), bord `colors.primary`, fond `colors.infoBg`, texte
   `colors.onInfoBg`, croix à droite
 - « Tout retirer » : bouton texte en `colors.primary`, sans bord

@@ -24,7 +24,7 @@ export const bandeau = {
    * Paramètres, À faire, Tableau de bord, Notifications).
    *
    * Sur l'échelle de 4, et assez haut pour la ligne de titre (la référence de
-   * `controlHeight`, 32 px) avec de l'air des deux côtés. Une FICHE n'en a pas :
+   * `controlHeight`, 34 px) avec de l'air des deux côtés. Une FICHE n'en a pas :
    * son en-tête n'a plus de filet, il se fond dans la barre d'onglets.
    */
   tete: 60,
