@@ -85,9 +85,9 @@ icône de tête (ou se pose devant le libellé), et le libellé ne change pas. J
 Plus tous les attributs d'un `<button>` HTML. Le bouton transmet sa `ref`.
 
 **Les tailles, mesurées dans `button.web.tsx`.** `default` et `sm` sont
-**identiques** : 28 px (`--arq-control-sm`), texte de 12 px (`text-caption`) en
+**identiques** : 30 px (`--arq-control-sm`), texte de 13 px (`text-caption`) en
 graisse 500, rembourrage de 10 px de chaque côté, icônes de 14 px. `sm` vaut
-`default` depuis que tous les boutons sont passés à 28 px (12/11/2026) ; il est
+`default` depuis que tous les boutons sont passés à la même hauteur (12/11/2026) ; il est
 gardé pour compatibilité, sans effet propre. `lg` fait 32 px
 (`--arq-control-md`), rembourrage de 12 px, même texte. `icon` est un carré de
 28 px, sans rembourrage — pour une icône seule, préférer `IconButton`, qui
@@ -192,7 +192,7 @@ vaut aussi pour le natif, seules les classes changent.
 
 - Rend un `<button type="button">` (sauf `type` explicite, et sauf `asChild`) :
   ne soumet pas de formulaire par accident.
-- 28 px de haut (`default`, `sm`, `icon`), 32 px (`lg`) : c'est un contrôle de
+- 30 px de haut (`default`, `sm`, `icon`), 34 px (`lg`) : c'est un contrôle de
   pointeur ; sur le téléphone, le bouton natif fait 44.
 - Un bouton sans texte visible doit recevoir un `aria-label` — ou être un
   `IconButton`.

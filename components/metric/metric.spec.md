@@ -35,7 +35,7 @@ replaces:
 | ---------- | ----------------------------------- | ----------- | ---- |
 | `label`    | `ReactNode`                         | —           | Ce que le chiffre mesure, 12 px gris en graisse 500 |
 | `value`    | `ReactNode`                         | —           | Le chiffre déjà mis en forme, 20 px gras ; « — » quand il n'y a rien à mesurer |
-| `caption`  | `ReactNode`                         | —           | Une précision, 12 px gris |
+| `caption`  | `ReactNode`                         | —           | Une précision, 13 px gris |
 | `tone`     | `'default' \| 'danger' \| 'success'` | `'default'` | La couleur de la valeur (`danger` : hors de son objectif) ; seule la valeur se colore |
 | `selected` | `boolean`                           | —           | Souligné comme un onglet actif (trait de 2 px `primary` en bas) |
 | `as`       | `ElementType`                       | `'div'`     | `Link` ou `button` pour un indicateur qui s'ouvre ou se choisit |
@@ -62,7 +62,7 @@ eux, un retour à la ligne quand la carte rétrécit, sans filet orphelin au bor
 ## Anatomie
 
 - Retrait : `spacing.base` de côté, `spacing.md` en hauteur
-- Libellé : `caption` en graisse 500, `text-muted` ; valeur : `title-large` (20 px, graisse 700), chiffres tabulaires ; précision : `caption`, `text-muted` ; `spacing.xxs` entre les trois
+- Libellé : `caption` en graisse 500, `text-muted` ; valeur : `title-large` (22 px, graisse 700), chiffres tabulaires ; précision : `caption`, `text-muted` ; `spacing.xxs` entre les trois
 - Cliquable (`as` autre que `div`) : fond `bgSubtle` au survol, `focus-ring`
 - `MetricRow` : chaque indicateur a 10 rem de base et grandit, filets `border-soft` en haut et à gauche
 - Filets : `border-soft`

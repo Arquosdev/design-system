@@ -71,7 +71,7 @@ titre, sans retrait de plus.
 
 **La ligne d'ajout, façon Airtable** (Louis, 13/11/2026). Après la dernière ligne
 (de la page courante, avant `TableFooter`), une ligne fine de 32 px
-(`--arq-control-md`) : l'icône `add` de 14 px puis son libellé en 13, tous deux
+(`--arq-control-md`) : l'icône `add` de 14 px puis son libellé en 14, tous deux
 en `textMuted`, alignés sur la première colonne (marge `spacing.xl`). Au survol,
 fond `bgHover` et texte `text`. Pas de bordure en plus : le filet doux de toute
 ligne. C'est un LIEN de fin de tableau, pas un bouton — mais un vrai `<button>`

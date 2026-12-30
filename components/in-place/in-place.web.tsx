@@ -391,9 +391,12 @@ function Saisie({
 
     const mini = minWidth ?? (kind === 'number' ? 72 : kind === 'date' ? 128 : 208);
     const place = champ ? champ.right - t.left : null;
-    const ou = actionsSide({ field: place, text: bloc.width, lines: lignes, kind });
+    // Les deux boutons tels qu'ils sont peints, un écart avant chacun et un après : leur taille suit les jetons.
+    const larges = [...c.querySelectorAll<HTMLElement>('[data-slot=in-place-actions] button')].map((b) => b.offsetWidth);
+    const boutonsLarges = larges.reduce((somme, l) => somme + l + 8, 8);
+    const ou = actionsSide({ field: place, text: bloc.width, lines: lignes, kind, buttons: boutonsLarges });
     setCote(ou);
-    const dedans = place === null ? Math.max(bloc.width, mini) : ou === 'right' ? Math.min(place - 184, 480) : place;
+    const dedans = place === null ? Math.max(bloc.width, mini) : ou === 'right' ? Math.min(place - boutonsLarges, 480) : place;
     c.style.width = `${dedans + bord}px`;
 
     // Le texte de la saisie sur celui de la valeur : on mesure l'écart, on le retire.
@@ -616,7 +619,7 @@ function Saisie({
           data-invalid={message ? '' : undefined}
           className={cn(
             'relative w-full rounded-control border-(length:--arq-border-epais) bg-bg px-sm text-text',
-            // 28 px de haut pour une ligne, la hauteur d'un contrôle, quelle que soit la police de la valeur.
+            // Une ligne prend la hauteur d'un contrôle, quelle que soit la police de la valeur.
             'py-[max(1px,calc((var(--arq-control-sm)-2*var(--arq-border-epais)-1lh)/2))]',
             message ? 'border-danger' : 'border-primary',
           )}

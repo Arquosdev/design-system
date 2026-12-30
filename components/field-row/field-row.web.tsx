@@ -192,7 +192,7 @@ const GRILLE =
   'grid grid-cols-1 items-start gap-xxs text-description sm:grid-cols-[var(--arq-field-cols,190px_minmax(0,1fr))] sm:gap-md';
 
 /**
- * Une ligne de champ OUVERT. Le libellé se centre sur la hauteur d'un contrôle (28 px)
+ * Une ligne de champ OUVERT. Le libellé se centre sur la hauteur d'un contrôle
  * plutôt que sur la ligne entière : sous une zone de texte de six lignes, il reste en face
  * de la première.
  */

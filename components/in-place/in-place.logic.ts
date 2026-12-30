@@ -83,8 +83,6 @@ export function inPlaceChoices(draft: string, saved: string, options: readonly F
   };
 }
 
-/** La place que prennent « Enregistrer » et « Annuler » à droite du champ, marge comprise. */
-export const ACTIONS_WIDTH = 184;
 /** En deçà, une colonne n'a pas la place d'un champ et de deux boutons. */
 export const WIDE_FIELD = 360;
 
@@ -92,10 +90,10 @@ export const WIDE_FIELD = 360;
  * Où vont les deux boutons : à droite du champ quand la valeur tient sur une ligne et laisse la
  * place, sinon juste dessous, posés par-dessus la page.
  */
-export function actionsSide(m: { field: number | null; text: number; lines: number; kind: InPlaceKind }): 'right' | 'below' {
+export function actionsSide(m: { field: number | null; text: number; lines: number; kind: InPlaceKind; /** La place des deux boutons, marges comprises : mesurée, la taille des contrôles change. */ buttons: number }): 'right' | 'below' {
   if (m.field === null || m.field < WIDE_FIELD) return 'below';
   if (m.kind === 'multi' || m.kind === 'long' || m.lines > 1) return 'below';
-  return m.text <= m.field - ACTIONS_WIDTH ? 'right' : 'below';
+  return m.text <= m.field - m.buttons ? 'right' : 'below';
 }
 
 /** Au-dessus du champ seulement s'il n'y a pas la place dessous et qu'il y en a au-dessus. */

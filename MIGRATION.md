@@ -14,6 +14,27 @@
 - une valeur en pointillés dessinée à la main (`border-b border-dashed`) passe par `InPlace` ;
 - un test qui enregistrait par un choix, `blur()` ou Tab clique « Enregistrer » ; un nombre est un `spinbutton`.
 
+## Textes et contrôles un cran au-dessus (30/12/2026, ticket 1246t8zc0fm)
+
+**Change** (web) : l'échelle des textes remonte. `caption` 13, `description` 14, `small` et `body` 15, `subhead` 17,
+`title` 19, `titleLarge` et `headline` 22 (`display` reste à 32). Les contrôles suivent : `controlHeight` vaut
+30 / 34 / 42, donc un bouton, un champ, un sélecteur et une entrée de menu font 30 px, en 13 px de texte (14 dans un menu).
+La colonne d'informations d'une fiche passe à 360 px. **Le mobile ne bouge pas** : il a ses échelles
+(`typography.native.ts`, `touchHeight`).
+**À reprendre chez un consommateur** :
+- une hauteur recopiée (`h-7`, 28, 32, 40) prend `--arq-control-sm`, `-md` ou `-lg` ;
+- une borne de liste s'écrit en nombre d'entrées, `calc(15*var(--arq-control-sm))`, plus en pixels.
+
+## La barre de navigation redevient grise (30/12/2026, ticket 1246t8zc0em)
+
+**Change** (web) : les jetons `nav*` gardent leur nom et quittent le marine. Barre au gris 50, survol au 100, filet au
+100, encres aux gris 800 et 600, champ blanc, anneau du clavier au bleu de la marque. `navBgActive` est le bleu pâle et
+`textOnNavActive` le bleu de la marque, en gras ; `navDanger*` valent l'étiquette rouge des pages.
+**À reprendre chez un consommateur** :
+- un fond qui empruntait `nav-bg` pour être MARINE prend `brand-band` ;
+- le bord entre la barre et la page se dessine : `border-nav-border`, plus `border-nav-bg` ;
+- une pastille mélangée à la main au marine se refait sur le fond clair.
+
 ## Un geste refusé se voit grisé, et dit pourquoi au clic (30/12/2026, ticket 1246t8zbzhe)
 
 **Change** (web) : un clic sur un `Button` ou un `IconButton` `inactive` annonce son `inactiveReason`

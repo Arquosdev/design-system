@@ -149,7 +149,7 @@ export const SelectContent = React.forwardRef<
       position={position}
       className={cn(
         // valeur-en-dur-ok: hauteur de liste mesurée sur des entrées entières
-        'relative z-(--arq-layer-flottant) max-h-[320px] min-w-[8rem] overflow-hidden rounded-block',
+        'relative z-(--arq-layer-flottant) max-h-[calc(11*var(--arq-control-sm)+var(--spacing-sm))] min-w-[8rem] overflow-hidden rounded-block',
         /* JAMAIS PLUS HAUT QUE LA PLACE QUI RESTE (Louis, 09/12/2026 : sur l'écran de Céline,
            « Panne » était au-dessus du bord et ne se cliquait pas). Le positionneur donne la
            hauteur disponible du côté où la liste s'ouvre ; au-delà, la liste défile. */

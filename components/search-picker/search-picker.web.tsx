@@ -185,8 +185,8 @@ export function SearchPicker({
         >
           <CommandSizeProvider size="sm">
             {loading || aDesLignes || empty ? (
-              // valeur-en-dur-ok: onze entrées entières de 28 px et le rembourrage
-              <CommandList ref={liste} className="max-h-[316px] min-h-0 flex-1">
+              // valeur-en-dur-ok: onze entrées entières et le rembourrage
+              <CommandList ref={liste} className="max-h-[calc(11*var(--arq-control-sm)+var(--spacing-sm))] min-h-0 flex-1">
                 {loading ? (
                   <div className="px-sm py-xs"><SkeletonRows label="Recherche" /></div>
                 ) : aDesLignes ? children : (

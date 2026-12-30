@@ -46,12 +46,13 @@ test("un choix vide de l'appelant se propose, tant qu'il y a une valeur à effac
 });
 
 test('les boutons vont à droite quand la place existe, dessous sinon', () => {
-  assert.equal(actionsSide({ field: 600, text: 100, lines: 1, kind: 'text' }), 'right');
-  assert.equal(actionsSide({ field: 600, text: 500, lines: 1, kind: 'text' }), 'below');
-  assert.equal(actionsSide({ field: 172, text: 80, lines: 1, kind: 'text' }), 'below');
-  assert.equal(actionsSide({ field: 600, text: 100, lines: 2, kind: 'text' }), 'below');
-  assert.equal(actionsSide({ field: 600, text: 100, lines: 1, kind: 'multi' }), 'below');
-  assert.equal(actionsSide({ field: null, text: 40, lines: 1, kind: 'number' }), 'below');
+  assert.equal(actionsSide({ field: 600, text: 100, lines: 1, kind: 'text', buttons: 184 }), 'right');
+  assert.equal(actionsSide({ field: 600, text: 500, lines: 1, kind: 'text', buttons: 184 }), 'below');
+  assert.equal(actionsSide({ field: 172, text: 80, lines: 1, kind: 'text', buttons: 184 }), 'below');
+  assert.equal(actionsSide({ field: 600, text: 100, lines: 2, kind: 'text', buttons: 184 }), 'below');
+  assert.equal(actionsSide({ field: 600, text: 100, lines: 1, kind: 'multi', buttons: 184 }), 'below');
+  assert.equal(actionsSide({ field: 600, text: 410, lines: 1, kind: 'text', buttons: 200 }), 'below');
+  assert.equal(actionsSide({ field: null, text: 40, lines: 1, kind: 'number', buttons: 184 }), 'below');
 });
 
 test("les boutons passent au-dessus seulement s'ils y tiennent", () => {

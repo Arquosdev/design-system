@@ -27,7 +27,7 @@ export const Tailles: Story = {
   ),
 };
 
-/** Dans la barre marine, il est immobile. */
+/** Dans la barre de navigation, il est immobile. */
 export const DansLaBarre: Story = {
   render: () => (
     <div className="flex w-60 flex-col gap-xs bg-nav-bg p-sm text-description text-text-on-nav">

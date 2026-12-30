@@ -35,7 +35,7 @@ barre d'outils, et on veut garder l'écran sous les yeux pendant qu'on le change
   `borderSoft` à gauche et ombre `shadow-card`, au rang `panneau` de l'empilement
 - En-tête : hauteur du bandeau de tête (`--arq-bandeau-tete`, 60 px bordure comprise, un
   plancher) ; titre en `subhead` graisse 600, détail en `small` discret, croix de
-  `--arq-control-sm` (28 px)
+  `--arq-control-sm` (30 px)
 - Corps : défile seul, `spacing.lg` de marge, `spacing.lg` entre les sections ; titre de
   section en `overline`, en capitales
 - Pied : fixe, action discrète à gauche, action attendue à droite

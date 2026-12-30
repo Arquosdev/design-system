@@ -94,7 +94,7 @@ entrée que rien ne valide, et la carte fausse est pire que la carte absente.
 | `autoFocus` | `boolean` | `false` | Le champ prend le focus dès qu'il paraît |
 | `invalid` | `boolean` | `false` | L'appelant sait la valeur fautive pour une raison que le champ ne voit pas — le service l'a refusée |
 | `onRefus` | `(refus: string \| null) => void` | — | Le champ dit au formulaire qu'il refuse sa frappe (la raison), ou `null`. Un formulaire qui enregistre une date FACULTATIVE s'en sert pour refuser d'enregistrer : sans lui, une date impossible s'enregistrait comme « rien » |
-| `size` | `'md' \| 'sm'` | `'md'` | **Sans effet** : tout champ de date fait 28 px en 12 px, la taille du bouton par défaut. Gardé pour compatibilité |
+| `size` | `'md' \| 'sm'` | `'md'` | **Sans effet** : tout champ de date fait 30 px en 13 px, la taille du bouton par défaut. Gardé pour compatibilité |
 | `className` | `string` | — | — |
 
 `onValue` reçoit `null` dans trois cas qui n'ont pas à se distinguer pour
@@ -207,7 +207,7 @@ seulement à travers `Date.UTC`, qui ne dépend d'aucun fuseau.
 
 ## Anatomie
 
-- Hauteur : `--arq-control-sm` (28, texte de 12 px) — la référence, pour s'aligner sur un
+- Hauteur : `--arq-control-sm` (30, texte de 13 px) — la référence, pour s'aligner sur un
   `Button` ou un `Select` posé à côté
 - Enveloppe : `colors.border`, `radius.control`, fond `colors.bg`
 - Mise au point : anneau de 2 px en `colors.primary`, **posé sur l'enveloppe** —
@@ -215,7 +215,7 @@ seulement à travers `Date.UTC`, qui ne dépend d'aucun fuseau.
   le `overflow-hidden`
 - Erreur : bordure `colors.danger`, message en `text-caption` `colors.danger`
 - Bouton de calendrier : `Icon role="fieldDate"`, séparé par un filet
-- Case du calendrier : `--arq-control-sm` (28) ; retenue en `colors.primary` /
+- Case du calendrier : `--arq-control-sm` (30) ; retenue en `colors.primary` /
   `colors.textOnDark`
 - Jours hors du mois : `colors.textMuted` (5,34) et **non** `textSubtle`
   (3,14 sur blanc), qui n'est pas une couleur de texte

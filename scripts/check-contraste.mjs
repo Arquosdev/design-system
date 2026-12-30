@@ -185,7 +185,7 @@ const PAIRES = [
   ['infoBg', 'onInfoBg'],
   ['infoBg', 'textOnInfoBg'],
   ['inactiveBg', 'onInactiveBg'],
-  // La barre marine (14/12/2026, ticket 1246t8z9arb) : chaque encre sur chaque fond où elle se pose.
+  // La barre de navigation (grise depuis le 30/12/2026, ticket 1246t8zc0em) : chaque encre sur chaque fond où elle se pose.
   ['navBg', 'textOnNav'],
   ['navBgHover', 'textOnNav'],
   ['navBg', 'textOnNavMuted'],
@@ -193,6 +193,7 @@ const PAIRES = [
   ['navBg', 'textOnNavHeading'],
   ['navBgActive', 'textOnNavActive'],
   ['navFieldBg', 'textOnNavMuted'],
+  ['navFieldBg', 'textOnNav'],
   ['navKbdBg', 'textOnNavKbd'],
   ['navDangerBg', 'textOnNavDanger'],
 ];

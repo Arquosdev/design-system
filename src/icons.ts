@@ -247,6 +247,9 @@ export const icons = {
   deal: 'Handshake',
   /** Le contrat : un document à sceau (Louis, 12/11/2026, la signature ne plaisait pas). */
   contract: 'Certificate',
+  /** Une proposition de contrat. `document` n'a que son coin plié de teinté : ses deux tons ne se voyaient
+      pas dans la barre de navigation (Louis, 30/12/2026). Le parchemin a le corps teinté. */
+  contractProposal: 'Scroll',
   /** Le devis : le bloc-notes du chiffrage ; le reçu est passé à la facturation (12/11/2026). */
   quote: 'Notepad',
   /** La facturation (l'entrée de navigation) : des pièces de monnaie (Louis, 12/11/2026, après la calculette et le reçu). */

@@ -45,22 +45,22 @@
   --color-text-subtle: #727E90;
   --color-text-on-dark: #FFFFFF;
   --color-text-on-info-bg: #083A76;
-  --color-nav-bg: #00234F;
-  --color-nav-bg-hover: #14355D;
-  --color-nav-bg-active: #13437D;
-  --color-nav-border: #244268;
-  --color-text-on-nav: #F5F9FD;
-  --color-text-on-nav-muted: #BFD4ED;
-  --color-text-on-nav-heading: #99B8DE;
-  --color-text-on-nav-active: #FFFFFF;
-  --color-nav-field-bg: #14355D;
-  --color-nav-field-border: #29466B;
-  --color-nav-kbd-bg: #1F3D64;
-  --color-text-on-nav-kbd: #DFEAF8;
-  --color-nav-focus: #BFD4ED;
-  --color-nav-danger-bg: #352E4F;
-  --color-nav-danger-border: #833D50;
-  --color-text-on-nav-danger: #FFB4AE;
+  --color-nav-bg: #F4F6F9;
+  --color-nav-bg-hover: #E8EBEF;
+  --color-nav-bg-active: #DCEBFF;
+  --color-nav-border: #E8EBEF;
+  --color-text-on-nav: #313B4A;
+  --color-text-on-nav-muted: #535F71;
+  --color-text-on-nav-heading: #535F71;
+  --color-text-on-nav-active: #0D5AB7;
+  --color-nav-field-bg: #FFFFFF;
+  --color-nav-field-border: #E8EBEF;
+  --color-nav-kbd-bg: #F4F6F9;
+  --color-text-on-nav-kbd: #535F71;
+  --color-nav-focus: #0D5AB7;
+  --color-nav-danger-bg: #FEE2E0;
+  --color-nav-danger-border: #FEC8C4;
+  --color-text-on-nav-danger: #901218;
   --color-brand-accent: #FFA522;
   --color-black: #000000;
   --color-chart1: #00295B;
@@ -226,51 +226,51 @@
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: initial;
   --default-mono-font-family: var(--font-sans);
-  --text-caption: 12px;
-  --text-caption--line-height: 16.799999999999997px;
+  --text-caption: 13px;
+  --text-caption--line-height: 18.2px;
   --text-caption--font-weight: 400;
-  --text-caption-bold: 12px;
-  --text-caption-bold--line-height: 16.799999999999997px;
+  --text-caption-bold: 13px;
+  --text-caption-bold--line-height: 18.2px;
   --text-caption-bold--font-weight: 600;
-  --text-overline: 12px;
-  --text-overline--line-height: 16.799999999999997px;
+  --text-overline: 13px;
+  --text-overline--line-height: 18.2px;
   --text-overline--font-weight: 600;
   --text-overline--letter-spacing: 0.5px;
-  --text-plate: 12px;
-  --text-plate--line-height: 16.799999999999997px;
+  --text-plate: 13px;
+  --text-plate--line-height: 18.2px;
   --text-plate--font-weight: 500;
   --text-plate--letter-spacing: 1.5px;
-  --text-description: 13px;
-  --text-description--line-height: 18.2px;
+  --text-description: 14px;
+  --text-description--line-height: 19.599999999999998px;
   --text-description--font-weight: 400;
-  --text-small: 14px;
-  --text-small--line-height: 19.599999999999998px;
+  --text-small: 15px;
+  --text-small--line-height: 21px;
   --text-small--font-weight: 400;
-  --text-small-bold: 14px;
-  --text-small-bold--line-height: 19.599999999999998px;
+  --text-small-bold: 15px;
+  --text-small-bold--line-height: 21px;
   --text-small-bold--font-weight: 600;
-  --text-body: 14px;
-  --text-body--line-height: 19.599999999999998px;
+  --text-body: 15px;
+  --text-body--line-height: 21px;
   --text-body--font-weight: 400;
-  --text-body-medium: 14px;
-  --text-body-medium--line-height: 19.599999999999998px;
+  --text-body-medium: 15px;
+  --text-body-medium--line-height: 21px;
   --text-body-medium--font-weight: 500;
-  --text-body-bold: 14px;
-  --text-body-bold--line-height: 19.599999999999998px;
+  --text-body-bold: 15px;
+  --text-body-bold--line-height: 21px;
   --text-body-bold--font-weight: 600;
-  --text-subhead: 16px;
-  --text-subhead--line-height: 19.2px;
+  --text-subhead: 17px;
+  --text-subhead--line-height: 20.4px;
   --text-subhead--font-weight: 600;
-  --text-title: 18px;
-  --text-title--line-height: 21.599999999999998px;
+  --text-title: 19px;
+  --text-title--line-height: 22.8px;
   --text-title--font-weight: 600;
   --text-title--letter-spacing: -0.5px;
-  --text-title-large: 20px;
-  --text-title-large--line-height: 24px;
+  --text-title-large: 22px;
+  --text-title-large--line-height: 26.4px;
   --text-title-large--font-weight: 700;
   --text-title-large--letter-spacing: -0.5px;
-  --text-headline: 20px;
-  --text-headline--line-height: 24px;
+  --text-headline: 22px;
+  --text-headline--line-height: 26.4px;
   --text-headline--font-weight: 700;
   --text-headline--letter-spacing: -0.5px;
   --text-display: 32px;
@@ -294,9 +294,9 @@
   --ease-arquos: cubic-bezier(0.2, 0, 0, 1);
   --arq-duration-glissement: 280ms;
   --ease-glissement: cubic-bezier(0.33, 1, 0.68, 1);
-  --arq-control-sm: 28px;
-  --arq-control-md: 32px;
-  --arq-control-lg: 40px;
+  --arq-control-sm: 30px;
+  --arq-control-md: 34px;
+  --arq-control-lg: 42px;
   --arq-bandeau-tete: 60px;
   --arq-border-fin: 1px;
   --arq-border-epais: 1.5px;
@@ -466,11 +466,10 @@
     outline-offset: 2px;
   }
 }
-/* Posé sur la barre de navigation marine (14/12/2026) : tout `focus-ring` dedans prend
- * `navFocus`, le bleu d’action n’y faisant que 2,15. Un menu ouvert depuis la barre
- * se rend dans un portail, hors d’elle, et garde le bleu. */
+/* Posé sur la barre de navigation : tout `focus-ring` dedans prend `navFocus`. Un menu
+ * ouvert depuis la barre se rend dans un portail, hors d’elle, et garde le sien. */
 @utility focus-ring-nav {
-  --arq-focus-ring: #BFD4ED;
+  --arq-focus-ring: #0D5AB7;
 }
 
 /* Le relief du bouton principal (`relief` de src/elevation.ts), à poser à côté du `bg-…` de même

@@ -67,7 +67,7 @@ import { Badge } from '@arquos/design-system/web';
 
 ## Anatomie
 
-- Forme (web) : 22 px de haut (`spacing.lg` + `spacing.xxs`), arrondi `radius.control` (6), bordure fine, retrait `spacing.sm` de côté, texte `caption` (12 px) en graisse 500, sur une ligne (`whitespace-nowrap`). La forme unique des pastilles, partagée avec `Tag` et `StatusBadge`.
+- Forme (web) : 22 px de haut (`spacing.lg` + `spacing.xxs`), arrondi `radius.control` (6), bordure fine, retrait `spacing.sm` de côté, texte `caption` (13 px) en graisse 500, sur une ligne (`whitespace-nowrap`). La forme unique des pastilles, partagée avec `Tag` et `StatusBadge`.
 - Fond teinté et **l'encre appairée** — `bg-success-bg` va avec `text-on-success-bg`, jamais avec `text-success` (2,77 pour 1, sous le seuil). La bordure est la teinte à 15–25 % (`border-success/20`…) ; `muted` a la bordure `borderSoft`.
 - `outline` : bordure `colors.border`, encre `textMuted`, sans fond. `default` et `secondary` : sans bordure visible.
 
