@@ -1,9 +1,9 @@
 name: check
 
-# Sur les deux lignes : `main` (la production) et `refonte` (la V2), dont les apps V2 lisent le code.
+# Sur les deux lignes : `main` (la production) et `louis` (la V2), dont les apps V2 lisent le code.
 on:
   push:
-    branches: [main, refonte]
+    branches: [main, louis]
   pull_request:
 
 jobs:
