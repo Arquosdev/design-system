@@ -33,6 +33,15 @@ export { IDENTIFIER } from './components/_lib/identifier';
 export { QUIET_LINK } from './components/_lib/quiet-link';
 export { PAGE_TITLE } from './components/_lib/page-title';
 export { FIELD_PAIR } from './components/_lib/field-pair';
+export {
+  InPlace,
+  IN_PLACE_BOX,
+  type InPlaceProps,
+  type InPlaceEditor,
+  type InPlaceKind,
+  type InPlaceSave,
+  type InPlaceValue,
+} from './components/in-place/in-place.web';
 export { TABLE_HEAD } from './components/_lib/table-head';
 export { ProgressBar, type ProgressBarProps } from './components/progress/progress.web';
 export { ColorField, type ColorFieldProps } from './components/color-field/color-field.web';

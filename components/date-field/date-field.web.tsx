@@ -4,8 +4,9 @@ import * as React from 'react';
 
 import { NO_AUTOFILL } from '../_lib/autofill';
 import { cn } from '../_lib/cn';
+import { AncreDeListe, IN_PLACE_BARE, IN_PLACE_TEXT, useListInPlace } from '../_lib/in-place-context';
 import { Icon } from '../icon/icon.web';
-import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '../popover/popover.web';
+import { Popover, PopoverContent, PopoverTrigger } from '../popover/popover.web';
 import {
   cellLabel,
   cursorFor,
@@ -182,6 +183,8 @@ export function DateField({
 
   const [ouvert, setOuvert] = React.useState(false);
   const [touche, setTouche] = React.useState(false);
+  // Dans une correction en place, le cadre, les boutons et le refus sont ceux d'`InPlace`.
+  const enPlace = useListInPlace(ouvert && !disabled);
 
   /*
     Le refus ne s'affiche qu'après la sortie du champ. Reprocher « date
@@ -194,6 +197,8 @@ export function DateField({
   const enFaute = invalid || refus !== null;
   // Le refus affiché sous le champ lui est relié : un lecteur d'écran le lit avec lui.
   const refusId = React.useId();
+  const direRefus = enPlace?.onRefusal;
+  React.useEffect(() => { direRefus?.(refus); }, [direRefus, refus]);
 
   /*
     Le refus remonte au formulaire DÈS la frappe, sans attendre la sortie du
@@ -237,7 +242,7 @@ export function DateField({
   return (
     <div className={cn('w-full', className)}>
       <Popover open={ouvert && !disabled} onOpenChange={setOuvert}>
-        <PopoverAnchor asChild>
+        <AncreDeListe frame={enPlace?.frame}>
           <div
             data-slot="date-field"
             className={cn(
@@ -254,6 +259,7 @@ export function DateField({
               // texte — la convention d'`Input`.
               enFaute && 'border-danger focus-within:ring-danger',
               disabled && 'opacity-50',
+              enPlace && cn(IN_PLACE_BARE, 'overflow-visible'),
             )}
           >
             <input
@@ -274,7 +280,7 @@ export function DateField({
               id={id}
               aria-label={ariaLabel}
               aria-invalid={enFaute || undefined}
-              aria-describedby={refus ? refusId : undefined}
+              aria-describedby={refus && !enPlace ? refusId : undefined}
               // La marque de réserve porte le format, et elle le porte pour les
               // deux publics : elle se lit tant que le champ est vide, et un
               // lecteur d'écran l'annonce avec le nom du champ.
@@ -295,6 +301,7 @@ export function DateField({
                 'outline-none placeholder:text-text-muted',
                 'selection:bg-primary selection:text-text-on-dark',
                 'disabled:pointer-events-none',
+                enPlace && cn('px-0', IN_PLACE_TEXT),
               )}
             />
             <PopoverTrigger asChild>
@@ -311,13 +318,14 @@ export function DateField({
                   'hover:bg-bg-muted hover:text-text',
                   'focus-visible:bg-bg-muted focus-visible:text-primary',
                   'disabled:pointer-events-none',
+                  enPlace && 'w-auto border-l-0 hover:bg-transparent',
                 )}
               >
                 <Icon role="fieldDate" size="sm" />
               </button>
             </PopoverTrigger>
           </div>
-        </PopoverAnchor>
+        </AncreDeListe>
 
         <PopoverContent align="start" className="w-auto p-sm">
           <Calendar
@@ -327,6 +335,7 @@ export function DateField({
             max={max}
             onChoose={choisir}
           />
+          {enPlace?.actions ? <div className="-mx-sm -mb-sm mt-sm">{enPlace.actions}</div> : null}
         </PopoverContent>
       </Popover>
 
@@ -335,7 +344,7 @@ export function DateField({
         la sortie du champ : sans lui, quelqu'un qui navigue au clavier quitte
         une date fautive sans rien entendre.
       */}
-      {refus ? (
+      {refus && !enPlace ? (
         <p id={refusId} role="alert" className="mt-xxs text-caption font-semibold text-danger">
           {refus}
         </p>

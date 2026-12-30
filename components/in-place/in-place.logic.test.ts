@@ -1,0 +1,54 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  actionsSide, numberDraft, numberKeys, parseNumber, readDraft, sameNumber, sameValue, traySide,
+  EMAIL_MALFORMED, NUMBER_EXPECTED,
+} from './in-place.logic.ts';
+
+test('rien, vide et espaces disent la même chose', () => {
+  assert.ok(sameValue(null, ''));
+  assert.ok(sameValue(' Claire ', 'Claire'));
+  assert.ok(sameValue([], null));
+  assert.ok(!sameValue('Claire', 'Clara'));
+});
+
+test("l'ordre d'un choix multiple ne fait pas un changement", () => {
+  assert.ok(sameValue(['a', 'b'], ['b', 'a']));
+  assert.ok(!sameValue(['a'], ['a', 'b']));
+});
+
+test('un nombre se tape en français et part en nombre brut', () => {
+  assert.equal(numberDraft('12.5'), '12,5');
+  assert.equal(numberDraft('3000'), '3000');
+  assert.equal(parseNumber('1 250,5'), '1250.5');
+  assert.equal(parseNumber('1\u202f250'), '1250');
+  assert.equal(parseNumber(''), '');
+  assert.equal(parseNumber('12,'), '12');
+  assert.equal(parseNumber('1,2,3'), null);
+  assert.equal(numberKeys('12 €'), '12 ');
+  assert.ok(sameNumber('12.50', '12.5'));
+  assert.ok(!sameNumber('', '0'));
+});
+
+test("une saisie fausse se dit avant l'envoi", () => {
+  assert.equal(readDraft('number', '1-2').refusal, NUMBER_EXPECTED);
+  assert.equal(readDraft('email', 'claire@').refusal, EMAIL_MALFORMED);
+  assert.deepEqual(readDraft('email', ' claire@arquos.invalid '), { value: 'claire@arquos.invalid', refusal: null });
+  assert.deepEqual(readDraft('text', null), { value: '', refusal: null });
+});
+
+test('les boutons vont à droite quand la place existe, dessous sinon', () => {
+  assert.equal(actionsSide({ field: 600, text: 100, lines: 1, kind: 'text' }), 'right');
+  assert.equal(actionsSide({ field: 600, text: 500, lines: 1, kind: 'text' }), 'below');
+  assert.equal(actionsSide({ field: 172, text: 80, lines: 1, kind: 'text' }), 'below');
+  assert.equal(actionsSide({ field: 600, text: 100, lines: 2, kind: 'text' }), 'below');
+  assert.equal(actionsSide({ field: 600, text: 100, lines: 1, kind: 'multi' }), 'below');
+  assert.equal(actionsSide({ field: null, text: 40, lines: 1, kind: 'number' }), 'below');
+});
+
+test("les boutons passent au-dessus seulement s'ils y tiennent", () => {
+  assert.equal(traySide({ top: 500, bottom: 528, tray: 40, clipTop: 0, clipBottom: 540 }), 'above');
+  assert.equal(traySide({ top: 10, bottom: 38, tray: 40, clipTop: 0, clipBottom: 60 }), 'below');
+  assert.equal(traySide({ top: 100, bottom: 128, tray: 40, clipTop: 0, clipBottom: 540 }), 'below');
+});
