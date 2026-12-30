@@ -30,6 +30,7 @@ import {
   CaretLeft,
   CaretRight,
   CaretUp,
+  CaretUpDown,
   ChatCircleDots,
   Check,
   CheckCircle,
@@ -169,6 +170,7 @@ const GLYPHS: Record<IconRole, PhosphorIcon> = {
   previous: CaretLeft,
   expand: CaretDown,
   collapse: CaretUp,
+  switchContext: CaretUpDown,
   go: ArrowRight,
   close: X,
 

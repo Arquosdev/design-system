@@ -73,6 +73,8 @@ export const icons = {
   previous: 'CaretLeft',
   expand: 'CaretDown',
   collapse: 'CaretUp',
+  /** Changer d'espace ou de compte : le nom affiché en ouvre d'autres (Louis, 30/12/2026). */
+  switchContext: 'CaretUpDown',
   go: 'ArrowRight',
   close: 'X',
 
@@ -454,7 +456,7 @@ export const icons = {
  */
 export const LINE_ICONS: readonly IconName[] = [
   // Se déplacer, ouvrir, fermer
-  'CaretRight', 'CaretLeft', 'CaretDown', 'CaretUp', 'CaretCircleDown',
+  'CaretRight', 'CaretLeft', 'CaretDown', 'CaretUp', 'CaretUpDown', 'CaretCircleDown',
   'ArrowRight', 'ArrowDown', 'ArrowSquareOut', 'ArrowLineDown', 'ArrowLineUp',
   'ArrowsOutSimple', 'ArrowsInSimple', 'X', 'SignOut',
   // Agir
