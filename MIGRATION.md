@@ -1,5 +1,12 @@
 # Monter une app vers la version courante
 
+## Un petit visage de l'assistant ne bouge plus (30/12/2026, ticket 1246t8zc10d)
+
+**Change** (web et mobile) : `Icon role="aiAssist"` est immobile par défaut, dans un menu et un bouton comme dans la barre.
+`AiMark` en `sm` et `md` aussi, sauf `thinking`, qui dit que l'assistant travaille. `Face` et `AiMark size="lg"` restent animés.
+**Nouveau** : `still` sur `Face`.
+**À reprendre** : rien. `still` posé sur une icône ne sert plus, il peut s'enlever.
+
 ## Une valeur se corrige d'une seule façon, et rien ne bouge (30/12/2026, ticket 1246t8zc08c)
 
 **Change** (web) : la correction d'un `FieldRow` se pose PAR-DESSUS la valeur, au pixel, sans pousser la page.

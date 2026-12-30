@@ -579,7 +579,7 @@
       "name": "Face",
       "status": "beta",
       "layer": "generique",
-      "role": "Le visage de l'assistant, un rond bleu et deux yeux, animé partout sauf dans une barre de navigation.",
+      "role": "Le visage de l'assistant, un rond bleu et deux yeux, animé en grand, immobile en petit.",
       "keywords": [
         "assistant",
         "ia",

@@ -32,7 +32,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [DateField](date-field/date-field.spec.md) | Saisir une date au clavier, ou la choisir dans un calendrier, et la rendre en ISO. | 🖥️ | beta |
 | [Drawer](drawer/drawer.spec.md) | Ouvrir un panneau latéral pour régler ce qu'on regarde, sans quitter l'écran. | 🖥️ | beta |
 | [EmptyState](empty-state/empty-state.spec.md) | Dire pourquoi une zone est vide, et ce qu'on peut y faire. | 🖥️ 📱 | stable |
-| [Face](face/face.spec.md) | Le visage de l'assistant, un rond bleu et deux yeux, animé partout sauf dans une barre de navigation. | 🖥️ 📱 | beta |
+| [Face](face/face.spec.md) | Le visage de l'assistant, un rond bleu et deux yeux, animé en grand, immobile en petit. | 🖥️ 📱 | beta |
 | [FieldsSection](fields-section/fields-section.spec.md) | Ranger les champs d'une rubrique de fiche (libellé / valeur) en colonnes selon la largeur, sous sa tête. | 🖥️ | beta |
 | [FileField](file-field/file-field.spec.md) | Joindre un ou plusieurs fichiers, en disant ce qui est permis et en refusant sur le champ ce qui ne l'est pas. | 🖥️ | beta |
 | [FilterChips](filter-chips/filter-chips.spec.md) | Restreindre une liste à une de ses parties, par une barre de puces. | 🖥️ | beta |

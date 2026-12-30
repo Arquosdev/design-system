@@ -2,7 +2,7 @@
 name: Face
 status: beta
 layer: generique
-role: Le visage de l'assistant, un rond bleu et deux yeux, animé partout sauf dans une barre de navigation.
+role: Le visage de l'assistant, un rond bleu et deux yeux, animé en grand, immobile en petit.
 keywords: [assistant, ia, visage, yeux, avatar, marque, animation]
 platforms: [web, mobile]
 replaces:
@@ -16,7 +16,7 @@ replaces:
 
 - Pour un bouton rond dont il est tout le dessin (le bouton de l'assistant), à la taille du bouton.
 - **À côté d'autres icônes** (menu, liste, bouton) → `Icon role="aiAssist"` : le même visage en deux tons,
-  dans leur couleur, `still` dans une barre de navigation (Louis, 30/12/2026). `AiMark` là où l'assistant parle, `ThinkingDots` pour une attente de l'assistant.
+  dans leur couleur, toujours immobile (Louis, 30/12/2026 : « il faut uniquement que ce soit les grands »). `AiMark` là où l'assistant parle, `ThinkingDots` pour une attente de l'assistant.
 
 ## Quand NE PAS l'utiliser
 
@@ -30,6 +30,7 @@ replaces:
 | ---------- | --------- | ------- | ----------------------------------------------------------------- |
 | `size`     | `number`  | `24`    | Son côté, en pixels                                               |
 | `thinking` | `boolean` | `false` | Il cherche des yeux : l'assistant travaille                       |
+| `still`    | `boolean` | `false` | Immobile tant qu'il ne réfléchit pas : un petit visage            |
 | `label`    | `string`  | —       | Annoncé au lecteur d'écran ; vide, décoratif                      |
 
 Sur le web, il suit la souris et ce qu'on écrit ; sur les deux, il cligne. Quand le système demande
@@ -39,5 +40,5 @@ moins de mouvement, il est immobile.
 
 ```tsx
 <Face size={44} />
-<Icon role="aiAssist" still />
+<Icon role="aiAssist" />
 ```
