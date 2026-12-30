@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  actionsSide, numberDraft, numberKeys, parseNumber, readDraft, sameNumber, sameValue, traySide,
-  EMAIL_MALFORMED, NUMBER_EXPECTED,
+  actionsSide, inPlaceChoices, numberDraft, numberKeys, parseNumber, readDraft, sameNumber, sameValue, traySide,
+  CLEARED, EMAIL_MALFORMED, NUMBER_EXPECTED,
 } from './in-place.logic.ts';
 
 test('rien, vide et espaces disent la même chose', () => {
@@ -36,6 +36,13 @@ test("une saisie fausse se dit avant l'envoi", () => {
   assert.equal(readDraft('email', 'claire@').refusal, EMAIL_MALFORMED);
   assert.deepEqual(readDraft('email', ' claire@arquos.invalid '), { value: 'claire@arquos.invalid', refusal: null });
   assert.deepEqual(readDraft('text', null), { value: '', refusal: null });
+});
+
+test("un choix vide de l'appelant se propose, tant qu'il y a une valeur à effacer", () => {
+  const options = [{ value: '', label: 'Non renseigné' }, { value: 'a', label: 'A' }];
+  assert.deepEqual(inPlaceChoices('a', 'a', options), { choices: [{ value: CLEARED, label: 'Non renseigné' }, { value: 'a', label: 'A' }], value: 'a' });
+  assert.equal(inPlaceChoices('', 'a', options).value, CLEARED);
+  assert.deepEqual(inPlaceChoices('', '', options), { choices: [{ value: 'a', label: 'A' }], value: '' });
 });
 
 test('les boutons vont à droite quand la place existe, dessous sinon', () => {

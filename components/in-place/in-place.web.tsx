@@ -24,6 +24,7 @@ import { useToast } from '../toast/toast.web';
 import { InPlaceContext, type InPlaceControl } from '../_lib/in-place-context';
 import {
   actionsSide,
+  inPlaceChoices,
   numberDraft,
   numberKeys,
   parseNumber,
@@ -31,6 +32,7 @@ import {
   sameNumber,
   sameValue,
   traySide,
+  CLEARED,
   SAVE_FAILED,
   type InPlaceKind,
   type InPlaceSave,
@@ -520,15 +522,14 @@ function Saisie({
   if (editor) {
     corps = editor({ value: saisie, onValue: changer });
   } else if (genre === 'choice') {
-    const { choices } = choiceMenu(texte, options);
-    const menu = choices.map((o) => ({ value: o.value, label: o.label }));
+    const { choices: menu, value: retenu } = inPlaceChoices(texte, typeof depart === 'string' ? depart : '', options);
     if (other) menu.push({ value: AUTRE, label: 'Autre, saisir une valeur…' });
     corps = (
       <Combobox
         options={menu}
-        value={texte}
+        value={retenu}
         onValue={(v) => {
-          if (v === AUTRE) { setLibre(true); changer(''); } else changer(v);
+          if (v === AUTRE) { setLibre(true); changer(''); } else changer(v === CLEARED ? '' : v);
         }}
         ariaLabel={label}
         autoFocus

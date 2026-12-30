@@ -64,7 +64,7 @@ bouton enregistrer. […] Il faut un bouton enregistrer et annuler, à chaque fo
 | `value` | `string \| string[] \| null` | — | La valeur BRUTE, celle qui s'édite |
 | `display` | `string` | — | Ce qui se lit quand ce n'est pas la valeur brute : « 3 000,00 € » |
 | `kind` | `'text' \| 'long' \| 'number' \| 'choice' \| 'multi' \| 'date' \| 'email'` | `'text'` | L'éditeur. `long` : plusieurs lignes |
-| `options`, `other` | — | — | Les choix, et « Autre, saisir une valeur… » |
+| `options`, `other` | — | — | Les choix, et « Autre, saisir une valeur… ». Un choix de valeur vide (« Non renseigné ») efface : il se propose tant qu'il y a une valeur à effacer |
 | `editor` | `({ value, onValue }) => ReactNode` | — | L'éditeur propre à ce champ. Il CHANGE la saisie, il n'enregistre pas |
 | `onSave` | `(v) => void \| Promise<string \| null \| void>` | — | Voir plus bas |
 | `align` | `'left' \| 'right'` | `'left'` | À droite dans une colonne de montants |

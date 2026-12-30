@@ -1,6 +1,6 @@
 // Ce que la correction en place sait, indépendamment de la plateforme.
 
-import { emailValide } from '../field-row/field-row.logic.ts';
+import { choiceMenu, emailValide, type FieldOption } from '../field-row/field-row.logic.ts';
 
 export type InPlaceKind = 'text' | 'long' | 'number' | 'choice' | 'multi' | 'date' | 'email';
 export type InPlaceValue = string | string[] | null;
@@ -65,6 +65,22 @@ export function sameNumber(a: string, b: string): boolean {
   if (a === b) return true;
   if (a === '' || b === '') return false;
   return Number(a) === Number(b);
+}
+
+/** Le choix vide d'un appelant, sous une valeur que la liste sait proposer : elle écarte les vides. */
+export const CLEARED = '__vide__';
+
+/**
+ * Les choix d'une correction et celui qui est retenu. Un choix de valeur vide donné par l'appelant
+ * (« Non renseigné ») efface : il se propose tant qu'il y a une valeur à effacer.
+ */
+export function inPlaceChoices(draft: string, saved: string, options: readonly FieldOption[]): { choices: { value: string; label: string }[]; value: string } {
+  const vide = saved === '' ? undefined : options.find((o) => o.value === '');
+  const { choices } = choiceMenu(draft, options.filter((o) => o.value !== ''));
+  return {
+    choices: [...(vide ? [{ value: CLEARED, label: vide.label }] : []), ...choices.filter((o) => o.value !== '').map((o) => ({ value: o.value, label: o.label }))],
+    value: draft === '' && vide ? CLEARED : draft,
+  };
 }
 
 /** La place que prennent « Enregistrer » et « Annuler » à droite du champ, marge comprise. */
