@@ -26,8 +26,6 @@ const PLEINS = new Set([
   'compliant', 'warning', 'blocking', 'discrepancy', 'info', 'notApplicable', 'offline', 'sync', 'syncPaused',
   'partial', 'pending', 'photoUnavailable', 'rating',
   'stop', 'play', 'pause', 'dictate', 'send', 'flash',
-  // Des points pleins, sans graisse.
-  'aiAssist',
 ]);
 
 /**

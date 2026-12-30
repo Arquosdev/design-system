@@ -10,6 +10,16 @@ de même, et le bouton de création doublé dans un état vide est grisé avec c
 **À reprendre chez un consommateur** : garder `onSave` et passer `refusal`, plutôt que retirer
 `onSave` quand le droit manque ; ne plus annoncer soi-même la raison d'un bouton `inactive`.
 
+## Le visage de l'assistant (30/12/2026, ticket 1246t8zc0bx)
+
+**Change** (web et mobile) : la constellation de points devient un visage, deux yeux qui clignent. L'icône `aiAssist` est
+ce visage en deux tons, dans la couleur du texte comme les autres. `AiMark` et `ThinkingDots` sont le rond bleu
+plein : plus de tuile carrée, plus de points, plus de prop `color`.
+**Nouveau** : `Face`, le rond bleu, et `still` sur `Icon` (`aiAssist` immobile).
+**À reprendre chez un consommateur** :
+- une barre de navigation pose `<Icon role="aiAssist" still />` ;
+- un bouton rond qui portait `aiAssist` en blanc sur le bleu prend `Face` à sa taille.
+
 ## Le nuancier : onze couleurs, dix tons (30/12/2026, ticket 1246t8zbzhf)
 
 **Change** (web et mobile) : `palette` porte onze couleurs (`blue`, `indigo`, `purple`, `pink`, `red`, `orange`,
