@@ -3,6 +3,7 @@
 import * as React from 'react';
 
 import { cn } from '../_lib/cn';
+import { IN_PLACE_BARE, IN_PLACE_TEXT, useListInPlace } from '../_lib/in-place-context';
 import { Icon } from '../icon/icon.web';
 import { Input } from '../input/input.web';
 import { Popover, PopoverContent, PopoverTrigger } from '../popover/popover.web';
@@ -60,6 +61,8 @@ export function ColorField({
   value, onValue, ariaLabel, id, disabled, allowClear = false, suggestions = SUGGESTIONS, className,
 }: ColorFieldProps) {
   const [ouvert, setOuvert] = React.useState(false);
+  // Dans une correction en place, le cadre est celui d'`InPlace`, et ses boutons vont au pied du sélecteur.
+  const enPlace = useListInPlace(ouvert);
   const [tsv, setTsv] = React.useState<Tsv>(() => versTsv(value ?? SUGGESTIONS[0]));
   const [texte, setTexte] = React.useState(value ?? '');
 
@@ -94,6 +97,7 @@ export function ColorField({
           className={cn(
             'flex h-(--arq-control-sm) w-full max-w-[14rem] items-center gap-sm rounded-control border border-border bg-bg px-sm text-caption text-text',
             'focus-ring disabled:cursor-not-allowed disabled:opacity-50',
+            enPlace && cn(IN_PLACE_BARE, IN_PLACE_TEXT, 'max-w-none outline-none!'),
             className,
           )}
         >
@@ -188,6 +192,7 @@ export function ColorField({
             Retirer la couleur
           </button>
         ) : null}
+        {enPlace?.actions}
       </PopoverContent>
     </Popover>
   );
