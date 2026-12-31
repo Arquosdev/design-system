@@ -4,14 +4,18 @@ import * as React from 'react';
 
 import { Button } from '../button/button.web';
 import { Icon } from '../icon/icon.web';
+import type { DrawnIconProps } from '../icon/drawn-icon.web';
 import { CreationButton } from '../creation/creation.web';
 import { cn } from '../_lib/cn';
 import { FAILURES, failureKind, RETRY } from './empty-state.logic';
 import type { IconRole } from '../../src/icons';
 
 export interface EmptyStateProps {
-  /** Le rôle de l'icône — voir le vocabulaire dans `src/icons.ts`. */
-  icon: IconRole;
+  /**
+   * Le rôle de l'icône, voir le vocabulaire dans `src/icons.ts`. Ou un `DrawnIcon size="sm"`, pour
+   * l'objet dont l'utilisateur a choisi l'icône (une liste de l'organisation) ; rien d'autre.
+   */
+  icon: IconRole | React.ReactElement<DrawnIconProps>;
   title: string;
   /**
    * Ce qui apparaîtra ici, ou comment en ajouter : une ligne courte sous le titre.
@@ -68,7 +72,7 @@ export function EmptyState({
   return (
     <div data-slot="empty-state" className={cn('flex flex-col items-center justify-center px-base text-center', density === 'page' ? 'py-5xl' : 'py-4xl', className)}>
       <span aria-hidden className="mb-md grid size-9 place-items-center rounded-md bg-bg text-text-muted shadow-control">
-        <Icon role={icon} size="sm" />
+        {typeof icon === 'string' ? <Icon role={icon} size="sm" /> : icon}
       </span>
       <p className="text-small-bold text-text">{title}</p>
       {hint ? <p className="mt-xxs max-w-[44ch] text-pretty text-description text-text-muted">{hint}</p> : null}

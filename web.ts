@@ -120,6 +120,7 @@ export {
 export { matchesFilter } from './components/multi-filter/multi-filter.logic';
 export { IconButton, type IconButtonProps } from './components/icon-button/icon-button.web';
 export { Icon, type IconProps } from './components/icon/icon.web';
+export { DrawnIcon, type DrawnIconProps, type IconDrawing } from './components/icon/drawn-icon.web';
 /* Le vocabulaire d'icônes, pour les apps qui doivent NOMMER un rôle — c'est le
    cas de `FieldRow.action`, dont l'appelant choisit l'icône. */
 export { type IconRole, type IconName } from './src/icons';
