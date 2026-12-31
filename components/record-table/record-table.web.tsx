@@ -81,10 +81,14 @@ export interface RecordColumn<T> {
  * retrait de la cellule, la hauteur d'une ligne ne bouge pas), il se centre sur la ligne, et
  * rien n'y passe à la ligne (`flex-nowrap` sur ce qu'il contient). Mesuré au rendu dans le web,
  * `tests/etiquettes-entieres.spec.ts`.
+ *
+ * SA LARGEUR MINIMALE EST DE 144 px, 192 avant : c'est elle qui cède quand la place manque. Depuis
+ * que les textes sont un cran plus grands (30/12/2026), les tableaux d'une affaire dépassaient la
+ * zone de 23 et 41 px à 1440 px, volet ouvert. `tests/affaire-fournisseurs.spec.ts` le mesure.
  */
 function Libre({ titre, children }: { titre?: string; children: React.ReactNode }) {
   return (
-    <span className="relative block h-[1lh] min-w-48 max-sm:static max-sm:h-auto max-sm:min-w-0">
+    <span className="relative block h-[1lh] min-w-36 max-sm:static max-sm:h-auto max-sm:min-w-0">
       <span
         title={titre}
         className="absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-x-clip overflow-y-visible text-left text-ellipsis whitespace-nowrap [&_*]:flex-nowrap max-sm:static max-sm:translate-y-0 max-sm:truncate"
@@ -982,7 +986,7 @@ export function RecordTable<T>({
                         'rounded-control text-primary hover:underline focus-ring max-sm:line-clamp-2 max-sm:text-left max-sm:[overflow-wrap:anywhere] sm:block sm:truncate sm:text-left',
                         borneIdentite,
                         /* Une identité qui prend la largeur libre la remplit : son texte est posé en
-                           absolu (`Libre`), et le bouton restait à 192 px, le nom coupé au milieu
+                           absolu (`Libre`), et le bouton restait à sa largeur minimale, le nom coupé au milieu
                            d'une colonne vide (paramètres, 12/11/2026). */
                         identity.grow && !regle && 'sm:w-full',
                       )}
