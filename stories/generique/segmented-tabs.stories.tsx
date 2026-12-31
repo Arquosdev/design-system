@@ -64,3 +64,18 @@ export const Choix: Story = {
     ],
   },
 };
+
+/** Un point rouge : il y a quelque chose à regarder dans l'autre onglet. */
+export const Alerte: Story = {
+  ...Defaut,
+  args: {
+    fit: 'content',
+    ariaLabel: 'À qui écrire',
+    value: 'assistant',
+    onChange: () => {},
+    segments: [
+      { id: 'assistant', label: 'Assistant' },
+      { id: 'equipe', label: 'Équipe Arquos', alerte: true },
+    ],
+  },
+};

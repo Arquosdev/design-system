@@ -47,7 +47,8 @@ replaces:
 
 `Segment` : `{ id, label, count? }`. Le compteur suit le libellé, en retrait.
 
-`alerte` (mobile) pose un point rouge juste après le libellé : il y a quelque chose à y regarder, sans dire combien.
+`alerte` pose un point rouge juste après le libellé, dans le segment : il y a quelque chose à y regarder, sans dire combien.
+Sur le web, passer `false` quand il peut paraître : sa place est gardée et la piste ne bouge pas.
 
 ## Exemples
 

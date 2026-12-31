@@ -49,12 +49,12 @@ export interface NavItem {
   dot?: boolean;
 }
 
-/** Le point d'une entrée qui porte `dot`, dit aussi au lecteur d'écran. */
-export function NavDot() {
+/** Le point d'une entrée qui porte `dot`, ou d'un onglet qui porte `alerte`, dit aussi au lecteur d'écran. */
+export function NavDot({ label = 'à traiter' }: { label?: string }) {
   return (
     <>
-      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-danger-mark" />
-      <span className="sr-only">, à traiter</span>
+      <span aria-hidden data-role="point-d-alerte" className="size-1.5 shrink-0 rounded-full bg-danger-mark" />
+      <span className="sr-only">, {label}</span>
     </>
   );
 }

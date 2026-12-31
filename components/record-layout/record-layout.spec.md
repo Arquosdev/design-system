@@ -149,6 +149,9 @@ place (un trait de 2 px dit où il tombera), et `after` pose le « + » qui en a
 un juste après le dernier, dans la rangée. Pas de bouton « Nouvel onglet » à
 l'autre bout : le geste se lit là où l'onglet naîtra.
 
+**Du nouveau dans un onglet** : `alerte` pose un point rouge après le libellé, dans l'onglet, et le trait du
+courant passe sous le nom et le point (« Activité » de Mon travail, Louis, 31/12/2026). Jamais un point dans `after`.
+
 `SubTabs` porte son filet du bas : ne pas en poser un second sur son conteneur,
 il se lirait comme un trait deux fois plus épais.
 
