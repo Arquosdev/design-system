@@ -45,6 +45,7 @@ export {
 export { TABLE_HEAD } from './components/_lib/table-head';
 export { ProgressBar, type ProgressBarProps } from './components/progress/progress.web';
 export { ColorField, type ColorFieldProps } from './components/color-field/color-field.web';
+export { IconField, type IconChoice, type IconFieldProps } from './components/icon-field/icon-field.web';
 export { ThinkingDots, type ThinkingDotsProps } from './components/thinking-dots/thinking-dots.web';
 export { Face, type FaceProps } from './components/face/face.web';
 export { AiMark, type AiMarkProps } from './components/ai-mark/ai-mark.web';
@@ -120,6 +121,7 @@ export {
 export { matchesFilter } from './components/multi-filter/multi-filter.logic';
 export { IconButton, type IconButtonProps } from './components/icon-button/icon-button.web';
 export { Icon, type IconProps } from './components/icon/icon.web';
+export { DrawnIcon, type DrawnIconProps, type IconDrawing } from './components/icon/drawn-icon.web';
 /* Le vocabulaire d'icônes, pour les apps qui doivent NOMMER un rôle — c'est le
    cas de `FieldRow.action`, dont l'appelant choisit l'icône. */
 export { type IconRole, type IconName } from './src/icons';

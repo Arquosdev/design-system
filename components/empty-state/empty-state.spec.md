@@ -38,7 +38,7 @@ replaces:
 
 | Prop | Type | Rôle |
 | --- | --- | --- |
-| `icon` | `IconRole` | Un rôle du vocabulaire, pas un dessin |
+| `icon` | `IconRole` | Un rôle du vocabulaire, pas un dessin. Web : aussi un `DrawnIcon size="sm"`, quand l'utilisateur a choisi l'icône de l'objet |
 | `title` | `string` | Ce qui se passe, en trois mots |
 | `hint` | `string` | Ce qui apparaîtra ici, ou comment en ajouter. **Obligatoire** sur le web (voir plus bas) |
 | `density` | `'page' \| 'section'` | Un écran entier (défaut), ou une rubrique et un bloc de fiche, serré et aligné à gauche (web) |

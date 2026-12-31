@@ -483,6 +483,13 @@ const reinforced = (size: IconSizeToken, weight: IconWeightToken) =>
   weight === 'default' && size !== 'xl';
 
 /**
+ * Le renfort du trait d'un dessin en deux tons, dans la grille de 256 de Phosphor : 16 + 4,
+ * à mi-chemin du gras (24), que Phosphor ne propose pas en deux tons. 0 : pas de renfort.
+ */
+export const duotoneStroke = (size: IconSizeToken, weight: IconWeightToken): 0 | 4 =>
+  reinforced(size, weight) ? 4 : 0;
+
+/**
  * La graisse Phosphor d'une icône, décidée ICI pour le web et le mobile. Un objet suit
  * `iconWeight`. Un signe reste au trait, épais comme avant les deux tons, courant en `subtle`.
  * Jamais plein : le « + » plein de Phosphor est un
@@ -497,13 +504,10 @@ export function glyphWeight(
   return weight === 'subtle' ? 'regular' : 'bold';
 }
 
-/**
- * Le renfort du trait d'un objet en deux tons, dans la grille de 256 de Phosphor : 16 + 4,
- * à mi-chemin du gras (24), que Phosphor ne propose pas en deux tons. 0 : pas de renfort.
- */
+/** Le renfort du trait d'un RÔLE : celui du deux tons (`duotoneStroke`), aucun pour un signe. */
 export function glyphStroke(role: IconRole, size: IconSizeToken, weight: IconWeightToken): 0 | 4 {
   if (LINE_ICON_SET.has(icons[role])) return 0;
-  return reinforced(size, weight) ? 4 : 0;
+  return duotoneStroke(size, weight);
 }
 
 export type IconSizeToken = keyof typeof iconSize;

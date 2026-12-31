@@ -85,6 +85,22 @@ chose, l'icône est décorative et se masque aux lecteurs d'écran. Dans un
 Ajouter un rôle : deux lignes dans `src/icons.ts`, une dans `icon.web.tsx`. Si le
 dessin est un signe, son nom va aussi dans `LINE_ICONS`.
 
+## Une icône choisie par l'utilisateur : `DrawnIcon` (web)
+
+Une entreprise donne une icône à sa liste « Nacelles », parmi toutes celles de
+Phosphor (Louis, 31/12/2026, ticket 1246t8zc2gt). Ce choix est une **donnée**,
+pas un rôle : `DrawnIcon` reçoit les deux tracés du dessin en deux tons, et rend
+la même chose qu'une `Icon` (tailles, renfort du trait, couleur héritée, `label`).
+
+```tsx
+<DrawnIcon drawing={liste.dessin} weight={actif ? 'default' : 'subtle'} />
+```
+
+- **Jamais pour une icône du produit** : elle a un rôle, sinon elle ne change
+  plus partout d'un coup.
+- **L'app n'envoie à la page que les dessins qu'elle montre**, jamais les 1 512.
+- Pas de graisse pleine : `weight` vaut `default` ou `subtle`.
+
 ## Anatomie
 
 - Couleur **héritée** (`currentColor`) : elle se règle sur le parent, ce qui permet à la même icône de suivre un texte muté ou un bouton primaire.

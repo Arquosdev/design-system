@@ -249,7 +249,15 @@ function texteDe(el: HTMLElement): { boite: DOMRect; lignes: number; parent: HTM
   r.selectNodeContents(n);
   const rects = [...r.getClientRects()].filter((x) => x.width > 0);
   const hauts = new Set(rects.map((x) => Math.round(x.top)));
-  return { boite: rects[0] ?? el.getBoundingClientRect(), lignes: Math.max(hauts.size, 1), parent: n.parentElement ?? el };
+  const boite = rects[0] ?? el.getBoundingClientRect();
+  // Une icône devant le texte fait partie de la valeur : la saisie, qui la montre aussi, part d'elle.
+  const icone = el.querySelector('svg');
+  const devant = icone && icone.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING ? icone.getBoundingClientRect() : null;
+  return {
+    boite: devant && devant.left < boite.left ? new DOMRect(devant.left, boite.top, boite.right - devant.left, boite.height) : boite,
+    lignes: Math.max(hauts.size, 1),
+    parent: n.parentElement ?? el,
+  };
 }
 
 /** Ce que les zones qui défilent laissent voir autour d'un élément. */

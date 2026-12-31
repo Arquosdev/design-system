@@ -842,6 +842,35 @@
       }
     },
     {
+      "name": "IconField",
+      "status": "beta",
+      "layer": "generique",
+      "role": "Choisir une icône parmi toutes celles de Phosphor, par une recherche en français et une grille.",
+      "keywords": [
+        "icone",
+        "icon",
+        "phosphor",
+        "choix",
+        "selecteur",
+        "grille",
+        "pictogramme",
+        "liste"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "replaces": {
+        "web": [],
+        "mobile": []
+      },
+      "dossier": "components/icon-field",
+      "specFile": "components/icon-field/icon-field.spec.md",
+      "fichiers": {
+        "web": "components/icon-field/icon-field.web.tsx",
+        "logique": "components/icon-field/icon-field.logic.ts"
+      }
+    },
+    {
       "name": "IndicatorsSection",
       "status": "beta",
       "layer": "generique",

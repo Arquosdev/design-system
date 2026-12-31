@@ -1,5 +1,13 @@
 # Monter une app vers la version courante
 
+## Une icône choisie par l'utilisateur (31/12/2026, ticket 1246t8zc2gt)
+
+**Nouveau** (web) : `DrawnIcon`, une icône Phosphor en deux tons reçue en données, pour un objet dont l'utilisateur choisit
+l'icône. `EmptyState` l'accepte dans `icon`, à la place d'un rôle.
+**Nouveau** (web) : `IconField`, le champ où on la choisit : recherche, grille en deux tons, icônes chargées à l'ouverture.
+**Change** (web) : dans `InPlace`, une icône posée devant le texte fait partie de la valeur ; la saisie part d'elle.
+**À reprendre** : rien.
+
 ## Une valeur en pointillés peut ouvrir le panneau de droite (31/12/2026, ticket 1246t8zc1q4)
 
 **Nouveau** (web) : `onEdit` sur `FieldRow` et `InPlace`. La valeur garde ses pointillés, et le clic ouvre le panneau de
