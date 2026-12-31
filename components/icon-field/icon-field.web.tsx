@@ -3,7 +3,7 @@
 import * as React from 'react';
 
 import { cn } from '../_lib/cn';
-import { AncreDeListe, IN_PLACE_BARE, IN_PLACE_TEXT, useInPlaceControl, useListInPlace } from '../_lib/in-place-context';
+import { IN_PLACE_BARE, IN_PLACE_TEXT, useInPlaceControl, useListInPlace } from '../_lib/in-place-context';
 import { Button } from '../button/button.web';
 import { DrawnIcon, type IconDrawing } from '../icon/drawn-icon.web';
 import { Icon } from '../icon/icon.web';
@@ -44,8 +44,11 @@ type Catalogue = { etat: 'charge' } | { etat: 'panne' } | { etat: 'pret'; cherch
  * (`aria-activedescendant`) : posé sur une icône, il se perdrait quand elle sort de l'écran.
  */
 export function IconField({ value, onValue, load, ariaLabel, id, disabled = false, className }: IconFieldProps) {
-  // Dans une correction en place, le clic a déjà demandé à choisir : la grille s'ouvre avec le champ.
-  const [ouvert, setOuvert] = React.useState(useInPlaceControl() !== null && !disabled);
+  const [ouvert, setOuvert] = React.useState(false);
+  // Dans une correction en place, le clic a déjà demandé à choisir : la grille s'ouvre avec le champ. Une fois
+  // le cadre posé sur la valeur, pas avant.
+  const ouvrirSeul = useInPlaceControl() !== null && !disabled;
+  React.useEffect(() => { if (ouvrirSeul) setOuvert(true); }, [ouvrirSeul]);
   const enPlace = useListInPlace(ouvert);
   const [catalogue, setCatalogue] = React.useState<Catalogue>({ etat: 'charge' });
   const [essai, setEssai] = React.useState(0);
@@ -65,28 +68,28 @@ export function IconField({ value, onValue, load, ariaLabel, id, disabled = fals
 
   return (
     <Popover open={ouvert && !disabled} onOpenChange={setOuvert}>
-      <AncreDeListe frame={enPlace?.frame}>
-        <PopoverTrigger asChild>
-          <button
-            type="button"
-            id={id}
-            disabled={disabled}
-            aria-label={`${ariaLabel} : ${value.name}`}
-            className={cn(
-              // Les traits de `Combobox`, au jeton : un champ à liste a la même tête partout.
-              'flex h-(--arq-control-sm) w-full items-center gap-sm rounded-control border border-border bg-bg px-md text-left text-caption text-text shadow-card',
-              'focus-ring disabled:cursor-not-allowed disabled:opacity-50',
-              enPlace && cn(IN_PLACE_BARE, IN_PLACE_TEXT, 'outline-none!'),
-              className,
-            )}
-          >
-            <DrawnIcon drawing={value.drawing} size="sm" />
-            <span className="min-w-0 flex-1 truncate">{value.name}</span>
-            <Icon role="expand" size="sm" className={cn('text-text-subtle transition-transform', ouvert && 'rotate-180')} />
-          </button>
-        </PopoverTrigger>
-      </AncreDeListe>
-      <PopoverContent aria-label={ariaLabel} collisionPadding={8} className="flex w-[min(22rem,calc(100vw-1rem))] flex-col overflow-hidden p-0">
+      {/* Le bouton est le SEUL repère de la grille : avec un second (`AncreDeListe`), elle s'ancrait à un bouton
+          déjà retiré de la page, et s'ouvrait au coin de l'écran (Louis, 31/12/2026). */}
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          id={id}
+          disabled={disabled}
+          aria-label={`${ariaLabel} : ${value.name}`}
+          className={cn(
+            // Les traits de `Combobox`, au jeton : un champ à liste a la même tête partout.
+            'flex h-(--arq-control-sm) w-full items-center gap-sm rounded-control border border-border bg-bg px-md text-left text-caption text-text shadow-card',
+            'focus-ring disabled:cursor-not-allowed disabled:opacity-50',
+            enPlace && cn(IN_PLACE_BARE, IN_PLACE_TEXT, 'outline-none!'),
+            className,
+          )}
+        >
+          <DrawnIcon drawing={value.drawing} size="sm" />
+          <span className="min-w-0 flex-1 truncate">{value.name}</span>
+          <Icon role="expand" size="sm" className={cn('text-text-subtle transition-transform', ouvert && 'rotate-180')} />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent aria-label={ariaLabel} collisionPadding={8} {...(enPlace ? { sideOffset: 8, alignOffset: -8 } : {})} className="flex w-[min(22rem,calc(100vw-1rem))] flex-col overflow-hidden p-0">
         {catalogue.etat === 'pret' ? (
           <Grille chercher={catalogue.chercher} choisie={value.id} ariaLabel={ariaLabel} onChoisir={(c) => { onValue(c); setOuvert(false); }} />
         ) : (
