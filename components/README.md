@@ -39,6 +39,7 @@ Une mécanique que n'importe quelle application aurait — bouton, modale, ongle
 | [GallerySection](gallery-section/gallery-section.spec.md) | Montrer des vignettes de photos dans une rubrique de fiche, sous la même tête que les autres rubriques. | 🖥️ | beta |
 | [Icon](icon/icon.spec.md) | Poser une icône du vocabulaire Arquos, désignée par son rôle et non par son dessin. | 🖥️ 📱 | stable |
 | [IconButton](icon-button/icon-button.spec.md) | Déclencher une action représentée par une icône seule, sans perdre son nom accessible. | 🖥️ 📱 | stable |
+| [IconField](icon-field/icon-field.spec.md) | Choisir une icône parmi toutes celles de Phosphor, par une recherche en français et une grille. | 🖥️ | beta |
 | [IndicatorsSection](indicators-section/indicators-section.spec.md) | Montrer en tête d'un onglet de fiche une rangée de chiffres clés, titrée « Indicateurs ». | 🖥️ | beta |
 | [InfoTip](info-tip/info-tip.spec.md) | Expliquer un champ ou un titre dans une bulle sombre, ouverte depuis une petite icône à droite de son libellé. | 🖥️ 📱 | beta |
 | [Input](input/input.spec.md) | Recueillir une valeur courte tapée au clavier, dans un formulaire. | 🖥️ 📱 | stable |

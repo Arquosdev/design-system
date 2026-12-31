@@ -45,6 +45,7 @@ export {
 export { TABLE_HEAD } from './components/_lib/table-head';
 export { ProgressBar, type ProgressBarProps } from './components/progress/progress.web';
 export { ColorField, type ColorFieldProps } from './components/color-field/color-field.web';
+export { IconField, type IconChoice, type IconFieldProps } from './components/icon-field/icon-field.web';
 export { ThinkingDots, type ThinkingDotsProps } from './components/thinking-dots/thinking-dots.web';
 export { Face, type FaceProps } from './components/face/face.web';
 export { AiMark, type AiMarkProps } from './components/ai-mark/ai-mark.web';

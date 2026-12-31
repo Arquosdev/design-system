@@ -4,6 +4,7 @@
 
 **Nouveau** (web) : `DrawnIcon`, une icône Phosphor en deux tons reçue en données, pour un objet dont l'utilisateur choisit
 l'icône. `EmptyState` l'accepte dans `icon`, à la place d'un rôle.
+**Nouveau** (web) : `IconField`, le champ où on la choisit : recherche, grille en deux tons, icônes chargées à l'ouverture.
 **À reprendre** : rien.
 
 ## Une valeur en pointillés peut ouvrir le panneau de droite (31/12/2026, ticket 1246t8zc1q4)
