@@ -219,7 +219,8 @@ export function ToastProvider({ children }: ToastProviderProps) {
             onOpenChange={(ouvert) => !ouvert && retirer(a.id)}
             data-tone={a.tone}
             className={cn(
-              'pointer-events-auto flex max-w-[min(640px,calc(100vw-48px))] items-start gap-md',
+              // « ! » : un panneau ouvert après le message lui retirait le clic (Radix pose `none` en style), « Recharger » compris.
+              'pointer-events-auto! flex max-w-[min(640px,calc(100vw-48px))] items-start gap-md',
               'rounded-control border py-sm pr-sm pl-md text-small font-medium shadow-pop',
               TEINTES[a.tone],
               'data-[state=closed]:opacity-0 data-[swipe=end]:opacity-0',
