@@ -1,5 +1,10 @@
 # Monter une app vers la version courante
 
+## Un point rouge dans un onglet (31/12/2026, ticket 1246t8zc1v4)
+
+**Nouveau** (web) : `alerte` sur un segment de `SegmentedTabs` (il existait sur mobile) et sur un onglet de `SubTabs`.
+**À reprendre** : un point posé dans `after`, ou « ● » dans `count`, devient `alerte`.
+
 ## Un petit visage de l'assistant ne bouge plus (30/12/2026, ticket 1246t8zc10d)
 
 **Change** (web et mobile) : `Icon role="aiAssist"` est immobile par défaut, dans un menu et un bouton comme dans la barre.

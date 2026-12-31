@@ -354,6 +354,8 @@ export interface SubTab {
   label: string;
   /** Ignoré : les onglets ne portent plus de compte (Louis, 12/11/2026). */
   count?: number | string;
+  /** Un point rouge après le libellé, dans l'onglet : il y a du nouveau. Le trait du courant passe dessous (Louis, 31/12/2026). */
+  alerte?: boolean;
 }
 
 export interface SubTabsProps {
@@ -437,6 +439,7 @@ export function SubTabs({ ariaLabel, value, onChange, tabs, className, menu, onR
               className={cn(classeDOnglet(actif, false, trait !== null), leMenu && 'pr-xxs after:hidden')}
             >
               <TexteDOnglet label={t.label} />
+              {t.alerte ? <NavDot label="à regarder" /> : null}
             </button>
           );
           if (!menu && !onReorder) return onglet;

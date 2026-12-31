@@ -5,6 +5,7 @@ import * as React from 'react';
 
 import { Icon } from '../icon/icon.web';
 import { type IconRole } from '../../src/icons';
+import { NavDot } from '../nav-list/nav-list.web';
 import { cn } from '../_lib/cn';
 import { marqueGlissante, useGlissement } from '../_lib/glissement';
 
@@ -15,6 +16,11 @@ export interface Segment {
   /** Un dessin devant le libellé, quand le mot seul ne suffit pas à distinguer
    *  deux vues — « Liste » et « Carte » se lisent mieux avec. */
   icon?: IconRole;
+  /**
+   * Un point rouge après le libellé, comme sur le téléphone : il y a quelque chose à y regarder. Passer
+   * `false`, et non rien, quand il peut paraître : sa place est alors gardée, et la piste ne bouge pas.
+   */
+  alerte?: boolean;
 }
 
 export interface SegmentedTabsProps {
@@ -115,6 +121,7 @@ export function SegmentedTabs({
               // place manque (`flex-wrap` de la piste), jamais son libellé.
               'whitespace-nowrap',
               fit === 'content' && 'flex-auto',
+              segment.alerte !== undefined && 'px-base',
               // Et jamais plus étroit que son contenu. `flex-1` partage la
               // place en parts égales, y compris quand elle manque : l'onglet
               // se retrouvait plus court que son texte, qui débordait alors sur
@@ -160,6 +167,12 @@ export function SegmentedTabs({
                 )}
               >
                 {segment.count}
+              </span>
+            ) : null}
+            {segment.alerte ? (
+              /* Sans largeur : le point se pose dans la marge du segment, le libellé ne se décale pas. */
+              <span className="relative -ml-xs w-0 self-stretch">
+                <span className="absolute inset-y-0 left-xs flex items-center"><NavDot label="à regarder" /></span>
               </span>
             ) : null}
           </button>
