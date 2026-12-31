@@ -1,5 +1,11 @@
 # Monter une app vers la version courante
 
+## La colonne à la largeur libre se serre davantage (31/12/2026, ticket 1246t8zc2rx)
+
+**Change** (web) : une colonne `grow` de `RecordTable` et `SectionTable` descend à 144 px au lieu de 192 quand la place
+manque. Avec les textes un cran plus grands, des tableaux de fiche dépassaient leur zone à 1440 px, volet ouvert.
+**À reprendre** : rien.
+
 ## Une icône choisie par l'utilisateur (31/12/2026, ticket 1246t8zc2gt)
 
 **Nouveau** (web) : `DrawnIcon`, une icône Phosphor en deux tons reçue en données, pour un objet dont l'utilisateur choisit
