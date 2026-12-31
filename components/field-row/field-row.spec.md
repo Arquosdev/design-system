@@ -48,6 +48,7 @@ de nature restent dans les en-têtes de tableau (`SectionTable`).
 | Aspect | Ce que c'est | Ce que fait un clic | `FieldRow` |
 | --- | --- | --- | --- |
 | **Pointillés** | une valeur de l'objet | la corrige, sur place | `onSave` |
+| **Pointillés** | une valeur qui se corrige à plusieurs champs | ouvre le panneau de droite | `onEdit` |
 | **Bleu** | un autre objet (le client d'un immeuble) | l'ouvre ; il se corrige sur SA fiche (règle 4) | `href` / `onOpen` |
 | **Texte simple** | calculé par Arquos, ou sans chemin d'écriture | rien, il se lit | ni l'un ni l'autre |
 
@@ -119,6 +120,7 @@ refuse (`npm run aides` dans `web`).
 | `info`      | `ReactNode` (`string` en natif)             | —          | L'aide du champ, en bulle sombre sur une icône à droite du libellé (voir plus bas) |
 | `origin`    | `string`                                    | —          | Provenance de la valeur, en infobulle          |
 | `readOnly`   | `boolean`                                   | `false`    | Force la lecture seule                         |
+| `onEdit`     | `() => void`                                | —          | Web. À la place d'`onSave` : le clic ouvre le panneau de droite, quand la correction demande plusieurs champs (adresse de connexion et mot de passe) |
 | `refusal`    | `string`                                    | —          | Web. Pourquoi CETTE personne ne corrige pas cette valeur (un droit qui manque) : texte simple, sans pointillé, et un clic dit la phrase en bas de l'écran. L'emporte sur `onSave` ; jamais sur une valeur calculée |
 | `href`       | `string`                                    | —          | La valeur est un AUTRE objet : en bleu, un vrai lien vers sa fiche. Exclut `onSave` |
 | `onOpen`     | `() => void`                                | —          | Remplace la navigation du clic simple (le routeur de l'application) ; ⌘-clic garde le nouvel onglet |

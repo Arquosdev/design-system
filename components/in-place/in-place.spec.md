@@ -54,7 +54,8 @@ bouton enregistrer. […] Il faut un bouton enregistrer et annuler, à chaque fo
 - **Remplir plusieurs champs d'un coup** → `FieldRow mode="input"` et un seul bouton en bas.
 - **Une case à cocher, un interrupteur** : le clic EST la réponse, il n'y a rien à saisir.
 - **Une grille remplie au clavier, case après case** (les cotes des étages) : un tableur, pas une correction.
-- **Une valeur qui ouvre un panneau ou un autre objet** : un bouton, un lien ; les pointillés promettent une saisie sur place.
+- **Une valeur qui ouvre un autre objet** : un lien, en bleu.
+- **Une saisie sur place quand la correction se décide à plusieurs champs** (l'adresse de connexion et le mot de passe actuel) → les mêmes pointillés avec `onEdit`, qui ouvre le panneau de droite. Un seul champ se corrige toujours sur place.
 
 ## Props
 
@@ -66,7 +67,8 @@ bouton enregistrer. […] Il faut un bouton enregistrer et annuler, à chaque fo
 | `kind` | `'text' \| 'long' \| 'number' \| 'choice' \| 'multi' \| 'date' \| 'email'` | `'text'` | L'éditeur. `long` : plusieurs lignes |
 | `options`, `other` | — | — | Les choix, et « Autre, saisir une valeur… ». Un choix de valeur vide (« Non renseigné ») efface : il se propose tant qu'il y a une valeur à effacer |
 | `editor` | `({ value, onValue }) => ReactNode` | — | L'éditeur propre à ce champ. Il CHANGE la saisie, il n'enregistre pas |
-| `onSave` | `(v) => void \| Promise<string \| null \| void>` | — | Voir plus bas |
+| `onSave` | `(v) => void \| Promise<string \| null \| void>` | — | Voir plus bas. Absent seulement avec `onEdit` |
+| `onEdit` | `() => void` | — | À la place d'`onSave` : la valeur garde ses pointillés et le clic ouvre le panneau de droite de l'appelant, quand la correction demande plusieurs champs (Louis, 31/12/2026, ticket 1246t8zc1q4) |
 | `align` | `'left' \| 'right'` | `'left'` | À droite dans une colonne de montants |
 | `suffix` | `string` | — | L'unité, qui reste pendant la saisie |
 | `empty` | `string` | « Ajouter » | Le mot d'une valeur vide |

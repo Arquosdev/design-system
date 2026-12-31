@@ -1,5 +1,11 @@
 # Monter une app vers la version courante
 
+## Une valeur en pointillés peut ouvrir le panneau de droite (31/12/2026, ticket 1246t8zc1q4)
+
+**Nouveau** (web) : `onEdit` sur `FieldRow` et `InPlace`. La valeur garde ses pointillés, et le clic ouvre le panneau de
+l'appelant au lieu d'une saisie sur place. Pour une correction qui demande PLUSIEURS champs ; un seul se corrige sur place.
+**À reprendre** : une valeur en pointillés dessinée à la main parce qu'elle ouvrait un panneau.
+
 ## Un petit visage de l'assistant ne bouge plus (30/12/2026, ticket 1246t8zc10d)
 
 **Change** (web et mobile) : `Icon role="aiAssist"` est immobile par défaut, dans un menu et un bouton comme dans la barre.

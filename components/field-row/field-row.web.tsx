@@ -45,6 +45,12 @@ export interface FieldRowProps {
    */
   onSave?: (value: string | string[]) => InPlaceSave;
   /**
+   * La valeur se corrige à PLUSIEURS champs (l'adresse de connexion et le mot de passe actuel) : elle
+   * garde ses pointillés, et le clic ouvre le panneau de droite de l'appelant (Louis, 31/12/2026,
+   * ticket 1246t8zc1q4). À la place d'`onSave`. Un seul champ se corrige toujours sur place.
+   */
+  onEdit?: () => void;
+  /**
    * La teinte de la VALEUR, quand elle dit un état (« Conforme », « À vérifier ») :
    * elle se lit alors en pastille, et reste cliquable pour se corriger (Thomas,
    * 04/11/2026). Ignorée quand la valeur est vide. À ne pas confondre avec
@@ -309,6 +315,7 @@ function ReadRow({
   kind = 'text',
   options = [],
   onSave,
+  onEdit,
   status,
   tone,
   origin,
@@ -330,7 +337,7 @@ function ReadRow({
   className,
 }: FieldRowProps) {
   const lien = Boolean(href || onOpen);
-  const corrigible = Boolean(onSave) && !readOnly && !lien;
+  const corrigible = Boolean(onSave || onEdit) && !readOnly && !lien;
   const editable = corrigible && !refusal;
   const refuse = Boolean(refusal) && !readOnly && !lien;
 
@@ -433,7 +440,8 @@ function ReadRow({
               options={options}
               other={other}
               editor={editor}
-              onSave={onSave ?? (() => {})}
+              onSave={onSave}
+              onEdit={onEdit}
               refusal={refuse ? refusal : undefined}
               tone={tone}
               requestOpen={requestOpen}

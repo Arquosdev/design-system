@@ -66,7 +66,13 @@ export interface InPlaceProps {
    * Enregistre. Rendre une promesse : les boutons se grisent jusqu'à sa réponse ; résolue par un
    * texte, c'est le refus, dit sous le champ qui garde la saisie.
    */
-  onSave: (value: string | string[]) => InPlaceSave;
+  onSave?: (value: string | string[]) => InPlaceSave;
+  /**
+   * La correction se décide à PLUSIEURS champs (une adresse de connexion et son mot de passe) : la
+   * valeur garde ses pointillés, et le clic ouvre le panneau de droite de l'appelant au lieu d'une
+   * saisie sur place (Louis, 31/12/2026, ticket 1246t8zc1q4). À la place d'`onSave`, jamais à côté.
+   */
+  onEdit?: () => void;
   /** L'alignement de la valeur : à droite dans une colonne de montants. */
   align?: 'left' | 'right';
   /** L'unité, lue après la valeur et qui reste en place pendant la saisie : « min ». Avec `display`, seule la saisie la montre. */
@@ -127,18 +133,18 @@ export const IN_PLACE_BOX = { 'data-in-place-box': '' } as const;
  */
 export function InPlace(props: InPlaceProps) {
   const {
-    label, value, display, kind = 'text', options = [], suffix, empty, tone, requestOpen, defaultOpen = false, editor,
+    label, value, display, kind = 'text', options = [], suffix, empty, tone, requestOpen, defaultOpen = false, editor, onEdit,
     refusal, disabled = false, align = 'left', title, id, className, children,
   } = props;
   const { announce } = useToast();
-  const [ouvertDemande, setOuvert] = React.useState(defaultOpen && !disabled && !refusal);
+  const [ouvertDemande, setOuvert] = React.useState(defaultOpen && !disabled && !refusal && !onEdit);
   const ouvert = ouvertDemande && !refusal;
 
   // Ajusté pendant le rendu, pas dans un effet : l'effet dessinerait d'abord la valeur fermée.
   const [derniereDemande, setDerniereDemande] = React.useState(requestOpen);
   if (requestOpen !== derniereDemande) {
     setDerniereDemande(requestOpen);
-    if (requestOpen !== undefined && !disabled && !refusal) setOuvert(true);
+    if (requestOpen !== undefined && !disabled && !refusal && !onEdit) setOuvert(true);
   }
 
   /* Le refus d'un champ déjà refermé sur sa valeur neuve (la page l'a montrée sans attendre le
@@ -173,7 +179,9 @@ export function InPlace(props: InPlaceProps) {
   const unite = suffix && !vide && display === undefined ? `\u00a0${suffix}` : '';
   const ouvrir = () => {
     if (refusal) announce(refusal, { tone: 'error' });
-    else if (!disabled) setOuvert(true);
+    else if (disabled) return;
+    else if (onEdit) onEdit();
+    else setOuvert(true);
   };
   /** Le clic qui termine une SÉLECTION dans la valeur (on la copie) n'ouvre pas le champ. */
   const selectionne = () => {
@@ -193,7 +201,8 @@ export function InPlace(props: InPlaceProps) {
         title={title ?? refusal}
         data-refused={refusal ? '' : undefined}
         data-slot="in-place"
-        data-kind={editor ? 'editor' : kind}
+        data-kind={onEdit ? 'panel' : editor ? 'editor' : kind}
+        aria-haspopup={onEdit && !refusal ? 'dialog' : undefined}
         data-in-place-open={ouvert ? '' : undefined}
         // Dans une ligne de tableau, corriger une cellule n'ouvre pas la ligne.
         onClick={(e) => { e.stopPropagation(); if (!selectionne()) ouvrir(); }}
@@ -205,6 +214,8 @@ export function InPlace(props: InPlaceProps) {
         }}
         className={cn(
           'min-w-0 break-words', refusal ? 'cursor-not-allowed rounded-control outline-none focus-ring' : POINTILLE,
+          // Un panneau s'ouvre : la main, pas la barre de saisie.
+          onEdit && !refusal && 'cursor-pointer',
           kind === 'long' && 'whitespace-pre-line',
           align === 'right' && 'text-right tabular-nums',
           // Plusieurs valeurs, une sous l'autre, et UN pointillé sous le bloc : le clic ouvre tout le champ.
@@ -335,7 +346,7 @@ function Saisie({
     if (lu.refusal) { refuser(lu.refusal); return; }
     if (incomplet) return;
     setRefus(null);
-    const suite = onSave(lu.value);
+    const suite = onSave?.(lu.value);
     if (!suite || typeof suite.then !== 'function') { onFermer(true); return; }
     setEnvoi(true);
     suite.then((r) => {
