@@ -1,5 +1,11 @@
 # Monter une app vers la version courante
 
+## Une liste de l'application dans une correction en place (31/12/2026, ticket 1246t8zc2v9)
+
+**Nouveau** (web) : `useListInPlace` et `AncreDeListe`, exportés pour un champ de l'application qui ouvre sa liste dans
+l'`editor` d'un `InPlace`. Les deux boutons passent au pied de la liste, comme dans `Combobox`.
+**À reprendre** : un `editor` qui ouvre une liste à lui. Elle couvrait « Enregistrer » et « Annuler ».
+
 ## La colonne à la largeur libre se serre davantage (31/12/2026, ticket 1246t8zc2rx)
 
 **Change** (web) : une colonne `grow` de `RecordTable` et `SectionTable` descend à 144 px au lieu de 192 quand la place
