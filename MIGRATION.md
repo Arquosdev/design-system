@@ -6,6 +6,11 @@
 l'appelant au lieu d'une saisie sur place. Pour une correction qui demande PLUSIEURS champs ; un seul se corrige sur place.
 **À reprendre** : une valeur en pointillés dessinée à la main parce qu'elle ouvrait un panneau.
 
+## Un point rouge dans un onglet (31/12/2026, ticket 1246t8zc1v4)
+
+**Nouveau** (web) : `alerte` sur un segment de `SegmentedTabs` (il existait sur mobile) et sur un onglet de `SubTabs`.
+**À reprendre** : un point posé dans `after`, ou « ● » dans `count`, devient `alerte`.
+
 ## Un petit visage de l'assistant ne bouge plus (30/12/2026, ticket 1246t8zc10d)
 
 **Change** (web et mobile) : `Icon role="aiAssist"` est immobile par défaut, dans un menu et un bouton comme dans la barre.
