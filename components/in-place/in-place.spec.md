@@ -79,6 +79,13 @@ bouton enregistrer. […] Il faut un bouton enregistrer et annuler, à chaque fo
 | `refusal` | `string` | — | Pourquoi CETTE personne ne corrige pas la valeur : texte simple, sans pointillés, et le clic le dit en bas de l'écran. L'emporte sur `onSave` |
 | `disabled` | `boolean` | `false` | La valeur se lit, elle ne s'ouvre pas en ce moment |
 
+### Un `editor` qui ouvre une liste
+
+`Combobox`, `SearchPicker` et `DateField` le font seuls. Un champ de l'application qui ouvre sa propre liste (des
+adresses proposées) appelle `useListInPlace(ouverte)`, ancre sa liste au cadre par `AncreDeListe` et rend
+`enPlace?.actions` à son pied : sinon la liste couvre « Enregistrer », et le clic tombe sur une proposition. Liste
+ouverte, Entrée appartient au champ : il choisit, ou appelle `enPlace.save()` quand le texte libre suffit.
+
 ### `onSave` rend une promesse
 
 ```tsx

@@ -42,6 +42,7 @@ export {
   type InPlaceSave,
   type InPlaceValue,
 } from './components/in-place/in-place.web';
+export { AncreDeListe, useListInPlace, type InPlaceControl } from './components/_lib/in-place-context';
 export { TABLE_HEAD } from './components/_lib/table-head';
 export { ProgressBar, type ProgressBarProps } from './components/progress/progress.web';
 export { ColorField, type ColorFieldProps } from './components/color-field/color-field.web';

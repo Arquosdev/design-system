@@ -19,13 +19,18 @@ export interface InPlaceControl {
   onListOpen: (open: boolean) => void;
   /** Le contrôle refuse sa frappe : la raison, dite sous le champ par `InPlace`. */
   onRefusal: (refusal: string | null) => void;
+  /** Enregistre la saisie. Pour un contrôle à texte libre dont la liste est ouverte sans choix : Entrée y est à lui. */
+  save: () => void;
 }
 
 export const InPlaceContext = React.createContext<InPlaceControl | null>(null);
 
 export const useInPlaceControl = () => React.useContext(InPlaceContext);
 
-/** Annonce l'état de la liste à la correction en place ; ne fait rien ailleurs. */
+/**
+ * Annonce l'état de la liste à la correction en place ; ne fait rien ailleurs. Tout contrôle qui ouvre une liste sous
+ * lui l'appelle, ceux des applications compris : sinon la liste couvre « Enregistrer » et « Annuler ».
+ */
 export function useListInPlace(open: boolean): InPlaceControl | null {
   const enPlace = React.useContext(InPlaceContext);
   const annoncer = enPlace?.onListOpen;

@@ -524,6 +524,7 @@ function Saisie({
     ) : null,
     onListOpen: setListeOuverte,
     onRefusal: setRefusDuControle,
+    save: enregistrer,
   };
 
   const texte = typeof saisie === 'string' ? saisie : '';
